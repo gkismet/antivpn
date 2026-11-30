@@ -1,9 +1,9 @@
-# 🚀 AntiVPN - 一键自建高速抗封锁节点 (VLESS-Reality + BBR)
+# 🚀 AntiVPN - 一键自建高速抗封锁节点 (Hysteria2 Brutal + VLESS-Reality + BBR)
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 [![Platform](https://img.shields.io/badge/Platform-Ubuntu%20%7C%20Debian%20%7C%20CentOS%20%7C%20AlmaLinux-green.svg)]()
-[![Protocol](https://img.shields.io/badge/Protocol-VLESS--Reality-orange.svg)]()
-[![Optimization](https://img.shields.io/badge/Acceleration-Linux%20Kernel%20BBR-purple.svg)]()
+[![Protocol](https://img.shields.io/badge/Protocol-Hysteria2%20%2B%20VLESS--Reality-orange.svg)]()
+[![Optimization](https://img.shields.io/badge/Acceleration-BBR%20%2B%20Brutal%20%2B%20UDP%20Hopping-purple.svg)]()
 [![YouTube Video](https://img.shields.io/badge/YouTube-完整实操视频教程-red?logo=youtube)](https://youtu.be/1YFYq-buko0)
 
 > 专为 **外贸办公、科研检索、海外 AI 大模型开发（Antigravity、ChatGPT、Claude、Cursor）** 设计的轻量级自建节点工具。  
@@ -52,14 +52,18 @@ bash <(curl -fsSL https://raw.githubusercontent.com/gkismet/antivpn/main/install
 *(注：如果使用自建仓库，请将上方链接中的用户名替换为你的 GitHub 用户名)*
 
 ### 脚本全自动为你完成：
-1. **自动开启 Linux 原生 BBR 拥塞控制**（成倍降低高延迟长距离跨国传输的丢包重传）。
-2. **自动拉取官方最新原生 Xray-core** 并部署 **VLESS + XTLS-Reality**。
-3. **真实合法大厂 TLS 流量伪装**（借用苹果/微软官方 SNI，GFW 无法通过特征识别）。
-4. **全自动配置防火墙端口放行**。
+1. **Linux 内核与缓冲区深度调优**：自动开启 `BBR + fq`、开启 `tcp_fastopen=3`、关闭空闲慢启动退化（`tcp_slow_start_after_idle=0`），并将 TCP/UDP 读写缓冲上限拉至 **64MB**，专为 QUIC/Hysteria2 高并发抗丢包优化。
+2. **双协议同端口极速引擎（官方最新版 Xray-core 26.x+）**：
+   - **主力通道 — Hysteria2 + Brutal (`100 Mbps`)**：基于 QUIC 多路复用保持热连接，省去每次请求的 TCP/TLS 跨洋握手等待（实测美西节点 TLS 握手从 ~1.0s 降至 **0.17~0.19s**），晚高峰电信国际出口丢包场景下仍可稳定跑出几倍吞吐；内置 EC 证书并自动计算 **`pinSHA256`** 指纹。
+   - **晚高峰防 QoS — `nftables` UDP 端口跳跃 (`20000-50000`)**：自动配置 `nftables`（或 `iptables`）将 `20000-50000` UDP 流量重定向到主端口，降低单一 UDP 端口在高峰期被运营商限速的概率。
+   - **备用通道 — VLESS + XTLS-Reality**：真实合法大厂 TLS 伪装，保留作全客户端兼容备用。
+   - **纯 IPv4 自动识别**：自动探测公网 IPv6 状态，无 IPv6 时默认启用 `UseIPv4`，消除 Xray 尝试无效 AAAA 解析导致的延迟卡顿。
+3. **全自动配置防火墙端口放行**（兼容 `ufw` / `firewall-cmd` / `iptables` / `nftables`）。
+4. **支持老节点“无损原位升级”**：之前运行过旧版脚本的机器，再次运行选择 **`2. 无损升级现有节点`**，会完整保留原有端口与密钥，直接补齐 Hysteria2 + 端口跳跃 + 64MB 调优。
 5. **在终端一键打印**：
-   - 📋 客户端通用导入链接 (`vless://...`)
+   - 📋 `hysteria2://`（主力极速 + 端口跳跃双版本）与 `vless://`（备用）导入链接
    - 📱 手机即时扫码二维码 (ASCII QR Code)
-   - 💻 Windows / macOS (v2rayN) 一键秒级导入指引
+   - 💻 Windows / macOS (`v2rayN`) 一键秒级导入及 Tun 防回环设置指引
 6. **安装系统全局指令**：后续在 VPS 任何位置输入 `vpn` 即可随时重新调出菜单。
 
 ---
@@ -70,9 +74,9 @@ bash <(curl -fsSL https://raw.githubusercontent.com/gkismet/antivpn/main/install
 
 | 平台 | 推荐客户端 | 下载地址 | 使用说明 |
 | :--- | :--- | :--- | :--- |
-| **Windows** | **v2rayN** | [GitHub Releases](https://github.com/2dust/v2rayN/releases) | 复制上方 `vless://` 链接在主界面按 `Ctrl+V` 一键导入，底部勾选 **【启用Tun模式】** 与 **【自动配置系统代理】** |
-| **macOS** | **v2rayN (Mac版)** / **Sing-box** | [GitHub Releases](https://github.com/2dust/v2rayN/releases) | 复制链接导入节点，开启 **【Tun 模式】**（弹窗允许安装网卡驱动） |
-| **iOS** | **Shadowrocket (小火箭)** / **Sing-box** | App Store (海外区) | 手机打开软件，直接扫描脚本生成的二维码即可秒连 |
+| **Windows** | **v2rayN (V7.20+)** | [GitHub Releases](https://github.com/2dust/v2rayN/releases) | 复制上方 `hysteria2://` 链接在主界面按 `Ctrl+V` 一键导入；若勾选底部 **【启用Tun模式】**，请进入 **参数设置 → Tun模式 → 路由排除地址** 填入 `你的服务器IP/32` 防止流量回环 |
+| **macOS** | **v2rayN (Mac版)** / **Sing-box** | [GitHub Releases](https://github.com/2dust/v2rayN/releases) | 复制链接导入节点，开启 **【Tun 模式】**（弹窗允许安装网卡驱动），同样排除服务器 IP |
+| **iOS** | **Shadowrocket (小火箭)** / **Sing-box** | App Store (海外区) | 手机打开软件，直接扫描脚本生成的二维码即可秒连（全面支持 Hysteria2 与 Reality） |
 | **Android** | **v2rayNG** | [GitHub Releases](https://github.com/2dust/v2rayNG/releases) | 点击右上角 `+` 扫描终端二维码，右下角开启连接 |
 
 ---
@@ -84,10 +88,11 @@ bash <(curl -fsSL https://raw.githubusercontent.com/gkismet/antivpn/main/install
 vpn
 ```
 即可调出交互式管理菜单：
+- 一键全新部署双协议极速节点
+- **无损升级现有节点**（老节点一键补齐 Hysteria2 + 端口跳跃 + 64MB 调优）
 - 查看当前节点链接、二维码与客户端导入指引
-- 重启 / 检查节点服务状态
-- 单独检查 BBR 拥塞控制
-- 一键彻底卸载清理
+- 单独检查并应用 BBR + 64MB 内核网络调优
+- 重启 AntiVPN 核心服务 / 一键彻底卸载清理
 
 ---
 
