@@ -3,16 +3,16 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>ChatGPT / Claude 提示 Access Denied、"不支持你所在的地区"怎么办？按 IP 原因逐项排查（2026）</title>
-<meta name="description" content="ChatGPT 出现 Access denied、Error 1020、unsupported_country，Claude 提示 App unavailable in region？大多和你的出口 IP 有关：机房 IP、共享 IP 被滥用、时区与 IP 不一致。附排查步骤和 IP 检测方法。">
+<title>ChatGPT / Claude / Gemini / Antigravity 提示 Access Denied、"不支持你所在的地区"怎么办？按 IP 原因逐项排查（2026）</title>
+<meta name="description" content="ChatGPT 出现 Access denied、Error 1020、unsupported_country，Claude 提示 App unavailable in region，Gemini、Antigravity 提示所在地区不可用？大多和你的出口 IP 有关：机房 IP、共享 IP 被滥用、时区与 IP 不一致。附排查步骤和 IP 检测方法。">
 <link rel="canonical" href="https://lab.gkismet.com/antivpn/ai-access-denied.html">
-<meta property="og:title" content="ChatGPT / Claude 提示 Access Denied 怎么办？">
+<meta property="og:title" content="ChatGPT / Claude / Gemini 提示 Access Denied 怎么办？">
 <meta property="og:description" content="按 IP 原因逐项排查：机房 IP、共享 IP、时区不一致，附检测方法。">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://lab.gkismet.com/antivpn/ai-access-denied.html">
 <link rel="stylesheet" href="assets/style.css">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"Article","headline":"ChatGPT / Claude 提示 Access Denied、不支持你所在的地区怎么办？","inLanguage":"zh-CN","datePublished":"2026-11-30","dateModified":"2026-11-30","author":{"@type":"Organization","name":"AntiVPN"},"mainEntityOfPage":"https://lab.gkismet.com/antivpn/ai-access-denied.html"}
+{"@context":"https://schema.org","@type":"Article","headline":"ChatGPT / Claude / Gemini / Antigravity 提示 Access Denied、不支持你所在的地区怎么办？","inLanguage":"zh-CN","datePublished":"2026-11-30","dateModified":"2026-11-30","author":{"@type":"Organization","name":"AntiVPN"},"mainEntityOfPage":"https://lab.gkismet.com/antivpn/ai-access-denied.html"}
 </script>
 </head>
 <body>
@@ -32,8 +32,8 @@
 
 <main class="wrap">
   <section class="hero">
-    <h1>ChatGPT / Claude 提示 Access Denied 怎么办？</h1>
-    <p class="lead">打开 ChatGPT、Claude 或 Cursor，看到"Access denied""不支持你所在的地区"，大多数情况下问题出在<strong>你的出口 IP</strong>，而不是账号本身。这篇按常见原因逐项排查。更新于 <strong>2026-11-30</strong>。</p>
+    <h1>ChatGPT / Claude / Gemini 提示 Access Denied 怎么办？</h1>
+    <p class="lead">打开 ChatGPT、Claude、Gemini，或者用 Antigravity、Cursor 写代码时，看到"Access denied""不支持你所在的地区"，大多数情况下问题出在<strong>你的出口 IP</strong>，而不是账号本身。这篇按常见原因逐项排查。更新于 <strong>2026-11-30</strong>。</p>
     <div class="btn-row">
       <a class="btn btn-ghost" href="#steps">直接看排查步骤</a>
     </div>
@@ -48,6 +48,8 @@
           <tr><td>ChatGPT：<code>Access denied</code> / <code>Error code 1020</code></td><td>请求被网站的防火墙（Cloudflare）拦下，常见于 IP 信誉差或被标记为机房、代理</td></tr>
           <tr><td>ChatGPT：<code>unsupported_country_region_territory</code>、"OpenAI's services are not available in your country"</td><td>平台根据 IP 判断你所在的地区不在服务范围内</td></tr>
           <tr><td>Claude：<code>App unavailable</code>、"not available in your region"</td><td>同上，按 IP 判断地区</td></tr>
+          <tr><td>Gemini：提示当前所在的国家 / 地区不支持</td><td>同样按 IP 判断地区；Google 还会参考账号的国家设置</td></tr>
+          <tr><td>Antigravity：登录 Google 账号后无法使用、模型请求失败</td><td>Antigravity 用的是 Google 账号和 Gemini 等模型，受同样的地区和 IP 判断影响</td></tr>
           <tr><td>反复弹出人机验证、登录后很快被登出</td><td>IP 风险分偏高，或同一个 IP 上用户太多</td></tr>
           <tr><td>Cursor / API 请求返回 403</td><td>服务端拒绝了这个 IP，或者请求经过的出口和浏览器不一致</td></tr>
         </tbody>
@@ -80,7 +82,7 @@
 
   <section>
     <h2>根本的解决办法：一个只有你自己用的干净 IP</h2>
-    <p>如果你每天都要用 ChatGPT、Claude、Cursor 写代码，与其反复换节点，不如有一个<strong>独享的住宅 IP</strong>：IP 只有你一个人在用，不会被别人连累；数据库识别为家庭宽带，平台把你当普通家庭用户。</p>
+    <p>如果你每天都要用 ChatGPT、Claude、Gemini，或者 Antigravity、Cursor 写代码，与其反复换节点，不如有一个<strong>独享的住宅 IP</strong>：IP 只有你一个人在用，不会被别人连累；数据库识别为家庭宽带，平台把你当普通家庭用户。</p>
     <p>我自己用的是 NovixLink 的美国住宅 IP VPS。用 IPQuality 实测：5 个数据库里 4 个判定为家宽，风险分全部偏低，423 个黑名单 0 命中，ChatGPT 原生解锁（详见 <a href="review.html">测评</a>，单台机器的结果，不同 IP 会有差异）。起价 $5.99 CAD/月，用开源脚本约 30 秒就能部署好自己的节点。</p>
     <div data-stock="cg,ntt,gtt">
       <p class="muted">正在加载库存…</p>
