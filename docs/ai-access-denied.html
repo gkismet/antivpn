@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ChatGPT / Claude 提示 Access Denied、"不支持你所在的地区"怎么办？按 IP 原因逐项排查（2026）</title>
+<meta name="description" content="ChatGPT 出现 Access denied、Error 1020、unsupported_country，Claude 提示 App unavailable in region？大多和你的出口 IP 有关：机房 IP、共享 IP 被滥用、时区与 IP 不一致。附排查步骤和 IP 检测方法。">
+<link rel="canonical" href="https://lab.gkismet.com/antivpn/ai-access-denied.html">
+<meta property="og:title" content="ChatGPT / Claude 提示 Access Denied 怎么办？">
+<meta property="og:description" content="按 IP 原因逐项排查：机房 IP、共享 IP、时区不一致，附检测方法。">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://lab.gkismet.com/antivpn/ai-access-denied.html">
+<link rel="stylesheet" href="assets/style.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Article","headline":"ChatGPT / Claude 提示 Access Denied、不支持你所在的地区怎么办？","inLanguage":"zh-CN","datePublished":"2026-11-30","dateModified":"2026-11-30","author":{"@type":"Organization","name":"AntiVPN"},"mainEntityOfPage":"https://lab.gkismet.com/antivpn/ai-access-denied.html"}
+</script>
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap">
+    <a class="logo" href="./">Anti<span>VPN</span></a>
+    <nav class="nav">
+      <a href="./">首页</a>
+      <a href="plans.html">选 VPS</a>
+      <a href="review.html">测评</a>
+      <a href="guide.html">部署教程</a>
+      <a href="faq.html">常见问题</a>
+      <a href="https://github.com/gkismet/antivpn" rel="noopener">GitHub</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="hero">
+    <h1>ChatGPT / Claude 提示 Access Denied 怎么办？</h1>
+    <p class="lead">打开 ChatGPT、Claude 或 Cursor，看到"Access denied""不支持你所在的地区"，大多数情况下问题出在<strong>你的出口 IP</strong>，而不是账号本身。这篇按常见原因逐项排查。更新于 <strong>2026-11-30</strong>。</p>
+    <div class="btn-row">
+      <a class="btn btn-ghost" href="#steps">直接看排查步骤</a>
+    </div>
+  </section>
+
+  <section>
+    <h2>常见的报错长什么样</h2>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>你看到的提示</th><th>通常意味着</th></tr></thead>
+        <tbody>
+          <tr><td>ChatGPT：<code>Access denied</code> / <code>Error code 1020</code></td><td>请求被网站的防火墙（Cloudflare）拦下，常见于 IP 信誉差或被标记为机房、代理</td></tr>
+          <tr><td>ChatGPT：<code>unsupported_country_region_territory</code>、"OpenAI's services are not available in your country"</td><td>平台根据 IP 判断你所在的地区不在服务范围内</td></tr>
+          <tr><td>Claude：<code>App unavailable</code>、"not available in your region"</td><td>同上，按 IP 判断地区</td></tr>
+          <tr><td>反复弹出人机验证、登录后很快被登出</td><td>IP 风险分偏高，或同一个 IP 上用户太多</td></tr>
+          <tr><td>Cursor / API 请求返回 403</td><td>服务端拒绝了这个 IP，或者请求经过的出口和浏览器不一致</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="note">⚖️ 先确认你所在地区在该服务的支持范围内，并遵守它的使用条款。本文讨论的是"人在支持地区、却因为 IP 被误判"这类问题。</p>
+  </section>
+
+  <section>
+    <h2>4 个最常见的原因</h2>
+    <ol>
+      <li><strong>用的是机房（数据中心）IP。</strong>大多数 VPS 和公共节点都是机房 IP。AI 平台对机房 IP 的风控普遍更严，同样的操作，换成住宅 IP 往往就正常了。两种 IP 的区别见 <a href="idc-vs-residential.html">机房 IP 还是住宅 IP</a>。</li>
+      <li><strong>共享 IP 被别人用坏了。</strong>公共节点上一个 IP 同时有几十上百人在用，只要有人刷接口、批量注册，整个 IP 都可能被拉黑，你也跟着受影响。</li>
+      <li><strong>IP 归属地被数据库判错。</strong>有些 IP 在不同数据库里登记的国家不一样，平台查到的可能不是你以为的地区。</li>
+      <li><strong>浏览器环境和 IP 对不上。</strong>例如 IP 在美国，系统时区、浏览器语言却是另一个地区；或者浏览器走了一条线路，DNS 或 WebRTC 却从本地出去了。这类不一致会提高风险分。</li>
+    </ol>
+  </section>
+
+  <section id="steps">
+    <h2>排查步骤</h2>
+    <ol>
+      <li><strong>先确认出口 IP。</strong>打开 <code>ipinfo.io</code>，看 IP、国家和 <code>org</code>（运营商）。如果 org 是某某 Hosting、Cloud、Datacenter，就是机房 IP。</li>
+      <li><strong>查 IP 风险。</strong>在 <code>scamalytics.com</code> 输入 IP 看风险分（越低越好）；如果你有自己的服务器，可以运行开源的 <a href="https://github.com/xykt/IPQuality" rel="noopener">IPQuality</a> 脚本，一次看完 5 个数据库的 IP 类型、风险分、黑名单和 ChatGPT 解锁情况。</li>
+      <li><strong>检查泄露。</strong>在 <code>browserleaks.com</code> 看 WebRTC 和 DNS 显示的 IP 是否和第 1 步一致，不一致就是有流量绕开了你设置的线路。</li>
+      <li><strong>统一时区和语言。</strong>系统时区、浏览器语言尽量与 IP 所在地一致。</li>
+      <li><strong>清掉旧状态再试。</strong>退出登录、清除该网站的 Cookie，或者用无痕窗口重新打开。</li>
+      <li><strong>以上都正常仍被拦</strong>：基本就是这个 IP 本身的信誉问题，换一个干净的 IP 最省事。</li>
+    </ol>
+  </section>
+
+  <section>
+    <h2>根本的解决办法：一个只有你自己用的干净 IP</h2>
+    <p>如果你每天都要用 ChatGPT、Claude、Cursor 写代码，与其反复换节点，不如有一个<strong>独享的住宅 IP</strong>：IP 只有你一个人在用，不会被别人连累；数据库识别为家庭宽带，平台把你当普通家庭用户。</p>
+    <p>我自己用的是 NovixLink 的美国住宅 IP VPS。用 IPQuality 实测：5 个数据库里 4 个判定为家宽，风险分全部偏低，423 个黑名单 0 命中，ChatGPT 原生解锁（详见 <a href="review.html">测评</a>，单台机器的结果，不同 IP 会有差异）。起价 $5.99 CAD/月，用开源脚本约 30 秒就能部署好自己的节点。</p>
+    <div data-stock="cg,ntt,gtt">
+      <p class="muted">正在加载库存…</p>
+    </div>
+    <div class="btn-row">
+      <a class="btn btn-primary" href="https://novixlink.com/aff.php?aff=580" rel="sponsored noopener" target="_blank">去 NovixLink 官网 →</a>
+      <a class="btn btn-ghost" href="plans.html">先看线路怎么选</a>
+    </div>
+    <p class="muted">买好之后按 <a href="guide.html">部署教程</a> 操作，遇到问题看 <a href="faq.html">常见问题</a>。</p>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <p class="disclosure">📢 推广说明：本站的 NovixLink 链接为推广链接，通过它购买作者会获得一定返佣，你的价格不变。本文观点为作者个人经验，价格与库存以官网为准。</p>
+    <p class="disclosure">⚖️ 本项目仅用于学习、开发测试与合法的跨境办公用途，请遵守当地法律法规和各平台的使用条款。</p>
+    <p>© 2026 AntiVPN · <a href="https://github.com/gkismet/antivpn" rel="noopener">GitHub</a></p>
+  </div>
+</footer>
+<script src="assets/site.js"></script>
+</body>
+</html>
