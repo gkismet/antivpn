@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>机房 IP 还是住宅 IP？VPS 怎么选：速度、AI 工具风控、价格对比（2026）</title>
+<meta name="description" content="机房 IP（IDC）和住宅 IP VPS 有什么区别？用 ChatGPT、Claude、Cursor 该选哪种？以 NovixLink 的 IDC 双程优化线路和住宅 IP 线路为例，对比 IP 类型、中国大陆线路、价格和适合人群。">
+<link rel="canonical" href="https://lab.gkismet.com/antivpn/idc-vs-residential.html">
+<meta property="og:title" content="机房 IP 还是住宅 IP？VPS 怎么选">
+<meta property="og:description" content="IP 类型、AI 工具风控、中国大陆线路、价格对比，附选购建议。">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://lab.gkismet.com/antivpn/idc-vs-residential.html">
+<link rel="stylesheet" href="assets/style.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Article","headline":"机房 IP 还是住宅 IP？VPS 怎么选","inLanguage":"zh-CN","datePublished":"2026-11-30","dateModified":"2026-11-30","author":{"@type":"Organization","name":"AntiVPN"},"mainEntityOfPage":"https://lab.gkismet.com/antivpn/idc-vs-residential.html"}
+</script>
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap">
+    <a class="logo" href="./">Anti<span>VPN</span></a>
+    <nav class="nav">
+      <a href="./">首页</a>
+      <a href="plans.html">选 VPS</a>
+      <a href="review.html">测评</a>
+      <a href="guide.html">部署教程</a>
+      <a href="faq.html">常见问题</a>
+      <a href="https://github.com/gkismet/antivpn" rel="noopener">GitHub</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="hero">
+    <h1>机房 IP 还是住宅 IP？VPS 怎么选</h1>
+    <p class="lead">同样 $5.99 CAD 一个月，一个是<strong>机房 IP + 双程中国优化</strong>，一个是<strong>住宅 IP + 国际带宽</strong>，该买哪个？这篇用 NovixLink 的几条线路做例子，讲清楚两种 IP 的区别和怎么选。更新于 <strong>2026-11-30</strong>，价格与库存以官网为准。</p>
+    <div class="btn-row">
+      <a class="btn btn-ghost" href="#choose">直接看怎么选</a>
+      <a class="btn btn-primary" href="https://novixlink.com/aff.php?aff=580" rel="sponsored noopener" target="_blank">去 NovixLink 官网 →</a>
+    </div>
+  </section>
+
+  <section>
+    <h2>两种 IP 有什么区别</h2>
+    <div class="grid">
+      <div class="card">
+        <h3>🏢 机房 IP（IDC）</h3>
+        <p class="muted">IP 属于数据中心。IP 数据库会把它标成「机房 / Hosting」。大多数 VPS 都是这种，价格便宜、线路选择多。</p>
+      </div>
+      <div class="card">
+        <h3>🏠 住宅 IP</h3>
+        <p class="muted">IP 登记在家庭宽带运营商名下，数据库通常识别为「家宽」。平台会把你当成普通家庭用户看待，风控更宽松，但这类 VPS 少、价格高。</p>
+      </div>
+    </div>
+    <p>两者的速度主要取决于<strong>线路</strong>，和 IP 类型没有直接关系。IP 类型影响的是<strong>平台怎么看你</strong>：同样登录 ChatGPT，机房 IP 更容易遇到验证码、"Access Denied"或账号风控，住宅 IP 一般顺利得多。</p>
+  </section>
+
+  <section>
+    <h2>NovixLink 的两类线路对比</h2>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th></th><th>IDC 机房线路<br>（LAX-CUII）</th><th>住宅 IP 回程优化<br>（NTT / GTT）</th><th>住宅 IP 国际带宽<br>（CG）</th></tr></thead>
+        <tbody>
+          <tr><td>IP 类型</td><td>美国原生<strong>机房</strong> IP</td><td>美国双 ISP 原生<strong>住宅</strong> IP</td><td>美国双 ISP 原生<strong>住宅</strong> IP</td></tr>
+          <tr><td>中国大陆线路</td><td><strong>双程</strong>优化：联通 9929、移动 CMIN2；电信去程 BGP、回程 9929</td><td>回程联通 9929 + 移动 CMIN2</td><td>无优化（国际带宽）</td></tr>
+          <tr><td>Lite 配置</td><td>1 核 / 768MB / 10GB / 200Mbps / 500GB</td><td>1 核 / 768MB / 10GB / 100Mbps / 500GB</td><td>1 核 / 768MB / 10GB / 1Gbps / 1000GB</td></tr>
+          <tr><td>Lite 月付</td><td>$5.99 CAD（约 ¥30）</td><td>$7.99 CAD（约 ¥40）</td><td>$5.99 CAD（约 ¥30）</td></tr>
+          <tr><td>AI 工具（ChatGPT / Claude）</td><td>官网称可解锁 ChatGPT；机房 IP 风控通常更严，<strong>我没有实测</strong></td><td colspan="2">住宅 IP，<a href="review.html">我的实测</a>：ChatGPT 原生解锁，5 个数据库 4 个判家宽</td></tr>
+          <tr><td>2026-11-30 库存</td><td>售罄，可预订补货</td><td>售罄，可预订补货</td><td>有货</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="muted">配置、价格和线路说明来自 NovixLink 官网商品页（2026-11-30 查看），人民币为官网标注的约数。</p>
+  </section>
+
+  <section id="choose">
+    <h2>怎么选：看你最在意什么</h2>
+    <div class="grid">
+      <div class="card">
+        <h3>① 主要用 ChatGPT、Claude、Cursor，或管理跨境电商账号</h3>
+        <p class="muted">选<strong>住宅 IP</strong>。账号安全比速度重要，被风控一次的损失远超每月几块钱的差价。人在大陆优先 NTT / GTT，缺货时先用 CG。</p>
+      </div>
+      <div class="card">
+        <h3>② 人在中国大陆，主要看速度，平台风控无所谓</h3>
+        <p class="muted">选 <strong>IDC 机房线路</strong>。去程、回程都走优化线路，晚高峰通常更稳，200Mbps 端口，价格和 CG 一样。适合看视频、查资料、远程办公。</p>
+      </div>
+      <div class="card">
+        <h3>③ 人在海外，或者流量用得多</h3>
+        <p class="muted">选 <strong>CG 住宅线路</strong>。不需要大陆优化，1Gbps 端口、每月 1000GB，同价位流量是 IDC 线路的 2 倍。</p>
+      </div>
+      <div class="card">
+        <h3>④ 速度和住宅 IP 都要</h3>
+        <p class="muted">等 <strong>NTT / GTT</strong> 补货（在官网点「预订补货」会收到邮件），或者两台都买：IDC 日常用，住宅 IP 专门登录 AI 和电商账号。</p>
+      </div>
+    </div>
+    <p class="note">💡 一个常见误区：以为"机房 IP 不能用 ChatGPT"。其实很多机房 IP 也能正常用，只是被风控的概率更高，而且同一段 IP 被别人滥用过的话，会一起受影响。如果你的账号很重要，住宅 IP 更稳妥。</p>
+  </section>
+
+  <section>
+    <h2>买之前自己能怎么验证</h2>
+    <ol>
+      <li><strong>看 IP 类型：</strong>开机后运行开源的 <a href="https://github.com/xykt/IPQuality" rel="noopener">IPQuality</a> 脚本，能看到各大 IP 数据库把它判成机房还是家宽，以及风险评分。</li>
+      <li><strong>看线路：</strong>IDC 线路的商品页有测试 IP 和 Looking Glass，可以先 ping、traceroute 看看自己这边到洛杉矶的延迟和路由。</li>
+      <li><strong>看退款政策：</strong>NovixLink 购买即视为同意其 IP 判断标准和退款政策，下单前建议先读一遍官网的这两篇说明。</li>
+    </ol>
+  </section>
+
+  <section>
+    <h2>当前库存</h2>
+    <div data-stock="idc,cg,ntt,gtt">
+      <p class="muted">正在加载库存…</p>
+    </div>
+    <p>买完之后，系统选 <strong>Debian 12</strong> 或 <strong>Ubuntu 22.04 / 24.04</strong>，按 <a href="guide.html">部署教程</a> 运行一行命令，约 30 秒部署好 VLESS-Reality 节点。机房 IP 和住宅 IP 的部署方法完全一样。</p>
+    <div class="btn-row">
+      <a class="btn btn-primary" href="https://novixlink.com/aff.php?aff=580" rel="sponsored noopener" target="_blank">去 NovixLink 官网选购 →</a>
+      <a class="btn btn-ghost" href="plans.html">看全部线路和价格</a>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <p class="disclosure">📢 推广说明：本站的 NovixLink 链接为推广链接，通过它购买作者会获得一定返佣，你的价格不变。本文观点为作者个人看法，价格与库存以官网为准。</p>
+    <p class="disclosure">⚖️ 本项目仅用于学习、开发测试与合法的跨境办公用途，请遵守当地法律法规。</p>
+    <p>© 2026 AntiVPN · <a href="https://github.com/gkismet/antivpn" rel="noopener">GitHub</a></p>
+  </div>
+</footer>
+<script src="assets/site.js"></script>
+</body>
+</html>
