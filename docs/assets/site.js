@@ -48,7 +48,7 @@ if (holders.length) {
 
 // Visitor statistics (Google Analytics 4). Empty GA_ID = disabled.
 // Only runs on the live site, so local previews are not counted.
-var GA_ID = '';
+var GA_ID = 'G-6YG5RJMF2M';
 if (GA_ID && location.hostname === 'lab.gkismet.com') {
   var gaScript = document.createElement('script');
   gaScript.async = true;
