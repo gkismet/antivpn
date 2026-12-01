@@ -17,11 +17,12 @@
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
 {"@type":"Question","name":"NovixLink 怎么样，值得买吗？","acceptedAnswer":{"@type":"Answer","text":"我自己的节点搭在 NovixLink 上。如果你需要美国住宅 IP 来用 ChatGPT、Claude、Gemini 等 AI 工具或管理跨境账号，它的价格在住宅 IP VPS 里算低的。主要缺点是有中国大陆回程优化的 NTT / GTT 线路经常售罄，硬盘只有 10GB。"}},
-{"@type":"Question","name":"NovixLink 是真的住宅 IP 吗？","acceptedAnswer":{"@type":"Answer","text":"我的这台机器用 IPQuality 检测，5 个 IP 数据库里 4 个判定为家宽，IP2Location 判定为机房；423 个黑名单数据库中被列入 0 个。这是单台机器的结果，不同 IP 会有差异。"}},
+{"@type":"Question","name":"NovixLink 是真的住宅 IP 吗？","acceptedAnswer":{"@type":"Answer","text":"NovixLink 官方的交付标准是 IPLense 快速模式的首次交付结果：ASN 名称和运营公司的类型都是 ISP，IP 属性显示住宅或家宽。官方不保证其他第三方检测平台的纯净度评分、属性识别和风控判定结果。我自己这台机器用第三方脚本 IPQuality 检测，5 个 IP 数据库里 4 个判定为家宽，IP2Location 判定为机房；这是单台机器的结果，不同 IP 会有差异。"}},
 {"@type":"Question","name":"NovixLink 能用 ChatGPT、Claude、Gemini、Antigravity 吗？","acceptedAnswer":{"@type":"Answer","text":"我只实测了 ChatGPT，结果是原生解锁。Claude、Gemini 和 Antigravity 我没有逐个测试；它们同样主要按 IP 的地区和类型判断，住宅 IP 通常更顺利，但我不能替你保证。"}},
 {"@type":"Question","name":"NovixLink 的 NTT 和 GTT 线路怎么选？","acceptedAnswer":{"@type":"Answer","text":"两条线路的配置和价格相同，回程都走联通 9929 + 移动 CMIN2，哪个有货买哪个。"}},
-{"@type":"Question","name":"NovixLink 售罄了怎么办？","acceptedAnswer":{"@type":"Answer","text":"在官网商品页点「预订补货」，补货时会收到邮件。补货后通常很快卖完，收到邮件要尽快下单。急着用可以先买大多有货的 CG 线路。"}},
-{"@type":"Question","name":"NovixLink 多少钱？","acceptedAnswer":{"@type":"Answer","text":"2026-11-30 在官网看到的月付起价：CG 线路 Lite $5.99 CAD（约 ¥30），NTT / GTT 线路 Lite $7.99 CAD（约 ¥40）。按加元计费，以官网为准。"}}
+{"@type":"Question","name":"NovixLink 售罄了怎么办？","acceptedAnswer":{"@type":"Answer","text":"在官网商品页点「预订补货」，补货时会收到邮件。补货后通常很快卖完，收到邮件要尽快下单。急着用可以先买大多有货的 CG 线路。NovixLink 客服 2026-12-01 的答复是：NTT 线路预计最快 12 月第二周有库存，GTT 线路暂时没有补货计划，以官网实际库存为准。"}},
+{"@type":"Question","name":"NovixLink 多少钱？","acceptedAnswer":{"@type":"Answer","text":"2026-11-30 在官网看到的月付起价：CG 线路 Lite $5.99 CAD（约 ¥30），NTT / GTT 线路 Lite $7.99 CAD（约 ¥40）。按加元计费，以官网为准。"}},
+{"@type":"Question","name":"NovixLink 有优惠码吗？","acceptedAnswer":{"@type":"Answer","text":"没有。我在 2026-12-01 问过 NovixLink 客服，答复是目前不提供优惠码，官网也没有输入优惠码的功能。网上看到的 NovixLink 优惠码都用不了，直接按官网标价购买即可。"}}
 ]}
 </script>
 </head>
@@ -139,6 +140,16 @@
     <p class="muted">不同机器分到的 IP 会有差异，以上为单台测试结果。想自己验证，可以在服务器上运行同一个检测脚本。</p>
   </section>
 
+  <section id="standard">
+    <h2>官方的 IP 交付标准：买之前要知道</h2>
+    <p>上面的实测用的是第三方脚本，<strong>不是 NovixLink 的交付标准</strong>。NovixLink 客服在 2026-12-01 向我说明，官方只以 <strong>IPLense 快速模式的首次交付结果</strong>和系统记录为准：</p>
+    <ul>
+      <li><strong>算在交付标准里的：</strong>ASN 名称和运营公司的类型标签都是「ISP」（这就是「双 ISP」的意思，不是指两条线路）；IP 属性显示「住宅」或「家宽」。</li>
+      <li><strong>不算在交付标准里的：</strong>地理位置、风险值、纯净度评分、各平台的解锁结果、测速，以及其他第三方检测平台的判定。</li>
+    </ul>
+    <p>换句话说，我测到的「4 / 5 家宽」「ChatGPT 解锁」只是我这台机器当时的情况，官方并不保证你拿到的 IP 在第三方数据库里有同样的结果，也不保证不触发平台风控。拿到机器后，可以按官网的 <a href="https://novixlink.com/knowledgebase/48/" rel="noopener">查询教程</a> 用 IPLense 核对并保存首次交付结果；正式标准以官网服务条款为准。</p>
+  </section>
+
   <section>
     <h2>当前库存</h2>
     <div data-stock="cg,ntt,gtt">
@@ -152,15 +163,17 @@
     <h3>NovixLink 怎么样，值得买吗？</h3>
     <p>我自己的节点搭在 NovixLink 上。如果你需要美国住宅 IP 来用 ChatGPT、Claude、Gemini 等 AI 工具或管理跨境账号，它的价格在住宅 IP VPS 里算低的。主要缺点是有中国大陆回程优化的 NTT / GTT 线路经常售罄，硬盘只有 10GB。</p>
     <h3>NovixLink 是真的住宅 IP 吗？</h3>
-    <p>我的这台机器用 IPQuality 检测，5 个 IP 数据库里 4 个判定为家宽，IP2Location 判定为机房；423 个黑名单数据库中被列入 0 个。这是单台机器的结果，不同 IP 会有差异。</p>
+    <p>NovixLink 官方的交付标准是 IPLense 快速模式的首次交付结果：ASN 名称和运营公司的类型都是 ISP，IP 属性显示住宅或家宽。官方不保证其他第三方检测平台的纯净度评分、属性识别和风控判定结果。我自己这台机器用第三方脚本 IPQuality 检测，5 个 IP 数据库里 4 个判定为家宽，IP2Location 判定为机房；这是单台机器的结果，不同 IP 会有差异。详见下面的 <a href="#standard">官方交付标准</a>。</p>
     <h3>NovixLink 能用 ChatGPT、Claude、Gemini、Antigravity 吗？</h3>
     <p>我只实测了 ChatGPT，结果是原生解锁。Claude、Gemini 和 Antigravity 我没有逐个测试；它们同样主要按 IP 的地区和类型判断，住宅 IP 通常更顺利，但我不能替你保证。遇到报错可以看 <a href="ai-access-denied.html">Access Denied 排查</a>。</p>
     <h3>NovixLink 的 NTT 和 GTT 线路怎么选？</h3>
     <p>两条线路的配置和价格相同，回程都走联通 9929 + 移动 CMIN2，哪个有货买哪个。</p>
     <h3>NovixLink 售罄了怎么办？</h3>
-    <p>在官网商品页点「预订补货」，补货时会收到邮件。补货后通常很快卖完，收到邮件要尽快下单。急着用可以先买大多有货的 CG 线路。详细做法见 <a href="novixlink-restock.html">NovixLink 补货怎么抢</a>。</p>
+    <p>在官网商品页点「预订补货」，补货时会收到邮件。补货后通常很快卖完，收到邮件要尽快下单。急着用可以先买大多有货的 CG 线路。NovixLink 客服 2026-12-01 的答复是：NTT 线路预计最快 12 月第二周有库存，GTT 线路暂时没有补货计划，以官网实际库存为准。详细做法见 <a href="novixlink-restock.html">NovixLink 补货怎么抢</a>。</p>
     <h3>NovixLink 多少钱？</h3>
     <p>2026-11-30 在官网看到的月付起价：CG 线路 Lite $5.99 CAD（约 ¥30），NTT / GTT 线路 Lite $7.99 CAD（约 ¥40）。按加元计费，以官网为准。另有更便宜定位的机房线路，区别见 <a href="idc-vs-residential.html">机房 IP 还是住宅 IP</a>。</p>
+    <h3>NovixLink 有优惠码吗？</h3>
+    <p>没有。我在 2026-12-01 问过 NovixLink 客服，答复是目前不提供优惠码，官网也没有输入优惠码的功能。网上看到的 NovixLink 优惠码都用不了，直接按官网标价购买即可。</p>
   </section>
 
   <section>
