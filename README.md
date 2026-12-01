@@ -21,7 +21,8 @@
 ### 👉 [点击前往 NovixLink 购买（支持支付宝 / 微信）](https://novixlink.com/aff.php?aff=580)
 
 📊 **实时库存 + 三条线路详细对比**：<https://lab.gkismet.com/antivpn/plans.html>  
-🔍 **NovixLink 怎么样？我的实测测评（IPQuality 检测结果）**：<https://lab.gkismet.com/antivpn/review.html>
+🔍 **NovixLink 怎么样？我的实测测评（IPQuality 检测结果）**：<https://lab.gkismet.com/antivpn/review.html>  
+🔔 **补货提醒 Telegram 频道**（NTT / GTT / IDC 一补货就自动推送，非官方，含推广链接）：<https://t.me/novixlink_restock>
 
 **不知道选哪个？直接照抄：**
 
