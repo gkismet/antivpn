@@ -1,12 +1,14 @@
 // Copy buttons on code blocks
+var EN = (document.documentElement.lang || '').toLowerCase().indexOf('en') === 0;
+var COPY = EN ? 'Copy' : '复制', COPIED = EN ? 'Copied ✓' : '已复制 ✓';
 document.querySelectorAll('pre').forEach(function (pre) {
   var btn = document.createElement('button');
   btn.className = 'copy-btn';
   btn.type = 'button';
-  btn.textContent = '复制';
+  btn.textContent = COPY;
   btn.addEventListener('click', function () {
     var text = pre.querySelector('code') ? pre.querySelector('code').innerText : pre.innerText;
-    var done = function () { btn.textContent = '已复制 ✓'; setTimeout(function () { btn.textContent = '复制'; }, 1500); };
+    var done = function () { btn.textContent = COPIED; setTimeout(function () { btn.textContent = COPY; }, 1500); };
     if (navigator.clipboard) { navigator.clipboard.writeText(text).then(done, function () {}); }
   });
   pre.appendChild(btn);
@@ -42,4 +44,23 @@ if (holders.length) {
     .catch(function () {
       holders.forEach(function (h) { h.innerHTML = '<p class="muted">库存数据加载失败，请直接查看 <a href="https://novixlink.com/aff.php?aff=580" rel="sponsored noopener">NovixLink 官网</a>。</p>'; });
     });
+}
+
+// Visitor statistics (Google Analytics 4). Empty GA_ID = disabled.
+// Only runs on the live site, so local previews are not counted.
+var GA_ID = '';
+if (GA_ID && location.hostname === 'lab.gkismet.com') {
+  var gaScript = document.createElement('script');
+  gaScript.async = true;
+  gaScript.src = 'https://www.googletagmanager.com/gtag/js?id=' + GA_ID;
+  document.head.appendChild(gaScript);
+  window.dataLayer = window.dataLayer || [];
+  window.gtag = function () { window.dataLayer.push(arguments); };
+  window.gtag('js', new Date());
+  window.gtag('config', GA_ID);
+  // Count clicks on the affiliate link, including links rendered later by the stock table.
+  document.addEventListener('click', function (e) {
+    var a = e.target && e.target.closest ? e.target.closest('a[href*="novixlink.com/aff.php"]') : null;
+    if (a) { window.gtag('event', 'aff_click', { link_text: (a.textContent || '').trim().slice(0, 60), page_path: location.pathname }); }
+  });
 }
