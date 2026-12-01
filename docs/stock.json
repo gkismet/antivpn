@@ -1,5 +1,5 @@
 {
-  "updated": "2026-11-30",
+  "updated": "2026-12-01",
   "aff": "https://novixlink.com/aff.php?aff=580",
   "lines": [
     {
@@ -20,7 +20,7 @@
           "spec": "1 核 / 1GB / 10GB SSD / 1.25Gbps / 2000GB 每月",
           "price": "$9.99",
           "cny": "约 ¥50",
-          "stock": "ok"
+          "stock": "low"
         },
         {
           "name": "LAX-BGP Pro 进阶版",
@@ -121,14 +121,14 @@
           "spec": "1 核 / 768MB / 10GB SSD / 200Mbps / 500GB 每月",
           "price": "$5.99",
           "cny": "约 ¥30",
-          "stock": "low"
+          "stock": "out"
         },
         {
           "name": "LAX-CUII Basic 基础版",
           "spec": "1 核 / 1GB / 10GB SSD / 225Mbps / 1000GB 每月",
           "price": "$10.99",
           "cny": "约 ¥55",
-          "stock": "low"
+          "stock": "out"
         },
         {
           "name": "LAX-CUII Pro 进阶版",
