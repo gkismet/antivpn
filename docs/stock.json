@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-01",
+  "updated": "2026-12-02",
   "aff": "https://novixlink.com/aff.php?aff=580",
   "lines": [
     {
@@ -121,28 +121,136 @@
           "spec": "1 核 / 768MB / 10GB SSD / 200Mbps / 500GB 每月",
           "price": "$5.99",
           "cny": "约 ¥30",
-          "stock": "low"
+          "stock": "out"
         },
         {
           "name": "LAX-CUII Basic 基础版",
           "spec": "1 核 / 1GB / 10GB SSD / 225Mbps / 1000GB 每月",
           "price": "$10.99",
           "cny": "约 ¥55",
-          "stock": "low"
+          "stock": "out"
         },
         {
           "name": "LAX-CUII Pro 进阶版",
           "spec": "2 核 / 2GB / 30GB SSD / 250Mbps / 2000GB 每月",
           "price": "$19.99",
           "cny": "约 ¥100",
-          "stock": "low"
+          "stock": "out"
         },
         {
           "name": "LAX-CUII Ultra 终极版",
           "spec": "4 核 / 4GB / 40GB SSD / 300Mbps / 4000GB 每月",
           "price": "$38.99",
           "cny": "约 ¥195",
+          "stock": "out"
+        }
+      ]
+    },
+    {
+      "id": "bf",
+      "name": "加拿大 Beanfield 线路 · 家宽 IP · 国际带宽",
+      "china": false,
+      "url": "https://novixlink.com/store/beanfield-isp-vps",
+      "plans": [
+        {
+          "name": "YYZ-BF Lite 轻量版",
+          "spec": "1 核 / 768MB / 10GB SSD / 200Mbps / 1000GB 每月",
+          "price": "$24.99",
+          "cny": "约 ¥125",
+          "stock": "ok"
+        },
+        {
+          "name": "YYZ-BF Basic 基础版",
+          "spec": "1 核 / 1GB / 10GB SSD / 200Mbps / 2000GB 每月",
+          "price": "$29.99",
+          "cny": "约 ¥150",
+          "stock": "ok"
+        },
+        {
+          "name": "YYZ-BF Pro 进阶版",
+          "spec": "2 核 / 2GB / 30GB SSD / 200Mbps / 4000GB 每月",
+          "price": "$45.99",
+          "cny": "约 ¥230",
           "stock": "low"
+        },
+        {
+          "name": "YYZ-BF Ultra 终极版",
+          "spec": "4 核 / 4GB / 40GB SSD / 200Mbps / 8000GB 每月",
+          "price": "$85.99",
+          "cny": "约 ¥430",
+          "stock": "low"
+        }
+      ]
+    },
+    {
+      "id": "fra",
+      "name": "德国法兰克福 IDC 机房 IP · 回程中国优化（非住宅 IP）",
+      "china": true,
+      "url": "https://novixlink.com/store/fra-idc-vps",
+      "plans": [
+        {
+          "name": "FRA-IDC Lite 轻量版",
+          "spec": "1 核 / 768MB / 10GB SSD / 100Mbps / 500GB 每月",
+          "price": "$4.99",
+          "cny": "约 ¥25",
+          "stock": "low"
+        },
+        {
+          "name": "FRA-IDC Basic 基础版",
+          "spec": "1 核 / 1GB / 10GB SSD / 125Mbps / 1000GB 每月",
+          "price": "$7.99",
+          "cny": "约 ¥40",
+          "stock": "low"
+        },
+        {
+          "name": "FRA-IDC Pro 进阶版",
+          "spec": "2 核 / 2GB / 30GB SSD / 150Mbps / 2000GB 每月",
+          "price": "$13.99",
+          "cny": "约 ¥70",
+          "stock": "low"
+        },
+        {
+          "name": "FRA-IDC Ultra 终极版",
+          "spec": "4 核 / 4GB / 40GB SSD / 200Mbps / 4000GB 每月",
+          "price": "$26.99",
+          "cny": "约 ¥135",
+          "stock": "low"
+        }
+      ]
+    },
+    {
+      "id": "cox",
+      "name": "美国 COX 线路 · 家宽 IP · 国际带宽",
+      "china": false,
+      "url": "https://novixlink.com/store/cox-isp-vps",
+      "plans": [
+        {
+          "name": "LAS-COX Lite 轻量版",
+          "spec": "1 核 / 768MB / 10GB SSD / 200Mbps / 1000GB 每月",
+          "price": "$24.99",
+          "cny": "约 ¥125",
+          "stock": "out"
+        },
+        {
+          "name": "LAS-COX Basic 基础版",
+          "spec": "1 核 / 1GB / 10GB SSD / 200Mbps / 2000GB 每月",
+          "price": "$29.99",
+          "cny": "约 ¥150",
+          "stock": "out"
+        },
+        {
+          "name": "LAS-COX Pro 进阶版",
+          "spec": "2 核 / 2GB / 30GB SSD / 200Mbps / 4000GB 每月",
+          "price": "$45.99",
+          "cny": "约 ¥230",
+          "stock": "out"
+        },
+        {
+          "name": "LAS-COX Ultra 终极版",
+          "spec": "4 核 / 4GB / 40GB SSD / 200Mbps / 8000GB 每月",
+          "price": "$85.99",
+          "cny": "约 ¥430",
+          "stock": "out"
         }
       ]
     }

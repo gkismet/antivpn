@@ -27,7 +27,7 @@ if (holders.length) {
       holders.forEach(function (holder) {
         var ids = holder.getAttribute('data-stock').split(',');
         var html = '';
-        data.lines.filter(function (l) { return ids.indexOf(l.id) !== -1; }).forEach(function (line) {
+        ids.map(function (id) { return data.lines.filter(function (l) { return l.id === id.trim(); })[0]; }).filter(Boolean).forEach(function (line) {
           html += '<h3>' + esc(line.name) + (line.china ? '' : ' <span class="badge">无中国大陆优化</span>') + '</h3>';
           html += '<div class="table-wrap"><table><thead><tr><th>套餐</th><th>配置</th><th>月付（CAD）</th><th>库存</th><th></th></tr></thead><tbody>';
           line.plans.forEach(function (p) {
