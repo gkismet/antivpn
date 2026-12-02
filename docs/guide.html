@@ -55,13 +55,27 @@
     <pre><code>curl -fsSL https://raw.githubusercontent.com/gkismet/antivpn/main/install.sh -o install.sh &amp;&amp; bash install.sh</code></pre>
     <p>脚本会自动完成：</p>
     <ol>
-      <li>开启 Linux 原生 BBR 拥塞控制</li>
+      <li>开启 Linux 原生 BBR，并调大网络缓冲区</li>
       <li>安装官方最新 Xray-core</li>
-      <li>生成 Reality 密钥、UUID，随机选择高位端口</li>
-      <li>配置 systemd 开机自启，放行防火墙端口（重启后自动恢复）</li>
-      <li>打印 <code>vless://</code> 导入链接和二维码</li>
+      <li>在同一个高位端口上配置两种协议：Hysteria2（主用，走 UDP）和 VLESS + Reality（备用，走 TCP）</li>
+      <li>配置 UDP 端口跳跃（<code>20000-50000</code>）</li>
+      <li>配置 systemd 开机自启，放行系统防火墙端口（重启后自动恢复）</li>
+      <li>打印三条导入链接和一个二维码</li>
     </ol>
-    <p class="note">以后随时在服务器上输入 <code>vpn</code>，就能重新查看链接、二维码，或重启、卸载。</p>
+    <p class="note">以后随时在服务器上输入 <code>vpn</code> 打开菜单：选 <code>3</code> 重新查看链接和二维码，选 <code>5</code> 重启服务，选 <code>6</code> 卸载。</p>
+    <h3>三条链接用哪条？</h3>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>链接</th><th>协议</th><th>什么时候用</th></tr></thead>
+        <tbody>
+          <tr><td>第 1 条</td><td>Hysteria2</td><td>平时用这条。连接建立快，打开网页和 AI 对话的等待时间短</td></tr>
+          <tr><td>第 2 条</td><td>Hysteria2 + 端口跳跃</td><td>第 1 条在晚高峰明显变慢或时断时续时换这条</td></tr>
+          <tr><td>第 3 条</td><td>VLESS + Reality</td><td>客户端不支持 Hysteria2，或者你所在的网络不通 UDP 时用这条</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="muted">如果 VPS 商家的控制台里另有安全组或防火墙，需要手动放行：脚本显示的主用端口（TCP 和 UDP 都要），以及 UDP <code>20000-50000</code>。</p>
+    <p class="muted">以前用旧版脚本装过、只有一条 <code>vless://</code> 链接的，输入 <code>vpn</code> 选 <code>2</code> 可以原地升级，原来的端口和链接保持不变，另外多出 Hysteria2 的两条。</p>
   </section>
 
   <section id="client">
@@ -70,7 +84,7 @@
       <table>
         <thead><tr><th>平台</th><th>客户端</th><th>怎么导入</th></tr></thead>
         <tbody>
-          <tr><td>Windows / macOS</td><td><a href="https://github.com/2dust/v2rayN/releases" rel="noopener">v2rayN</a></td><td>复制 vless:// 链接，在主界面按 Ctrl+V；底部勾选「启用 Tun 模式」</td></tr>
+          <tr><td>Windows / macOS</td><td><a href="https://github.com/2dust/v2rayN/releases" rel="noopener">v2rayN</a></td><td>需要 7.20 或更新的版本。复制链接，在主界面按 Ctrl+V；底部勾选「启用 Tun 模式」</td></tr>
           <tr><td>Android</td><td><a href="https://github.com/2dust/v2rayNG/releases" rel="noopener">v2rayNG</a></td><td>右上角 + → 扫描二维码，右下角开启连接</td></tr>
           <tr><td>iOS</td><td>Shadowrocket（小火箭）</td><td>需海外 Apple ID 购买；打开后扫描终端二维码</td></tr>
         </tbody>
@@ -78,6 +92,7 @@
     </div>
     <h3>为什么要开 TUN 模式？</h3>
     <p>普通「系统代理」只对浏览器生效。开启 TUN 模式后，终端命令、Git、Python、Cursor / Antigravity 等 IDE 都会走代理，开发时不用逐个配置。</p>
+    <p class="note">在 v2rayN 里开 TUN 模式后，要到「参数设置 → Tun 模式 → 路由排除地址」里加上 <code>你的服务器IP/32</code>。不加的话，发往服务器的流量会再进一次虚拟网卡，表现为网速很慢或断流。</p>
   </section>
 
   <section>

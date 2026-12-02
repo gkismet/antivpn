@@ -121,28 +121,28 @@
           "spec": "1 核 / 768MB / 10GB SSD / 200Mbps / 500GB 每月",
           "price": "$5.99",
           "cny": "约 ¥30",
-          "stock": "low"
+          "stock": "out"
         },
         {
           "name": "LAX-CUII Basic 基础版",
           "spec": "1 核 / 1GB / 10GB SSD / 225Mbps / 1000GB 每月",
           "price": "$10.99",
           "cny": "约 ¥55",
-          "stock": "low"
+          "stock": "out"
         },
         {
           "name": "LAX-CUII Pro 进阶版",
           "spec": "2 核 / 2GB / 30GB SSD / 250Mbps / 2000GB 每月",
           "price": "$19.99",
           "cny": "约 ¥100",
-          "stock": "low"
+          "stock": "out"
         },
         {
           "name": "LAX-CUII Ultra 终极版",
           "spec": "4 核 / 4GB / 40GB SSD / 300Mbps / 4000GB 每月",
           "price": "$38.99",
           "cny": "约 ¥195",
-          "stock": "low"
+          "stock": "out"
         }
       ]
     },

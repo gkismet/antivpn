@@ -41,10 +41,27 @@
       <summary>部署成功，但客户端连不上</summary>
       <ol>
         <li>在服务器运行 <code>systemctl status antivpn</code>，确认显示 <code>active (running)</code>。不是的话运行 <code>journalctl -u antivpn -n 30</code> 看报错。</li>
-        <li>到 VPS 商家控制台检查<strong>安全组 / 防火墙</strong>，放行脚本显示的端口（TCP）。</li>
+        <li>到 VPS 商家控制台检查<strong>安全组 / 防火墙</strong>，放行脚本显示的主用端口（TCP 和 UDP 都要），以及 UDP <code>20000-50000</code>。</li>
         <li>确认电脑/手机<strong>系统时间</strong>准确，与服务器相差超过 90 秒会导致握手失败。</li>
-        <li>重新输入 <code>vpn</code> → 选 2，复制最新的链接重新导入，避免复制时漏字符。</li>
+        <li>重新输入 <code>vpn</code> → 选 3，复制最新的链接重新导入，避免复制时漏字符。</li>
+        <li>第 1 条链接（Hysteria2）连不上时，换第 3 条（VLESS）试一次。第 3 条能连，说明你所在的网络不通 UDP，就用第 3 条。</li>
       </ol>
+    </details>
+    <details>
+      <summary>平时正常，晚高峰变慢或时断时续</summary>
+      <ol>
+        <li>换用脚本给出的第 2 条链接（Hysteria2 + 端口跳跃）。有些运营商会在高峰期对单个 UDP 端口限速，端口跳跃就是针对这种情况。</li>
+        <li>还是慢的话换第 3 条（VLESS）对比一下。</li>
+        <li>三条都慢，问题多半在线路本身。没有中国大陆优化的线路（比如 CG 线路）晚高峰直连偏慢是正常的，换协议解决不了，见 <a href="plans.html">选 VPS</a> 里的线路对比。</li>
+      </ol>
+    </details>
+    <details>
+      <summary>开了 TUN 模式后网速很慢或断流</summary>
+      <p>在 v2rayN 的「参数设置 → Tun 模式 → 路由排除地址」里加上 <code>你的服务器IP/32</code>，保存后重新开启 TUN 模式。不加的话，发往服务器的流量会再进一次虚拟网卡。</p>
+    </details>
+    <details>
+      <summary>我的节点只有一条 vless:// 链接，怎么用上 Hysteria2</summary>
+      <p>这是旧版脚本装的节点。在服务器输入 <code>vpn</code> → 选 2「无损升级现有节点」。原来的端口和 <code>vless://</code> 链接保持不变，另外多出两条 <code>hysteria2://</code> 链接。Windows / macOS 的 v2rayN 需要 7.20 或更新的版本。</p>
     </details>
     <details>
       <summary>输入 vpn 提示 command not found</summary>
@@ -64,7 +81,7 @@
     </details>
     <details>
       <summary>需要买域名和 SSL 证书吗？</summary>
-      <p>不需要。Reality 协议借用公开网站的 TLS 握手，不需要自己的域名和证书。</p>
+      <p>不需要。Reality 协议借用公开网站的 TLS 握手；Hysteria2 用脚本自动生成的自签证书，证书指纹已经写在链接里。两者都不需要自己的域名和证书。</p>
     </details>
   </section>
 
