@@ -12,7 +12,7 @@ A small shell script that turns a fresh VPS into a private, single-user proxy no
 - Prints import links and a QR code in the terminal when it finishes.
 - Works with the common clients on Windows, macOS, iOS and Android.
 
-Guides (Chinese): <https://lab.gkismet.com/antivpn/> · NovixLink review (English): <https://lab.gkismet.com/antivpn/review-en.html>
+Guides (Chinese): <https://lab.gkismet.com/antivpn/> · Which of the three links to use (Chinese): <https://lab.gkismet.com/antivpn/hysteria2-vless.html> · NovixLink review (English): <https://lab.gkismet.com/antivpn/review-en.html>
 
 ---
 

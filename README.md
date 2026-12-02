@@ -12,7 +12,9 @@
 > **真正小白化**：免自购域名、免配 SSL 证书、无感 TLS 伪装、抗 GFW DPI 封锁，一键生成全平台可用配置！
 > 
 > 📺 **配套手把手视频教程**：[https://youtu.be/1YFYq-buko0](https://youtu.be/1YFYq-buko0)  
-> 🌐 **图文教程网站**：[https://lab.gkismet.com/antivpn/](https://lab.gkismet.com/antivpn/)
+> 🆕 **新版脚本教程（Hysteria2 + VLESS，12 分钟）**：[https://youtu.be/QffpVL8yazw](https://youtu.be/QffpVL8yazw)  
+> 🌐 **图文教程网站**：[https://lab.gkismet.com/antivpn/](https://lab.gkismet.com/antivpn/)  
+> 🔀 **脚本给的三条链接用哪条**：[https://lab.gkismet.com/antivpn/hysteria2-vless.html](https://lab.gkismet.com/antivpn/hysteria2-vless.html)
 
 ---
 
@@ -23,6 +25,7 @@
 ### 👉 [点击前往 NovixLink 购买（支持支付宝 / 微信）](https://novixlink.com/aff.php?aff=580)
 
 📊 **实时库存 + 三条线路详细对比**：<https://lab.gkismet.com/antivpn/plans.html>  
+📦 **全部 7 条线路每日库存**：<https://lab.gkismet.com/antivpn/novixlink-stock.html>  
 🔍 **NovixLink 怎么样？我的实测测评（IPQuality 检测结果）**：<https://lab.gkismet.com/antivpn/review.html>  
 🔔 **补货提醒 Telegram 频道**（NTT / GTT / IDC 一补货就自动推送，非官方，含推广链接）：<https://t.me/novixlink_restock>
 
