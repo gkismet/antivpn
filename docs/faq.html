@@ -6,12 +6,25 @@
 <title>常见问题与报错排查 | AntiVPN 自建 VLESS-Reality 节点</title>
 <meta name="description" content="AntiVPN 常见问题：连不上怎么办、vpn 命令找不到、BBR 开启失败、ChatGPT 仍提示 Access Denied、住宅 IP 售罄怎么办等，逐条给出排查步骤。">
 <link rel="canonical" href="https://lab.gkismet.com/antivpn/faq.html">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<meta property="og:title" content="常见问题与报错排查 | AntiVPN 自建 VLESS-Reality 节点">
+<meta property="og:description" content="AntiVPN 常见问题：连不上怎么办、vpn 命令找不到、BBR 开启失败、ChatGPT 仍提示 Access Denied、住宅 IP 售罄怎么办等，逐条给出排查步骤。">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://lab.gkismet.com/antivpn/faq.html">
+<meta property="og:image" content="https://lab.gkismet.com/antivpn/assets/og-guide.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:site_name" content="AntiVPN">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="assets/style.css">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
-{"@type":"Question","name":"部署成功但客户端连不上怎么办？","acceptedAnswer":{"@type":"Answer","text":"先在服务器运行 systemctl status antivpn 确认服务在运行，再检查云服务商控制台的安全组是否放行了节点端口，最后确认客户端时间与服务器时间相差不超过 90 秒。"}},
+{"@type":"Question","name":"部署成功但客户端连不上怎么办？","acceptedAnswer":{"@type":"Answer","text":"先在服务器运行 systemctl status antivpn 确认服务在运行，再检查云服务商控制台的安全组是否放行了节点的主用端口（TCP 和 UDP）以及 UDP 20000-50000，然后确认客户端时间与服务器时间相差不超过 90 秒。Hysteria2 链接连不上时换 VLESS 链接试一次，能连说明所在网络不通 UDP。"}},
 {"@type":"Question","name":"住宅 IP 套餐售罄怎么办？","acceptedAnswer":{"@type":"Answer","text":"NTT 和 GTT 线路配置价格相同，哪个有货买哪个；都售罄时可在官网预订补货，或先选有货的 CG 线路（无中国大陆优化）。"}},
-{"@type":"Question","name":"需要购买域名和证书吗？","acceptedAnswer":{"@type":"Answer","text":"不需要。Reality 协议借用公开网站的 TLS 握手，无需自己的域名和证书。"}}]}
+{"@type":"Question","name":"需要购买域名和证书吗？","acceptedAnswer":{"@type":"Answer","text":"不需要。Reality 协议借用公开网站的 TLS 握手；Hysteria2 用脚本自动生成的自签证书，证书指纹已经写在链接里。"}},
+{"@type":"Question","name":"平时正常，晚高峰变慢或时断时续怎么办？","acceptedAnswer":{"@type":"Answer","text":"换用脚本给出的第 2 条链接（Hysteria2 加端口跳跃）；还是慢就换第 3 条 VLESS 对比。三条都慢，问题多半在线路本身，换协议解决不了。"}},
+{"@type":"Question","name":"v2rayN 开了 TUN 模式后网速很慢或断流怎么办？","acceptedAnswer":{"@type":"Answer","text":"在 v2rayN 的 参数设置 → Tun 模式 → 路由排除地址 里加上 你的服务器IP/32，保存后重新开启 TUN 模式。"}},
+{"@type":"Question","name":"节点只有一条 vless 链接，怎么用上 Hysteria2？","acceptedAnswer":{"@type":"Answer","text":"在服务器输入 vpn，选 2 无损升级现有节点。原来的端口和 vless 链接保持不变，另外多出两条 hysteria2 链接。"}}]}
 </script>
 </head>
 <body>
