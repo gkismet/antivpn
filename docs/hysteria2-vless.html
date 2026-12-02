@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hysteria2 和 VLESS-Reality 怎么选？脚本给的三条链接分别什么时候用</title>
+<meta name="description" content="AntiVPN 脚本部署后会给出三条链接：Hysteria2、Hysteria2 加端口跳跃、VLESS + Reality。这篇讲每条什么时候用、晚高峰变慢先换哪条、v2rayN 开 TUN 模式后变慢怎么设置，以及换协议解决不了的情况。">
+<link rel="canonical" href="https://lab.gkismet.com/antivpn/hysteria2-vless.html">
+<meta property="og:title" content="Hysteria2 和 VLESS-Reality 怎么选？三条链接分别什么时候用">
+<meta property="og:description" content="平时用哪条、晚高峰变慢换哪条、网络不通 UDP 用哪条，以及换协议解决不了的情况。">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://lab.gkismet.com/antivpn/hysteria2-vless.html">
+<link rel="stylesheet" href="assets/style.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Article","headline":"Hysteria2 和 VLESS-Reality 怎么选？脚本给的三条链接分别什么时候用","inLanguage":"zh-CN","datePublished":"2026-12-02","dateModified":"2026-12-02","author":{"@type":"Organization","name":"AntiVPN"},"mainEntityOfPage":"https://lab.gkismet.com/antivpn/hysteria2-vless.html"}
+</script>
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap">
+    <a class="logo" href="./">Anti<span>VPN</span></a>
+    <nav class="nav">
+      <a href="./">首页</a>
+      <a href="plans.html">选 VPS</a>
+      <a href="review.html">测评</a>
+      <a href="guide.html">部署教程</a>
+      <a href="faq.html">常见问题</a>
+      <a href="https://github.com/gkismet/antivpn" rel="noopener">GitHub</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="hero">
+    <h1>Hysteria2 和 VLESS-Reality 怎么选？</h1>
+    <p class="lead">用 <a href="guide.html">一键脚本</a> 部署完，终端里会打印三条导入链接。简单说：平时用第 1 条，晚高峰变慢换第 2 条，连不上再用第 3 条。下面讲每条的区别，以及换协议解决不了的情况。</p>
+  </section>
+
+  <section>
+    <h2>三条链接对照</h2>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>链接</th><th>协议</th><th>走什么</th><th>什么时候用</th></tr></thead>
+        <tbody>
+          <tr><td>第 1 条</td><td>Hysteria2</td><td>UDP，固定端口</td><td>平时用这条</td></tr>
+          <tr><td>第 2 条</td><td>Hysteria2 + 端口跳跃</td><td>UDP，在 <code>20000-50000</code> 之间换端口</td><td>第 1 条在晚高峰明显变慢或时断时续</td></tr>
+          <tr><td>第 3 条</td><td>VLESS + Reality</td><td>TCP</td><td>客户端不支持 Hysteria2，或所在网络不通 UDP</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="muted">三条链接连的是同一台服务器、同一个出口 IP，换着用不影响 ChatGPT、Claude 这类平台看到的 IP。在服务器上输入 <code>vpn</code> → 选 <code>3</code>，可以随时重新查看这三条链接。</p>
+  </section>
+
+  <section>
+    <h2>第 1 条为什么是主用</h2>
+    <p>Hysteria2 基于 QUIC。它会保持一条连接并在上面复用多个请求，所以每次打开网页或发起一次 AI 对话时，不用再跨太平洋重新做一遍 TCP 和 TLS 握手。体感上的区别主要在“点下去到开始有反应”的那段等待。</p>
+    <p>我在一台美国西海岸节点上测过一次：TLS 握手时间从约 1.0 秒降到 0.17 到 0.19 秒。这是单台机器、单次测试的结果，你的线路和时段不同，数字会不一样。</p>
+    <p class="muted">它改善的是连接建立的等待和丢包时的表现，不会让一条本身带宽不足的线路变快。</p>
+  </section>
+
+  <section>
+    <h2>什么时候换第 2 条</h2>
+    <p>有些运营商在晚高峰会对单个 UDP 端口限速。表现是：白天正常，晚上八九点开始变慢或时断时续，换个时间又好了。</p>
+    <p>第 2 条让客户端在 <code>20000-50000</code> 这个范围里定时换端口，流量不集中在一个端口上。它针对的就是这一种情况，其他原因造成的慢它帮不上。</p>
+    <p class="muted">如果 VPS 商家的控制台里另有安全组或防火墙，要放行 UDP <code>20000-50000</code>，否则第 2 条连不上。</p>
+  </section>
+
+  <section>
+    <h2>什么时候用第 3 条</h2>
+    <ul>
+      <li><strong>网络不通 UDP。</strong>部分公司网络、校园网和公共 Wi-Fi 会屏蔽或严格限制 UDP。判断方法：第 1 条连不上，换第 3 条能连。</li>
+      <li><strong>客户端不支持 Hysteria2。</strong>比如版本较旧的 v2rayN。</li>
+      <li><strong>想对比。</strong>觉得慢的时候换第 3 条试几分钟，能帮你分清问题出在协议还是线路。</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>换协议解决不了的情况</h2>
+    <p>如果三条都慢，问题多半在线路本身。没有中国大陆优化的线路（比如 NovixLink 的 CG 线路）从大陆直连，晚高峰偏慢是线路决定的，换哪条链接都一样。这种情况要换的是线路，见 <a href="plans.html">选 VPS</a> 里的线路对比和 <a href="novixlink-stock.html">各线路当前库存</a>。</p>
+    <p>反过来，平台提示 Access Denied 这类问题和用哪条链接无关，要看 IP 类型和浏览器环境，见 <a href="ai-access-denied.html">Access Denied 怎么办</a>。</p>
+  </section>
+
+  <section>
+    <h2>两个容易漏的设置</h2>
+    <div class="grid">
+      <div class="card">
+        <h3>v2rayN 版本</h3>
+        <p class="muted">Windows / macOS 的 v2rayN 需要 7.20 或更新的版本，才能直接用 Ctrl+V 导入 <code>hysteria2://</code> 链接。</p>
+      </div>
+      <div class="card">
+        <h3>TUN 模式的路由排除</h3>
+        <p class="muted">开了「启用 Tun 模式」后，到「参数设置 → Tun 模式 → 路由排除地址」里加上 <code>你的服务器IP/32</code>。不加的话，发往服务器的流量会再进一次虚拟网卡，表现为网速很慢或断流。很多“开了 TUN 反而变慢”就是这个原因。</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>我的节点只有一条 vless:// 链接</h2>
+    <p>那是旧版脚本装的。在服务器输入 <code>vpn</code> → 选 <code>2</code>「无损升级现有节点」。原来的端口和 <code>vless://</code> 链接保持不变，已经导入的客户端不用动，另外会多出两条 <code>hysteria2://</code> 链接。</p>
+  </section>
+
+  <section>
+    <h2>视频版</h2>
+    <div class="video">
+      <iframe src="https://www.youtube-nocookie.com/embed/QffpVL8yazw" title="NovixLink 住宅 IP VPS 新版教程：Hysteria2 + VLESS 双协议三条链接怎么选" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+    </div>
+    <p class="muted">完整的部署步骤见 <a href="guide.html">部署教程</a>，其他报错见 <a href="faq.html">常见问题</a>。</p>
+    <div class="btn-row">
+      <a class="btn btn-primary" href="guide.html">看部署教程</a>
+      <a class="btn btn-ghost" href="plans.html">还没有 VPS？先选一台</a>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <p class="disclosure">📢 推广说明：本站的 NovixLink 链接为推广链接，通过它购买作者会获得一定返佣，你的价格不变。价格与库存以官网为准。</p>
+    <p class="disclosure">⚖️ 本项目仅用于学习、开发测试与合法的跨境办公用途，请遵守当地法律法规。</p>
+    <p>© 2026 AntiVPN · <a href="https://github.com/gkismet/antivpn" rel="noopener">GitHub</a></p>
+  </div>
+</footer>
+<script src="assets/site.js"></script>
+</body>
+</html>

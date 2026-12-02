@@ -63,7 +63,7 @@
       <li>打印三条导入链接和一个二维码</li>
     </ol>
     <p class="note">以后随时在服务器上输入 <code>vpn</code> 打开菜单：选 <code>3</code> 重新查看链接和二维码，选 <code>5</code> 重启服务，选 <code>6</code> 卸载。</p>
-    <h3>三条链接用哪条？</h3>
+    <h3 id="links">三条链接用哪条？</h3>
     <div class="table-wrap">
       <table>
         <thead><tr><th>链接</th><th>协议</th><th>什么时候用</th></tr></thead>
@@ -74,6 +74,7 @@
         </tbody>
       </table>
     </div>
+    <p class="muted">每条的原理和换协议解决不了的情况，见 <a href="hysteria2-vless.html">Hysteria2 和 VLESS-Reality 怎么选</a>。</p>
     <p class="muted">如果 VPS 商家的控制台里另有安全组或防火墙，需要手动放行：脚本显示的主用端口（TCP 和 UDP 都要），以及 UDP <code>20000-50000</code>。</p>
     <p class="muted">以前用旧版脚本装过、只有一条 <code>vless://</code> 链接的，输入 <code>vpn</code> 选 <code>2</code> 可以原地升级，原来的端口和链接保持不变，另外多出 Hysteria2 的两条。</p>
   </section>
