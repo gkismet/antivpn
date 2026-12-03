@@ -69,3 +69,18 @@ if (GA_ID && location.hostname === 'lab.gkismet.com') {
     if (tg) { window.gtag('event', 'tg_click', { page_path: location.pathname }); }
   });
 }
+
+// Video embeds: show a local poster first, load the YouTube player only after a click.
+document.querySelectorAll('a.video-facade[data-yt]').forEach(function (a) {
+  a.addEventListener('click', function (e) {
+    if (e.metaKey || e.ctrlKey || e.shiftKey || e.button) { return; }
+    e.preventDefault();
+    var f = document.createElement('iframe');
+    f.src = 'https://www.youtube-nocookie.com/embed/' + a.getAttribute('data-yt') + '?autoplay=1';
+    f.title = a.getAttribute('data-title') || '';
+    f.allow = 'accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture';
+    f.allowFullscreen = true;
+    a.parentNode.replaceChild(f, a);
+    if (window.gtag) { window.gtag('event', 'video_play', { video_id: f.src.split('/embed/')[1].split('?')[0], page_path: location.pathname }); }
+  });
+});
