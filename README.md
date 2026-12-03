@@ -15,6 +15,7 @@
 > 🆕 **新版脚本教程（Hysteria2 + VLESS，12 分钟）**：[https://youtu.be/QffpVL8yazw](https://youtu.be/QffpVL8yazw)  
 > 🌐 **图文教程网站**：[https://lab.gkismet.com/antivpn/](https://lab.gkismet.com/antivpn/)  
 > 🔀 **脚本给的三条链接用哪条**：[https://lab.gkismet.com/antivpn/hysteria2-vless.html](https://lab.gkismet.com/antivpn/hysteria2-vless.html)
+> 🖥️ **v2rayN TUN 模式设置（终端、Cursor 也走节点）**：[https://lab.gkismet.com/antivpn/tun-mode.html](https://lab.gkismet.com/antivpn/tun-mode.html)
 
 ---
 
