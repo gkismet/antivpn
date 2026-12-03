@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-02",
+  "updated": "2026-12-03",
   "aff": "https://novixlink.com/aff.php?aff=580",
   "lines": [
     {
@@ -13,7 +13,7 @@
           "spec": "1 核 / 768MB / 10GB SSD / 1Gbps / 1000GB 每月",
           "price": "$5.99",
           "cny": "约 ¥30",
-          "stock": "ok"
+          "stock": "low"
         },
         {
           "name": "LAX-BGP Basic 基础版",
@@ -207,14 +207,14 @@
           "spec": "2 核 / 2GB / 30GB SSD / 150Mbps / 2000GB 每月",
           "price": "$13.99",
           "cny": "约 ¥70",
-          "stock": "low"
+          "stock": "out"
         },
         {
           "name": "FRA-IDC Ultra 终极版",
           "spec": "4 核 / 4GB / 40GB SSD / 200Mbps / 4000GB 每月",
           "price": "$26.99",
           "cny": "约 ¥135",
-          "stock": "low"
+          "stock": "out"
         }
       ]
     },
