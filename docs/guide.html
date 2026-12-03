@@ -104,6 +104,7 @@
     <h3>为什么要开 TUN 模式？</h3>
     <p>普通「系统代理」只对浏览器生效。开启 TUN 模式后，终端命令、Git、Python、Cursor / Antigravity 等 IDE 都会走代理，开发时不用逐个配置。</p>
     <p class="note">在 v2rayN 里开 TUN 模式后，要到「参数设置 → Tun 模式 → 路由排除地址」里加上 <code>你的服务器IP/32</code>。不加的话，发往服务器的流量会再进一次虚拟网卡，表现为网速很慢或断流。</p>
+    <p class="muted">详细步骤、怎么确认终端真的走了节点、不开 TUN 的替代办法，见 <a href="tun-mode.html">v2rayN TUN 模式怎么设置</a>。</p>
   </section>
 
   <section>
