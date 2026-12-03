@@ -51,16 +51,16 @@
     <h2>哪些线路常缺货</h2>
     <div class="table-wrap">
       <table>
-        <thead><tr><th>线路</th><th>IP 类型</th><th>2026-12-03 库存</th></tr></thead>
+        <thead><tr><th>线路</th><th>IP 类型</th><th>2026-12-04 库存</th></tr></thead>
         <tbody>
-          <tr><td>NTT 线路（LAX-CUPN）</td><td>住宅 IP，回程中国优化</td><td>四档全部售罄（13:13 补货，14:31 已卖完）</td></tr>
+          <tr><td>NTT 线路（LAX-CUPN）</td><td>住宅 IP，回程中国优化</td><td>四档全部售罄</td></tr>
           <tr><td>GTT 线路（LAX-CUPG）</td><td>住宅 IP，回程中国优化</td><td>四档全部售罄</td></tr>
-          <tr><td>IDC 线路（LAX-CUII）</td><td>机房 IP，双程中国优化</td><td>四档全部售罄（12-03 下午有过货，15:29 已卖完）</td></tr>
+          <tr><td>IDC 线路（LAX-CUII）</td><td>机房 IP，双程中国优化</td><td>四档全部售罄</td></tr>
           <tr><td>CG 线路（LAX-BGP）</td><td>住宅 IP，无中国优化</td><td>四档都有货</td></tr>
         </tbody>
       </table>
     </div>
-    <p class="muted">库存为 2026-12-03 北京时间 15:29 在 NovixLink 官网商品页看到的状态，以官网为准。带中国大陆线路优化的线路补货后很快会卖完，这里写的可能已经过时。</p>
+    <p class="muted">库存为 2026-12-04 北京时间 07:01 在 NovixLink 官网商品页看到的状态，以官网为准。这三条带中国大陆优化的线路最近每天下午 1 点多补货，上午看到售罄是正常的，见下面的<a href="#pattern">补货规律</a>。</p>
   </section>
 
   <section>
@@ -94,8 +94,30 @@
       </table>
     </div>
     <p>也就是说，11-30 这一次 Pro 和 Ultra <strong>不到 2 小时</strong>就卖完了，Lite 和 Basic 撑了不到一天；12-02 这一次从第一封邮件到四档全部售罄<strong>不到 4 小时</strong>。这只是三次补货的记录，每次补货的数量和速度可能不同，但可以看出：<strong>看到邮件再慢慢研究买哪个，多半来不及。</strong></p>
-    <p class="muted">NTT / GTT 线路在我记录的 11-24 到 12-03 上午期间，每次查看都是售罄。<strong>NTT 线路在 12-03 13:13 补了一次货</strong>（官方补货邮件的时间），14:08 查看时四档都有货，都显示库存极少；<strong>14:31 再看，四档全部售罄</strong>，从补货邮件算起不到 80 分钟。</p>
-    <p class="note">📌 <strong>NTT / GTT 的补货计划（NovixLink 客服 2026-12-01 答复）：</strong>目前主要安排 <strong>NTT 线路</strong>补货，预计最快 12 月第二周会有库存；<strong>GTT 线路暂时没有补货计划</strong>。实际上 NTT 线路在 12-03 13:13 就补了一次货，比客服说的早，所以别只按这个时间等。具体以官网实际库存为准。</p>
+    <h3 id="pattern">最近的补货规律：每天北京时间 13:10 到 13:20</h3>
+    <p>2026-11-29 到 12-03 这 5 天，NTT、GTT、IDC 三条线路<strong>每天都补货一次，首批上架都在北京时间 13:11 到 13:21 之间</strong>，几条线路在同一分钟内一起上架。卖完的时间如下：</p>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>日期</th><th>首批上架</th><th>GTT 当天卖完</th><th>NTT 当天卖完</th><th>IDC 当天卖完</th></tr></thead>
+        <tbody>
+          <tr><td>11-29</td><td>13:21</td><td>14:21</td><td>15:06</td><td>15:00</td></tr>
+          <tr><td>11-30</td><td>13:15</td><td>13:40</td><td>14:58</td><td>15:58</td></tr>
+          <tr><td>12-01</td><td>13:14</td><td>13:34</td><td>14:13</td><td>15:38</td></tr>
+          <tr><td>12-02</td><td>13:13</td><td>13:23</td><td>13:42</td><td>15:13</td></tr>
+          <tr><td>12-03</td><td>13:11</td><td>13:51</td><td>14:58</td><td>14:43</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="muted">「当天卖完」是这条线路当天最后一次变成四档售罄的时间；中间常常是先卖完，过一会儿又零星放出一两档，再卖完。GTT 最快，有一天从上架到卖完只有 10 分钟。11-28 那天是例外，首批在 08:56 上架。</p>
+    <p class="muted"><strong>数据来源：</strong>这张表不是我自己盯出来的，来自 NodeSeek 坛友「ICMP不可达喵」公开的库存监测数据（每隔一两分钟查一次官网），他在<a href="https://www.nodeseek.com/post-1104450-1" rel="noopener" target="_blank">这个帖子的 5 楼</a>给出了原始数据接口，上面的时间是我从原始数据里整理的。我自己能对上的只有 12-03：那天我 13:13 收到官方补货邮件，14:31 看到 NTT 四档售罄。其余几天我没有亲眼看到。这只是过去 5 天的记录，不代表以后每天都这样。</p>
+    <p><strong>怎么用：</strong></p>
+    <ul>
+      <li>13:05 前登录好官网，打开想买的商品页；13:10 起刷新。</li>
+      <li>想买 GTT 要最快，它十几二十分钟就没了。NTT 一般能撑半小时到一个多小时，IDC 一两个小时。</li>
+      <li>补货邮件比实际上架晚一两分钟，而且不是每次都发（12-03 IDC 那次我就没收到邮件），所以这个时间点自己守着比等邮件可靠。</li>
+      <li>上午或晚上看到「全部售罄」不代表没货了，多半只是当天那批已经卖完。</li>
+    </ul>
+    <p class="note warn">✏️ <strong>更正（2026-12-04）：</strong>这一页之前写过「NTT / GTT 从 11-24 到 12-03 上午每次查看都是售罄」「NTT 12-03 补了一次货，比客服说的早」「GTT 暂时没有补货计划」。前两句是因为我每天都在上午查，正好错过了下午 1 点多的补货，给人的印象是一直没补，这是错的。第三句是客服 2026-12-01 的原话（NTT 最快 12 月第二周、GTT 暂无计划），但和监测数据对不上：这 5 天 GTT 每天都补了。以上面的表为准。</p>
   </section>
 
   <section id="prepare">
