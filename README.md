@@ -86,7 +86,7 @@ bash <(curl -fsSL https://raw.githubusercontent.com/gkismet/antivpn/main/install
 | **Windows** | **v2rayN (V7.20+)** | [GitHub Releases](https://github.com/2dust/v2rayN/releases) | 复制上方 `hysteria2://` 链接在主界面按 `Ctrl+V` 一键导入；若勾选底部 **【启用Tun模式】**，请进入 **参数设置 → Tun模式 → 路由排除地址** 填入 `你的服务器IP/32` 防止流量回环 |
 | **macOS** | **v2rayN (Mac版)** / **Sing-box** | [GitHub Releases](https://github.com/2dust/v2rayN/releases) | 复制链接导入节点，开启 **【Tun 模式】**（弹窗允许安装网卡驱动），同样排除服务器 IP |
 | **iOS** | **Shadowrocket (小火箭)** / **Sing-box** | App Store (海外区) | 手机打开软件，直接扫描脚本生成的二维码即可秒连（全面支持 Hysteria2 与 Reality） |
-| **Android** | **v2rayNG** | [GitHub Releases](https://github.com/2dust/v2rayNG/releases) | 点击右上角 `+` 扫描终端二维码，右下角开启连接 |
+| **Android** | **v2rayNG** | [GitHub Releases](https://github.com/2dust/v2rayNG/releases) | 点击右上角 `+` 扫描终端二维码，右下角开启连接。[安卓图文步骤](https://lab.gkismet.com/antivpn/android-v2rayng.html) |
 
 ---
 

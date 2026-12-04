@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>安卓手机怎么用？v2rayNG 导入 Hysteria2 / VLESS-Reality 链接图文教程</title>
+<meta name="description" content="安卓手机用 v2rayNG 导入自建节点的图文步骤：去哪下载、选哪个安装包、三种导入办法（扫码、剪贴板、本地文件）、第一次连接的权限提示、三条链接怎么换。按 v2rayNG 2.3.15 实际操作截图，写明了哪些步骤验证过、哪些没有。">
+<link rel="canonical" href="https://lab.gkismet.com/antivpn/android-v2rayng.html">
+<meta property="og:title" content="安卓手机怎么用？v2rayNG 导入链接图文教程">
+<meta property="og:description" content="去哪下载、三种导入办法、第一次连接的权限提示、三条链接怎么换。按 v2rayNG 2.3.15 实际操作截图。">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://lab.gkismet.com/antivpn/android-v2rayng.html">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<meta property="og:image" content="https://lab.gkismet.com/antivpn/assets/og-guide.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:site_name" content="AntiVPN">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="assets/style.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Article","headline":"安卓手机怎么用？v2rayNG 导入 Hysteria2 / VLESS-Reality 链接图文教程","inLanguage":"zh-CN","datePublished":"2026-12-04","dateModified":"2026-12-04","author":{"@type":"Organization","name":"AntiVPN"},"mainEntityOfPage":"https://lab.gkismet.com/antivpn/android-v2rayng.html","image":"https://lab.gkismet.com/antivpn/assets/og-guide.jpg"}
+</script>
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap">
+    <a class="logo" href="./">Anti<span>VPN</span></a>
+    <nav class="nav">
+      <a href="./">首页</a>
+      <a href="plans.html">选 VPS</a>
+      <a href="review.html">测评</a>
+      <a href="guide.html">部署教程</a>
+      <a href="faq.html">常见问题</a>
+      <a href="https://github.com/gkismet/antivpn" rel="noopener">GitHub</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="hero">
+    <h1>安卓手机怎么用？v2rayNG 导入教程</h1>
+    <p class="lead">服务器上的脚本跑完，会给你三条链接和一个二维码。电脑端的用法在 <a href="guide.html">部署教程</a> 里，这篇讲安卓手机：装哪个客户端、怎么把链接导进去、第一次点连接会弹什么。更新于 <strong>2026-12-04</strong>，按 v2rayNG 2.3.15 操作。</p>
+    <p class="note">先说清楚这篇验证到哪一步：我在 Android 9 的环境里装了 v2rayNG 2.3.15，用和脚本格式相同的<strong>示例链接</strong>走了一遍，三条都能导入，端口跳跃的范围也认出来了，下面的截图就是这次操作截的。示例链接连不上真实服务器，所以<strong>「连上之后」那一节我还没在安卓上实测</strong>，实测后会更新这一页。</p>
+  </section>
+
+  <section>
+    <h2>第 1 步：下载 v2rayNG</h2>
+    <ul>
+      <li>到官方发布页下载：<a href="https://github.com/2dust/v2rayNG/releases" rel="noopener">github.com/2dust/v2rayNG/releases</a>。只从这里下，不要用来路不明的安装包。</li>
+      <li>安装包选文件名里带 <code>arm64-v8a</code> 的，现在的安卓手机基本都是这个。拿不准就选带 <code>universal</code> 的，体积大一些，但都能装。</li>
+      <li>版本用 2.x 的新版。脚本的第 1、2 条链接是 Hysteria2 协议，很老的版本不认。</li>
+      <li>安装时手机会提示「是否允许安装未知来源的应用」，这是所有不经应用商店安装的程序都会有的提示，允许这一次即可。</li>
+    </ul>
+    <p class="muted">界面语言默认跟随系统。想换成简体中文：左上角菜单 → 设置 → 语言。</p>
+  </section>
+
+  <section>
+    <h2>第 2 步：把链接导进去</h2>
+    <p>打开 v2rayNG，点右上角的 <strong>＋</strong>，最上面三项就是三种导入办法：</p>
+    <div class="shots">
+      <figure><img src="assets/android-1-add.png" alt="v2rayNG 右上角加号菜单：扫描二维码、从剪贴板导入、从本地导入" width="640" height="1136" loading="lazy"><figcaption>点 ＋ 之后的菜单</figcaption></figure>
+      <figure><img src="assets/android-2-list.png" alt="v2rayNG 导入三条链接后的列表：两条 HYSTERIA2，一条 VLESS reality" width="640" height="1136" loading="lazy"><figcaption>三条都导入后的样子（示例地址）</figcaption></figure>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>办法</th><th>怎么做</th><th>能导入几条</th></tr></thead>
+        <tbody>
+          <tr><td>扫描二维码</td><td>电脑的 SSH 窗口里显示着二维码，手机点「扫描二维码」对着屏幕扫</td><td>1 条。脚本的二维码只包含第 1 条（Hysteria2）</td></tr>
+          <tr><td>从剪贴板导入</td><td>把三条链接发到手机上（比如发到自己的「文件传输助手」或备忘录），全选复制，再点「从剪贴板导入」</td><td>复制了几条就导入几条，每条占一行</td></tr>
+          <tr><td>从本地导入</td><td>把三条链接存成一个 <code>.txt</code> 文件传到手机，点「从本地导入」选这个文件</td><td>文件里有几条就导入几条。我用这个办法一次导入了 3 条</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>只想先用起来，扫码最快。想把三条都放进去备用，用剪贴板或本地文件。</p>
+    <p class="note warn">链接里包含你的服务器地址和密钥，等于这台服务器的钥匙。只发给自己，不要贴到群里、论坛或截图发出去；发截图前把地址和二维码遮掉。</p>
+    <p class="muted">忘了链接：在服务器上输入 <code>vpn</code>，选 <code>3</code>，会重新显示三条链接和二维码。</p>
+  </section>
+
+  <section>
+    <h2>第 3 步：连接</h2>
+    <ol>
+      <li>在列表里点一下要用的那条，左边出现一道竖线就是选中了。平时用第 1 条（名字是 <code>AntiVPN-Hy2-…</code>）。</li>
+      <li>点右下角的圆形按钮。</li>
+      <li>第一次会弹出系统的「连接请求」，说明 v2rayNG 要建立 VPN 连接。这是安卓对所有这类应用的统一提示，点确定。只有第一次会问。</li>
+      <li>左下角的「未连接」会变成已连接的状态，状态栏出现一个钥匙图标。点一下左下角那行字，它会测一次连接并显示延迟。</li>
+    </ol>
+    <div class="shots">
+      <figure><img src="assets/android-3-vpn.png" alt="安卓系统的 VPN 连接请求提示，有取消和确定两个按钮" width="640" height="1136" loading="lazy"><figcaption>第一次连接时系统的提示（截图的系统是繁体中文）</figcaption></figure>
+      <figure><img src="assets/android-4-hop.png" alt="v2rayNG 里第 2 条链接的编辑页，端口跳跃范围显示为 20000-50000" width="640" height="1136" loading="lazy"><figcaption>第 2 条链接的编辑页：端口跳跃 20000-50000 已自动填好</figcaption></figure>
+    </div>
+    <p class="muted">第 4 条说的状态变化和钥匙图标，是按 v2rayNG 的界面和系统提示里的说明写的；我用的是示例链接，没有连上真实服务器，这一条还没亲眼确认。</p>
+  </section>
+
+  <section>
+    <h2>三条链接怎么换</h2>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>列表里的名字</th><th>协议</th><th>什么时候用</th></tr></thead>
+        <tbody>
+          <tr><td><code>AntiVPN-Hy2-…</code></td><td>Hysteria2</td><td>平时用这条</td></tr>
+          <tr><td><code>AntiVPN-Hy2-Hop-…</code></td><td>Hysteria2 + 端口跳跃</td><td>第 1 条在晚高峰明显变慢或时断时续时换这条</td></tr>
+          <tr><td><code>AntiVPN-Reality-…</code></td><td>VLESS + Reality</td><td>前两条都连不上时用。有些 Wi-Fi 和移动网络不通 UDP，前两条就会连不上</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>换的办法：先点右下角按钮断开，点另一条选中，再点按钮连接。每条的原理见 <a href="hysteria2-vless.html">Hysteria2 和 VLESS-Reality 怎么选</a>。</p>
+  </section>
+
+  <section>
+    <h2>连不上先查这几项</h2>
+    <ul>
+      <li><strong>手机时间不准。</strong>手机和服务器的时间相差太多会握手失败。到系统设置里打开「自动设置时间」。</li>
+      <li><strong>换一条链接。</strong>第 1 条不行换第 3 条。第 3 条能连、前两条不能，多半是当前网络不通 UDP，换个网络（Wi-Fi 换流量）再试前两条。</li>
+      <li><strong>电脑能连、手机不能。</strong>先确认导入的是完整链接。从聊天软件复制时，长链接有时会被截断或多出空格，换成扫码或本地文件导入再试。</li>
+      <li><strong>服务器端的防火墙。</strong>VPS 商家控制台里如果另有安全组，要放行脚本显示的主用端口（TCP 和 UDP）以及 UDP <code>20000-50000</code>，见 <a href="guide.html#links">部署教程</a>。</li>
+      <li>其他报错见 <a href="faq.html">常见问题</a>。</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>还没有服务器？</h2>
+    <p>这篇只讲手机端。服务器怎么选、脚本怎么跑，按顺序看这两页：</p>
+    <div class="btn-row">
+      <a class="btn btn-primary" href="guide.html">部署教程（一行命令）</a>
+      <a class="btn btn-ghost" href="plans.html">VPS 怎么选</a>
+    </div>
+    <p class="muted">iPhone 用 Shadowrocket，需要海外 Apple ID 购买，打开后扫描二维码导入。我没有在 iPhone 上实际操作过，所以这里不写步骤。</p>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <p class="disclosure">📢 推广说明：本站的 NovixLink 链接为推广链接，通过它购买作者会获得一定返佣，你的价格不变。价格与库存以官网为准。</p>
+    <p class="disclosure">⚖️ 本项目仅用于学习、开发测试与合法的跨境办公用途，请遵守当地法律法规。</p>
+    <p>© 2026 AntiVPN · <a href="https://github.com/gkismet/antivpn" rel="noopener">GitHub</a></p>
+  </div>
+</footer>
+<script src="assets/site.js"></script>
+</body>
+</html>
