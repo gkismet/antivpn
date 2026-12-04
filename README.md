@@ -28,6 +28,7 @@
 📊 **实时库存 + 三条线路详细对比**：<https://lab.gkismet.com/antivpn/plans.html>  
 📦 **全部 7 条线路每日库存**：<https://lab.gkismet.com/antivpn/novixlink-stock.html>  
 🔍 **NovixLink 怎么样？我的实测测评（IPQuality 检测结果）**：<https://lab.gkismet.com/antivpn/review.html>  
+🎬 **机房 IP 还是住宅 IP、$5.99 和 $7.99 怎么选（6 分钟视频）**：<https://youtu.be/JHAcL7I3fZg>  
 🔔 **补货提醒 Telegram 频道**（NTT / GTT / IDC 一补货就自动推送，非官方，含推广链接）：<https://t.me/novixlink_restock>
 
 **不知道选哪个？直接照抄：**
@@ -36,9 +37,9 @@
 | :--- | :--- | :--- | :--- |
 | ⭐ 现在就想用（有货） | **LAX-BGP Lite 轻量版**（CG 线路） | 1 核 / 768MB / 10GB SSD / 1Gbps / 每月 1000GB | **$5.99 CAD**（约 ¥30） |
 | 大流量 / 多人共用（有货） | LAX-BGP Basic 基础版（CG 线路） | 1 核 / 1GB / 10GB SSD / 1.25Gbps / 每月 2000GB | $9.99 CAD（约 ¥50） |
-| 人在中国大陆、看重晚高峰速度 | LAX-CUPN / CUPG Lite（NTT / GTT 线路） | 1 核 / 768MB / 10GB SSD / 100Mbps / 每月 500GB | $7.99 CAD（约 ¥40）· 目前售罄，可预订补货 |
+| 人在中国大陆、看重晚高峰速度 | LAX-CUPN / CUPG Lite（NTT / GTT 线路） | 1 核 / 768MB / 10GB SSD / 100Mbps / 每月 500GB | $7.99 CAD（约 ¥40）· 平时多为售罄，最近每天北京时间 13:10 到 13:20 补货 |
 
-> ⚠️ **CG 线路没有中国大陆线路优化**，大陆直连在晚高峰可能偏慢；NTT / GTT 线路回程走联通 9929 + 移动 CMIN2，但经常售罄。价格与库存为 2026-11-24 官网信息，以官网为准。
+> ⚠️ **CG 线路没有中国大陆线路优化**，大陆直连在晚高峰可能偏慢；NTT / GTT 线路回程走联通 9929 + 移动 CMIN2，但经常售罄：按公开的库存监测数据，2026-11-29 到 12-03 这两条线路每天北京时间 13:10 到 13:20 之间上架，GTT 十几二十分钟卖完，NTT 半小时到一个多小时（[时间表和数据来源](https://lab.gkismet.com/antivpn/novixlink-restock.html#pattern)，这是过去几天的记录，不代表以后一直如此）。价格为 2026-12-03 官网信息，以官网为准。
 
 > 💡 系统选 **Debian 12 或 Ubuntu 22.04/24.04**，开机后用 SSH 登录，复制下方一行命令即可。
 
