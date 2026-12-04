@@ -27,7 +27,7 @@
 {"@type":"Question","name":"NovixLink 怎么样，值得买吗？","acceptedAnswer":{"@type":"Answer","text":"我自己的节点搭在 NovixLink 上。如果你需要美国住宅 IP 来用 ChatGPT、Claude、Gemini 等 AI 工具或管理跨境账号，它的价格在住宅 IP VPS 里算低的。主要缺点是有中国大陆回程优化的 NTT / GTT 线路经常售罄，硬盘只有 10GB。"}},
 {"@type":"Question","name":"NovixLink 是真的住宅 IP 吗？","acceptedAnswer":{"@type":"Answer","text":"NovixLink 官方的交付标准是 IPLense 快速模式的首次交付结果：ASN 名称和运营公司的类型都是 ISP，IP 属性显示住宅或家宽。官方不保证其他第三方检测平台的纯净度评分、属性识别和风控判定结果。我自己这台机器用第三方脚本 IPQuality 检测，5 个 IP 数据库里 4 个判定为家宽，IP2Location 判定为机房；这是单台机器的结果，不同 IP 会有差异。"}},
 {"@type":"Question","name":"NovixLink 能用 ChatGPT、Claude、Gemini、Antigravity 吗？","acceptedAnswer":{"@type":"Answer","text":"我只实测了 ChatGPT，结果是原生解锁。Claude、Gemini 和 Antigravity 我没有逐个测试；它们同样主要按 IP 的地区和类型判断，住宅 IP 通常更顺利，但我不能替你保证。"}},
-{"@type":"Question","name":"NovixLink 的 NTT 和 GTT 线路怎么选？","acceptedAnswer":{"@type":"Answer","text":"两条线路的配置和价格相同，回程都走联通 9929 + 移动 CMIN2，哪个有货买哪个。"}},
+{"@type":"Question","name":"NovixLink 的 NTT 和 GTT 线路怎么选？","acceptedAnswer":{"@type":"Answer","text":"两条线路的配置和价格相同，回程都走联通 9929 + 移动 CMIN2。我没有两条同时买来对比过，速度上谁更好说不了。能说的是抢的难度：按 2026-11-29 到 12-04 的记录，两条每天同一时间上架，GTT 卖得更快（12-04 约 6 分钟卖完），NTT 一般能撑半小时到一个多小时。所以哪个抢得到买哪个，想稳一点就盯 NTT。"}},
 {"@type":"Question","name":"NovixLink 售罄了怎么办？","acceptedAnswer":{"@type":"Answer","text":"在官网商品页点「预订补货」，补货时会收到邮件。补货后通常很快卖完，收到邮件要尽快下单。急着用可以先买大多有货的 CG 线路。按公开的库存监测数据，2026-11-29 到 12-03 NTT / GTT 线路每天北京时间 13:10 到 13:20 之间补货，一两个小时内卖完，所以在那个时间守着官网最有用。NovixLink 客服 2026-12-01 说过 NTT 最快 12 月第二周有库存、GTT 暂时没有补货计划，和实际情况对不上。以官网实际库存为准。"}},
 {"@type":"Question","name":"NovixLink 多少钱？","acceptedAnswer":{"@type":"Answer","text":"2026-11-30 在官网看到的月付起价：CG 线路 Lite $5.99 CAD（约 ¥30），NTT / GTT 线路 Lite $7.99 CAD（约 ¥40）。按加元计费，以官网为准。"}},
 {"@type":"Question","name":"NovixLink 有优惠码吗？","acceptedAnswer":{"@type":"Answer","text":"没有。我在 2026-12-01 问过 NovixLink 客服，答复是目前不提供优惠码，官网也没有输入优惠码的功能。网上看到的 NovixLink 优惠码都用不了，直接按官网标价购买即可。"}}
@@ -121,7 +121,7 @@
   <section>
     <h2>缺点</h2>
     <ol>
-      <li><strong>有回程优化的线路常年缺货。</strong>NTT / GTT 线路在我记录的这段时间里几乎一直售罄，只能预订补货。</li>
+      <li><strong>有回程优化的线路不好买。</strong>NTT / GTT 线路每天补货，但一个多小时内就卖完，其余时间看到的都是售罄。我 11-24 到 12-03 都是上午去看，每次都是售罄。要买得在补货时间守着，见 <a href="novixlink-restock.html#pattern">补货时间表</a>。</li>
       <li><strong>CG 线路没有大陆优化。</strong>人在大陆直连，晚高峰可能偏慢；海外使用没有影响。</li>
       <li><strong>硬盘小。</strong>Lite / Basic 只有 10GB，用来搭节点足够，但不适合建站或存文件。</li>
       <li><strong>按加元计价。</strong>实际扣款金额会随汇率和你的付款方式略有浮动。</li>
@@ -177,7 +177,7 @@
     <h3>NovixLink 能用 ChatGPT、Claude、Gemini、Antigravity 吗？</h3>
     <p>我只实测了 ChatGPT，结果是原生解锁。Claude、Gemini 和 Antigravity 我没有逐个测试；它们同样主要按 IP 的地区和类型判断，住宅 IP 通常更顺利，但我不能替你保证。遇到报错可以看 <a href="ai-access-denied.html">Access Denied 排查</a>。</p>
     <h3>NovixLink 的 NTT 和 GTT 线路怎么选？</h3>
-    <p>两条线路的配置和价格相同，回程都走联通 9929 + 移动 CMIN2，哪个有货买哪个。</p>
+    <p>两条线路的配置和价格相同，回程都走联通 9929 + 移动 CMIN2。我没有两条同时买来对比过，速度上谁更好说不了。能说的是抢的难度：按 2026-11-29 到 12-04 的记录，两条每天同一时间上架，GTT 卖得更快（12-04 约 6 分钟卖完），NTT 一般能撑半小时到一个多小时。所以哪个抢得到买哪个，想稳一点就盯 NTT。</p>
     <h3>NovixLink 售罄了怎么办？</h3>
     <p>在官网商品页点「预订补货」，补货时会收到邮件。补货后通常很快卖完，收到邮件要尽快下单。急着用可以先买大多有货的 CG 线路。按公开的库存监测数据，2026-11-29 到 12-03 NTT / GTT 线路每天北京时间 13:10 到 13:20 之间补货，一两个小时内卖完，所以在那个时间守着官网最有用。NovixLink 客服 2026-12-01 说过 NTT 最快 12 月第二周有库存、GTT 暂时没有补货计划，和实际情况对不上。以官网实际库存为准。详细做法见 <a href="novixlink-restock.html">NovixLink 补货怎么抢</a>。</p>
     <h3>NovixLink 多少钱？</h3>
