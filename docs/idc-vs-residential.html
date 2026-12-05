@@ -73,11 +73,12 @@
           <tr><td>Lite 配置</td><td>1 核 / 768MB / 10GB / 200Mbps / 500GB</td><td>1 核 / 768MB / 10GB / 100Mbps / 500GB</td><td>1 核 / 768MB / 10GB / 1Gbps / 1000GB</td></tr>
           <tr><td>Lite 月付</td><td>$6.99 CAD（约 ¥35）</td><td>$7.99 CAD（约 ¥40）</td><td>$5.99 CAD（约 ¥30）</td></tr>
           <tr><td>AI 工具（ChatGPT / Claude / Gemini）</td><td>官网称可解锁 ChatGPT；机房 IP 风控通常更严，<strong>我没有实测</strong></td><td colspan="2">住宅 IP，<a href="review.html">我的实测</a>：ChatGPT 原生解锁，5 个数据库 4 个判家宽</td></tr>
-          <tr><td>库存情况（2026-12-04）</td><td>上午售罄。最近每天 13:10 到 13:20 补货，一个半到不到三个小时卖完</td><td>上午售罄。最近每天 13:10 到 13:20 补货，GTT 十几二十分钟、NTT 半小时到一个多小时卖完</td><td>有货</td></tr>
+          <tr><td>库存情况（2026-12-05 22:25）</td><td>售罄。最近多数日子 13:10 到 13:20 补货（12-05 晚到 14:26），一个半到不到三个小时卖完</td><td>售罄。最近多数日子 13:10 到 13:20 补货（12-05 晚到 14:26），GTT 十几二十分钟、NTT 半小时到一个多小时卖完</td><td>售罄（12-05 这天卖空了两次，14:46 补过一次货）</td></tr>
         </tbody>
       </table>
     </div>
-    <p class="muted">配置、价格和线路说明来自 NovixLink 官网商品页（2026-11-30 查看），人民币为官网标注的约数。</p>
+    <p class="muted">配置、价格和线路说明来自 NovixLink 官网商品页（2026-12-05 查看），人民币为官网标注的约数。</p>
+    <p><strong>还有一条更便宜的机房线路（2026-12-05 补充，之前我漏了）：</strong>IDC 高防线路（LAX-IDC），Lite $4.99 CAD/月（约 ¥25），1 核 / 768MB / 10GB / 100Mbps / 500GB，回程走联通 9929、移动 CMIN2，带 DDoS 防护。官网写明它是<strong>广播 IP，不提供任何流媒体解锁保证</strong>，也不接受以 IP 质量为理由的退款。所以它适合建站，或者只要回国速度的用途，不适合用来登录 AI 平台。这条线路我没有买过，也没有测过。</p>
   </section>
 
   <section id="choose">
@@ -89,7 +90,7 @@
       </div>
       <div class="card">
         <h3>② 人在中国大陆，主要看速度，平台风控无所谓</h3>
-        <p class="muted">选 <strong>IDC 机房线路</strong>。去程、回程都走优化线路，晚高峰通常更稳，200Mbps 端口，价格和 CG 一样。适合看视频、查资料、远程办公。</p>
+        <p class="muted">选 <strong>IDC 机房线路</strong>。去程、回程都走优化线路，晚高峰通常更稳，200Mbps 端口，比 CG 贵 $1。适合看视频、查资料、远程办公。</p>
       </div>
       <div class="card">
         <h3>③ 人在海外，或者流量用得多</h3>
@@ -123,7 +124,7 @@
 
   <section>
     <h2>当前库存</h2>
-    <div data-stock="idc,cg,ntt,gtt">
+    <div data-stock="idc,ddos,cg,ntt,gtt">
       <p class="muted">正在加载库存…</p>
     </div>
     <p>买完之后，系统选 <strong>Debian 12</strong> 或 <strong>Ubuntu 22.04 / 24.04</strong>，按 <a href="guide.html">部署教程</a> 运行一行命令，约 30 秒部署好 Hysteria2 + VLESS-Reality 双协议节点。机房 IP 和住宅 IP 的部署方法完全一样。</p>
