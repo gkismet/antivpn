@@ -151,6 +151,21 @@
     </div>
     <p class="note">结论：作为「住宅 IP」名副其实。5 个主流数据库里 4 个识别为家庭宽带，风险分都很低，没有进任何黑名单，ChatGPT 原生解锁。唯一的扣分项是 IP2Location 把它标成了机房，以及 Reddit 屏蔽。</p>
     <p class="muted">不同机器分到的 IP 会有差异，以上为单台测试结果。想自己验证，可以在服务器上运行同一个检测脚本，每一项怎么读见 <a href="ip-check.html">IP 纯净度怎么检测</a>。</p>
+    <h3 id="new-ips">补充：两台新交付机器的查询结果（2026-12-05）</h3>
+    <p>有读者问：最近新放出来的 IP 是不是没有以前干净了？我手上那台是老机器，回答不了这个问题，所以找朋友要了他最近新开的两台 NTT 线路机器的 IP，从外部查了几个公开数据库。这次<strong>没有登录机器跑检测脚本</strong>，查的项目比上面那张表少。两台结果一样：</p>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>查询项</th><th>结果（两台相同）</th></tr></thead>
+        <tbody>
+          <tr><td>ASN / 位置</td><td>AS2914 NTT America，洛杉矶</td></tr>
+          <tr><td>IP 类型（proxycheck.io）</td><td><strong>Residential</strong>，代理标记为否，风险值 0</td></tr>
+          <tr><td>代理 / 机房标记（ip-api.com）</td><td>proxy、hosting 均为否</td></tr>
+          <tr><td>Scamalytics 欺诈分</td><td>8（低风险）；VPN、Tor、公共代理、住宅代理标记均为否；另有一项「Server」为是</td></tr>
+          <tr><td>DNS 黑名单</td><td>查了 19 个，18 个未列入；SPFBL 有一条标记，按我的理解是「没有反向解析」一类，只和发邮件有关，这一点我没有完全核实</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="muted">没查到的：AbuseIPDB（页面有人机验证）、IPinfo / ipregistry / IP2Location 的使用类型（需要密钥）、ChatGPT 等平台的解锁情况（必须在机器上测）。所以这次不能和上面的「4 / 5 家宽」「423 个黑名单」直接对比。只有两台机器，说明不了整个 IP 段；你拿到的 IP 以自己的检测和官方交付标准为准。</p>
   </section>
 
   <section id="standard">
