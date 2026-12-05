@@ -26,7 +26,7 @@
 {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
 {"@type":"Question","name":"NovixLink 怎么样，值得买吗？","acceptedAnswer":{"@type":"Answer","text":"我自己的节点搭在 NovixLink 上。如果你需要美国住宅 IP 来用 ChatGPT、Claude、Gemini 等 AI 工具或管理跨境账号，它的价格在住宅 IP VPS 里算低的。主要缺点是有中国大陆回程优化的 NTT / GTT 线路经常售罄，硬盘只有 10GB。"}},
 {"@type":"Question","name":"NovixLink 是真的住宅 IP 吗？","acceptedAnswer":{"@type":"Answer","text":"NovixLink 官方的交付标准是 IPLense 快速模式的首次交付结果：ASN 名称和运营公司的类型都是 ISP，IP 属性显示住宅或家宽。官方不保证其他第三方检测平台的纯净度评分、属性识别和风控判定结果。我自己这台机器用第三方脚本 IPQuality 检测，5 个 IP 数据库里 4 个判定为家宽，IP2Location 判定为机房；这是单台机器的结果，不同 IP 会有差异。"}},
-{"@type":"Question","name":"NovixLink 能用 ChatGPT、Claude、Gemini、Antigravity 吗？","acceptedAnswer":{"@type":"Answer","text":"我只实测了 ChatGPT，结果是原生解锁。Claude、Gemini 和 Antigravity 我没有逐个测试；它们同样主要按 IP 的地区和类型判断，住宅 IP 通常更顺利，但我不能替你保证。"}},
+{"@type":"Question","name":"NovixLink 能用 ChatGPT、Claude、Gemini、Antigravity 吗？","acceptedAnswer":{"@type":"Answer","text":"我只实测了 ChatGPT，结果是原生解锁。Claude、Gemini 和 Antigravity 我没有逐个测试；它们同样主要按 IP 的地区和类型判断，住宅 IP 通常更顺利，但我不能替你保证。其中 Gemini 我在 2026-10-27 遇到过一次「当前国家不支持」：Google 把这个 IP 判成了别的地区，客服说整段 IP 有自动拉回在处理，通常半个月到一个月恢复。"}},
 {"@type":"Question","name":"NovixLink 的 NTT 和 GTT 线路怎么选？","acceptedAnswer":{"@type":"Answer","text":"两条线路的配置和价格相同，回程都走联通 9929 + 移动 CMIN2。我没有两条同时买来对比过，速度上谁更好说不了。能说的是抢的难度：按 2026-11-29 到 12-04 的记录，两条每天同一时间上架，GTT 卖得更快（12-04 约 6 分钟卖完），NTT 一般能撑半小时到一个多小时。所以哪个抢得到买哪个，想稳一点就盯 NTT。"}},
 {"@type":"Question","name":"NovixLink 售罄了怎么办？","acceptedAnswer":{"@type":"Answer","text":"在官网商品页点「预订补货」，补货时会收到邮件。补货后通常很快卖完，收到邮件要尽快下单。急着用可以先看 CG 线路有没有货（它大多有货，2026-12-05 上午卖空过一次，当天下午又补上了）。按公开的库存监测数据，2026-11-29 到 12-03 NTT / GTT 线路每天北京时间 13:10 到 13:20 之间补货，一两个小时内卖完，所以在那个时间守着官网最有用。NovixLink 客服 2026-12-01 说过 NTT 最快 12 月第二周有库存、GTT 暂时没有补货计划，和实际情况对不上。以官网实际库存为准。"}},
 {"@type":"Question","name":"NovixLink 多少钱？","acceptedAnswer":{"@type":"Answer","text":"2026-11-30 在官网看到的月付起价：CG 线路 Lite $5.99 CAD（约 ¥30），NTT / GTT 线路 Lite $7.99 CAD（约 ¥40）。按加元计费，以官网为准。"}},
@@ -125,6 +125,7 @@
       <li><strong>CG 线路没有大陆优化。</strong>人在大陆直连，晚高峰可能偏慢；海外使用没有影响。</li>
       <li><strong>硬盘小。</strong>Lite / Basic 只有 10GB，用来搭节点足够，但不适合建站或存文件。</li>
       <li><strong>按加元计价。</strong>实际扣款金额会随汇率和你的付款方式略有浮动。</li>
+      <li><strong>Google 可能把 IP 判到别的地区。</strong>2026-10-27 我这台机器用 Gemini 时提示「当前国家不支持」，之前一直正常。客服说是 Google 把这个 IP 判成了其他地区，整段 IP 有自动拉回在处理，通常半个月到一个月恢复。经过和处理办法见 <a href="ai-access-denied.html#google-region">这一节</a>。</li>
     </ol>
   </section>
 
@@ -175,7 +176,7 @@
     <h3>NovixLink 是真的住宅 IP 吗？</h3>
     <p>NovixLink 官方的交付标准是 IPLense 快速模式的首次交付结果：ASN 名称和运营公司的类型都是 ISP，IP 属性显示住宅或家宽。官方不保证其他第三方检测平台的纯净度评分、属性识别和风控判定结果。我自己这台机器用第三方脚本 IPQuality 检测，5 个 IP 数据库里 4 个判定为家宽，IP2Location 判定为机房；这是单台机器的结果，不同 IP 会有差异。详见下面的 <a href="#standard">官方交付标准</a>。</p>
     <h3>NovixLink 能用 ChatGPT、Claude、Gemini、Antigravity 吗？</h3>
-    <p>我只实测了 ChatGPT，结果是原生解锁。Claude、Gemini 和 Antigravity 我没有逐个测试；它们同样主要按 IP 的地区和类型判断，住宅 IP 通常更顺利，但我不能替你保证。遇到报错可以看 <a href="ai-access-denied.html">Access Denied 排查</a>。</p>
+    <p>我只实测了 ChatGPT，结果是原生解锁。Claude、Gemini 和 Antigravity 我没有逐个测试；它们同样主要按 IP 的地区和类型判断，住宅 IP 通常更顺利，但我不能替你保证。其中 Gemini 我在 2026-10-27 遇到过一次「当前国家不支持」：Google 把这个 IP 判成了别的地区，客服说整段 IP 有自动拉回在处理，通常半个月到一个月恢复。遇到报错可以看 <a href="ai-access-denied.html">Access Denied 排查</a>。</p>
     <h3>NovixLink 的 NTT 和 GTT 线路怎么选？</h3>
     <p>两条线路的配置和价格相同，回程都走联通 9929 + 移动 CMIN2。我没有两条同时买来对比过，速度上谁更好说不了。能说的是抢的难度：按 2026-11-29 到 12-04 的记录，两条每天同一时间上架，GTT 卖得更快（12-04 约 6 分钟卖完），NTT 一般能撑半小时到一个多小时。所以哪个抢得到买哪个，想稳一点就盯 NTT。</p>
     <h3>NovixLink 售罄了怎么办？</h3>

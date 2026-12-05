@@ -18,7 +18,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="assets/style.css">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"Article","headline":"ChatGPT / Claude / Gemini / Antigravity 提示 Access Denied、不支持你所在的地区怎么办？","inLanguage":"zh-CN","datePublished":"2026-11-30","dateModified":"2026-11-30","author":{"@type":"Organization","name":"AntiVPN"},"mainEntityOfPage":"https://lab.gkismet.com/antivpn/ai-access-denied.html","image":"https://lab.gkismet.com/antivpn/assets/og-guide.jpg"}
+{"@context":"https://schema.org","@type":"Article","headline":"ChatGPT / Claude / Gemini / Antigravity 提示 Access Denied、不支持你所在的地区怎么办？","inLanguage":"zh-CN","datePublished":"2026-11-30","dateModified":"2026-12-05","author":{"@type":"Organization","name":"AntiVPN"},"mainEntityOfPage":"https://lab.gkismet.com/antivpn/ai-access-denied.html","image":"https://lab.gkismet.com/antivpn/assets/og-guide.jpg"}
 </script>
 </head>
 <body>
@@ -39,7 +39,7 @@
 <main class="wrap">
   <section class="hero">
     <h1>ChatGPT / Claude / Gemini 提示 Access Denied 怎么办？</h1>
-    <p class="lead">打开 ChatGPT、Claude、Gemini，或者用 Antigravity、Cursor 写代码时，看到"Access denied""不支持你所在的地区"，大多数情况下问题出在<strong>你的出口 IP</strong>，而不是账号本身。这篇按常见原因逐项排查。更新于 <strong>2026-11-30</strong>。</p>
+    <p class="lead">打开 ChatGPT、Claude、Gemini，或者用 Antigravity、Cursor 写代码时，看到"Access denied""不支持你所在的地区"，大多数情况下问题出在<strong>你的出口 IP</strong>，而不是账号本身。这篇按常见原因逐项排查。更新于 <strong>2026-12-05</strong>。</p>
     <div class="btn-row">
       <a class="btn btn-ghost" href="#steps">直接看排查步骤</a>
     </div>
@@ -54,7 +54,7 @@
           <tr><td>ChatGPT：<code>Access denied</code> / <code>Error code 1020</code></td><td>请求被网站的防火墙（Cloudflare）拦下，常见于 IP 信誉差或被标记为机房、代理</td></tr>
           <tr><td>ChatGPT：<code>unsupported_country_region_territory</code>、"OpenAI's services are not available in your country"</td><td>平台根据 IP 判断你所在的地区不在服务范围内</td></tr>
           <tr><td>Claude：<code>App unavailable</code>、"not available in your region"</td><td>同上，按 IP 判断地区</td></tr>
-          <tr><td>Gemini：提示当前所在的国家 / 地区不支持</td><td>同样按 IP 判断地区；Google 还会参考账号的国家设置</td></tr>
+          <tr><td>Gemini：提示当前所在的国家 / 地区不支持</td><td>同样按 IP 判断地区；Google 还会参考账号的国家设置。IP 明明在美国也这样提示，见<a href="#google-region">下面这一节</a></td></tr>
           <tr><td>Antigravity：登录 Google 账号后无法使用、模型请求失败</td><td>Antigravity 用的是 Google 账号和 Gemini 等模型，受同样的地区和 IP 判断影响</td></tr>
           <tr><td>反复弹出人机验证、登录后很快被登出</td><td>IP 风险分偏高，或同一个 IP 上用户太多</td></tr>
           <tr><td>Cursor / API 请求返回 403</td><td>服务端拒绝了这个 IP，或者请求经过的出口和浏览器不一致</td></tr>
@@ -84,6 +84,26 @@
       <li><strong>清掉旧状态再试。</strong>退出登录、清除该网站的 Cookie，或者用无痕窗口重新打开。</li>
       <li><strong>以上都正常仍被拦</strong>：基本就是这个 IP 本身的信誉问题，换一个干净的 IP 最省事。</li>
     </ol>
+  </section>
+
+  <section id="google-region">
+    <h2>Gemini / Antigravity 提示「当前国家不支持」，但 IP 明明在美国</h2>
+    <p>这种情况和上面几种不一样：IP 在 ipinfo 这类第三方数据库里显示美国，Gemini 却提示当前国家或地区不支持。原因是 <strong>Google 用的是它自己的地区判断</strong>，它把这个 IP 归到了别的地区（常见的是中国大陆，圈子里叫「送中」）。第三方检测再干净也看不出这一项。Antigravity 用的是 Google 账号和 Gemini 模型，会一起受影响。</p>
+    <p><strong>我自己遇到过一次。</strong>2026-10-27，我那台 NovixLink VPS 之前用 Gemini 一直正常，这天开始提示当前国家不支持。我发了工单，客服的答复是：</p>
+    <ul>
+      <li>VPS 本身可以正常访问 Google 服务，问题出在 Google 对这个 IP 的地区判断上。</li>
+      <li>整段 IPv4 被误判时，他们有自动拉回在持续处理，用户不需要操作，<strong>通常半个月到一个月恢复</strong>，具体时间由 Google 决定。</li>
+      <li>单个 IP 也可以按官网<a href="https://novixlink.com/knowledgebase/109/" rel="noopener">教程</a>自己提交，加快恢复。恢复后要清除浏览器缓存、Cookie 和相关 App 数据再测。</li>
+      <li>另外可以免费帮忙安装「Google 分流」：只把 Google 服务的流量分到他们的美国出口，其他流量仍走 VPS 自己的 IP。办理要在工单里授权，并提供 root 登录方式。</li>
+    </ul>
+    <p>以上是客服当时的原话整理，各家商家的处理方式不一样。遇到这种情况：</p>
+    <ol>
+      <li><strong>先确认是不是只有 Google 系出问题。</strong>ChatGPT、Claude 正常，只有 Gemini、Antigravity 提示地区不支持，多半就是这个原因，换浏览器、清 Cookie 解决不了。</li>
+      <li><strong>发工单问商家。</strong>问清楚是不是整段 IP 被误判、有没有在处理、大概多久。</li>
+      <li><strong>等恢复，或按商家的教程自己提交。</strong>这不是几分钟能好的事，按我收到的答复是以周计。</li>
+      <li><strong>要不要让客服登录服务器，自己决定。</strong>如果同意，我的建议是给临时 SSH 公钥而不是 root 密码，装完就把公钥删掉。</li>
+    </ol>
+    <p class="muted">这是住宅 IP 也会遇到的问题，和 IP 类型无关。买之前可以先问商家遇到这种情况怎么处理。</p>
   </section>
 
   <section>
