@@ -20,6 +20,7 @@
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
 {"@type":"Question","name":"部署成功但客户端连不上怎么办？","acceptedAnswer":{"@type":"Answer","text":"先在服务器运行 systemctl status antivpn 确认服务在运行，再检查云服务商控制台的安全组是否放行了节点的主用端口（TCP 和 UDP）以及 UDP 20000-50000，然后确认客户端时间与服务器时间相差不超过 90 秒。Hysteria2 链接连不上时换 VLESS 链接试一次，能连说明所在网络不通 UDP。"}},
+{"@type":"Question","name":"安卓手机怎么导入节点？","acceptedAnswer":{"@type":"Answer","text":"安卓用 v2rayNG，从官方 GitHub 发布页下载 2.x 版本。打开后点右上角加号：扫描二维码只能导入第 1 条链接；想三条都导入，把链接复制到手机上再点「从剪贴板导入」。点一下要用的那条，再点右下角的圆形按钮，第一次会弹出系统的 VPN 请求，点确定。2026-12-05 在一台 Pixel 6a 上实测，三条链接都能连上。"}},
 {"@type":"Question","name":"住宅 IP 套餐售罄怎么办？","acceptedAnswer":{"@type":"Answer","text":"NTT 和 GTT 线路配置价格相同，哪个有货买哪个；都售罄时可在官网预订补货，或先选有货的 CG 线路（无中国大陆优化）。"}},
 {"@type":"Question","name":"需要购买域名和证书吗？","acceptedAnswer":{"@type":"Answer","text":"不需要。Reality 协议借用公开网站的 TLS 握手；Hysteria2 用脚本自动生成的自签证书，证书指纹已经写在链接里。"}},
 {"@type":"Question","name":"平时正常，晚高峰变慢或时断时续怎么办？","acceptedAnswer":{"@type":"Answer","text":"换用脚本给出的第 2 条链接（Hysteria2 加端口跳跃）；还是慢就换第 3 条 VLESS 对比。三条都慢，问题多半在线路本身，换协议解决不了。"}},
@@ -59,6 +60,10 @@
         <li>重新输入 <code>vpn</code> → 选 3，复制最新的链接重新导入，避免复制时漏字符。</li>
         <li>第 1 条链接（Hysteria2）连不上时，换第 3 条（VLESS）试一次。第 3 条能连，说明你所在的网络不通 UDP，就用第 3 条。</li>
       </ol>
+    </details>
+    <details>
+      <summary>安卓手机怎么导入节点？</summary>
+      <p>安卓用 <a href="https://github.com/2dust/v2rayNG/releases" rel="noopener">v2rayNG</a>，从官方发布页下载 2.x 版本。打开后点右上角 ＋：「扫描二维码」只能导入第 1 条链接；想三条都导入，把链接复制到手机上再点「从剪贴板导入」。点一下要用的那条，再点右下角的圆形按钮，第一次会弹出系统的 VPN 请求，点确定。2026-12-05 在一台 Pixel 6a 上实测，三条链接都能连上。带截图的步骤见 <a href="android-v2rayng.html">安卓手机 v2rayNG 导入教程</a>。</p>
     </details>
     <details>
       <summary>平时正常，晚高峰变慢或时断时续</summary>

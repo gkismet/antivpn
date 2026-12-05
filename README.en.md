@@ -55,7 +55,7 @@ To cover the terminal, Git, IDEs and browsers at once, turn on TUN mode in the c
 | Windows | [v2rayN](https://github.com/2dust/v2rayN/releases) 7.20 or later | Copy the `hysteria2://` link and press `Ctrl+V` in the main window. If you enable TUN mode, add `your-server-ip/32` to the TUN route exclusion list to avoid a routing loop. |
 | macOS | [v2rayN](https://github.com/2dust/v2rayN/releases) or sing-box | Import the link, enable TUN mode, and exclude the server IP in the same way. |
 | iOS | Shadowrocket or sing-box | Scan the QR code printed by the script. |
-| Android | [v2rayNG](https://github.com/2dust/v2rayNG/releases) | Tap `+`, scan the QR code, then connect. |
+| Android | [v2rayNG](https://github.com/2dust/v2rayNG/releases) | Tap `+`, scan the QR code, then connect. The QR code holds link 1 only; to add all three, copy them to the phone and use the clipboard import. Tested on a Pixel 6a on 2026-12-05 ([steps with screenshots, in Chinese](https://lab.gkismet.com/antivpn/android-v2rayng.html)). |
 
 ---
 
