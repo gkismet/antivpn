@@ -28,7 +28,7 @@
 📊 **实时库存 + 三条线路详细对比**：<https://lab.gkismet.com/antivpn/plans.html>  
 📦 **全部 7 条线路每日库存**：<https://lab.gkismet.com/antivpn/novixlink-stock.html>  
 🔍 **NovixLink 怎么样？我的实测测评（IPQuality 检测结果）**：<https://lab.gkismet.com/antivpn/review.html>  
-🎬 **机房 IP 还是住宅 IP、$5.99 和 $7.99 怎么选（6 分钟视频）**：<https://youtu.be/JHAcL7I3fZg>  
+🎬 **机房 IP 还是住宅 IP 怎么选：三类线路对比（6 分钟视频）**：<https://youtu.be/JHAcL7I3fZg>  
 🔔 **补货提醒 Telegram 频道**（NTT / GTT / IDC 一补货就自动推送，非官方，含推广链接）：<https://t.me/novixlink_restock>
 
 **不知道选哪个？直接照抄：**
