@@ -20,7 +20,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="assets/style.css">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"Article","headline":"NovixLink 测评：住宅 IP VPS 值不值得买？","inLanguage":"zh-CN","datePublished":"2026-11-27","dateModified":"2026-12-02","author":{"@type":"Organization","name":"AntiVPN"},"mainEntityOfPage":"https://lab.gkismet.com/antivpn/review.html","image":"https://lab.gkismet.com/antivpn/assets/og-review.jpg"}
+{"@context":"https://schema.org","@type":"Article","headline":"NovixLink 测评：住宅 IP VPS 值不值得买？","inLanguage":"zh-CN","datePublished":"2026-11-27","dateModified":"2026-12-05","author":{"@type":"Organization","name":"AntiVPN"},"mainEntityOfPage":"https://lab.gkismet.com/antivpn/review.html","image":"https://lab.gkismet.com/antivpn/assets/og-review.jpg"}
 </script>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
@@ -52,7 +52,7 @@
 <main class="wrap">
   <section class="hero">
     <h1>NovixLink 怎么样？住宅 IP VPS 实测测评</h1>
-    <p class="lead">我的节点就搭在 NovixLink 上。这篇讲清楚它三条线路的区别、价格、优缺点和适合谁，帮你判断要不要买、买哪个。更新于 <strong>2026-12-01</strong>，价格与库存以官网为准。</p>
+    <p class="lead">我的节点就搭在 NovixLink 上。这篇讲清楚它三条线路的区别、价格、优缺点和适合谁，帮你判断要不要买、买哪个。更新于 <strong>2026-12-05</strong>，价格与库存以官网为准。</p>
     <div class="btn-row">
       <a class="btn btn-primary" href="https://novixlink.com/aff.php?aff=580" rel="sponsored noopener" target="_blank">去 NovixLink 官网 →</a>
       <a class="btn btn-ghost" href="#verdict">直接看结论</a>
@@ -111,10 +111,12 @@
   <section>
     <h2>优点</h2>
     <ol>
-      <li><strong>住宅 IP，价格低。</strong>住宅 IP 的 VPS 通常不便宜，NovixLink 起价 $5.99 CAD（约 ¥30）每月，对个人用户很友好。</li>
-      <li><strong>两种需求都有对应线路。</strong>在大陆的选 NTT / GTT（回程走 9929 + CMIN2），在海外或看重流量的选 CG（1Gbps 端口、流量翻倍）。</li>
+      <li><strong>住宅 IP，还带大陆回程优化。</strong>这是我选它的主要原因。NTT / GTT 线路是美国住宅 IP，回程走联通 9929 和移动 CMIN2，人在大陆用 AI 工具时，IP 类型和回国速度两头都顾到了。</li>
+      <li><strong>实测结果对得上「住宅 IP」这个说法。</strong>我这台机器 5 个 IP 数据库里 4 个判为家宽，风险分都很低，423 个黑名单 0 命中，ChatGPT 原生解锁，详见下面的<a href="#test">实测</a>。这只是一台机器的结果，官方保证的范围见<a href="#standard">交付标准</a>。</li>
+      <li><strong>入门价低。</strong>CG 线路 $5.99 CAD（约 ¥30）每月起，NTT / GTT $7.99 CAD（约 ¥40）起（2026-12-05 在官网看到的），个人用户负担得起。</li>
+      <li><strong>出了问题客服会处理。</strong>2026-10-27 我这台机器被 Google 判错地区，客服免费装了 Google 分流，装完马上恢复正常（<a href="ai-access-denied.html#google-region">经过</a>）。12-01 我问优惠码和 IP 交付标准，也都得到了明确答复。这是我自己的几次经历。</li>
+      <li><strong>独享节点。</strong>IP 只有你自己在用，不像多人共用的节点那样容易因为别人滥用被平台拉黑。</li>
       <li><strong>小内存也够用。</strong>Lite 只有 768MB 内存，但只跑 Xray 一个服务完全够，资源占用很低。</li>
-      <li><strong>独享节点。</strong>相比公共机场，IP 只有你自己在用，不容易因为别人滥用被平台拉黑。</li>
     </ol>
   </section>
 
@@ -130,7 +132,7 @@
   </section>
 
   <section>
-    <h2>我的实测</h2>
+    <h2 id="test">我的实测</h2>
     <p>测试机：我自己在用的 NovixLink 住宅 IP VPS（ASN <strong>AS2914 NTT America</strong>），2026-11-27 用开源的 <a href="https://github.com/xykt/IPQuality" rel="noopener">IPQuality</a> 脚本检测。</p>
     <div class="table-wrap">
       <table>
