@@ -13,28 +13,28 @@
           "spec": "1 核 / 768MB / 10GB SSD / 1Gbps / 1000GB 每月",
           "price": "$5.99",
           "cny": "约 ¥30",
-          "stock": "out"
+          "stock": "low"
         },
         {
           "name": "LAX-BGP Basic 基础版",
           "spec": "1 核 / 1GB / 10GB SSD / 1.25Gbps / 2000GB 每月",
           "price": "$9.99",
           "cny": "约 ¥50",
-          "stock": "out"
+          "stock": "low"
         },
         {
           "name": "LAX-BGP Pro 进阶版",
           "spec": "2 核 / 2GB / 30GB SSD / 1.5Gbps / 4000GB 每月",
           "price": "$18.99",
           "cny": "约 ¥95",
-          "stock": "out"
+          "stock": "low"
         },
         {
           "name": "LAX-BGP Ultra 终极版",
           "spec": "4 核 / 4GB / 40GB SSD / 2Gbps / 8000GB 每月",
           "price": "$33.99",
           "cny": "约 ¥170",
-          "stock": "out"
+          "stock": "low"
         }
       ]
     },
