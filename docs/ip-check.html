@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>IP 纯净度怎么检测？住宅 IP 还是机房 IP、风险分、黑名单：3 种查法和结果怎么读（2026）</title>
+<meta name="description" content="IP 纯净度没有统一分数，要分开看 4 件事：IP 类型（住宅还是机房）、是不是原生 IP、风险评分、黑名单和代理标记。附网页查询、IPQuality 脚本、浏览器泄露检查 3 种方法，用一台美国住宅 IP VPS 的实测结果逐项说明怎么读，以及各家数据库结果不一致时怎么办。">
+<link rel="canonical" href="https://lab.gkismet.com/antivpn/ip-check.html">
+<meta property="og:title" content="IP 纯净度怎么检测？3 种查法和结果怎么读">
+<meta property="og:description" content="分开看 4 件事：IP 类型、是否原生、风险分、黑名单。附一台住宅 IP VPS 的实测结果。">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://lab.gkismet.com/antivpn/ip-check.html">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<meta property="og:image" content="https://lab.gkismet.com/antivpn/assets/og-guide.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:site_name" content="AntiVPN">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="assets/style.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Article","headline":"IP 纯净度怎么检测？3 种查法和结果怎么读","inLanguage":"zh-CN","datePublished":"2026-12-05","dateModified":"2026-12-05","author":{"@type":"Organization","name":"AntiVPN"},"mainEntityOfPage":"https://lab.gkismet.com/antivpn/ip-check.html"}
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"IP 纯净度有没有一个统一的分数？","acceptedAnswer":{"@type":"Answer","text":"没有。所谓纯净度是几项指标的合称：IP 类型（住宅还是机房）、是不是原生 IP、各数据库的风险评分、有没有进黑名单或被标成代理。不同网站给的分数算法不同，不能互相比较。"}},{"@type":"Question","name":"不同网站查出来的 IP 类型不一样，信哪个？","acceptedAnswer":{"@type":"Answer","text":"都只是各家数据库自己的判断，没有哪一家是标准答案。我的一台住宅 IP VPS 在 2026-11-27 的检测里，5 个数据库有 4 个判为家宽，IP2Location 判为机房。看多数结果，并且以你实际要用的平台能不能正常使用为准。"}},{"@type":"Question","name":"检测结果很干净，是不是就不会被风控？","acceptedAnswer":{"@type":"Answer","text":"不是。检测只能说明这个 IP 在公开数据库里的记录，平台还会看账号、浏览器环境、使用行为。结果干净只是少了一个常见的触发原因。"}}]}
+</script>
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap">
+    <a class="logo" href="./">Anti<span>VPN</span></a>
+    <nav class="nav">
+      <a href="./">首页</a>
+      <a href="plans.html">选 VPS</a>
+      <a href="review.html">测评</a>
+      <a href="guide.html">部署教程</a>
+      <a href="faq.html">常见问题</a>
+      <a href="https://github.com/gkismet/antivpn" rel="noopener">GitHub</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="hero">
+    <h1>IP 纯净度怎么检测？3 种查法和结果怎么读</h1>
+    <p class="lead">用 ChatGPT、Claude、Gemini 老弹验证码，或者刚买了一台 VPS 想知道它的 IP 干不干净？「纯净度」没有统一的分数，要分开看 4 件事。这篇讲清楚看什么、用什么查、结果怎么读，例子用的是我自己一台住宅 IP VPS 的实测。更新于 <strong>2026-12-05</strong>。</p>
+    <div class="btn-row">
+      <a class="btn btn-ghost" href="#how">直接看怎么查</a>
+      <a class="btn btn-ghost" href="#read">结果怎么读</a>
+    </div>
+  </section>
+
+  <section>
+    <h2>「纯净度」其实是 4 件事</h2>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>看什么</th><th>含义</th><th>理想的结果</th></tr></thead>
+        <tbody>
+          <tr><td><strong>IP 类型</strong></td><td>数据库把这个 IP 归为家庭宽带（住宅 / ISP）还是数据中心（机房 / Hosting）</td><td>住宅或 ISP</td></tr>
+          <tr><td><strong>是不是原生 IP</strong></td><td>IP 的注册地和实际使用地是不是同一个国家。不一致的常叫「广播 IP」</td><td>注册地和使用地一致</td></tr>
+          <tr><td><strong>风险评分</strong></td><td>各家数据库按这个 IP 的历史行为打的分，每家算法和量程都不一样</td><td>在各家都属于低风险档</td></tr>
+          <tr><td><strong>黑名单和代理标记</strong></td><td>有没有被列进垃圾邮件、滥用类黑名单，有没有被标成代理 / VPN / Tor</td><td>没有命中，标记都是「否」</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>这 4 项互相独立。一个 IP 可以是住宅类型但风险分很高（被上一个用户用坏了），也可以是机房 IP 但记录很干净。所以只看一个总分没有意义，要逐项看。机房 IP 和住宅 IP 的区别见 <a href="idc-vs-residential.html">机房 IP 还是住宅 IP</a>。</p>
+  </section>
+
+  <section id="how">
+    <h2>3 种查法</h2>
+    <h3>1. 网页上查：最快，只能看个大概</h3>
+    <ol>
+      <li>打开 <code>ipinfo.io</code>，看当前出口 IP、国家和 <code>org</code>（运营商名）。org 里出现 Hosting、Cloud、Datacenter 这类字样，多半是机房 IP。</li>
+      <li>把 IP 填进 <code>scamalytics.com</code>，看风险分，分数越低越好。</li>
+    </ol>
+    <p class="muted">适合先看一眼自己现在用的出口 IP。缺点是一次只看一两个数据库，结论可能片面。</p>
+
+    <h3>2. 在服务器上跑检测脚本：最全</h3>
+    <p>如果 IP 是你自己 VPS 的，可以在服务器上运行开源的 <a href="https://github.com/xykt/IPQuality" rel="noopener">IPQuality</a> 脚本（命令见它的 README）。它一次查多个数据库，输出 IP 类型、风险评分、代理标记、黑名单命中数，还有 ChatGPT 和几个流媒体的解锁情况。下面「结果怎么读」用的就是它的输出。</p>
+    <p class="muted">运行任何来自网上的脚本之前，先看一眼它的内容和来源。</p>
+
+    <h3>3. 浏览器里查泄露：IP 干净也可能栽在这里</h3>
+    <p>在 <code>browserleaks.com</code> 看 WebRTC 和 DNS 显示的 IP 是不是和第 1 步一致。不一致说明有流量没走你设置的线路，平台看到的就是两个对不上的地址。另外系统时区、浏览器语言最好和 IP 所在地一致。这部分的完整排查在 <a href="ai-access-denied.html#steps">Access Denied 排查步骤</a>。</p>
+  </section>
+
+  <section id="read">
+    <h2>结果怎么读：用一台机器的实测做例子</h2>
+    <p>测试机是我自己在用的 NovixLink 住宅 IP VPS（ASN AS2914 NTT America），2026-11-27 用 IPQuality 脚本检测：</p>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>检测项</th><th>我这台的结果</th><th>怎么读</th></tr></thead>
+        <tbody>
+          <tr><td>IP 类型（综合判定）</td><td>原生 IP，注册地与使用地都在美国</td><td>对应上面的第 2 件事</td></tr>
+          <tr><td>使用类型（5 个数据库）</td><td>IPinfo、ipregistry、ipapi、AbuseIPDB 判为家宽；IP2Location 判为机房</td><td>4 / 5 家宽。各家不一致很常见，看多数</td></tr>
+          <tr><td>风险评分</td><td>Scamalytics 9、IP2Location 3、ipapi 0.02%、AbuseIPDB 0</td><td>都在低风险档。注意每家量程不同，数字不能横向比</td></tr>
+          <tr><td>代理 / VPN / Tor 标记</td><td>各数据库均为「否」</td><td>没有被标成代理</td></tr>
+          <tr><td>黑名单</td><td>423 个黑名单数据库中命中 0 个</td><td>命中少量邮件类黑名单对网页使用影响通常不大，命中很多就要小心</td></tr>
+          <tr><td>ChatGPT</td><td>解锁（原生）</td><td>只代表检测那一刻脚本的探测结果</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="note">这是<strong>一台机器、一个时间点</strong>的结果。同一家的不同 IP、同一个 IP 过一段时间，结果都可能不一样。完整数据在 <a href="review.html">NovixLink 测评</a>。Claude、Gemini、Antigravity 我没有逐个测试。</p>
+  </section>
+
+  <section>
+    <h2>3 个容易误会的地方</h2>
+    <ol>
+      <li><strong>各家数据库结果不一致，没有标准答案。</strong>每个数据库都是自己采集、自己判断，更新也有快有慢。我这台就是 4 家判家宽、1 家判机房。看多数结果，最终以你要用的平台能不能正常使用为准。</li>
+      <li><strong>检测干净不等于不会被风控。</strong>检测只反映这个 IP 在公开数据库里的记录。平台还会看账号、浏览器环境和使用行为。结果干净只是少了一个常见的触发原因。</li>
+      <li><strong>第三方检测结果不是商家的交付标准。</strong>以 NovixLink 为例，客服在 2026-12-01 向我说明，官方只以 <strong>IPLense 快速模式的首次交付结果</strong>和系统记录为准：ASN 和运营公司的类型标签是「ISP」、IP 属性显示「住宅」或「家宽」算在标准里；风险值、纯净度评分、各平台解锁结果、其他第三方平台的判定都不算。拿到机器后可以按官网的<a href="https://novixlink.com/knowledgebase/48/" rel="noopener">查询教程</a>用 IPLense 核对并保存首次结果。别家商家的标准各不相同，买之前问清楚。</li>
+    </ol>
+  </section>
+
+  <section>
+    <h2>查出来不干净怎么办</h2>
+    <ul>
+      <li><strong>是公共节点或共享 IP：</strong>一个 IP 很多人同时用，被别人用坏是常事，换节点只能管一阵。</li>
+      <li><strong>是自己的 VPS，类型是机房：</strong>这是 IP 段本身的属性，改不了。需要住宅类型就得换成住宅 IP 的机器。</li>
+      <li><strong>类型没问题但风险分高或进了黑名单：</strong>多半是上一个使用者留下的记录，可以问商家能不能换 IP。</li>
+    </ul>
+    <p>我自己的做法是用一台独享的住宅 IP VPS，IP 只有自己在用。上面的实测就是这台机器，用的是 NovixLink，月付 $5.99 CAD 起（CG 线路 Lite，2026-12-05 在官网看到的价格）。</p>
+    <div data-stock="cg,ntt,gtt">
+      <p class="muted">正在加载库存…</p>
+    </div>
+    <div class="btn-row">
+      <a class="btn btn-primary" href="https://novixlink.com/aff.php?aff=580" rel="sponsored noopener" target="_blank">去 NovixLink 官网 →</a>
+      <a class="btn btn-ghost" href="plans.html">先看线路怎么选</a>
+    </div>
+    <p class="muted">买好之后按 <a href="guide.html">部署教程</a> 操作；遇到平台报错看 <a href="ai-access-denied.html">Access Denied 怎么办</a>。</p>
+  </section>
+
+  <section>
+    <h2>常见问题</h2>
+    <details><summary>IP 纯净度有没有一个统一的分数？</summary><p>没有。所谓纯净度是几项指标的合称：IP 类型（住宅还是机房）、是不是原生 IP、各数据库的风险评分、有没有进黑名单或被标成代理。不同网站给的分数算法不同，不能互相比较。</p></details>
+    <details><summary>不同网站查出来的 IP 类型不一样，信哪个？</summary><p>都只是各家数据库自己的判断，没有哪一家是标准答案。我的一台住宅 IP VPS 在 2026-11-27 的检测里，5 个数据库有 4 个判为家宽，IP2Location 判为机房。看多数结果，并且以你实际要用的平台能不能正常使用为准。</p></details>
+    <details><summary>检测结果很干净，是不是就不会被风控？</summary><p>不是。检测只能说明这个 IP 在公开数据库里的记录，平台还会看账号、浏览器环境、使用行为。结果干净只是少了一个常见的触发原因。</p></details>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <p class="disclosure">📢 推广说明：本站的 NovixLink 链接为推广链接，通过它购买作者会获得一定返佣，你的价格不变。本文观点为作者个人经验，价格与库存以官网为准。</p>
+    <p class="disclosure">⚖️ 本项目仅用于学习、开发测试与合法的跨境办公用途，请遵守当地法律法规和各平台的使用条款。</p>
+    <p>© 2026 AntiVPN · <a href="https://github.com/gkismet/antivpn" rel="noopener">GitHub</a></p>
+  </div>
+</footer>
+<script src="assets/site.js"></script>
+</body>
+</html>

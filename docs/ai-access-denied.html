@@ -78,7 +78,7 @@
     <h2>排查步骤</h2>
     <ol>
       <li><strong>先确认出口 IP。</strong>打开 <code>ipinfo.io</code>，看 IP、国家和 <code>org</code>（运营商）。如果 org 是某某 Hosting、Cloud、Datacenter，就是机房 IP。</li>
-      <li><strong>查 IP 风险。</strong>在 <code>scamalytics.com</code> 输入 IP 看风险分（越低越好）；如果你有自己的服务器，可以运行开源的 <a href="https://github.com/xykt/IPQuality" rel="noopener">IPQuality</a> 脚本，一次看完 5 个数据库的 IP 类型、风险分、黑名单和 ChatGPT 解锁情况。</li>
+      <li><strong>查 IP 风险。</strong>在 <code>scamalytics.com</code> 输入 IP 看风险分（越低越好）；如果你有自己的服务器，可以运行开源的 <a href="https://github.com/xykt/IPQuality" rel="noopener">IPQuality</a> 脚本，一次看完 5 个数据库的 IP 类型、风险分、黑名单和 ChatGPT 解锁情况。每一项怎么读见 <a href="ip-check.html">IP 纯净度怎么检测</a>。</li>
       <li><strong>检查泄露。</strong>在 <code>browserleaks.com</code> 看 WebRTC 和 DNS 显示的 IP 是否和第 1 步一致，不一致就是有流量绕开了你设置的线路。</li>
       <li><strong>统一时区和语言。</strong>系统时区、浏览器语言尽量与 IP 所在地一致。</li>
       <li><strong>清掉旧状态再试。</strong>退出登录、清除该网站的 Cookie，或者用无痕窗口重新打开。</li>
