@@ -81,6 +81,12 @@
   </section>
 
   <section>
+    <h2>手机上三条都能用吗</h2>
+    <p>安卓的 v2rayNG 2.x 三条都支持。2026-12-05 我在一台 Pixel 6a（Android 16，v2rayNG 2.3.11，Wi-Fi）上逐条测过：三条都能连上，应用显示的延迟是 207、209、203 毫秒，差别可以忽略。也就是说，在一个通 UDP、没被限速的网络里，三条用起来差不多，按上面的规则选就行。</p>
+    <p class="muted">这是一台手机、一个 Wi-Fi、一个时间点的结果，延迟是应用自己测的，不等于下载速度。手机上怎么导入见 <a href="android-v2rayng.html">安卓手机 v2rayNG 导入教程</a>。iPhone 我没有实际操作过。</p>
+  </section>
+
+  <section>
     <h2>换协议解决不了的情况</h2>
     <p>如果三条都慢，问题多半在线路本身。没有中国大陆优化的线路（比如 NovixLink 的 CG 线路）从大陆直连，晚高峰偏慢是线路决定的，换哪条链接都一样。这种情况要换的是线路，见 <a href="plans.html">选 VPS</a> 里的线路对比和 <a href="novixlink-stock.html">各线路当前库存</a>。</p>
     <p>反过来，平台提示 Access Denied 这类问题和用哪条链接无关，要看 IP 类型和浏览器环境，见 <a href="ai-access-denied.html">Access Denied 怎么办</a>。</p>
