@@ -21,7 +21,7 @@
 {"@context": "https://schema.org", "@type": "Article", "headline": "ChatGPT 一直让验证你是真人、验证码转圈过不去怎么办？", "inLanguage": "zh-CN", "datePublished": "2026-12-07", "dateModified": "2026-12-07", "author": {"@type": "Organization", "name": "AntiVPN"}, "mainEntityOfPage": "https://lab.gkismet.com/antivpn/chatgpt-verify-loop.html", "image": "https://lab.gkismet.com/antivpn/assets/og-guide.jpg"}
 </script>
 <script type="application/ld+json">
-{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "ChatGPT 为什么一直让我验证是真人？", "acceptedAnswer": {"@type": "Answer", "text": "这道验证是网站的防火墙做的，它根据出口 IP 的信誉、浏览器能不能正常运行验证脚本、请求前后是不是同一个出口来打分。分数不够就会再弹一次。常见原因是出口 IP 被很多人共用或者信誉差、浏览器插件拦了验证脚本、电脑时间不准、验证的域名和 ChatGPT 的域名走了两条不同的线路。"}}, {"@type": "Question", "name": "验证码一直转圈，换浏览器有用吗？", "acceptedAnswer": {"@type": "Answer", "text": "值得先试，成本最低。用无痕窗口或另一个没装插件的浏览器打开，如果能过，问题在原来浏览器的插件、Cookie 或设置上。如果换了浏览器还是过不去，再去查出口 IP 和分流规则。"}}, {"@type": "Question", "name": "是不是我的 ChatGPT 账号出问题了？", "acceptedAnswer": {"@type": "Answer", "text": "一般不是。这道验证出现在登录之前或者页面加载时，针对的是这次连接，不是账号。同一个账号换一个网络能正常打开，就说明账号没事。"}}, {"@type": "Question", "name": "换成住宅 IP 就不会再弹验证了吗？", "acceptedAnswer": {"@type": "Answer", "text": "不能这么保证。独享、信誉好的 IP 会让这道验证出现得少，但浏览器环境、分流设置不对一样会弹，平台的规则也会变。我只在自己一台机器上实测过 ChatGPT，没有办法替平台保证结果。"}}]}
+{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "ChatGPT 为什么一直让我验证是真人？", "acceptedAnswer": {"@type": "Answer", "text": "这道验证是网站的防火墙做的，它根据出口 IP 的信誉、浏览器能不能正常运行验证脚本、请求前后是不是同一个出口来打分。分数不够就会再弹一次。常见原因是出口 IP 被很多人共用或者信誉差、浏览器插件拦了验证脚本、电脑时间不准、验证的域名和 ChatGPT 的域名走了两条不同的线路。"}}, {"@type": "Question", "name": "验证码一直转圈，换浏览器有用吗？", "acceptedAnswer": {"@type": "Answer", "text": "值得先试，成本最低。用无痕窗口或另一个没装插件的浏览器打开，如果能过，问题在原来浏览器的插件、Cookie 或设置上。如果换了浏览器还是过不去，再去查出口 IP 和分流规则。"}}, {"@type": "Question", "name": "是不是我的 ChatGPT 账号出问题了？", "acceptedAnswer": {"@type": "Answer", "text": "一般不是。这道验证出现在登录之前或者页面加载时，针对的是这次连接，不是账号。同一个账号换一个网络能正常打开，就说明账号没事。"}}, {"@type": "Question", "name": "换成住宅 IP 就不会再弹验证了吗？", "acceptedAnswer": {"@type": "Answer", "text": "不能这么保证。独享、信誉好的 IP 会让这道验证出现得少，但浏览器环境、分流设置不对一样会弹，平台的规则也会变。我只在自己一台机器上实测过 ChatGPT 和 Claude，没有办法替平台保证结果。"}}]}
 </script>
 </head>
 <body>
@@ -112,7 +112,7 @@
     <h3>是不是我的 ChatGPT 账号出问题了？</h3>
     <p>一般不是。这道验证出现在登录之前或者页面加载时，针对的是这次连接，不是账号。同一个账号换一个网络能正常打开，就说明账号没事。</p>
     <h3>换成住宅 IP 就不会再弹验证了吗？</h3>
-    <p>不能这么保证。独享、信誉好的 IP 会让这道验证出现得少，但浏览器环境、分流设置不对一样会弹，平台的规则也会变。我只在自己一台机器上实测过 ChatGPT，没有办法替平台保证结果。</p>
+    <p>不能这么保证。独享、信誉好的 IP 会让这道验证出现得少，但浏览器环境、分流设置不对一样会弹，平台的规则也会变。我只在自己一台机器上实测过 ChatGPT 和 Claude，没有办法替平台保证结果。</p>
   </section>
 
   <section>
