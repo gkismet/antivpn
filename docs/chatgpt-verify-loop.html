@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ChatGPT 一直让验证你是真人、验证码转圈过不去怎么办？按 6 步排查（2026）</title>
+<meta name="description" content="打开 ChatGPT 反复出现「请验证您是真人」「Verify you are human」，勾了又弹、一直转圈。这道验证看的是出口 IP、浏览器和两者是否对得上。按从简单到麻烦的顺序给出 6 步排查，以及什么情况下才需要换 IP。">
+<link rel="canonical" href="https://lab.gkismet.com/antivpn/chatgpt-verify-loop.html">
+<meta property="og:title" content="ChatGPT 一直让验证你是真人、验证码转圈过不去怎么办？">
+<meta property="og:description" content="ChatGPT 的真人验证勾了又弹、一直转圈：按 6 步从浏览器查到出口 IP。">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://lab.gkismet.com/antivpn/chatgpt-verify-loop.html">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<meta property="og:image" content="https://lab.gkismet.com/antivpn/assets/og-guide.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:site_name" content="AntiVPN">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="assets/style.css">
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "Article", "headline": "ChatGPT 一直让验证你是真人、验证码转圈过不去怎么办？", "inLanguage": "zh-CN", "datePublished": "2026-12-07", "dateModified": "2026-12-07", "author": {"@type": "Organization", "name": "AntiVPN"}, "mainEntityOfPage": "https://lab.gkismet.com/antivpn/chatgpt-verify-loop.html", "image": "https://lab.gkismet.com/antivpn/assets/og-guide.jpg"}
+</script>
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "ChatGPT 为什么一直让我验证是真人？", "acceptedAnswer": {"@type": "Answer", "text": "这道验证是网站的防火墙做的，它根据出口 IP 的信誉、浏览器能不能正常运行验证脚本、请求前后是不是同一个出口来打分。分数不够就会再弹一次。常见原因是出口 IP 被很多人共用或者信誉差、浏览器插件拦了验证脚本、电脑时间不准、验证的域名和 ChatGPT 的域名走了两条不同的线路。"}}, {"@type": "Question", "name": "验证码一直转圈，换浏览器有用吗？", "acceptedAnswer": {"@type": "Answer", "text": "值得先试，成本最低。用无痕窗口或另一个没装插件的浏览器打开，如果能过，问题在原来浏览器的插件、Cookie 或设置上。如果换了浏览器还是过不去，再去查出口 IP 和分流规则。"}}, {"@type": "Question", "name": "是不是我的 ChatGPT 账号出问题了？", "acceptedAnswer": {"@type": "Answer", "text": "一般不是。这道验证出现在登录之前或者页面加载时，针对的是这次连接，不是账号。同一个账号换一个网络能正常打开，就说明账号没事。"}}, {"@type": "Question", "name": "换成住宅 IP 就不会再弹验证了吗？", "acceptedAnswer": {"@type": "Answer", "text": "不能这么保证。独享、信誉好的 IP 会让这道验证出现得少，但浏览器环境、分流设置不对一样会弹，平台的规则也会变。我只在自己一台机器上实测过 ChatGPT，没有办法替平台保证结果。"}}]}
+</script>
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap">
+    <a class="logo" href="./">Anti<span>VPN</span></a>
+    <nav class="nav">
+      <a href="./">首页</a>
+      <a href="plans.html">选 VPS</a>
+      <a href="review.html">测评</a>
+      <a href="guide.html">部署教程</a>
+      <a href="faq.html">常见问题</a>
+      <a href="https://github.com/gkismet/antivpn" rel="noopener">GitHub</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="hero">
+    <h1>ChatGPT 一直让验证你是真人、验证码转圈过不去怎么办？</h1>
+    <p class="lead">打开 ChatGPT，页面停在「请验证您是真人」「Verify you are human」，勾了又弹，或者一直转圈。一句话：这道验证针对的是<strong>这一次连接</strong>，不是你的账号；它看的是出口 IP、浏览器，以及两者前后是否对得上。下面按从简单到麻烦的顺序排查。更新于 <strong>2026-12-07</strong>。</p>
+    <p class="note">先说清楚：下面的步骤是按这道验证的工作方式和各工具的公开说明整理的排查顺序，不是每一种情况我都亲手复现过。我自己只在一台住宅 IP VPS 上用过 ChatGPT。</p>
+    <div class="btn-row">
+      <a class="btn btn-ghost" href="#steps">直接看排查步骤</a>
+    </div>
+  </section>
+
+  <section>
+    <h2>这道验证在看什么</h2>
+    <p>这个勾选框是网站防火墙（Cloudflare）的真人验证。它在后台跑一段脚本，再结合几样东西打分，分数不够就再来一次，于是你看到的就是「勾了又弹」：</p>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>它看什么</th><th>什么情况会扣分</th></tr></thead>
+        <tbody>
+          <tr><td>出口 IP 的信誉</td><td>IP 登记在机房名下、很多人共用、有滥用记录</td></tr>
+          <tr><td>浏览器能不能正常跑验证脚本</td><td>插件拦了脚本或 Cookie、浏览器太旧、开了很严的隐私设置</td></tr>
+          <tr><td>请求前后是不是同一个出口</td><td>验证的域名走了一条线路，ChatGPT 的域名走了另一条；或者节点在自动切换</td></tr>
+          <tr><td>设备时间</td><td>电脑时间和真实时间差得多，验证结果会被判为过期</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="muted">和 <code>Access denied</code>、<code>Error code 1020</code> 不一样：那是直接被拦下，没有给你验证的机会，排查见 <a href="ai-access-denied.html">Access Denied 怎么办</a>。</p>
+  </section>
+
+  <section id="steps">
+    <h2>6 步排查，从最省事的开始</h2>
+    <ol>
+      <li><strong>开一个无痕窗口再试。</strong>无痕窗口默认不带插件和旧 Cookie。能过，说明问题在原来浏览器里：把广告拦截、隐私保护、脚本管理这几类插件对 ChatGPT 的网站关掉，再清掉这个网站的 Cookie。</li>
+      <li><strong>看电脑时间。</strong>系统设置里把时间改成自动同步。时间不准是最容易漏掉的一条。</li>
+      <li><strong>看验证和网站是不是走同一条线路。</strong>如果你用的是按规则分流的模式，验证用的域名 <code>challenges.cloudflare.com</code> 可能被分去直连，而 ChatGPT 的域名走节点，两边 IP 不一样就过不去。先临时切到「全局」模式试一次；能过的话，再把这个域名加进走节点的规则里。</li>
+      <li><strong>关掉节点自动切换。</strong>负载均衡、自动选最快这一类功能会让出口 IP 在验证中途变掉。排查的时候固定用一个节点。</li>
+      <li><strong>查检测到的 IP 是不是你以为的那个。</strong>打开 <a href="https://browserleaks.com/ip" rel="noopener nofollow" target="_blank">browserleaks.com</a>，看页面显示的 IP、WebRTC 和 DNS 是否一致。浏览器里另外装了代理插件、系统里同时开着两个代理工具，都会造成不一致。</li>
+      <li><strong>查出口 IP 本身。</strong>在 <a href="https://ipinfo.io" rel="noopener nofollow" target="_blank">ipinfo.io</a> 看 <code>org</code> 是不是机房，在 <a href="https://scamalytics.com" rel="noopener nofollow" target="_blank">scamalytics.com</a> 看风险分。每一项怎么读见 <a href="ip-check.html">IP 纯净度怎么检测</a>。</li>
+    </ol>
+    <p>前 5 步都正常、第 6 步查出来是机房 IP 或风险分偏高，原因基本就在 IP 上。</p>
+  </section>
+
+  <section>
+    <h2>什么情况下才需要换 IP</h2>
+    <ul>
+      <li><strong>不用换：</strong>无痕窗口能过、切到全局能过、固定节点后能过。这些都是设置问题，换 IP 解决不了。</li>
+      <li><strong>考虑换：</strong>同一台电脑、同一个浏览器，换一个网络就不弹，回到原来的出口又弹；而且出口 IP 查出来是很多人共用的，或者风险分偏高。</li>
+    </ul>
+    <p>共用的出口最容易遇到这种情况：同一个 IP 上别人做了什么，你也跟着被多验证几次。一个只有自己用的 IP 能去掉这一项。IP 类型的区别见<a href="idc-vs-residential.html">机房 IP 还是住宅 IP</a>。</p>
+    <p>我自己用的是 NovixLink 的美国住宅 IP VPS，一台机器一个独享的固定 IP。检测结果和不足都写在<a href="review.html">测评</a>里，是单台机器的结果，不同 IP 会有差异。</p>
+    <div data-stock="ntt,gtt,cg"></div>
+    <div class="btn-row">
+      <a class="btn btn-primary" href="plans.html">看住宅 IP VPS 哪款有货 →</a>
+      <a class="btn btn-ghost" href="review.html">看我这台的实测</a>
+    </div>
+    <p class="muted">选购页里有推广链接，通过它购买价格不变，我会获得返佣。</p>
+  </section>
+
+  <section>
+    <h2>要知道的两件事</h2>
+    <ul>
+      <li><strong>IP 只是平台判断的依据之一。</strong>浏览器环境、账号资料、使用习惯都会参与判断，各平台也有自己的支持地区条款。换了住宅 IP 不等于以后都不弹验证，我没有办法替任何平台保证结果。</li>
+      <li><strong>第三方检测结果不是商家的交付标准。</strong>NovixLink 官方的交付标准只有 IPLense 快速模式首次交付结果这一条，scamalytics、ipinfo 这些第三方平台的判定不在保证范围内。</li>
+    </ul>
+  </section>
+
+  <section id="faq">
+    <h2>常见问题</h2>
+    <h3>ChatGPT 为什么一直让我验证是真人？</h3>
+    <p>这道验证是网站的防火墙做的，它根据出口 IP 的信誉、浏览器能不能正常运行验证脚本、请求前后是不是同一个出口来打分。分数不够就会再弹一次。常见原因是出口 IP 被很多人共用或者信誉差、浏览器插件拦了验证脚本、电脑时间不准、验证的域名和 ChatGPT 的域名走了两条不同的线路。</p>
+    <h3>验证码一直转圈，换浏览器有用吗？</h3>
+    <p>值得先试，成本最低。用无痕窗口或另一个没装插件的浏览器打开，如果能过，问题在原来浏览器的插件、Cookie 或设置上。如果换了浏览器还是过不去，再去查出口 IP 和分流规则。</p>
+    <h3>是不是我的 ChatGPT 账号出问题了？</h3>
+    <p>一般不是。这道验证出现在登录之前或者页面加载时，针对的是这次连接，不是账号。同一个账号换一个网络能正常打开，就说明账号没事。</p>
+    <h3>换成住宅 IP 就不会再弹验证了吗？</h3>
+    <p>不能这么保证。独享、信誉好的 IP 会让这道验证出现得少，但浏览器环境、分流设置不对一样会弹，平台的规则也会变。我只在自己一台机器上实测过 ChatGPT，没有办法替平台保证结果。</p>
+  </section>
+
+  <section>
+    <h2>相关页面</h2>
+    <ul>
+      <li><a href="ai-access-denied.html">ChatGPT / Claude / Gemini 提示 Access Denied 怎么办？</a></li>
+      <li><a href="ip-check.html">IP 纯净度怎么检测？</a></li>
+      <li><a href="tun-mode.html">v2rayN TUN 模式怎么设置？</a></li>
+      <li><a href="idc-vs-residential.html">机房 IP 还是住宅 IP？VPS 怎么选</a></li>
+      <li><a href="isp-proxy-vs-vps.html">静态住宅代理（ISP 代理）和住宅 IP VPS 有什么区别？</a></li>
+    </ul>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <p class="disclosure">📢 推广说明：本站的 NovixLink 链接为推广链接，通过它购买作者会获得一定返佣，你的价格不变。本文的价格、库存和补货时间是作者在所注日期看到或查到的状态，以官网为准。</p>
+    <p class="disclosure">⚖️ 本项目仅用于学习、开发测试与合法的跨境办公用途，请遵守当地法律法规。</p>
+    <p>© 2026 AntiVPN · <a href="https://github.com/gkismet/antivpn" rel="noopener">GitHub</a></p>
+  </div>
+</footer>
+<script src="assets/site.js"></script>
+</body>
+</html>
