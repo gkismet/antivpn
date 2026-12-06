@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>双 ISP 是什么意思？住宅 IP、家宽 IP、原生 IP、广播 IP、机房 IP 的区别（2026-12）</title>
+<meta name="description" content="买 VPS 时常见的 6 个 IP 名词：机房 IP、住宅 IP、家宽 IP、双 ISP、原生 IP、广播 IP、静态 IP。每个词看的是什么、怎么自己查、买的时候该看哪一个。双 ISP 不是两条线路，是 ASN 和运营公司两个标签都是 ISP。">
+<link rel="canonical" href="https://lab.gkismet.com/antivpn/ip-terms.html">
+<meta property="og:title" content="双 ISP 是什么意思？住宅 IP、家宽 IP、原生 IP、广播 IP 的区别">
+<meta property="og:description" content="买 VPS 时常见的 IP 名词，每个词看的是什么、怎么自己查。双 ISP 不是两条线路。">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://lab.gkismet.com/antivpn/ip-terms.html">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<meta property="og:image" content="https://lab.gkismet.com/antivpn/assets/og-guide.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:site_name" content="AntiVPN">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="assets/style.css">
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "Article", "headline": "双 ISP 是什么意思？住宅 IP、家宽 IP、原生 IP、广播 IP、机房 IP 的区别", "inLanguage": "zh-CN", "datePublished": "2026-12-06", "dateModified": "2026-12-06", "author": {"@type": "Organization", "name": "AntiVPN"}, "mainEntityOfPage": "https://lab.gkismet.com/antivpn/ip-terms.html", "image": "https://lab.gkismet.com/antivpn/assets/og-guide.jpg"}
+</script>
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "双 ISP 是什么意思？", "acceptedAnswer": {"@type": "Answer", "text": "不是指两条线路。按 NovixLink 客服 2026-12-01 向我的说明，双 ISP 指的是在 IP 查询结果里，ASN 名称和运营公司这两项的类型标签都是 ISP。不同商家用这个词的含义可能不完全一样，买之前看对方的书面标准。"}}, {"@type": "Question", "name": "住宅 IP 和家宽 IP 有什么区别？", "acceptedAnswer": {"@type": "Answer", "text": "按 NovixLink 官网知识库的说法：ISP 类型 ASN 下的 IP 是住宅 IP；如果这家 ISP 本身就是面向家庭零售宽带的运营商，就是家宽 IP。家宽 IP 是住宅 IP 里更窄的一类，价格也更高。"}}, {"@type": "Question", "name": "原生 IP 和广播 IP 有什么区别？", "acceptedAnswer": {"@type": "Answer", "text": "看的是 IP 的注册地和实际使用地是不是同一个国家。一致的叫原生 IP，不一致的通常叫广播 IP。它和住宅还是机房是两回事：机房 IP 可以是原生的，也可以是广播的。"}}, {"@type": "Question", "name": "原生 IP 和住宅 IP 是一回事吗？", "acceptedAnswer": {"@type": "Answer", "text": "不是。原生看的是注册地和使用地是否一致，住宅看的是 IP 属于哪类运营商。一个 IP 可以是原生的机房 IP，也可以是原生的住宅 IP。"}}, {"@type": "Question", "name": "怎么查自己的 IP 属于哪一类？", "acceptedAnswer": {"@type": "Answer", "text": "用 IP 查询网站或检测脚本看三项：ASN 和运营公司的类型（ISP 还是 Hosting）、使用类型（住宅、家宽还是机房）、注册地和使用地是否一致。不同数据库的判定会不一样，我自己的一台住宅 IP VPS 在 5 个数据库里有 4 个判为家宽、1 个判为机房。"}}]}
+</script>
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap">
+    <a class="logo" href="./">Anti<span>VPN</span></a>
+    <nav class="nav">
+      <a href="./">首页</a>
+      <a href="plans.html">选 VPS</a>
+      <a href="review.html">测评</a>
+      <a href="guide.html">部署教程</a>
+      <a href="faq.html">常见问题</a>
+      <a href="https://github.com/gkismet/antivpn" rel="noopener">GitHub</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="hero">
+    <h1>双 ISP 是什么意思？</h1>
+    <p class="lead"><strong>不是两条线路。</strong>「双 ISP」说的是 IP 查询结果里有两个标签都是 ISP：一个是 ASN（这个 IP 归哪家运营商），一个是运营公司的类型。这是 2026-12-01 NovixLink 客服向我解释的。商品名里常和它连在一起的还有住宅 IP、家宽 IP、原生 IP、广播 IP、静态 IP，这一页把它们一次讲清：每个词看的是什么，怎么自己查，买的时候该看哪一个。</p>
+    <p class="note">这些都是行业里的习惯叫法，没有统一标准，不同商家的用法可能不完全一样。下面的解释以 NovixLink 官网和客服的说法为主，其余是通常的用法，我会分别注明。</p>
+  </section>
+
+  <section>
+    <h2>先看一张表</h2>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>名词</th><th>它回答的问题</th><th>一句话解释</th></tr></thead>
+        <tbody>
+          <tr><td>机房 IP</td><td>IP 归哪类运营商</td><td>属于数据中心（Hosting）的 ASN</td></tr>
+          <tr><td>住宅 IP</td><td>IP 归哪类运营商</td><td>属于 ISP 类型的 ASN</td></tr>
+          <tr><td>家宽 IP</td><td>IP 归哪类运营商</td><td>这家 ISP 本身就是卖家庭宽带的运营商</td></tr>
+          <tr><td>双 ISP</td><td>查询结果里的标签</td><td>ASN 和运营公司两项的类型都是 ISP</td></tr>
+          <tr><td>原生 IP / 广播 IP</td><td>注册地和使用地</td><td>一致是原生，不一致是广播</td></tr>
+          <tr><td>静态 IP / 独享 IP</td><td>IP 会不会变、和谁共用</td><td>长期固定，只给你一个人用</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>关键是这几组词回答的是<strong>不同的问题</strong>，可以叠在一起。比如「美国双 ISP 原生住宅 IP」这个商品名，是把三件事写在了一起：标签是双 ISP，注册地和使用地一致，类型是住宅。</p>
+  </section>
+
+  <section>
+    <h2>机房 IP、住宅 IP、家宽 IP</h2>
+    <p>NovixLink 官网知识库的说法是：IP 是哪一类，由它所属的 ASN 决定，和服务器放在哪里无关。ASN 可以简单理解成「这个 IP 归哪家运营商」。</p>
+    <ul>
+      <li><strong>机房 IP</strong>：属于机房的 ASN。官网的说法是通常解锁情况一般、风控较严，不同机房之间差别很大。</li>
+      <li><strong>住宅 IP</strong>：属于 ISP 类型的 ASN。</li>
+      <li><strong>家宽 IP</strong>：这家 ISP 本身就是面向当地家庭零售宽带的运营商，IP 和当地居民家里用的属于同一家。这类资源少，价格高。</li>
+    </ul>
+    <p>所以家宽 IP 是住宅 IP 里更窄的一类。以 NovixLink 为例（2026-12-06 在官网看到的月付起价）：</p>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>类型</th><th>对应的线路</th><th>Lite 月付</th></tr></thead>
+        <tbody>
+          <tr><td>机房 IP</td><td>IDC 双程、IDC 高防、德国</td><td>$4.99 到 $6.99 CAD</td></tr>
+          <tr><td>住宅 IP</td><td>NTT、GTT、CG</td><td>$5.99 到 $7.99 CAD</td></tr>
+          <tr><td>家宽 IP</td><td>Cox、Beanfield</td><td>$24.99 CAD</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="muted">为什么 AI 平台在意这个，见<a href="idc-vs-residential.html">机房 IP 还是住宅 IP</a>；家宽 IP 线路的规则和限制见 <a href="novixlink-cox.html">Cox 家宽 IP 线路怎么样</a>。</p>
+  </section>
+
+  <section>
+    <h2>双 ISP</h2>
+    <p>查一个 IP 时，结果里通常有两项各带一个「类型」标签：</p>
+    <ul>
+      <li><strong>ASN</strong> 的类型：这个 IP 所属的运营商是 ISP 还是机房（Hosting）；</li>
+      <li><strong>运营公司</strong>的类型：实际使用这段 IP 的公司是 ISP 还是机房。</li>
+    </ul>
+    <p>两项都显示 ISP，就叫「双 ISP」。NovixLink 客服 2026-12-01 向我说明，它们的住宅 IP 交付标准就是看这个：用 IPLense 快速模式查，ASN 名称和运营公司的类型标签都是「ISP」，IP 属性显示「住宅」或「家宽」。</p>
+    <p>反过来，如果只有一项是 ISP、另一项是机房，一些数据库就可能把它判成机房 IP。这也是商家强调「双」的原因。</p>
+    <p class="note">「双 ISP」不代表有两条线路、两个 IP 或两家运营商，也不代表在所有第三方数据库里都会被判成住宅。NovixLink 的官方标准只认 IPLense 快速模式的首次交付结果，不保证其他平台的判定，详见<a href="review.html">测评页里的官方交付标准</a>。</p>
+  </section>
+
+  <section>
+    <h2>原生 IP 和广播 IP</h2>
+    <p>这一组看的是另一件事：<strong>IP 的注册地和实际使用地是不是同一个国家</strong>。这是通常的用法。</p>
+    <ul>
+      <li><strong>原生 IP</strong>：注册地和使用地一致。比如在美国注册、也在美国的机器上使用。</li>
+      <li><strong>广播 IP</strong>：注册在一个国家，被拿到另一个国家使用。有的平台按注册地判断地区，就可能把你认成别的国家。</li>
+    </ul>
+    <p>它和「住宅还是机房」是两回事，可以任意组合。NovixLink 的两条洛杉矶机房线路就是例子：官网写的是 IDC 双程线路为原生机房 IP，IDC 高防线路为广播 IP，并且写明高防线路不保证任何流媒体解锁。</p>
+    <p>所以常有人问的「原生 IP 和住宅 IP 哪个好」其实不是二选一：原生说的是地区，住宅说的是类型，要登录对地区和类型都敏感的平台，两样都要看。</p>
+  </section>
+
+  <section>
+    <h2>静态 IP、独享 IP</h2>
+    <p>这一组看的是 IP 会不会变、和谁共用。按通常的用法：</p>
+    <ul>
+      <li><strong>静态</strong>：租用期间 IP 固定不变。和它相对的是每隔一段时间就换一个 IP 的轮换代理。</li>
+      <li><strong>独享</strong>：这个 IP 只给你一个人用。和它相对的是很多人共用一个出口 IP。</li>
+    </ul>
+    <p>对需要长期登录同一个账号的人，固定而且只有自己在用的 IP 更省心：IP 的历史行为都是你自己的。NovixLink 官网写的是，除明确标注为 NAT 共享 IP 的产品外，VPS 都配长期静态独享 IP。</p>
+    <p class="muted">要注意 IP 是循环使用的。官网写明 IP 重新分配前有 48 小时到 7 天的冷静期，也就是说你拿到的 IP 以前可能有别人用过。拿到机器后自己查一遍，方法见 <a href="ip-check.html">IP 纯净度怎么检测</a>。</p>
+  </section>
+
+  <section>
+    <h2>怎么自己查</h2>
+    <p>拿到一个 IP 后，对着上面的名词查三项：</p>
+    <ol>
+      <li><strong>ASN 和运营公司的类型</strong>：是 ISP 还是 Hosting。对应「双 ISP」。</li>
+      <li><strong>使用类型</strong>：住宅、家宽还是机房。对应「住宅 IP / 家宽 IP / 机房 IP」。</li>
+      <li><strong>注册地和使用地</strong>：是否一致。对应「原生 / 广播」。</li>
+    </ol>
+    <p>要有心理准备的是，<strong>不同数据库的判定会不一样</strong>。我自己那台 NTT 线路的住宅 IP VPS（AS2914），2026-11-27 用开源脚本检测：综合判定是原生 IP；5 个 IP 数据库里 4 个判为家宽，IP2Location 判为机房。没有哪一家是标准答案，平台实际用哪家数据、怎么判断，外人也不知道。</p>
+    <p>具体用哪些网站、每一项怎么读，见 <a href="ip-check.html">IP 纯净度怎么检测</a>。</p>
+  </section>
+
+  <section>
+    <h2>买的时候该看哪个</h2>
+    <ul>
+      <li><strong>要登录 ChatGPT、Claude 这类 AI 平台，或者管理跨境电商、社媒账号</strong>：先看是不是住宅 IP（或家宽 IP），再看是不是原生。机房 IP 通常风控更严。</li>
+      <li><strong>只是建站、跑服务，或者只在意回国速度</strong>：机房 IP 就够，便宜很多。</li>
+      <li><strong>人在中国大陆、想直连</strong>：除了 IP 类型，还要看线路有没有中国大陆优化。这和上面所有名词都无关，是另一件事，见<a href="plans.html">住宅 IP VPS 怎么选</a>。</li>
+    </ul>
+    <p>还有一点：名词只是商家的描述。真正算数的是商家写在服务条款里的交付标准，以及不符合时能不能退款。下单前把这两样看清楚，比研究名词有用。</p>
+    <div class="btn-row">
+      <a class="btn btn-primary" href="https://novixlink.com/aff.php?aff=580" rel="sponsored noopener" target="_blank">去 NovixLink 官网看各线路 →</a>
+      <a class="btn btn-ghost" href="review.html">看我的实测</a>
+    </div>
+    <p class="muted">上面是推广链接，通过它购买价格不变，我会获得返佣。我自己的机器搭在 NovixLink 的 NTT 住宅 IP 线路上。</p>
+  </section>
+
+  <section id="faq">
+    <h2>常见问题</h2>
+    <h3>双 ISP 是什么意思？</h3>
+    <p>不是指两条线路。按 NovixLink 客服 2026-12-01 向我的说明，双 ISP 指的是在 IP 查询结果里，ASN 名称和运营公司这两项的类型标签都是 ISP。不同商家用这个词的含义可能不完全一样，买之前看对方的书面标准。</p>
+    <h3>住宅 IP 和家宽 IP 有什么区别？</h3>
+    <p>按 NovixLink 官网知识库的说法：ISP 类型 ASN 下的 IP 是住宅 IP；如果这家 ISP 本身就是面向家庭零售宽带的运营商，就是家宽 IP。家宽 IP 是住宅 IP 里更窄的一类，价格也更高。</p>
+    <h3>原生 IP 和广播 IP 有什么区别？</h3>
+    <p>看的是 IP 的注册地和实际使用地是不是同一个国家。一致的叫原生 IP，不一致的通常叫广播 IP。它和住宅还是机房是两回事：机房 IP 可以是原生的，也可以是广播的。</p>
+    <h3>原生 IP 和住宅 IP 是一回事吗？</h3>
+    <p>不是。原生看的是注册地和使用地是否一致，住宅看的是 IP 属于哪类运营商。一个 IP 可以是原生的机房 IP，也可以是原生的住宅 IP。</p>
+    <h3>怎么查自己的 IP 属于哪一类？</h3>
+    <p>用 IP 查询网站或检测脚本看三项：ASN 和运营公司的类型（ISP 还是 Hosting）、使用类型（住宅、家宽还是机房）、注册地和使用地是否一致。不同数据库的判定会不一样，我自己的一台住宅 IP VPS 在 5 个数据库里有 4 个判为家宽、1 个判为机房。</p>
+  </section>
+
+  <section>
+    <h2>相关页面</h2>
+    <ul>
+      <li><a href="ip-check.html">IP 纯净度怎么检测？3 种查法和结果怎么读</a></li>
+      <li><a href="idc-vs-residential.html">机房 IP 还是住宅 IP？</a></li>
+      <li><a href="novixlink-cox.html">NovixLink Cox 家宽 IP 线路怎么样？</a></li>
+      <li><a href="plans.html">住宅 IP VPS 怎么选？</a></li>
+      <li><a href="review.html">NovixLink 怎么样？住宅 IP VPS 实测测评</a></li>
+    </ul>
+    <p class="muted">来源：NovixLink 客服 2026-12-01 的工单答复（双 ISP 和交付标准）；NovixLink 官网知识库「双 ISP 家宽 IP 产品介绍」和各商品页，2026-12-06 看到的版本；原生 / 广播、静态 / 独享按通常的用法解释。</p>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <p class="disclosure">📢 推广说明：本站的 NovixLink 链接为推广链接，通过它购买作者会获得一定返佣，你的价格不变。本文的价格和规则是作者在所注日期看到的官网状态，以官网为准。</p>
+    <p class="disclosure">⚖️ 本项目仅用于学习、开发测试与合法的跨境办公用途，请遵守当地法律法规。</p>
+    <p>© 2026 AntiVPN · <a href="https://github.com/gkismet/antivpn" rel="noopener">GitHub</a></p>
+  </div>
+</footer>
+<script src="assets/site.js"></script>
+</body>
+</html>
