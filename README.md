@@ -32,6 +32,7 @@
 ⏰ **NovixLink 每天几点补货、怎么抢（每天更新的时间表）**：<https://lab.gkismet.com/antivpn/novixlink-restock.html>  
 📡 **NTT 线路怎么样：配置价格、IP 实测、上架和卖完时间**：<https://lab.gkismet.com/antivpn/novixlink-ntt.html>  
 💰 **CG 线路怎么样：最便宜的住宅 IP 线路，配置价格、适合谁、库存记录**：<https://lab.gkismet.com/antivpn/novixlink-cg.html>  
+📶 **GTT 线路怎么样：和 NTT 差在哪、最近 8 天几点上架几点卖完**：<https://lab.gkismet.com/antivpn/novixlink-gtt.html>  
 📖 **双 ISP、住宅 IP、家宽 IP、原生 IP、广播 IP 是什么意思**：<https://lab.gkismet.com/antivpn/ip-terms.html>  
 🏠 **Cox / Beanfield 家宽 IP 线路和住宅 IP 线路差在哪**：<https://lab.gkismet.com/antivpn/novixlink-cox.html>  
 🏷️ **NovixLink 有优惠码吗、怎么买更便宜**：<https://lab.gkismet.com/antivpn/novixlink-coupon.html>  
