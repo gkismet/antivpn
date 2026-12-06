@@ -143,7 +143,9 @@
           <tr><td>风险评分</td><td>全部低风险：Scamalytics 9、IP2Location 3、ipapi 0.02%、AbuseIPDB 0</td></tr>
           <tr><td>代理 / VPN / Tor 标记</td><td>各数据库均为「否」</td></tr>
           <tr><td>ChatGPT</td><td><span class="stock ok">解锁</span>（原生）</td></tr>
-          <tr><td>Claude</td><td>2026-12-07 补测：浏览器走这台机器的节点打开 claude.ai，发消息正常收到回复。服务器上用 curl 探测，网页返回 403（没有跳到地区不可用，多半是拦了脚本，不算结论），接口返回 405（可达，没被拒）。只测了一个账号、一次对话</td></tr>
+          <tr><td>Claude</td><td>2026-12-07 补测：浏览器走这台机器的节点打开 claude.ai，发消息正常收到回复。服务器上用 curl 探测，网页返回 403（没有跳到地区不可用，多半是拦了脚本，不算结论），接口返回 405（可达，没被拒）。只测了一个账号、一次对话。两条命令：<code>curl -sL -o /dev/null -w '%{http_code} %{url_effective}
+' https://claude.ai/login</code> 和 <code>curl -s -o /dev/null -w '%{http_code}
+' https://api.anthropic.com/v1/messages</code></td></tr>
           <tr><td>流媒体</td><td>TikTok、Disney+、YouTube、Amazon Prime Video 原生解锁；Netflix 解锁（DNS 方式）；Reddit 屏蔽</td></tr>
           <tr><td>IP 黑名单</td><td>423 个黑名单数据库中，被列入 <strong>0</strong> 个</td></tr>
           <tr><td>邮件 25 端口</td><td>出站被封（发邮件需用 587 / 465 等端口，对搭节点没有影响）</td></tr>
