@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Claude 用住宅 IP VPS 行不行？付费账号用了一个月的记录，和 3 步自测方法（2026-12）</title>
+<meta name="description" content="我的 Claude 付费账号从 2026-11-07 起一直走一台美国住宅 IP VPS（AS2914 NTT America），约一个月没遇到地区提示或被拦。附 2026-12-07 补做的 3 步检查：两条 curl 命令加浏览器实际对话，每个返回值怎么读，以及这个结果说明不了什么。">
+<link rel="canonical" href="https://lab.gkismet.com/antivpn/claude-residential-ip.html">
+<meta property="og:title" content="Claude 用住宅 IP VPS 行不行？一个月的使用记录和 3 步自测">
+<meta property="og:description" content="付费账号在一台住宅 IP VPS 上用 Claude 一个月的记录，加 3 步自测方法和读法。">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://lab.gkismet.com/antivpn/claude-residential-ip.html">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<meta property="og:image" content="https://lab.gkismet.com/antivpn/assets/og-guide.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:site_name" content="AntiVPN">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="assets/style.css">
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "Article", "headline": "Claude 用住宅 IP VPS 行不行？一个月的使用记录和 3 步自测", "inLanguage": "zh-CN", "datePublished": "2026-12-07", "dateModified": "2026-12-07", "author": {"@type": "Organization", "name": "AntiVPN"}, "mainEntityOfPage": "https://lab.gkismet.com/antivpn/claude-residential-ip.html", "image": "https://lab.gkismet.com/antivpn/assets/og-guide.jpg"}
+</script>
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "住宅 IP VPS 能用 Claude 吗？", "acceptedAnswer": {"@type": "Answer", "text": "我自己这台可以：付费订阅账号从 2026-11-07 起一直走这台美国住宅 IP VPS 的节点，到 2026-12-07 约一个月，期间没遇到地区提示，也没被拦。这是一个账号、一台机器的记录，不同 IP、不同账号结果可能不一样，我没有办法替平台保证。"}}, {"@type": "Question", "name": "怎么测一台 VPS 的 IP 能不能访问 Claude？", "acceptedAnswer": {"@type": "Answer", "text": "分三步。在服务器上用 curl 访问 claude.ai 登录页，看有没有被跳到地区不可用的页面；再用 curl 访问 api.anthropic.com 的接口地址，返回 401 或 405 说明接口到得了，返回 403 说明这个 IP 被拒；最后在浏览器里走这台机器的线路打开 claude.ai 发一句话。前两步只是参考，以第三步为准。"}}, {"@type": "Question", "name": "curl 访问 claude.ai 返回 403，是不是这个 IP 不能用？", "acceptedAnswer": {"@type": "Answer", "text": "不一定。claude.ai 的防火墙经常直接拦脚本请求，不管 IP 好坏都可能回 403。我这台机器 curl 返回的就是 403，但浏览器里用了一个月都正常。要看的是最终网址有没有变成地区不可用的页面，以及浏览器里实际能不能对话。"}}, {"@type": "Question", "name": "用 Claude 一定要住宅 IP 吗？", "acceptedAnswer": {"@type": "Answer", "text": "不一定。平台看的不只是 IP 类型，还有 IP 所在地区、有多少人共用、账号和付款信息、浏览器环境等。我只用过这一台住宅 IP 机器，没有拿机房 IP 做过对比，所以说不了哪种一定行、哪种一定不行。"}}]}
+</script>
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap">
+    <a class="logo" href="./">Anti<span>VPN</span></a>
+    <nav class="nav">
+      <a href="./">首页</a>
+      <a href="plans.html">选 VPS</a>
+      <a href="review.html">测评</a>
+      <a href="guide.html">部署教程</a>
+      <a href="faq.html">常见问题</a>
+      <a href="https://github.com/gkismet/antivpn" rel="noopener">GitHub</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="hero">
+    <h1>Claude 用住宅 IP VPS 行不行？</h1>
+    <p class="lead">一句话：<strong>我自己这台可以。</strong>我的 Claude 付费账号从 2026-11-07 起一直走一台美国住宅 IP VPS 的节点，到 2026-12-07 约一个月，期间没遇到地区提示，也没被拦。下面是这台机器的情况、我补做的 3 步检查，以及你怎么在自己的机器上照着测。更新于 <strong>2026-12-07</strong>。</p>
+    <p class="note">这是<strong>一个账号、一台机器</strong>的记录，不是对任何商家或线路的保证。不同 IP、不同账号结果可能不一样；平台有自己的支持地区条款，IP 只是它判断的依据之一。</p>
+    <p class="muted">🎬 这篇的 1 分钟视频版：<a href="https://youtu.be/KwABkXjGHXI" rel="noopener" target="_blank">Claude 用住宅 IP VPS 行不行？我的付费账号用了一个月实测记录</a>（在 YouTube 上）</p>
+  </section>
+
+  <section>
+    <h2>我的记录</h2>
+    <div class="table-wrap">
+      <table>
+        <tbody>
+          <tr><td>账号</td><td>Claude 付费订阅，2026-11-07 订阅</td></tr>
+          <tr><td>用了多久</td><td>2026-11-07 到 2026-12-07，约一个月，一直走这台机器的节点</td></tr>
+          <tr><td>期间情况</td><td>没遇到地区提示，没被拦</td></tr>
+          <tr><td>机器</td><td>NovixLink NTT 线路的美国住宅 IP VPS，出口在洛杉矶，ipinfo 显示 AS2914 NTT America</td></tr>
+          <tr><td>IP 检测</td><td>2026-11-27 用 IPQuality 脚本检测：5 个数据库里 4 个判为家宽，423 个黑名单 0 命中。完整结果见<a href="review.html#test">测评</a></td></tr>
+          <tr><td>没测过的</td><td>没有拿机房 IP 做对比；没有测别的线路；没有测多个账号</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section id="steps">
+    <h2>3 步自测：在自己的机器上照着做</h2>
+    <p>前两步在服务器上跑，第三步在自己的电脑上做。下面每一步都写了我这台机器 2026-12-07 的结果。</p>
+
+    <h3>第 1 步：网页探测</h3>
+    <pre><code>curl -sL -o /dev/null -w '%{http_code} %{url_effective}\n' https://claude.ai/login</code></pre>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>返回</th><th>怎么读</th></tr></thead>
+        <tbody>
+          <tr><td>最终网址里出现 <code>app-unavailable-in-region</code></td><td>这个 IP 被判成了不支持的地区</td></tr>
+          <tr><td><code>200</code>，网址停在 claude.ai</td><td>通过</td></tr>
+          <tr><td><code>403</code>，网址没变</td><td>多半是防火墙拦了脚本请求，<strong>不算结论</strong>，看第 3 步</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>我这台：<code>403 https://claude.ai/login</code>。没有跳到地区不可用，但也说明不了能用。</p>
+
+    <h3>第 2 步：接口探测</h3>
+    <pre><code>curl -s -o /dev/null -w '%{http_code}\n' https://api.anthropic.com/v1/messages</code></pre>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>返回</th><th>怎么读</th></tr></thead>
+        <tbody>
+          <tr><td><code>401</code> 或 <code>405</code></td><td>请求到了 Anthropic 的服务器，只是没带密钥或请求方式不对。接口到得了，这个 IP 没被接口拒绝</td></tr>
+          <tr><td><code>403</code></td><td>这个 IP 被接口拒绝了</td></tr>
+          <tr><td>超时、连不上</td><td>先查服务器自己的网络</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>我这台：<code>405</code>。接口可达。</p>
+
+    <h3>第 3 步：浏览器里实际对话</h3>
+    <ol>
+      <li>电脑连上这台机器的节点，打开 <a href="https://ipinfo.io" rel="noopener nofollow" target="_blank">ipinfo.io</a> 确认显示的是这台机器的 IP。</li>
+      <li>打开 claude.ai，登录后发一句话，看能不能正常收到回复。</li>
+    </ol>
+    <p>我这台：正常收到回复。<strong>能不能用，以这一步为准</strong>，前两步只是参考。</p>
+    <p class="muted">命令行工具和 IDE 插件的流量默认不一定走节点，要开 TUN 模式，见 <a href="tun-mode.html">TUN 模式怎么设置</a>。</p>
+  </section>
+
+  <section>
+    <h2>这个结果说明不了什么</h2>
+    <ul>
+      <li><strong>说明不了别的 IP。</strong>同一家商家、同一条线路，分到不同的 IP，结果也可能不一样。NovixLink 官方的交付标准只有 IPLense 快速模式首次交付结果这一条，各平台能不能用不在保证范围内。</li>
+      <li><strong>说明不了别的账号。</strong>平台还会看账号资料、付款信息、浏览器环境和使用习惯。</li>
+      <li><strong>说明不了以后。</strong>一个月没问题不等于一直没问题，平台的规则会变。</li>
+      <li><strong>说明不了机房 IP 不行。</strong>我没有做过对比。IP 类型的区别见<a href="idc-vs-residential.html">机房 IP 还是住宅 IP</a>。</li>
+      <li><strong>Gemini 和 Antigravity 是另一回事。</strong>我这台机器 2026-10-27 遇到过 Google 的地区误判，经过见 <a href="ai-access-denied.html#google-region">这一节</a>。</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>我用的这台机器</h2>
+    <p>NovixLink 的 NTT 线路，美国住宅 IP，带中国大陆回程优化，一台机器一个独享的固定 IP。问题是难买：每天下午上架，一个小时左右卖完，时间表见<a href="novixlink-restock.html">几点补货</a>。线路的配置和价格见 <a href="novixlink-ntt.html">NTT 线路怎么样</a>。</p>
+    <div data-stock="ntt,gtt,cg"></div>
+    <div class="btn-row">
+      <a class="btn btn-primary" href="plans.html">看住宅 IP VPS 哪款有货 →</a>
+      <a class="btn btn-ghost" href="review.html">看这台机器的完整测评</a>
+    </div>
+    <p class="muted">选购页里有推广链接，通过它购买价格不变，我会获得返佣。GTT、CG 线路我没有买过，上面的记录只对应 NTT 线路的这一台。</p>
+  </section>
+
+  <section id="faq">
+    <h2>常见问题</h2>
+    <h3>住宅 IP VPS 能用 Claude 吗？</h3>
+    <p>我自己这台可以：付费订阅账号从 2026-11-07 起一直走这台美国住宅 IP VPS 的节点，到 2026-12-07 约一个月，期间没遇到地区提示，也没被拦。这是一个账号、一台机器的记录，不同 IP、不同账号结果可能不一样，我没有办法替平台保证。</p>
+    <h3>怎么测一台 VPS 的 IP 能不能访问 Claude？</h3>
+    <p>分三步。在服务器上用 curl 访问 claude.ai 登录页，看有没有被跳到地区不可用的页面；再用 curl 访问 api.anthropic.com 的接口地址，返回 401 或 405 说明接口到得了，返回 403 说明这个 IP 被拒；最后在浏览器里走这台机器的线路打开 claude.ai 发一句话。前两步只是参考，以第三步为准。</p>
+    <h3>curl 访问 claude.ai 返回 403，是不是这个 IP 不能用？</h3>
+    <p>不一定。claude.ai 的防火墙经常直接拦脚本请求，不管 IP 好坏都可能回 403。我这台机器 curl 返回的就是 403，但浏览器里用了一个月都正常。要看的是最终网址有没有变成地区不可用的页面，以及浏览器里实际能不能对话。</p>
+    <h3>用 Claude 一定要住宅 IP 吗？</h3>
+    <p>不一定。平台看的不只是 IP 类型，还有 IP 所在地区、有多少人共用、账号和付款信息、浏览器环境等。我只用过这一台住宅 IP 机器，没有拿机房 IP 做过对比，所以说不了哪种一定行、哪种一定不行。</p>
+  </section>
+
+  <section>
+    <h2>相关页面</h2>
+    <ul>
+      <li><a href="ai-access-denied.html">Claude / ChatGPT 提示 Access Denied、地区不可用怎么办？</a></li>
+      <li><a href="chatgpt-verify-loop.html">ChatGPT 一直让验证你是真人怎么办？</a></li>
+      <li><a href="ip-check.html">IP 纯净度怎么检测？</a></li>
+      <li><a href="idc-vs-residential.html">机房 IP 还是住宅 IP？VPS 怎么选</a></li>
+      <li><a href="review.html">NovixLink 怎么样？住宅 IP VPS 实测测评</a></li>
+    </ul>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <p class="disclosure">📢 推广说明：本站的 NovixLink 链接为推广链接，通过它购买作者会获得一定返佣，你的价格不变。本文的价格、库存和补货时间是作者在所注日期看到或查到的状态，以官网为准。</p>
+    <p class="disclosure">⚖️ 本项目仅用于学习、开发测试与合法的跨境办公用途，请遵守当地法律法规。</p>
+    <p>© 2026 AntiVPN · <a href="https://github.com/gkismet/antivpn" rel="noopener">GitHub</a></p>
+  </div>
+</footer>
+<script src="assets/site.js"></script>
+</body>
+</html>
