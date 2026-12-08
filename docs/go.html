@@ -25,7 +25,8 @@
   var m = /[?&]s=([a-z0-9-]{1,40})(?:&|$)/.exec(location.search);
   var src = m ? m[1] : 'none';
   var gone = false;
-  function leave() { if (!gone) { gone = true; location.replace(AFF); } }
+  var hold = /[?&]hold=1(?:&|$)/.test(location.search); // 自测用：只发事件不跳转
+  function leave() { if (!gone) { gone = true; if (hold) { document.title = 'hold: ' + src; } else { location.replace(AFF); } } }
   if (location.hostname !== 'lab.gkismet.com') { setTimeout(leave, 300); return; }
   try {
     var s = document.createElement('script');
