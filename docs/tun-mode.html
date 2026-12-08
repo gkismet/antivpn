@@ -18,7 +18,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="assets/style.css">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"Article","headline":"v2rayN TUN 模式怎么设置？让终端、Cursor 和命令行工具也走节点","inLanguage":"zh-CN","datePublished":"2026-12-03","dateModified":"2026-12-03","author":{"@type":"Organization","name":"AntiVPN"},"mainEntityOfPage":"https://lab.gkismet.com/antivpn/tun-mode.html","image":"https://lab.gkismet.com/antivpn/assets/og-guide.jpg"}
+{"@context":"https://schema.org","@type":"Article","headline":"v2rayN TUN 模式怎么设置？让终端、Cursor 和命令行工具也走节点","inLanguage":"zh-CN","datePublished":"2026-12-03","dateModified":"2026-12-08","author":{"@type":"Organization","name":"AntiVPN"},"mainEntityOfPage":"https://lab.gkismet.com/antivpn/tun-mode.html","image":"https://lab.gkismet.com/antivpn/assets/og-guide.jpg"}
 </script>
 </head>
 <body>
@@ -83,6 +83,22 @@
     <p>TUN 模式会接管整台电脑的流量，其中也包括 v2rayN 自己发往你服务器的那一部分。不排除的话，这部分流量会再进一次虚拟网卡，绕成一个圈。</p>
     <p>表现是：开了 TUN 之后网速很慢，或者连一会儿就断。很多“开了 TUN 反而变慢”就是这个原因，和线路、协议都没有关系。</p>
     <p class="note">加上 <code>你的服务器IP/32</code> 之后，发往服务器的流量直接走真实网卡，其他流量照常进虚拟网卡。改完要把 TUN 模式关掉再重新打开一次。</p>
+  </section>
+
+  <section id="optimize-bat">
+    <h2>Windows 一键调优脚本（可选）</h2>
+    <p>上面的排除地址和几项常用设置，在 Windows 上可以用仓库里的脚本一次改好：下载 <a href="https://github.com/gkismet/antivpn/raw/main/tools/v2rayN-Optimize.bat" rel="noopener">v2rayN-Optimize.bat</a>（<a href="https://github.com/gkismet/antivpn/blob/main/tools/v2rayN-Optimize.bat" rel="noopener" target="_blank">在 GitHub 上看源码</a>），双击运行，按提示允许管理员权限。</p>
+    <p>它会做这些事，跑之前可以对照一下：</p>
+    <ul>
+      <li><strong>找到 v2rayN 文件夹</strong>：先看正在运行的 v2rayN，再找常见位置；找不到会让你把文件夹拖进窗口。</li>
+      <li><strong>先备份</strong>：把 <code>guiConfigs\guiNConfig.json</code> 复制一份 <code>.bak_日期时间</code>，想恢复就把备份改回原名。</li>
+      <li><strong>加路由排除地址</strong>：从当前节点配置里读出服务器 IP，加成 <code>IP/32</code>；你原来填的排除地址会保留，也可以再手动输入别的节点 IP。</li>
+      <li><strong>TUN 参数</strong>：协议栈改成 <code>system</code>，MTU 改成 <code>1500</code>，打开严格路由。</li>
+      <li><strong>Hysteria2</strong>：上下行带宽都填 100 Mbps，核心改用 Xray。你的宽带和这个数差得多的话，跑完在 v2rayN 里改成自己的实际带宽。</li>
+      <li><strong>DNS</strong>：打开 FakeIP，关闭 Happy Eyeballs。</li>
+      <li><strong>系统</strong>：把无线网卡的电源模式设成最高性能（插电和电池都改，笔记本会稍微费电）；另外只检查、不改动：有没有手机 USB 热点在抢默认路由，有没有 Killer / SmartByte 这类限速服务在运行。</li>
+    </ul>
+    <p class="muted">如果 v2rayN 正在运行，脚本会先关掉它和它自己文件夹里的内核，改完再重新打开；别的程序不受影响。只支持 Windows 版 v2rayN，macOS 按上面的三步手动设置。</p>
   </section>
 
   <section>
