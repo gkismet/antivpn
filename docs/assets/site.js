@@ -19,30 +19,84 @@ var STOCK_LABEL = { ok: '有货', low: '库存极少', out: '售罄' };
 function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
 
 var holders = document.querySelectorAll('[data-stock]');
+// Live stock: a public third-party restock monitor (checks the NovixLink store every few seconds).
+// The daily-checked stock.json renders first; live data then overwrites the stock cells. If the monitor
+// can't be reached, the daily data simply stays.
+var LIVE_API = 'https://stockping.meowvps.com/v1/products?merchant=novix';
+var LIVE_EVERY = 30000;
+var stockData = null, liveAt = null, liveFail = false;
+
+function hhmm(d) { return ('0' + d.getHours()).slice(-2) + ':' + ('0' + d.getMinutes()).slice(-2); }
+function changeText(iso, stock) {
+  if (!iso) { return ''; }
+  var d = new Date(iso), now = new Date();
+  var day = d.toDateString() === now.toDateString() ? '今天 ' : (d.getMonth() + 1) + '-' + d.getDate() + ' ';
+  return (Math.abs(now - d) < 86400000 * 7) ? day + hhmm(d) + (stock === 'out' ? ' 卖完' : ' 上架') : '';
+}
+function renderStock() {
+  var data = stockData;
+  holders.forEach(function (holder) {
+    var ids = holder.getAttribute('data-stock').split(',');
+    var html = '';
+    if (liveAt) {
+      html += '<p class="stock-live"><span class="dot"></span>实时库存 · ' + hhmm(liveAt) + ':' + ('0' + liveAt.getSeconds()).slice(-2) +
+        ' 检查，每 30 秒自动刷新。数据来自第三方补货监测（每几秒查一次官网），下单时以官网为准。</p>';
+    } else if (liveFail) {
+      html += '<p class="muted">实时数据暂时读不到，下面是 ' + esc(data.updated) + ' 人工核对的库存。</p>';
+    }
+    ids.map(function (id) { return data.lines.filter(function (l) { return l.id === id.trim(); })[0]; }).filter(Boolean).forEach(function (line) {
+      html += '<h3>' + esc(line.name) + (line.china ? '' : ' <span class="badge">无中国大陆优化</span>') + '</h3>';
+      html += '<div class="table-wrap"><table><thead><tr><th>套餐</th><th>配置</th><th>月付（CAD）</th><th>库存</th><th></th></tr></thead><tbody>';
+      line.plans.forEach(function (p) {
+        var when = p.change ? '<br><span class="muted stock-when">' + esc(changeText(p.change, p.stock)) + '</span>' : '';
+        html += '<tr><td><strong>' + esc(p.name) + '</strong></td><td>' + esc(p.spec) + '</td>' +
+          '<td class="price">' + esc(p.price) + ' <span class="muted">' + esc(p.cny) + '</span></td>' +
+          '<td class="stock ' + esc(p.stock) + '">' + STOCK_LABEL[p.stock] + when + '</td>' +
+          '<td><a href="' + esc(data.aff) + '" rel="sponsored noopener" target="_blank">' + (p.stock === 'out' ? '预订补货' : '去购买') + ' →</a></td></tr>';
+      });
+      html += '</tbody></table></div>';
+      if (line.plans.some(function (p) { return p.stock === 'out'; })) {
+        html += '<p class="muted">🔔 售罄的套餐补货时，会自动推送到 Telegram 频道 <a href="https://t.me/novixlink_restock" rel="noopener" target="_blank">@novixlink_restock</a>，频道每天还会发一条当日库存。</p>';
+      }
+    });
+    holder.innerHTML = html;
+  });
+}
+function applyLive(products) {
+  var n = 0;
+  stockData.lines.forEach(function (line) {
+    var slug = (line.url || '').split('/').pop();
+    line.plans.forEach(function (p) {
+      var m = products.filter(function (x) { return x.line === slug && x.name.slice(-p.name.length) === p.name; })[0];
+      if (!m) { return; }
+      n++;
+      p.stock = m.in_stock ? (m.stock_qty !== null && m.stock_qty <= 3 ? 'low' : 'ok') : 'out';
+      p.change = m.last_change || '';
+      if (m.price && m.price.amount && ('$' + m.price.amount) !== p.price) { p.price = '$' + m.price.amount; p.cny = ''; }
+    });
+  });
+  return n;
+}
+function pollLive() {
+  if (document.visibilityState === 'hidden') { return; }
+  fetch(LIVE_API, { cache: 'no-store' })
+    .then(function (r) { if (!r.ok) { throw new Error(r.status); } return r.json(); })
+    .then(function (j) {
+      if (!j.products || applyLive(j.products) < 8) { throw new Error('no match'); }
+      liveAt = new Date(); liveFail = false; renderStock();
+    })
+    .catch(function () { if (!liveAt) { liveFail = true; renderStock(); } });
+}
 if (holders.length) {
   fetch('stock.json', { cache: 'no-cache' })
     .then(function (r) { return r.json(); })
     .then(function (data) {
+      stockData = data;
       document.querySelectorAll('[data-stock-updated]').forEach(function (el) { el.textContent = data.updated; });
-      holders.forEach(function (holder) {
-        var ids = holder.getAttribute('data-stock').split(',');
-        var html = '';
-        ids.map(function (id) { return data.lines.filter(function (l) { return l.id === id.trim(); })[0]; }).filter(Boolean).forEach(function (line) {
-          html += '<h3>' + esc(line.name) + (line.china ? '' : ' <span class="badge">无中国大陆优化</span>') + '</h3>';
-          html += '<div class="table-wrap"><table><thead><tr><th>套餐</th><th>配置</th><th>月付（CAD）</th><th>库存</th><th></th></tr></thead><tbody>';
-          line.plans.forEach(function (p) {
-            html += '<tr><td><strong>' + esc(p.name) + '</strong></td><td>' + esc(p.spec) + '</td>' +
-              '<td class="price">' + esc(p.price) + ' <span class="muted">' + esc(p.cny) + '</span></td>' +
-              '<td class="stock ' + esc(p.stock) + '">' + STOCK_LABEL[p.stock] + '</td>' +
-              '<td><a href="' + esc(data.aff) + '" rel="sponsored noopener" target="_blank">' + (p.stock === 'out' ? '预订补货' : '去购买') + ' →</a></td></tr>';
-          });
-          html += '</tbody></table></div>';
-          if (line.plans.some(function (p) { return p.stock === 'out'; })) {
-            html += '<p class="muted">🔔 售罄的套餐补货时，会自动推送到 Telegram 频道 <a href="https://t.me/novixlink_restock" rel="noopener" target="_blank">@novixlink_restock</a>，频道每天还会发一条当日库存。</p>';
-          }
-        });
-        holder.innerHTML = html;
-      });
+      renderStock();
+      pollLive();
+      setInterval(pollLive, LIVE_EVERY);
+      document.addEventListener('visibilitychange', function () { if (document.visibilityState === 'visible') { pollLive(); } });
     })
     .catch(function () {
       holders.forEach(function (h) { h.innerHTML = '<p class="muted">库存数据加载失败，请直接查看 <a href="https://novixlink.com/aff.php?aff=580" rel="sponsored noopener">NovixLink 官网</a>。</p>'; });

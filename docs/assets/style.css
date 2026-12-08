@@ -86,6 +86,11 @@ tr:last-child td { border-bottom: 0; }
 .stock.ok { color: var(--ok); }
 .stock.low { color: var(--warn); }
 .stock.out { color: var(--bad); }
+.stock-when { font-size: 12px; font-weight: 400; }
+.stock-live { font-size: 13px; color: var(--muted); margin: 0 0 4px; }
+.stock-live .dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: var(--ok); margin-right: 6px; vertical-align: 1px; animation: livepulse 2s ease-in-out infinite; }
+@keyframes livepulse { 50% { opacity: .35; } }
+@media (prefers-reduced-motion: reduce) { .stock-live .dot { animation: none; } }
 
 /* code */
 pre { background: var(--code-bg); color: var(--code-ink); padding: 16px; border-radius: 12px; overflow-x: auto; font-size: 14px; line-height: 1.6; position: relative; }
