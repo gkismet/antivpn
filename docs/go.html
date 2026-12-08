@@ -22,7 +22,7 @@
 (function () {
   var AFF = 'https://novixlink.com/aff.php?aff=580';
   var GA_ID = 'G-6YG5RJMF2M';
-  var m = /[?&]f=([a-z0-9-]{1,40})(?:&|$)/.exec(location.search);
+  var m = /[?&]f=([A-Za-z0-9_-]{1,40})(?:&|$)/.exec(location.search);
   var src = m ? m[1] : 'none';
   var gone = false;
   var hold = /[?&]hold=1(?:&|$)/.test(location.search); // 自测用：只发事件不跳转
