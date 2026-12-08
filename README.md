@@ -100,6 +100,19 @@ bash <(curl -fsSL https://raw.githubusercontent.com/gkismet/antivpn/main/install
 | **iOS** | **Shadowrocket (小火箭)** / **Sing-box** | App Store (海外区) | 手机打开软件，直接扫描脚本生成的二维码即可秒连（全面支持 Hysteria2 与 Reality） |
 | **Android** | **v2rayNG** | [GitHub Releases](https://github.com/2dust/v2rayNG/releases) | 点击右上角 `+` 扫描终端二维码，右下角开启连接。[安卓图文步骤](https://lab.gkismet.com/antivpn/android-v2rayng.html) |
 
+### ⚡ Windows `v2rayN` 客户端一键极速调优工具（免手动配参数）
+
+如果你觉得在 Windows 版 `v2rayN` 里手动找 **Tun 协议栈 / 路由排除地址 / FakeIP / Hysteria2 Brutal 速率** 太麻烦，可以直接下载本仓库提供的纯绿色一键调优脚本（无需安装 Python，Windows 自带 PowerShell 即可运行）：
+
+- 👉 **直接下载运行**：[**v2rayN-Optimize.bat（点击下载）**](https://github.com/gkismet/antivpn/raw/main/tools/v2rayN-Optimize.bat)
+
+**双击运行后全自动为你完成：**
+1. **自动定位 `v2rayN` 目录并备份配置**（自动安全关闭运行中的 `v2rayN`，避免修改被覆盖）。
+2. **自动提取服务器 IP 写入 Tun 排除路由 (`RouteExcludeAddress`)**（也可按提示补充额外服务器 IP），彻底避免虚拟网卡流量回环降速。
+3. **一次性开启全部提速参数**：`Tun Stack = system`、`MTU = 1500`、`Hysteria2` 绑定 `Xray` 核心并开启 `100Mbps` Brutal 抗丢包、开启 `FakeIP` / `GlobalFakeIp` 秒连优化。
+4. **本地系统体检**：自动锁定无线网卡电源「最高性能」，并排查 iPhone USB 个人热点抢路由或 `Killer / SmartByte` 后台限速服务。
+5. **自动重启 `v2rayN`**：重启后建议把主界面底部路由下拉框选为 **`V4-绕过大陆(Whitelist)`**，避免 Windows 更新抢占海外代理带宽。
+
 ---
 
 ## 🛠️ VPS 常用管理命令
