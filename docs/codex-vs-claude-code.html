@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Codex 和 Claude Code 有什么区别？公司和模型、付费方式、说明文件三点讲清（2026-12）</title>
+<meta name="description" content="Codex（OpenAI，ChatGPT 套餐里就有）和 Claude Code（Anthropic，要 Claude 订阅或接口账号）都能读项目、改代码、跑命令。按两家 2026-12-08 的官方文档对比：用的模型、怎么付费、AGENTS.md 和 CLAUDE.md、权限模式，以及怎么选。">
+<link rel="canonical" href="https://lab.gkismet.com/antivpn/codex-vs-claude-code.html">
+<meta property="og:title" content="Codex 和 Claude Code 有什么区别？三点讲清">
+<meta property="og:description" content="按两家官方文档对比 Codex 和 Claude Code：模型、付费方式、项目说明文件、权限模式。">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://lab.gkismet.com/antivpn/codex-vs-claude-code.html">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<meta property="og:image" content="https://lab.gkismet.com/antivpn/assets/og-guide.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:site_name" content="AntiVPN">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="assets/style.css">
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "Article", "headline": "Codex 和 Claude Code 有什么区别？公司和模型、付费方式、说明文件三点讲清", "inLanguage": "zh-CN", "datePublished": "2026-12-09", "dateModified": "2026-12-09", "author": {"@type": "Organization", "name": "AntiVPN"}, "mainEntityOfPage": "https://lab.gkismet.com/antivpn/codex-vs-claude-code.html", "image": "https://lab.gkismet.com/antivpn/assets/og-guide.jpg"}
+</script>
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Codex 和 Claude Code 哪个更好？", "acceptedAnswer": {"@type": "Answer", "text": "没有统一答案，两个能做的事情差不多。已经订了 ChatGPT 就先用 Codex，订了 Claude 就先用 Claude Code；拿同一个小任务在自己的项目里各试一次，看哪个更合你的习惯。"}}, {"@type": "Question", "name": "用 Codex 要另外付费吗？", "acceptedAnswer": {"@type": "Answer", "text": "OpenAI 的文档写明 Codex 包含在 ChatGPT 的多个套餐里，不同套餐额度不同；也可以用 API 密钥按接口价格计费。具体额度以官方定价页为准。"}}, {"@type": "Question", "name": "Claude Code 免费吗？", "acceptedAnswer": {"@type": "Answer", "text": "官方文档写的是大多数用法需要 Claude 订阅或 Anthropic Console 账号，桌面版需要付费订阅。"}}, {"@type": "Question", "name": "已经写了 AGENTS.md，换成 Claude Code 要重写吗？", "acceptedAnswer": {"@type": "Answer", "text": "不一定。Claude Code 的文档写明：仓库里已经有给其他编程助手用的 AGENTS.md 时，Claude Code 可以读它来代替 CLAUDE.md。"}}]}
+</script>
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap">
+    <a class="logo" href="./">Anti<span>VPN</span></a>
+    <nav class="nav">
+      <a href="./">首页</a>
+      <a href="plans.html">选 VPS</a>
+      <a href="review.html">测评</a>
+      <a href="guide.html">部署教程</a>
+      <a href="faq.html">常见问题</a>
+      <a href="https://github.com/gkismet/antivpn" rel="noopener">GitHub</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="hero">
+    <h1>Codex 和 Claude Code 有什么区别？</h1>
+    <p class="lead">一句话：<strong>干的活差不多，差在三个地方</strong>：背后的公司和模型、怎么付费、读哪个项目说明文件。下面的内容按两家的官方文档整理，<strong>2026-12-09</strong> 更新；功能和价格变化快，以官方为准。</p>
+    <p class="note">本站不是 OpenAI 或 Anthropic 的官方网站。两家都有支持地区条款，能不能用以官方说明为准。</p>
+  </section>
+
+  <section>
+    <h2>一张表看完</h2>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th></th><th>Codex</th><th>Claude Code</th></tr></thead>
+        <tbody>
+          <tr><td>谁做的</td><td>OpenAI</td><td>Anthropic</td></tr>
+          <tr><td>用的模型</td><td>GPT 系列</td><td>Claude 系列</td></tr>
+          <tr><td>能做什么</td><td>读项目、改代码、跑命令</td><td>读项目、改代码、跑命令</td></tr>
+          <tr><td>在哪用</td><td>命令行（Codex CLI）、编辑器插件、ChatGPT 桌面版和网页版、手机、云端任务</td><td>终端、VS Code 和 JetBrains 插件、桌面版、网页版（claude.ai/code）</td></tr>
+          <tr><td>怎么付费</td><td>包含在 ChatGPT 的多个套餐里，额度看套餐；也可以用 API 密钥按量计费</td><td>大多数用法要 Claude 订阅或 Anthropic Console 账号；桌面版要付费订阅</td></tr>
+          <tr><td>项目说明文件</td><td><code>AGENTS.md</code></td><td><code>CLAUDE.md</code>（已有 <code>AGENTS.md</code> 也能读）</td></tr>
+          <tr><td>改文件、跑命令前问不问你</td><td>有几种权限模式，官方建议一般从「Ask for approval」开始</td><td>默认会先问（编辑、命令、联网），可以改成自动接受编辑等模式</td></tr>
+          <tr><td>云端跑任务</td><td>有，每个任务一个独立工作区，可以并行</td><td>有，网页版可以跑长任务、并行多个任务</td></tr>
+          <tr><td>开源</td><td>命令行版的代码在 GitHub 公开（openai/codex）</td><td>—</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="muted">「—」表示我读的官方页面里没写，不代表没有。</p>
+  </section>
+
+  <section>
+    <h2>区别 1：背后的公司和模型</h2>
+    <p>Codex 是 OpenAI 的，用 GPT 系列模型；Claude Code 是 Anthropic 的，用 Claude 系列模型。两个工具本身做的事一样：在你的项目里读文件、改代码、跑命令、跑测试。写出来的代码好不好，很大程度取决于背后的模型和你给的说明，所以别人的评测只能参考，最好在自己的项目里试。</p>
+    <p>顺带一提：Google 也有同类工具 Antigravity，用的是 Gemini 模型，这篇不展开。三家的模型（ChatGPT 背后的 GPT、Claude、Gemini）各有自己的付费方式和支持地区。</p>
+  </section>
+
+  <section>
+    <h2>区别 2：怎么付费</h2>
+    <ul>
+      <li><strong>Codex</strong>：OpenAI 的定价页写明 Codex 包含在 ChatGPT 的多个套餐里，和 ChatGPT 共用额度，不同套餐额度不同。用 API 密钥登录的话，按接口价格单独计费，不占 ChatGPT 的额度。</li>
+      <li><strong>Claude Code</strong>：官方文档写的是大多数用法需要 Claude 订阅或 Anthropic Console 账号，桌面版需要付费订阅。具体套餐和价格看 Claude 的定价页。</li>
+    </ul>
+    <p>所以最实际的判断是：<strong>你已经在为哪家付钱</strong>。已经订了 ChatGPT，先用 Codex 不用多花钱；已经订了 Claude，先用 Claude Code。</p>
+  </section>
+
+  <section>
+    <h2>区别 3：项目说明文件</h2>
+    <p>两个工具都会在开始干活前读一份说明文件，里面写项目怎么构建、怎么测试、代码规范、有哪些约定。</p>
+    <ul>
+      <li><strong>Codex</strong> 读 <code>AGENTS.md</code>。全局的说明放在 <code>~/.codex</code> 下，项目里也可以按目录放。</li>
+      <li><strong>Claude Code</strong> 读 <code>CLAUDE.md</code>，每次开始会话都会读。仓库里已经有给其他编程助手用的 <code>AGENTS.md</code> 时，Claude Code 也能读它。</li>
+    </ul>
+    <p>两个都用的话，规矩写一份 <code>AGENTS.md</code> 就够了。<code>CLAUDE.md</code> 怎么写见这条 1 分钟视频：<a href="https://youtube.com/shorts/lfPqROcIAZg" rel="noopener" target="_blank">CLAUDE.md 是什么</a>。</p>
+  </section>
+
+  <section>
+    <h2>怎么选</h2>
+    <ol>
+      <li>已经订了哪家，就先用哪家。</li>
+      <li>拿同一个小任务（比如修一个已知的报错、给一个函数补测试），两个各试一次。</li>
+      <li>看三件事：它改得对不对、问你的次数合不合适、额度够不够你每天用。</li>
+    </ol>
+  </section>
+
+  <section>
+    <h2>终端里连不上？</h2>
+    <p>Codex CLI 和 Claude Code 都跑在终端里。很多人浏览器能打开 ChatGPT 和 Claude，终端里却连不上，原因多半是代理软件只接管了浏览器，命令行的流量没走代理。v2rayN 的做法是开 TUN 模式，见 <a href="tun-mode.html">TUN 模式怎么设置</a>。</p>
+    <p>出口 IP 的问题（提示地区不可用、Access Denied）是另一回事，见<a href="ai-access-denied.html">这一篇</a>。我自己的 Claude 付费账号在一台住宅 IP VPS 上用了一个月，记录在 <a href="claude-residential-ip.html">Claude 用住宅 IP VPS 行不行</a>（一个账号、一台机器的记录，不代表你也一样）。</p>
+  </section>
+
+  <section id="faq">
+    <h2>常见问题</h2>
+    <h3>Codex 和 Claude Code 哪个更好？</h3>
+    <p>没有统一答案，两个能做的事情差不多。已经订了 ChatGPT 就先用 Codex，订了 Claude 就先用 Claude Code；拿同一个小任务在自己的项目里各试一次，看哪个更合你的习惯。</p>
+    <h3>用 Codex 要另外付费吗？</h3>
+    <p>OpenAI 的文档写明 Codex 包含在 ChatGPT 的多个套餐里，不同套餐额度不同；也可以用 API 密钥按接口价格计费。具体额度以官方定价页为准。</p>
+    <h3>Claude Code 免费吗？</h3>
+    <p>官方文档写的是大多数用法需要 Claude 订阅或 Anthropic Console 账号，桌面版需要付费订阅。</p>
+    <h3>已经写了 AGENTS.md，换成 Claude Code 要重写吗？</h3>
+    <p>不一定。Claude Code 的文档写明：仓库里已经有给其他编程助手用的 AGENTS.md 时，Claude Code 可以读它来代替 CLAUDE.md。</p>
+  </section>
+
+  <section>
+    <h2>来源</h2>
+    <ul>
+      <li>Codex 官方文档（2026-12-08 读）：<a href="https://learn.chatgpt.com/docs" rel="noopener nofollow" target="_blank">learn.chatgpt.com/docs</a>，其中的 CLI、Cloud、Pricing、AGENTS.md、Permission modes、Open source 页</li>
+      <li>Claude Code 官方文档（2026-12-08 读）：<a href="https://code.claude.com/docs/en/overview" rel="noopener nofollow" target="_blank">Overview</a>、<a href="https://code.claude.com/docs/en/permissions" rel="noopener nofollow" target="_blank">Permissions</a></li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>相关页面</h2>
+    <ul>
+      <li><a href="claude-residential-ip.html">Claude 用住宅 IP VPS 行不行？一个月的使用记录</a></li>
+      <li><a href="tun-mode.html">v2rayN TUN 模式怎么设置？终端和 Cursor 连不上怎么办</a></li>
+      <li><a href="ai-access-denied.html">Claude / ChatGPT 提示 Access Denied、地区不可用怎么办？</a></li>
+    </ul>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <p class="disclosure">📢 推广说明：本站的 NovixLink 链接为推广链接，通过它购买作者会获得一定返佣，你的价格不变。本文的功能和价格信息按所注日期的官方文档整理，以官网为准。</p>
+    <p class="disclosure">⚖️ 本项目仅用于学习、开发测试与合法的跨境办公用途，请遵守当地法律法规。</p>
+    <p>© 2026 AntiVPN · <a href="https://github.com/gkismet/antivpn" rel="noopener">GitHub</a></p>
+  </div>
+</footer>
+<script src="assets/site.js"></script>
+</body>
+</html>
