@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-09",
+  "updated": "2026-12-10",
   "aff": "https://novixlink.com/aff.php?aff=580",
   "lines": [
     {
@@ -229,14 +229,14 @@
           "spec": "1 核 / 768MB / 10GB SSD / 100Mbps / 500GB 每月",
           "price": "$4.99",
           "cny": "约 ¥25",
-          "stock": "out"
+          "stock": "low"
         },
         {
           "name": "FRA-IDC Basic 基础版",
           "spec": "1 核 / 1GB / 10GB SSD / 125Mbps / 1000GB 每月",
           "price": "$7.99",
           "cny": "约 ¥40",
-          "stock": "out"
+          "stock": "low"
         },
         {
           "name": "FRA-IDC Pro 进阶版",
