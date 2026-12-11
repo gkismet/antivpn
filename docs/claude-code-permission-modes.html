@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Claude Code 权限模式怎么选？Shift+Tab 切换默认、自动接受编辑、计划模式（2026-12）</title>
+<meta name="description" content="Claude Code 老是问你要不要改？按 Shift+Tab 切换权限模式：默认每步先问，自动接受编辑不再问改文件，计划模式先出方案再动手；另有 auto 模式和只该在隔离环境用的跳过确认模式。附 /permissions 规则和常见问题，按官方文档 2026-12-11 整理。">
+<link rel="canonical" href="https://lab.gkismet.com/antivpn/claude-code-permission-modes.html">
+<meta property="og:title" content="Claude Code 权限模式怎么选？">
+<meta property="og:description" content="默认、自动接受编辑、计划模式、auto，以及跳过确认模式的官方提醒。按官方文档整理。">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://lab.gkismet.com/antivpn/claude-code-permission-modes.html">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<meta property="og:image" content="https://lab.gkismet.com/antivpn/assets/og-guide.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:site_name" content="AntiVPN">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="assets/style.css">
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "Article", "headline": "Claude Code 权限模式怎么选？默认、自动接受编辑、计划模式和 auto", "inLanguage": "zh-CN", "datePublished": "2026-12-11", "dateModified": "2026-12-11", "author": {"@type": "Organization", "name": "AntiVPN"}, "mainEntityOfPage": "https://lab.gkismet.com/antivpn/claude-code-permission-modes.html", "image": "https://lab.gkismet.com/antivpn/assets/og-guide.jpg"}
+</script>
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Claude Code 怎么切换权限模式？", "acceptedAnswer": {"@type": "Answer", "text": "在会话里按 Shift+Tab 循环切换，顺序是 默认 → 自动接受编辑 → 计划模式；auto 和跳过确认的模式只有在可用或启动时开启后才会出现在循环里。启动时也可以用 claude --permission-mode plan 这样的参数指定。"}}, {"@type": "Question", "name": "计划模式下它会改我的文件吗？", "acceptedAnswer": {"@type": "Answer", "text": "官方文档写明：计划模式下通过 Claude 文件工具的编辑通常会被拦住，等你批准方案后再做；但计划过程中运行的 shell 命令仍可能改动文件，所以它不是严格的只读。"}}, {"@type": "Question", "name": "计划模式怎么退出？", "acceptedAnswer": {"@type": "Answer", "text": "没有批准提示时，再按 Shift+Tab 就能离开计划模式。出现批准提示时，先按 Esc，因为这时按 Shift+Tab 等于批准方案。"}}, {"@type": "Question", "name": "auto 模式安全吗？", "acceptedAnswer": {"@type": "Answer", "text": "auto 模式由后台的分类模型先审核每个操作再执行，官方写明它不保证安全。新版本的终端和 VS Code 默认就是 auto，想每步都确认可以切回默认模式。"}}, {"@type": "Question", "name": "可以关掉所有确认吗？", "acceptedAnswer": {"@type": "Answer", "text": "有 bypassPermissions 模式（等同于 --dangerously-skip-permissions），但官方说只应在没有联网的容器、虚拟机等隔离环境里用，因为大部分操作不再经过审核。不建议在自己的主力电脑上用。"}}]}
+</script>
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap">
+    <a class="logo" href="./">Anti<span>VPN</span></a>
+    <nav class="nav">
+      <a href="./">首页</a>
+      <a href="plans.html">选 VPS</a>
+      <a href="review.html">测评</a>
+      <a href="guide.html">部署教程</a>
+      <a href="faq.html">常见问题</a>
+      <a href="https://github.com/gkismet/antivpn" rel="noopener">GitHub</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="hero">
+    <h1>Claude Code 权限模式怎么选？</h1>
+    <p class="lead">一句话：<strong>按 <kbd>Shift</kbd>+<kbd>Tab</kbd> 切换</strong>，顺序是 <strong>默认 → 自动接受编辑 → 计划模式</strong>。刚上手用默认，嫌改文件老被问就切到自动接受编辑，大改动前先用计划模式出方案。下面按官方文档整理，<strong>2026-12-11</strong> 读；以官方为准。</p>
+    <p class="note">本站不是 Anthropic 的官方网站。Claude 有支持地区条款，能不能用以官方说明为准。</p>
+    <p>1 分钟视频版：<a href="https://youtube.com/shorts/4PrrcTr2MCU" rel="noopener" target="_blank">Claude Code 老是问你？Shift+Tab 切权限模式</a>（YouTube）</p>
+  </section>
+
+  <section>
+    <h2>几种模式一张表</h2>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>模式</th><th>做什么</th><th>适合</th></tr></thead>
+        <tbody>
+          <tr><td>默认（<code>default</code>）</td><td>改文件、跑命令、联网之前先问你</td><td>刚上手、不熟悉的项目</td></tr>
+          <tr><td>自动接受编辑（<code>acceptEdits</code>）</td><td>工作目录里改文件和常见文件操作（如 mkdir、mv、cp）不再问，其他命令照样问</td><td>你会看最后的改动，不想每个文件都点确认</td></tr>
+          <tr><td>计划模式（<code>plan</code>）</td><td>先读代码、出方案，你批准后再动手</td><td>大改动、陌生代码，想先看思路</td></tr>
+          <tr><td><code>auto</code></td><td>由后台分类模型先审核每个操作再执行，官方写明不保证安全</td><td>新版本终端和 VS Code 的默认模式</td></tr>
+          <tr><td><code>dontAsk</code></td><td>本来要问的一律拒绝，只运行事先允许的工具</td><td>固定流程、自动化</td></tr>
+          <tr><td><code>bypassPermissions</code></td><td>跳过确认（少数操作除外）</td><td>官方：只在隔离的容器、虚拟机里用</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="muted">dontAsk 不在 Shift+Tab 循环里，要用启动参数设置；auto 只在可用时出现；bypassPermissions 只有启动时开启了才会出现。</p>
+  </section>
+
+  <section>
+    <h2>计划模式：先出方案，再动手</h2>
+    <ul>
+      <li><strong>进入</strong>：按 Shift+Tab 切到 plan；或者在提问前加 <code>/plan</code>；或者启动时用 <code>claude --permission-mode plan</code>。</li>
+      <li><strong>批准</strong>：方案出来后会给几个选项，比如批准后用 auto 模式执行、批准后每个编辑仍手动确认、或者继续完善方案。批准就会离开计划模式。</li>
+      <li><strong>退出</strong>：没有批准提示时再按 Shift+Tab；<strong>有批准提示时先按 Esc</strong>，因为这时按 Shift+Tab 等于批准。</li>
+      <li><strong>注意</strong>：它不是严格只读。文件编辑通常要等你批准，但计划过程中跑的 shell 命令仍可能改动文件。</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>auto 和跳过确认：官方怎么说</h2>
+    <ul>
+      <li><strong>auto</strong>：读文件和工作目录里的编辑直接通过，其他操作交给分类模型判断。官方写明它不保证安全。所有套餐都能用，团队版和企业版管理员可以关掉；对模型版本有要求。</li>
+      <li><strong>bypassPermissions</strong>（等同于 <code>--dangerously-skip-permissions</code>）：官方原话的意思是只在没有联网的容器、虚拟机、开发容器这类隔离环境里用，免得伤到主机；大部分操作不再经过审核，提示注入或误操作可能没人拦。在 Linux 和 macOS 上不能以 root 身份使用。</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>不想每次都问同一个命令：用规则</h2>
+    <p>输入 <code>/permissions</code> 可以看到所有规则和它们来自哪个设置文件。规则分三类：</p>
+    <ul>
+      <li><strong>allow</strong>：不用确认直接用，比如 <code>Bash(npm run build)</code>；</li>
+      <li><strong>ask</strong>：每次都要确认；</li>
+      <li><strong>deny</strong>：禁止使用，比如 <code>Read(./.env)</code>。</li>
+    </ul>
+    <p>判断顺序是 <strong>先 deny、再 ask、最后 allow</strong>，第一个匹配的说了算。所以一条宽的 deny 会挡住所有匹配的调用，哪怕另有更具体的 allow。</p>
+  </section>
+
+  <section id="faq">
+    <h2>常见问题</h2>
+    <h3>Claude Code 怎么切换权限模式？</h3>
+    <p>在会话里按 Shift+Tab 循环切换，顺序是 默认 → 自动接受编辑 → 计划模式；auto 和跳过确认的模式只有在可用或启动时开启后才会出现在循环里。启动时也可以用 claude --permission-mode plan 这样的参数指定。</p>
+    <h3>计划模式下它会改我的文件吗？</h3>
+    <p>官方文档写明：计划模式下通过 Claude 文件工具的编辑通常会被拦住，等你批准方案后再做；但计划过程中运行的 shell 命令仍可能改动文件，所以它不是严格的只读。</p>
+    <h3>计划模式怎么退出？</h3>
+    <p>没有批准提示时，再按 Shift+Tab 就能离开计划模式。出现批准提示时，先按 Esc，因为这时按 Shift+Tab 等于批准方案。</p>
+    <h3>auto 模式安全吗？</h3>
+    <p>auto 模式由后台的分类模型先审核每个操作再执行，官方写明它不保证安全。新版本的终端和 VS Code 默认就是 auto，想每步都确认可以切回默认模式。</p>
+    <h3>可以关掉所有确认吗？</h3>
+    <p>有 bypassPermissions 模式（等同于 --dangerously-skip-permissions），但官方说只应在没有联网的容器、虚拟机等隔离环境里用，因为大部分操作不再经过审核。不建议在自己的主力电脑上用。</p>
+  </section>
+
+  <section>
+    <h2>来源</h2>
+    <ul>
+      <li>Claude Code 官方文档（2026-12-11 读）：<a href="https://code.claude.com/docs/en/permission-modes" rel="noopener nofollow" target="_blank">Permission modes</a>、<a href="https://code.claude.com/docs/en/permissions" rel="noopener nofollow" target="_blank">Permissions</a></li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>相关页面</h2>
+    <ul>
+      <li><a href="claude-code-install.html">Claude Code 怎么安装？一行命令，3 步装好</a></li>
+      <li><a href="claude-code-commands.html">Claude Code 常用命令：新手先记这 5 个</a></li>
+      <li><a href="codex-vs-claude-code.html">Codex 和 Claude Code 有什么区别？</a></li>
+    </ul>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <p class="disclosure">📢 推广说明：本站的 NovixLink 链接为推广链接，通过它购买作者会获得一定返佣，你的价格不变。本文的功能和价格信息按所注日期的官方文档整理，以官网为准。</p>
+    <p class="disclosure">⚖️ 本项目仅用于学习、开发测试与合法的跨境办公用途，请遵守当地法律法规。</p>
+    <p>© 2026 AntiVPN · <a href="https://github.com/gkismet/antivpn" rel="noopener">GitHub</a></p>
+  </div>
+</footer>
+<script src="assets/site.js"></script>
+</body>
+</html>
