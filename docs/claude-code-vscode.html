@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VS Code 里怎么用 Claude Code？装插件、打开、引用代码、看改动（2026-12）</title>
+<meta name="description" content="在 VS Code 里用 Claude Code：扩展里搜 Claude Code 装 Anthropic 官方插件（VS Code 1.94+），点右上角橙色图标打开，Alt+K / Option+K 引用选中代码，Manual 模式下改动先显示对比。附快捷键表、和终端版的关系、常见问题，按官方文档 2026-12-11 整理。">
+<link rel="canonical" href="https://lab.gkismet.com/antivpn/claude-code-vscode.html">
+<meta property="og:title" content="VS Code 里怎么用 Claude Code？">
+<meta property="og:description" content="装插件、打开、引用代码、看改动、快捷键，以及插件和终端版的关系。按官方文档整理。">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://lab.gkismet.com/antivpn/claude-code-vscode.html">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<meta property="og:image" content="https://lab.gkismet.com/antivpn/assets/og-guide.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:site_name" content="AntiVPN">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="assets/style.css">
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "Article", "headline": "VS Code 里怎么用 Claude Code？安装插件、打开、引用代码、看改动", "inLanguage": "zh-CN", "datePublished": "2026-12-11", "dateModified": "2026-12-11", "author": {"@type": "Organization", "name": "AntiVPN"}, "mainEntityOfPage": "https://lab.gkismet.com/antivpn/claude-code-vscode.html", "image": "https://lab.gkismet.com/antivpn/assets/og-guide.jpg"}
+</script>
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "VS Code 插件和终端里的 Claude Code 是一个东西吗？", "acceptedAnswer": {"@type": "Answer", "text": "官方文档写明：插件自带一份 Claude Code 给聊天面板用，和终端版共用登录、设置和对话记录；但它不会给终端加 claude 命令，想在任意终端里用要另外安装命令行版。"}}, {"@type": "Question", "name": "Claude Code 插件免费吗？", "acceptedAnswer": {"@type": "Answer", "text": "插件本身可以直接装，但使用需要 Pro、Max、Ultra、Team、Enterprise 付费订阅，或按量付费的 Claude Console 账号。"}}, {"@type": "Question", "name": "Cursor 能装 Claude Code 插件吗？", "acceptedAnswer": {"@type": "Answer", "text": "可以。官方文档给了 Cursor 的安装链接，其他基于 VS Code 的编辑器可以从 Open VSX 获取。"}}, {"@type": "Question", "name": "怎么把选中的代码发给 Claude？", "acceptedAnswer": {"@type": "Answer", "text": "选中几行后，Windows/Linux 按 Alt+K，Mac 按 Option+K，会插入类似 @app.ts#5-10 的引用；也可以在输入框打 @ 加文件名。"}}, {"@type": "Question", "name": "改错了怎么撤回？", "acceptedAnswer": {"@type": "Answer", "text": "鼠标悬停在那条消息上，点弯曲的箭头，选 Rewind code to here，把代码退回到那一步。"}}]}
+</script>
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap">
+    <a class="logo" href="./">Anti<span>VPN</span></a>
+    <nav class="nav">
+      <a href="./">首页</a>
+      <a href="plans.html">选 VPS</a>
+      <a href="review.html">测评</a>
+      <a href="guide.html">部署教程</a>
+      <a href="faq.html">常见问题</a>
+      <a href="https://github.com/gkismet/antivpn" rel="noopener">GitHub</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="hero">
+    <h1>VS Code 里怎么用 Claude Code？</h1>
+    <p class="lead">一句话：<strong>扩展里搜「Claude Code」装 Anthropic 官方插件 → 点编辑器右上角的橙色图标 → 登录后就能在侧边聊天</strong>。下面按官方文档整理，<strong>2026-12-11</strong> 读；以官方为准。</p>
+    <p class="note">本站不是 Anthropic 的官方网站。Claude 有支持地区条款，能不能用以官方说明为准。</p>
+    <p>1 分钟视频版：<a href="https://youtube.com/shorts/__eX3n-15mQ" rel="noopener" target="_blank">VS Code 里怎么用 Claude Code</a>（YouTube）</p>
+  </section>
+
+  <section>
+    <h2>1. 安装插件</h2>
+    <ul>
+      <li>在 VS Code 左侧「扩展」里搜 <strong>Claude Code</strong>，装发布者是 <strong>Anthropic</strong> 的那个（扩展 ID：<code>anthropic.claude-code</code>）。</li>
+      <li>需要 <strong>VS Code 1.94.0 或更高</strong>。</li>
+      <li>Cursor 也能装；其他基于 VS Code 的编辑器可以从 Open VSX 获取。</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>2. 打开并登录</h2>
+    <ul>
+      <li>打开任意文件，点编辑器<strong>右上角的橙色 Claude 图标</strong>，会打开聊天面板。</li>
+      <li>也可以点左侧活动栏的 Claude 图标（会话列表）、底部状态栏的「Claude Code」，或者用命令面板（Windows <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>P</kbd>，Mac <kbd>Cmd</kbd>+<kbd>Shift</kbd>+<kbd>P</kbd>）输入 Claude Code。</li>
+      <li>第一次要登录。官方写明需要 <strong>Pro、Max、Ultra、Team、Enterprise</strong> 付费订阅，或按量付费的 <strong>Claude Console</strong> 账号。</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>3. 把代码交给它</h2>
+    <ul>
+      <li><strong>引用选中的几行</strong>：Windows/Linux 按 <kbd>Alt</kbd>+<kbd>K</kbd>，Mac 按 <kbd>Option</kbd>+<kbd>K</kbd>，会插入类似 <code>@app.ts#5-10</code> 的引用。</li>
+      <li><strong>引用文件</strong>：在输入框打 <code>@</code> 加文件名的一部分；或在资源管理器里右键文件，选「Claude Code: Add to Chat」。</li>
+      <li>也能直接粘贴图片。</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>4. 看改动、撤回</h2>
+    <ul>
+      <li>在 <strong>Manual</strong> 模式下，它要改文件时会在编辑器里打开对比，你在聊天面板点 <strong>Yes</strong> 或 <strong>No</strong>；改动不多时，还能逐处点接受或拒绝。</li>
+      <li>新版本的对话默认是 <strong>auto</strong> 模式，可以在输入框下方切换 Manual、Plan、Accept edits。几种模式的区别见 <a href="claude-code-permission-modes.html">Claude Code 权限模式怎么选</a>。</li>
+      <li><strong>改错了</strong>：鼠标悬停在那条消息上，点弯曲的箭头，选「Rewind code to here」。</li>
+      <li>想一次看完本次会话改了什么：命令面板运行「Claude Code: Review Session Changes」。</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>常用快捷键</h2>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>做什么</th><th>Windows</th><th>Mac</th></tr></thead>
+        <tbody>
+          <tr><td>在编辑器和 Claude 之间切换焦点</td><td><kbd>Alt</kbd>+<kbd>Y</kbd>（插件 2.1.335 起）</td><td><kbd>Cmd</kbd>+<kbd>Esc</kbd></td></tr>
+          <tr><td>在新标签页打开 Claude</td><td><kbd>Shift</kbd>+<kbd>Alt</kbd>+<kbd>Y</kbd></td><td><kbd>Cmd</kbd>+<kbd>Shift</kbd>+<kbd>Esc</kbd></td></tr>
+          <tr><td>引用选中的代码</td><td><kbd>Alt</kbd>+<kbd>K</kbd></td><td><kbd>Option</kbd>+<kbd>K</kbd></td></tr>
+          <tr><td>重新打开关掉的会话</td><td><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>T</kbd></td><td><kbd>Cmd</kbd>+<kbd>Shift</kbd>+<kbd>T</kbd></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="muted">Linux 上切换焦点是 <kbd>Ctrl</kbd>+<kbd>Esc</kbd>。输入框里 Enter 发送，Shift+Enter 换行。</p>
+  </section>
+
+  <section>
+    <h2>插件和终端版是什么关系</h2>
+    <ul>
+      <li>插件<strong>自带一份 Claude Code</strong> 给聊天面板用，不用先装命令行版。</li>
+      <li>插件和终端版<strong>共用登录、设置和对话记录</strong>。在聊天面板里开始的对话，可以在同一个文件夹的终端里用 <code>claude --resume</code> 接着做。</li>
+      <li>但插件<strong>不会给终端加 <code>claude</code> 命令</strong>。想在终端里用，另外安装命令行版，见 <a href="claude-code-install.html">Claude Code 怎么安装</a>。</li>
+      <li>少数命令和 <code>!</code> 运行 shell 的快捷方式只在命令行版里有。</li>
+    </ul>
+  </section>
+
+  <section id="faq">
+    <h2>常见问题</h2>
+    <h3>VS Code 插件和终端里的 Claude Code 是一个东西吗？</h3>
+    <p>官方文档写明：插件自带一份 Claude Code 给聊天面板用，和终端版共用登录、设置和对话记录；但它不会给终端加 claude 命令，想在任意终端里用要另外安装命令行版。</p>
+    <h3>Claude Code 插件免费吗？</h3>
+    <p>插件本身可以直接装，但使用需要 Pro、Max、Ultra、Team、Enterprise 付费订阅，或按量付费的 Claude Console 账号。</p>
+    <h3>Cursor 能装 Claude Code 插件吗？</h3>
+    <p>可以。官方文档给了 Cursor 的安装链接，其他基于 VS Code 的编辑器可以从 Open VSX 获取。</p>
+    <h3>怎么把选中的代码发给 Claude？</h3>
+    <p>选中几行后，Windows/Linux 按 Alt+K，Mac 按 Option+K，会插入类似 @app.ts#5-10 的引用；也可以在输入框打 @ 加文件名。</p>
+    <h3>改错了怎么撤回？</h3>
+    <p>鼠标悬停在那条消息上，点弯曲的箭头，选 Rewind code to here，把代码退回到那一步。</p>
+  </section>
+
+  <section>
+    <h2>来源</h2>
+    <ul>
+      <li>Claude Code 官方文档（2026-12-11 读）：<a href="https://code.claude.com/docs/en/vs-code" rel="noopener nofollow" target="_blank">VS Code</a>、<a href="https://code.claude.com/docs/en/vs-code-guide" rel="noopener nofollow" target="_blank">VS Code guide</a>、<a href="https://code.claude.com/docs/en/vs-code-settings" rel="noopener nofollow" target="_blank">VS Code settings</a></li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>相关页面</h2>
+    <ul>
+      <li><a href="claude-code-install.html">Claude Code 怎么安装？一行命令，3 步装好</a></li>
+      <li><a href="claude-code-commands.html">Claude Code 常用命令：新手先记这 5 个</a></li>
+      <li><a href="claude-code-permission-modes.html">Claude Code 权限模式怎么选？</a></li>
+    </ul>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <p class="disclosure">📢 推广说明：本站的 NovixLink 链接为推广链接，通过它购买作者会获得一定返佣，你的价格不变。本文的功能和价格信息按所注日期的官方文档整理，以官网为准。</p>
+    <p class="disclosure">⚖️ 本项目仅用于学习、开发测试与合法的跨境办公用途，请遵守当地法律法规。</p>
+    <p>© 2026 AntiVPN · <a href="https://github.com/gkismet/antivpn" rel="noopener">GitHub</a></p>
+  </div>
+</footer>
+<script src="assets/site.js"></script>
+</body>
+</html>
