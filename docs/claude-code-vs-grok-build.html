@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cursor 改名 Grok Build 了：和 Claude Code 有什么区别？模型、价格、说明文件（2026-12）</title>
+<meta name="description" content="Cursor 已于 2026-11-30 改名 Grok Build（SpaceX 8 月完成收购）。和 Claude Code 比：Claude Code 只用 Claude 模型；Grok Build 有自家 Grok 模型，Premium $30 起才能用 Claude、GPT 等第三方模型且按接口价另付；说明文件分别是 CLAUDE.md 和 .cursor/rules、AGENTS.md。按两家官网 2026-12-11 整理。">
+<link rel="canonical" href="https://lab.gkismet.com/antivpn/claude-code-vs-grok-build.html">
+<meta property="og:title" content="Cursor 改名 Grok Build：和 Claude Code 有什么区别？">
+<meta property="og:description" content="改名经过、模型、价格、说明文件、怎么选。按两家官网整理。">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://lab.gkismet.com/antivpn/claude-code-vs-grok-build.html">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<meta property="og:image" content="https://lab.gkismet.com/antivpn/assets/og-guide.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:site_name" content="AntiVPN">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="assets/style.css">
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "Article", "headline": "Cursor 改名 Grok Build 了：和 Claude Code 有什么区别？", "inLanguage": "zh-CN", "datePublished": "2026-12-11", "dateModified": "2026-12-11", "author": {"@type": "Organization", "name": "AntiVPN"}, "mainEntityOfPage": "https://lab.gkismet.com/antivpn/claude-code-vs-grok-build.html", "image": "https://lab.gkismet.com/antivpn/assets/og-guide.jpg"}
+</script>
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Cursor 为什么改名叫 Grok Build？", "acceptedAnswer": {"@type": "Answer", "text": "Grok Build 官网 2026-11-30 发布公告「Cursor is now Grok Build」：SpaceX 在 8 月完成了对 Cursor 的收购，Cursor 成为 Grok Build 桌面应用，原有的 IDE、会话和第三方模型照常可用。"}}, {"@type": "Question", "name": "Grok Build 能用 Claude 模型吗？", "acceptedAnswer": {"@type": "Answer", "text": "能，但要 Premium（$30/月）及以上套餐。官方文档写明 Plus 只能用 Grok Build 自家模型；第三方模型按接口标价从预付额度另外扣费（2026-12-11 所见）。"}}, {"@type": "Question", "name": "以前买的 Cursor Pro 还能用吗？", "acceptedAnswer": {"@type": "Answer", "text": "Grok Build 文档写明 Pro、Pro+、Ultra 等是旧套餐，对已有用户继续按原样有效。"}}, {"@type": "Question", "name": "Grok Build 认 CLAUDE.md 吗？", "acceptedAnswer": {"@type": "Answer", "text": "我读的官方规则文档里写的是 .cursor/rules 里的 .mdc 文件和 AGENTS.md，没写 CLAUDE.md；它的终端版会读 .claude/rules/，并提供 /import-claude 导入 Claude Code 的设置。两个都用的话，规矩写在 AGENTS.md 里最省事，Claude Code 也能读 AGENTS.md。"}}, {"@type": "Question", "name": "Claude Code 和 Grok Build 选哪个？", "acceptedAnswer": {"@type": "Answer", "text": "主要用 Claude 模型的话，直接订 Claude 用 Claude Code 更省事；想在 Grok、Claude、GPT 等多个模型之间换着用，再看 Grok Build。最好拿同一个小任务各试一次。"}}]}
+</script>
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap">
+    <a class="logo" href="./">Anti<span>VPN</span></a>
+    <nav class="nav">
+      <a href="./">首页</a>
+      <a href="plans.html">选 VPS</a>
+      <a href="review.html">测评</a>
+      <a href="guide.html">部署教程</a>
+      <a href="faq.html">常见问题</a>
+      <a href="https://github.com/gkismet/antivpn" rel="noopener">GitHub</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="hero">
+    <h1>Cursor 改名 Grok Build 了：和 Claude Code 有什么区别？</h1>
+    <p class="lead">一句话：<strong>差在模型、价格、说明文件三处</strong>。Claude Code 只用 Claude；Grok Build（原 Cursor）有自家 Grok 模型，想用 Claude、GPT 要 $30/月起的套餐并按接口价另付。下面按两家官网和文档整理，<strong>2026-12-11</strong> 读；价格变化快，以官网为准。</p>
+    <p class="note">本站不是 Anthropic、SpaceX 或 Grok Build 的官方网站。</p>
+    <p>1 分钟视频版：<a href="https://youtube.com/shorts/JBqRKfkHmeI" rel="noopener" target="_blank">Cursor 改名 Grok Build 了！和 Claude Code 有什么区别</a>（YouTube）</p>
+  </section>
+
+  <section>
+    <h2>先说改名</h2>
+    <ul>
+      <li>Grok Build 官网 2026-11-30 发布公告「Cursor is now Grok Build」：Cursor 变成 Grok Build 桌面应用，原来的 Grok Build 终端工具成为配套的终端产品。</li>
+      <li>公告写明 SpaceX 在 8 月完成了对 Cursor 的收购。</li>
+      <li>公告写明核心体验不变：IDE、你的 agent 会话和第三方模型都照常可用。打开 cursor.com 的定价页和文档，现在会跳到 grok.com。</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>一张表看完</h2>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th></th><th>Claude Code</th><th>Grok Build（原 Cursor）</th></tr></thead>
+        <tbody>
+          <tr><td>谁做的</td><td>Anthropic</td><td>SpaceX 旗下（原 Cursor 团队）</td></tr>
+          <tr><td>模型</td><td>Claude 系列</td><td>自家 Grok、Composer 模型；也支持 Anthropic、OpenAI、Google 等第三方模型</td></tr>
+          <tr><td>在哪用</td><td>终端、VS Code 和 JetBrains 插件、桌面版、网页版</td><td>桌面应用、终端工具（grok 命令）、浏览器里的云端任务</td></tr>
+          <tr><td>价格（12-11 所见）</td><td>要 Claude 的 Pro、Max 等付费订阅，或 Console 账号</td><td>Free 有限次数；Plus $8/月只含自家模型；Premium $30/月起可用第三方模型，按接口标价另扣</td></tr>
+          <tr><td>项目说明文件</td><td><code>CLAUDE.md</code>（已有 <code>AGENTS.md</code> 也能读）</td><td><code>.cursor/rules</code> 里的 <code>.mdc</code> 文件、<code>AGENTS.md</code></td></tr>
+          <tr><td>从对方迁过来</td><td>—</td><td>提供 <code>/import-claude</code> 导入 Claude Code 的权限、环境变量、MCP、hooks 设置</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="muted">「—」表示我读的官方页面里没写。Grok Build 的价格页把 Grok 聊天、Grok Build 和 X 会员权益放在同一个订阅里；价格不含税。</p>
+  </section>
+
+  <section>
+    <h2>区别 1：模型</h2>
+    <p>Claude Code 是 Anthropic 的工具，只用 Claude 模型。Grok Build 文档写的是支持 Anthropic、Google、SpaceX 等多家前沿模型：自家有 Grok 和 Composer 系列，第三方列表里有 Claude（如 Sonnet、Haiku、Opus）和 GPT 等。</p>
+  </section>
+
+  <section>
+    <h2>区别 2：价格</h2>
+    <ul>
+      <li><strong>Grok Build</strong>：Plus $8/月，只能用 Grok Build 自家模型，不含第三方模型和自带 API 密钥；Premium $30/月起才能用第三方模型，按接口标价从预付额度另扣；更高的 Super $100、Ultra $200 是用量倍数不同。老的 Pro、Pro+ 等套餐对已有用户继续有效。</li>
+      <li><strong>Claude Code</strong>：需要 Claude 的 Pro、Max、Ultra、Team、Enterprise 订阅，或按量付费的 Console 账号，具体看 Claude 的定价页。</li>
+    </ul>
+    <p>所以如果你主要就用 Claude 模型，在 Grok Build 里用等于「订阅费 + 接口费」两份；直接订 Claude 用 Claude Code 更省事。</p>
+  </section>
+
+  <section>
+    <h2>区别 3：项目说明文件</h2>
+    <ul>
+      <li><strong>Claude Code</strong> 每次开始会话读 <code>CLAUDE.md</code>（<code>/init</code> 可以生成）；仓库里已有 <code>AGENTS.md</code> 时也能读。</li>
+      <li><strong>Grok Build</strong> 读 <code>.cursor/rules</code> 里的 <code>.mdc</code> 文件（普通 <code>.md</code> 会被忽略），也支持项目根目录和子目录里的 <code>AGENTS.md</code>。</li>
+    </ul>
+    <p>两个都用的话，规矩写在 <code>AGENTS.md</code> 里，两边都能读到。</p>
+  </section>
+
+  <section>
+    <h2>怎么选</h2>
+    <ol>
+      <li>主要用 Claude 模型：直接用 Claude Code。</li>
+      <li>想在 Grok、Claude、GPT 之间换着用，或团队已经在用 Cursor：看 Grok Build，注意第三方模型要另付接口费。</li>
+      <li>拿同一个小任务两边各试一次，再决定。</li>
+    </ol>
+  </section>
+
+  <section id="faq">
+    <h2>常见问题</h2>
+    <h3>Cursor 为什么改名叫 Grok Build？</h3>
+    <p>Grok Build 官网 2026-11-30 发布公告「Cursor is now Grok Build」：SpaceX 在 8 月完成了对 Cursor 的收购，Cursor 成为 Grok Build 桌面应用，原有的 IDE、会话和第三方模型照常可用。</p>
+    <h3>Grok Build 能用 Claude 模型吗？</h3>
+    <p>能，但要 Premium（$30/月）及以上套餐。官方文档写明 Plus 只能用 Grok Build 自家模型；第三方模型按接口标价从预付额度另外扣费（2026-12-11 所见）。</p>
+    <h3>以前买的 Cursor Pro 还能用吗？</h3>
+    <p>Grok Build 文档写明 Pro、Pro+、Ultra 等是旧套餐，对已有用户继续按原样有效。</p>
+    <h3>Grok Build 认 CLAUDE.md 吗？</h3>
+    <p>我读的官方规则文档里写的是 .cursor/rules 里的 .mdc 文件和 AGENTS.md，没写 CLAUDE.md；它的终端版会读 .claude/rules/，并提供 /import-claude 导入 Claude Code 的设置。两个都用的话，规矩写在 AGENTS.md 里最省事，Claude Code 也能读 AGENTS.md。</p>
+    <h3>Claude Code 和 Grok Build 选哪个？</h3>
+    <p>主要用 Claude 模型的话，直接订 Claude 用 Claude Code 更省事；想在 Grok、Claude、GPT 等多个模型之间换着用，再看 Grok Build。最好拿同一个小任务各试一次。</p>
+  </section>
+
+  <section>
+    <h2>来源</h2>
+    <ul>
+      <li>Grok Build（2026-12-11 读）：<a href="https://grok.com/news/cursor-is-now-grok-build" rel="noopener nofollow" target="_blank">Cursor is now Grok Build</a>、<a href="https://grok.com/pricing" rel="noopener nofollow" target="_blank">Pricing</a>、<a href="https://docs.grok.com/build/agents-window/models-and-pricing" rel="noopener nofollow" target="_blank">Models and pricing</a>、<a href="https://docs.grok.com/build/agents-window/rules" rel="noopener nofollow" target="_blank">Rules</a></li>
+      <li>Claude Code 官方文档：<a href="https://code.claude.com/docs/en/overview" rel="noopener nofollow" target="_blank">Overview</a>、<a href="https://code.claude.com/docs/en/setup" rel="noopener nofollow" target="_blank">Setup</a></li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>相关页面</h2>
+    <ul>
+      <li><a href="claude-code-guide.html">Claude Code 新手入门：按顺序看这几篇</a></li>
+      <li><a href="codex-vs-claude-code.html">Codex 和 Claude Code 有什么区别？</a></li>
+      <li><a href="claude-code-install.html">Claude Code 怎么安装？一行命令，3 步装好</a></li>
+    </ul>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <p class="disclosure">📢 推广说明：本站的 NovixLink 链接为推广链接，通过它购买作者会获得一定返佣，你的价格不变。本文的功能和价格信息按所注日期的官方文档整理，以官网为准。</p>
+    <p class="disclosure">⚖️ 本项目仅用于学习、开发测试与合法的跨境办公用途，请遵守当地法律法规。</p>
+    <p>© 2026 AntiVPN · <a href="https://github.com/gkismet/antivpn" rel="noopener">GitHub</a></p>
+  </div>
+</footer>
+<script src="assets/site.js"></script>
+</body>
+</html>

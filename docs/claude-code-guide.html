@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Claude Code 新手入门：安装、VS Code、CLAUDE.md、常用命令、权限模式（合集，2026-12）</title>
+<meta name="description" content="Claude Code 新手按顺序看：它是什么、怎么安装、在 VS Code 里怎么用、用 /init 写 CLAUDE.md、常用命令、权限模式怎么选，以及和 Codex、Grok Build（原 Cursor）的区别。每一步一句话说清，附图文和 1 分钟视频，按官方文档整理。">
+<link rel="canonical" href="https://lab.gkismet.com/antivpn/claude-code-guide.html">
+<meta property="og:title" content="Claude Code 新手入门合集">
+<meta property="og:description" content="从安装到常用命令、权限模式，按顺序看这几篇。按官方文档整理。">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://lab.gkismet.com/antivpn/claude-code-guide.html">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<meta property="og:image" content="https://lab.gkismet.com/antivpn/assets/og-guide.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:site_name" content="AntiVPN">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="assets/style.css">
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "Article", "headline": "Claude Code 新手入门：从安装到常用命令，按顺序看这几篇", "inLanguage": "zh-CN", "datePublished": "2026-12-11", "dateModified": "2026-12-11", "author": {"@type": "Organization", "name": "AntiVPN"}, "mainEntityOfPage": "https://lab.gkismet.com/antivpn/claude-code-guide.html", "image": "https://lab.gkismet.com/antivpn/assets/og-guide.jpg"}
+</script>
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap">
+    <a class="logo" href="./">Anti<span>VPN</span></a>
+    <nav class="nav">
+      <a href="./">首页</a>
+      <a href="plans.html">选 VPS</a>
+      <a href="review.html">测评</a>
+      <a href="guide.html">部署教程</a>
+      <a href="faq.html">常见问题</a>
+      <a href="https://github.com/gkismet/antivpn" rel="noopener">GitHub</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="hero">
+    <h1>Claude Code 新手入门：按顺序看这几篇</h1>
+    <p class="lead">从<strong>装上</strong>到<strong>用顺手</strong>，按下面的顺序看就行。每一步先给一句话结论，再链到图文版和 1 分钟视频。内容按 Anthropic 官方文档整理，<strong>2026-12-11</strong> 更新；功能变化快，以官方为准。</p>
+    <p class="note">本站不是 Anthropic 的官方网站。官方写明 Claude Code 要在 Anthropic 支持的国家和地区使用，免费版 Claude 不包含 Claude Code。</p>
+  </section>
+
+  <section>
+    <h2>先弄清它是什么</h2>
+    <p>Claude Code 是 Anthropic 的编程助手，能在你的项目里读文件、改代码、跑命令。使用需要 Pro、Max 等付费订阅或 Console 账号，免费版不含。</p>
+    <p>👉 <a href="https://youtube.com/shorts/ZtZ-dcQOHKg" rel="noopener" target="_blank">1 分钟视频：Claude Code 是什么</a></p>
+  </section>
+
+  <section>
+    <h2>第 1 步：安装</h2>
+    <p>Mac、Linux 用 curl 一行命令，Windows 用 PowerShell 一行命令，装完开新终端用 claude --version 检查。</p>
+    <p>👉 <a href="claude-code-install.html">Claude Code 怎么安装？一行命令，3 步装好</a>　·　<a href="https://youtube.com/shorts/Z_V10yZtOnQ" rel="noopener" target="_blank">视频版</a></p>
+  </section>
+
+  <section>
+    <h2>不习惯终端？在 VS Code 里用</h2>
+    <p>扩展里搜 Claude Code 装 Anthropic 官方插件，点右上角橙色图标打开，Alt+K / Option+K 引用选中的代码。</p>
+    <p>👉 <a href="claude-code-vscode.html">VS Code 里怎么用 Claude Code？</a>　·　<a href="https://youtube.com/shorts/__eX3n-15mQ" rel="noopener" target="_blank">视频版</a></p>
+  </section>
+
+  <section>
+    <h2>第 2 步：给项目写说明（CLAUDE.md）</h2>
+    <p>第一次在项目里用，输入 /init 生成 CLAUDE.md，写清怎么构建、怎么测试、有哪些约定，它每次开始都会读。</p>
+    <p>👉 <a href="https://youtube.com/shorts/lfPqROcIAZg" rel="noopener" target="_blank">1 分钟视频：CLAUDE.md 是什么</a></p>
+  </section>
+
+  <section>
+    <h2>第 3 步：记住几个常用命令</h2>
+    <p>/clear 换话题、/compact 压缩长对话、/resume 回到旧对话、/model 换模型、/rewind 或双击 Esc 撤回；Esc 打断。</p>
+    <p>👉 <a href="claude-code-commands.html">Claude Code 常用命令：新手先记这 5 个</a>　·　<a href="https://youtube.com/shorts/L4tqlrxTQxA" rel="noopener" target="_blank">视频版</a></p>
+  </section>
+
+  <section>
+    <h2>第 4 步：选一个合适的权限模式</h2>
+    <p>Shift+Tab 切换：默认每步先问、自动接受编辑、计划模式先出方案；跳过确认的模式官方说只在隔离环境里用。</p>
+    <p>👉 <a href="claude-code-permission-modes.html">Claude Code 权限模式怎么选？</a>　·　<a href="https://youtube.com/shorts/4PrrcTr2MCU" rel="noopener" target="_blank">视频版</a></p>
+  </section>
+
+  <section>
+    <h2>还在比较工具？</h2>
+    <p>Codex（OpenAI）、Grok Build（原 Cursor）和 Claude Code 能做的事差不多，主要差在模型、付费方式和说明文件。</p>
+    <p>👉 <a href="codex-vs-claude-code.html">Codex 和 Claude Code 有什么区别？</a>　·　<a href="claude-code-vs-grok-build.html">Cursor 改名 Grok Build 后，和 Claude Code 有什么区别？</a></p>
+  </section>
+
+  <section>
+    <h2>终端里连不上、提示地区不可用？</h2>
+    <p>终端连不上多半是代理只接管了浏览器；提示地区不可用、Access Denied 是另一回事，先看官方支持地区。</p>
+    <p>👉 <a href="tun-mode.html">TUN 模式怎么设置</a>　·　<a href="ai-access-denied.html">提示 Access Denied、地区不可用怎么办</a></p>
+  </section>
+
+  <section>
+    <h2>官方文档</h2>
+    <ul>
+      <li><a href="https://code.claude.com/docs/en/overview" rel="noopener nofollow" target="_blank">Claude Code 官方文档首页</a></li>
+    </ul>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <p class="disclosure">📢 推广说明：本站的 NovixLink 链接为推广链接，通过它购买作者会获得一定返佣，你的价格不变。本文的功能和价格信息按所注日期的官方文档整理，以官网为准。</p>
+    <p class="disclosure">⚖️ 本项目仅用于学习、开发测试与合法的跨境办公用途，请遵守当地法律法规。</p>
+    <p>© 2026 AntiVPN · <a href="https://github.com/gkismet/antivpn" rel="noopener">GitHub</a></p>
+  </div>
+</footer>
+<script src="assets/site.js"></script>
+</body>
+</html>
