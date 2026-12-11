@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Antigravity 和 Claude Code 有什么区别？模型、免费版、价格、说明文件（2026-12）</title>
+<meta name="description" content="Google Antigravity 和 Claude Code 对比：Claude Code 只用 Claude，没有免费版，Claude Pro 月付 $20 起；Antigravity 主打 Gemini，免费版只含 Gemini 4 Hydrogen，Google AI Pro $19.99 起可选 Claude Sonnet、Opus；说明文件分别是 CLAUDE.md 和 AGENTS.md、GEMINI.md。按官网 2026-12-11 整理。">
+<link rel="canonical" href="https://lab.gkismet.com/antivpn/antigravity-vs-claude-code.html">
+<meta property="og:title" content="Antigravity 和 Claude Code 有什么区别？">
+<meta property="og:description" content="模型、免费版、价格、说明文件、怎么选。按两家官网整理。">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://lab.gkismet.com/antivpn/antigravity-vs-claude-code.html">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<meta property="og:image" content="https://lab.gkismet.com/antivpn/assets/og-guide.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:site_name" content="AntiVPN">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="assets/style.css">
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "Article", "headline": "Antigravity 和 Claude Code 有什么区别？模型、免费版、价格、说明文件", "inLanguage": "zh-CN", "datePublished": "2026-12-11", "dateModified": "2026-12-11", "author": {"@type": "Organization", "name": "AntiVPN"}, "mainEntityOfPage": "https://lab.gkismet.com/antivpn/antigravity-vs-claude-code.html", "image": "https://lab.gkismet.com/antivpn/assets/og-guide.jpg"}
+</script>
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Antigravity 免费能用吗？", "acceptedAnswer": {"@type": "Answer", "text": "能。Antigravity 个人版 $0/月，含每周刷新的基础 Agent 配额，模型只有 Gemini 4 Hydrogen（2026-12-11 官方定价页所见）。"}}, {"@type": "Question", "name": "Antigravity 里能用 Claude 吗？", "acceptedAnswer": {"@type": "Answer", "text": "能，但要付费的 Google AI Pro 或 Ultra。官方定价页列出 Claude Sonnet 5.5 和 Claude Opus 5.5（thinking），并注明 Claude 模型仅适用于非试用的付费 Google AI Pro 订阅。"}}, {"@type": "Question", "name": "Claude Code 有免费版吗？", "acceptedAnswer": {"@type": "Answer", "text": "没有。claude.com/pricing 的对比表里，Free 方案的 Claude Code 一栏写的是 No；Pro 起才包含 Claude Code。"}}, {"@type": "Question", "name": "两个都要 20 美元左右，差在哪？", "acceptedAnswer": {"@type": "Answer", "text": "Claude Pro 月付 $20 用的是 Claude 的额度；Google AI Pro $19.99 用的是 Google 的额度，Antigravity 里可以在 Gemini 和 Claude 模型之间选。两边额度怎么算、够不够用，官方都写会随方案和任务复杂度变化。"}}, {"@type": "Question", "name": "说明文件能共用吗？", "acceptedAnswer": {"@type": "Answer", "text": "Antigravity 读 AGENTS.md 和 GEMINI.md；Claude Code 读 CLAUDE.md，仓库里已有 AGENTS.md 时也能读。两个都用的话，把规矩写在 AGENTS.md 里最省事。"}}]}
+</script>
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap">
+    <a class="logo" href="./">Anti<span>VPN</span></a>
+    <nav class="nav">
+      <a href="./">首页</a>
+      <a href="plans.html">选 VPS</a>
+      <a href="review.html">测评</a>
+      <a href="guide.html">部署教程</a>
+      <a href="faq.html">常见问题</a>
+      <a href="https://github.com/gkismet/antivpn" rel="noopener">GitHub</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="hero">
+    <h1>Antigravity 和 Claude Code 有什么区别？</h1>
+    <p class="lead">一句话：<strong>Claude Code 只用 Claude、没有免费版；Antigravity 主打 Gemini、有免费版，付费后也能选 Claude。</strong>付费都在每月 $20 左右。下面按两家官网整理，<strong>2026-12-11</strong> 读，美国价格、不含税；价格变化快，以官网为准。</p>
+    <p class="note">本站不是 Google 或 Anthropic 的官方网站。</p>
+    <p>1 分钟视频版：<a href="https://youtube.com/shorts/8EIeAI1p37M" rel="noopener" target="_blank">Antigravity 和 Claude Code 有什么区别</a>（YouTube）</p>
+  </section>
+
+  <section>
+    <h2>一张表看完</h2>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th></th><th>Claude Code</th><th>Google Antigravity</th></tr></thead>
+        <tbody>
+          <tr><td>谁做的</td><td>Anthropic</td><td>Google</td></tr>
+          <tr><td>模型</td><td>Claude 系列</td><td>Gemini 系列为主；Google AI Pro / Ultra 还可选 Claude Sonnet 5.5、Opus 5.5</td></tr>
+          <tr><td>免费版</td><td>没有（Claude 免费方案不含 Claude Code）</td><td>有，$0，每周刷新的基础配额，只含 Gemini 4 Hydrogen</td></tr>
+          <tr><td>入门付费</td><td>Claude Pro：月付 $20（年付折合 $17/月）</td><td>Google AI Pro：$19.99/月</td></tr>
+          <tr><td>更高档</td><td>Max $100/月、Ultra $200/月</td><td>Google AI Ultra $99.99/月起</td></tr>
+          <tr><td>在哪用</td><td>终端、VS Code 和 JetBrains 插件、桌面版、网页版</td><td>Antigravity 应用、CLI、IDE 扩展、网页版、Python SDK</td></tr>
+          <tr><td>项目说明文件</td><td><code>CLAUDE.md</code>（已有 <code>AGENTS.md</code> 也能读）</td><td><code>AGENTS.md</code>、<code>GEMINI.md</code>、<code>.agents/rules/*.md</code></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section>
+    <h2>区别 1：模型</h2>
+    <p>Claude Code 是 Anthropic 的工具，只用 Claude 模型。Antigravity 是 Google 的，个人版只有 Gemini 4 Hydrogen；Google AI Pro 加上 Gemini 4 Neon、Gemini 4 Carbon、Orchestrator，以及 Claude Sonnet 5.5 和 Claude Opus 5.5（thinking）。官方注明：Claude 模型只给<strong>非试用</strong>的付费 Google AI Pro；免费试用账号的模型范围更窄。</p>
+  </section>
+
+  <section>
+    <h2>区别 2：免费版和价格</h2>
+    <ul>
+      <li><strong>Antigravity</strong>：个人版 $0，配额每周刷新。Google AI Pro $19.99/月，配额每 5 小时刷新、每周有上限，超出后可以用 AI 积分；Google AI Ultra $99.99/月起，配额最高。</li>
+      <li><strong>Claude Code</strong>：Claude 的 Free 方案不含 Claude Code。Pro 月付 $20（年付 $200，折合 $17/月）起；Max $100/月是 Pro 的 5 倍用量，Ultra $200/月是 10 倍。</li>
+    </ul>
+    <p>两边都写明：用量上限会随模型、对话长度和任务复杂度变化，同样 $20 能干多少活不好直接比。</p>
+  </section>
+
+  <section>
+    <h2>区别 3：项目说明文件</h2>
+    <ul>
+      <li><strong>Claude Code</strong> 每次会话读 <code>CLAUDE.md</code>（<code>/init</code> 可以生成）。详见 <a href="claude-code-commands.html">Claude Code 常用命令</a>。</li>
+      <li><strong>Antigravity</strong> 读工作区和上级目录里的 <code>AGENTS.md</code> 或 <code>GEMINI.md</code>，以及 <code>.agents/rules/</code> 里的规则文件；<code>rules/</code> 里的文件必须带 YAML 头写明 <code>trigger</code>，不然会被忽略。</li>
+    </ul>
+    <p>两个都用的话，规矩写在 <code>AGENTS.md</code> 里，两边都能读到。</p>
+  </section>
+
+  <section>
+    <h2>怎么选</h2>
+    <ol>
+      <li>主要用 Claude 模型：选 Claude Code。</li>
+      <li>想先免费试，或平时多用 Gemini：选 Antigravity；付费 Pro 后也能用 Claude。</li>
+      <li>拿同一个小任务两边各试一次，再决定。</li>
+    </ol>
+  </section>
+
+  <section id="faq">
+    <h2>常见问题</h2>
+    <h3>Antigravity 免费能用吗？</h3>
+    <p>能。Antigravity 个人版 $0/月，含每周刷新的基础 Agent 配额，模型只有 Gemini 4 Hydrogen（2026-12-11 官方定价页所见）。</p>
+    <h3>Antigravity 里能用 Claude 吗？</h3>
+    <p>能，但要付费的 Google AI Pro 或 Ultra。官方定价页列出 Claude Sonnet 5.5 和 Claude Opus 5.5（thinking），并注明 Claude 模型仅适用于非试用的付费 Google AI Pro 订阅。</p>
+    <h3>Claude Code 有免费版吗？</h3>
+    <p>没有。claude.com/pricing 的对比表里，Free 方案的 Claude Code 一栏写的是 No；Pro 起才包含 Claude Code。</p>
+    <h3>两个都要 20 美元左右，差在哪？</h3>
+    <p>Claude Pro 月付 $20 用的是 Claude 的额度；Google AI Pro $19.99 用的是 Google 的额度，Antigravity 里可以在 Gemini 和 Claude 模型之间选。两边额度怎么算、够不够用，官方都写会随方案和任务复杂度变化。</p>
+    <h3>说明文件能共用吗？</h3>
+    <p>Antigravity 读 AGENTS.md 和 GEMINI.md；Claude Code 读 CLAUDE.md，仓库里已有 AGENTS.md 时也能读。两个都用的话，把规矩写在 AGENTS.md 里最省事。</p>
+  </section>
+
+  <section>
+    <h2>来源</h2>
+    <ul>
+      <li>Google（2026-12-11 读）：<a href="https://antigravity.google/pricing" rel="noopener nofollow" target="_blank">Antigravity 定价</a>、<a href="https://antigravity.google/docs/rules" rel="noopener nofollow" target="_blank">Antigravity 规则文档</a>、<a href="https://one.google.com/about/google-ai-plans/" rel="noopener nofollow" target="_blank">Google AI 方案</a></li>
+      <li>Anthropic（2026-12-11 读）：<a href="https://claude.com/pricing" rel="noopener nofollow" target="_blank">Claude 定价</a>、<a href="https://code.claude.com/docs/en/overview" rel="noopener nofollow" target="_blank">Claude Code 文档</a></li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>相关页面</h2>
+    <ul>
+      <li><a href="claude-code-guide.html">Claude Code 新手入门：按顺序看这几篇</a></li>
+      <li><a href="claude-code-vs-grok-build.html">Cursor 改名 Grok Build 了：和 Claude Code 有什么区别？</a></li>
+      <li><a href="codex-vs-claude-code.html">Codex 和 Claude Code 有什么区别？</a></li>
+    </ul>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <p class="disclosure">📢 推广说明：本站的 NovixLink 链接为推广链接，通过它购买作者会获得一定返佣，你的价格不变。本文的功能和价格信息按所注日期的官方文档整理，以官网为准。</p>
+    <p class="disclosure">⚖️ 本项目仅用于学习、开发测试与合法的跨境办公用途，请遵守当地法律法规。</p>
+    <p>© 2026 AntiVPN · <a href="https://github.com/gkismet/antivpn" rel="noopener">GitHub</a></p>
+  </div>
+</footer>
+<script src="assets/site.js"></script>
+</body>
+</html>
