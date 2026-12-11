@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Claude Code 怎么安装？Mac、Windows、Linux 一行命令，3 步装好（2026-12）</title>
+<meta name="description" content="Claude Code 安装教程：Mac 和 Linux 用 curl 一行命令，Windows 用 PowerShell 或 CMD 一行命令，不用管理员权限；装完用 claude --version 检查，进项目输入 claude 登录。附系统要求、Homebrew、WinGet、npm 装法和常见问题，按官方安装文档 2026-12-11 整理。">
+<link rel="canonical" href="https://lab.gkismet.com/antivpn/claude-code-install.html">
+<meta property="og:title" content="Claude Code 怎么安装？一行命令，3 步装好">
+<meta property="og:description" content="Mac、Linux、Windows 的官方安装命令，装完怎么检查、怎么登录、怎么更新。按官方文档整理。">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://lab.gkismet.com/antivpn/claude-code-install.html">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<meta property="og:image" content="https://lab.gkismet.com/antivpn/assets/og-guide.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:site_name" content="AntiVPN">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="assets/style.css">
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "Article", "headline": "Claude Code 怎么安装？Mac、Windows、Linux 一行命令，3 步装好", "inLanguage": "zh-CN", "datePublished": "2026-12-11", "dateModified": "2026-12-11", "author": {"@type": "Organization", "name": "AntiVPN"}, "mainEntityOfPage": "https://lab.gkismet.com/antivpn/claude-code-install.html", "image": "https://lab.gkismet.com/antivpn/assets/og-guide.jpg"}
+</script>
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Claude Code 免费吗？", "acceptedAnswer": {"@type": "Answer", "text": "不免费。官方安装文档写明需要 Pro、Max、Ultra、Team、Enterprise 或 Console 账号，免费版 claude.ai 不包含 Claude Code。"}}, {"@type": "Question", "name": "Windows 装 Claude Code 要先装 Git 或 WSL 吗？", "acceptedAnswer": {"@type": "Answer", "text": "不是必须。官方文档写明 Git for Windows 是可选的，推荐装上，这样 Claude Code 可以用 Bash 工具；没装时会改用 PowerShell。WSL 里装也可以，WSL 不需要 Git for Windows。"}}, {"@type": "Question", "name": "装完输入 claude 提示找不到命令怎么办？", "acceptedAnswer": {"@type": "Answer", "text": "先关掉当前终端，开一个新的终端窗口再试，官方文档也是让你装完后在新窗口里运行 claude --version。还不行就运行 claude doctor 看诊断信息。"}}, {"@type": "Question", "name": "用 npm 装可以吗？", "acceptedAnswer": {"@type": "Answer", "text": "可以，命令是 npm install -g @anthropic-ai/claude-code@latest，需要 Node.js 22 或更高版本，不要用 sudo。官方更推荐原生安装命令，因为它会在后台自动更新。"}}, {"@type": "Question", "name": "Claude Code 怎么更新？", "acceptedAnswer": {"@type": "Answer", "text": "用官方安装命令装的会在后台自动更新，下次启动生效；也可以手动运行 claude update。用 Homebrew 或 WinGet 装的默认不自动更新，要用 brew upgrade claude-code 或 winget upgrade Anthropic.ClaudeCode。"}}]}
+</script>
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap">
+    <a class="logo" href="./">Anti<span>VPN</span></a>
+    <nav class="nav">
+      <a href="./">首页</a>
+      <a href="plans.html">选 VPS</a>
+      <a href="review.html">测评</a>
+      <a href="guide.html">部署教程</a>
+      <a href="faq.html">常见问题</a>
+      <a href="https://github.com/gkismet/antivpn" rel="noopener">GitHub</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="hero">
+    <h1>Claude Code 怎么安装？一行命令，3 步装好</h1>
+    <p class="lead">一句话：<strong>粘贴官方的一行安装命令 → 开新终端用 <code>claude --version</code> 检查 → 进项目输入 <code>claude</code> 登录</strong>。下面按官方安装文档整理，<strong>2026-12-11</strong> 读；命令和要求可能变化，以官方为准。</p>
+    <p class="note">本站不是 Anthropic 的官方网站。官方写明 Claude Code 要在 Anthropic 支持的国家和地区使用；免费版 Claude 不包含 Claude Code。</p>
+    <p>1 分钟视频版：<a href="https://youtube.com/shorts/Z_V10yZtOnQ" rel="noopener" target="_blank">Claude Code 怎么安装？一行命令，3 步装好</a>（YouTube）</p>
+  </section>
+
+  <section>
+    <h2>第 1 步：粘贴官方安装命令</h2>
+    <p><strong>Mac、Linux、WSL</strong>：打开终端，粘贴：</p>
+    <pre><code>curl -fsSL https://claude.ai/install.sh | bash</code></pre>
+    <p><strong>Windows（PowerShell）</strong>：</p>
+    <pre><code>irm https://claude.ai/install.ps1 | iex</code></pre>
+    <p><strong>Windows（CMD）</strong>：</p>
+    <pre><code>curl -fsSL https://claude.ai/install.cmd -o install.cmd &amp;&amp; install.cmd &amp;&amp; del install.cmd</code></pre>
+    <p>Windows 上<strong>不用以管理员身份运行</strong>。</p>
+  </section>
+
+  <section>
+    <h2>第 2 步：开新的终端窗口，检查版本</h2>
+    <pre><code>claude --version</code></pre>
+    <p>能打出一个版本号（类似 <code>2.1.211 (Claude Code)</code>）就是装好了。一定要开<strong>新的</strong>终端窗口，旧窗口可能还找不到 <code>claude</code> 命令。</p>
+  </section>
+
+  <section>
+    <h2>第 3 步：进项目文件夹，输入 claude 登录</h2>
+    <pre><code>cd 你的项目文件夹
+claude</code></pre>
+    <p>第一次运行会打开浏览器，按提示登录。官方文档写明需要 <strong>Pro、Max、Ultra、Team、Enterprise 或 Console</strong> 账号，免费版 claude.ai 不包含 Claude Code。也可以用 Amazon Bedrock 等第三方平台的账号。</p>
+    <p>登录后第一件事建议是输入 <code>/init</code>，让它给项目生成一份 <code>CLAUDE.md</code> 说明。常用命令见 <a href="claude-code-commands.html">Claude Code 常用命令：新手先记这 5 个</a>。</p>
+  </section>
+
+  <section>
+    <h2>系统要求</h2>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>项目</th><th>要求（官方文档原文整理）</th></tr></thead>
+        <tbody>
+          <tr><td>macOS</td><td>13.0 及以上</td></tr>
+          <tr><td>Windows</td><td>Windows 10 1809 及以上，或 Windows Server 2019 及以上</td></tr>
+          <tr><td>Linux</td><td>Ubuntu 20.04+、Debian 10+、Alpine Linux 3.19+</td></tr>
+          <tr><td>硬件</td><td>4 GB 以上内存，x64 或 ARM64 处理器</td></tr>
+          <tr><td>终端</td><td>Bash、Zsh、PowerShell 或 CMD</td></tr>
+          <tr><td>网络</td><td>需要联网</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="muted">Windows 上 Git for Windows 是可选的：装了 Claude Code 能用 Bash 工具，没装就用 PowerShell。</p>
+  </section>
+
+  <section>
+    <h2>其他装法</h2>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>方式</th><th>命令</th><th>会不会自动更新</th></tr></thead>
+        <tbody>
+          <tr><td>官方安装命令（推荐）</td><td>见第 1 步</td><td>会，后台自动更新，下次启动生效</td></tr>
+          <tr><td>Homebrew（Mac）</td><td><code>brew install --cask claude-code</code></td><td>不会，用 <code>brew upgrade claude-code</code></td></tr>
+          <tr><td>WinGet（Windows）</td><td><code>winget install Anthropic.ClaudeCode</code></td><td>不会，用 <code>winget upgrade Anthropic.ClaudeCode</code></td></tr>
+          <tr><td>npm</td><td><code>npm install -g @anthropic-ai/claude-code@latest</code>（要 Node.js 22+，不要加 sudo）</td><td>不会，重新运行同一条命令</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>官方安装命令装的也可以手动更新：<code>claude update</code>。</p>
+  </section>
+
+  <section>
+    <h2>装完出问题</h2>
+    <ul>
+      <li><strong>提示找不到 claude 命令</strong>：关掉终端，开新窗口再试。</li>
+      <li><strong>不确定哪里出错</strong>：运行 <code>claude doctor</code>，它会打印安装和设置的诊断信息，不会启动会话。</li>
+      <li><strong>终端里连不上网络</strong>：如果你用代理软件，常见原因是代理只接管了浏览器，命令行的流量没走代理，见 <a href="tun-mode.html">TUN 模式怎么设置</a>。</li>
+    </ul>
+  </section>
+
+  <section id="faq">
+    <h2>常见问题</h2>
+    <h3>Claude Code 免费吗？</h3>
+    <p>不免费。官方安装文档写明需要 Pro、Max、Ultra、Team、Enterprise 或 Console 账号，免费版 claude.ai 不包含 Claude Code。</p>
+    <h3>Windows 装 Claude Code 要先装 Git 或 WSL 吗？</h3>
+    <p>不是必须。官方文档写明 Git for Windows 是可选的，推荐装上，这样 Claude Code 可以用 Bash 工具；没装时会改用 PowerShell。WSL 里装也可以，WSL 不需要 Git for Windows。</p>
+    <h3>装完输入 claude 提示找不到命令怎么办？</h3>
+    <p>先关掉当前终端，开一个新的终端窗口再试，官方文档也是让你装完后在新窗口里运行 claude --version。还不行就运行 claude doctor 看诊断信息。</p>
+    <h3>用 npm 装可以吗？</h3>
+    <p>可以，命令是 npm install -g @anthropic-ai/claude-code@latest，需要 Node.js 22 或更高版本，不要用 sudo。官方更推荐原生安装命令，因为它会在后台自动更新。</p>
+    <h3>Claude Code 怎么更新？</h3>
+    <p>用官方安装命令装的会在后台自动更新，下次启动生效；也可以手动运行 claude update。用 Homebrew 或 WinGet 装的默认不自动更新，要用 brew upgrade claude-code 或 winget upgrade Anthropic.ClaudeCode。</p>
+  </section>
+
+  <section>
+    <h2>来源</h2>
+    <ul>
+      <li>Claude Code 官方安装文档（2026-12-11 读）：<a href="https://code.claude.com/docs/en/setup" rel="noopener nofollow" target="_blank">Set up Claude Code</a></li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>相关页面</h2>
+    <ul>
+      <li><a href="claude-code-commands.html">Claude Code 常用命令：新手先记这 5 个</a></li>
+      <li><a href="codex-vs-claude-code.html">Codex 和 Claude Code 有什么区别？</a></li>
+      <li><a href="claude-residential-ip.html">Claude 用住宅 IP VPS 行不行？一个月的使用记录</a></li>
+    </ul>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <p class="disclosure">📢 推广说明：本站的 NovixLink 链接为推广链接，通过它购买作者会获得一定返佣，你的价格不变。本文的功能和价格信息按所注日期的官方文档整理，以官网为准。</p>
+    <p class="disclosure">⚖️ 本项目仅用于学习、开发测试与合法的跨境办公用途，请遵守当地法律法规。</p>
+    <p>© 2026 AntiVPN · <a href="https://github.com/gkismet/antivpn" rel="noopener">GitHub</a></p>
+  </div>
+</footer>
+<script src="assets/site.js"></script>
+</body>
+</html>
