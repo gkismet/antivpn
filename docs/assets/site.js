@@ -52,7 +52,7 @@ function renderStock() {
         html += '<tr><td><strong>' + esc(p.name) + '</strong></td><td>' + esc(p.spec) + '</td>' +
           '<td class="price">' + esc(p.price) + ' <span class="muted">' + esc(p.cny) + '</span></td>' +
           '<td class="stock ' + esc(p.stock) + '">' + STOCK_LABEL[p.stock] + when + '</td>' +
-          '<td><a href="' + esc(data.aff) + '" rel="sponsored noopener" target="_blank">' + (p.stock === 'out' ? '预订补货' : '去购买') + ' →</a></td></tr>';
+          '<td><a href="go.html?f=web_stock_' + esc(line.id) + '" rel="sponsored noopener" target="_blank">' + (p.stock === 'out' ? '预订补货' : '去购买') + ' →</a></td></tr>';
       });
       html += '</tbody></table></div>';
       if (line.plans.some(function (p) { return p.stock === 'out'; })) {
@@ -117,7 +117,7 @@ if (GA_ID && location.hostname === 'lab.gkismet.com') {
   window.gtag('config', GA_ID);
   // Count clicks on the affiliate link, including links rendered later by the stock table.
   document.addEventListener('click', function (e) {
-    var a = e.target && e.target.closest ? e.target.closest('a[href*="novixlink.com/aff.php"]') : null;
+    var a = e.target && e.target.closest ? e.target.closest('a[href*="novixlink.com/aff.php"], a[href*="go.html"]') : null;
     if (a) { window.gtag('event', 'aff_click', { link_text: (a.textContent || '').trim().slice(0, 60), page_path: location.pathname }); }
     var tg = e.target && e.target.closest ? e.target.closest('a[href*="t.me/novixlink_restock"]') : null;
     if (tg) { window.gtag('event', 'tg_click', { page_path: location.pathname }); }
