@@ -44,6 +44,16 @@ function renderStock() {
     } else if (liveFail) {
       html += '<p class="muted">实时数据暂时读不到，下面是 ' + esc(data.updated) + ' 人工核对的库存。</p>';
     }
+    // 2026-12-11：这一块显示的线路全部售罄时，在表格上面提示订阅补货提醒，并列出别的有货线路（只按当前数据，不猜）。
+    var shown = ids.map(function (id) { return data.lines.filter(function (l) { return l.id === id.trim(); })[0]; }).filter(Boolean);
+    var allOut = shown.length && shown.every(function (l) { return l.plans.every(function (p) { return p.stock === 'out'; }); });
+    if (allOut) {
+      var others = data.lines.filter(function (l) { return shown.indexOf(l) < 0 && l.plans.some(function (p) { return p.stock !== 'out'; }); });
+      html += '<div class="note warn"><p><strong>' + (liveAt ? '现在' : esc(data.updated) + ' 核对时') + '这里的套餐全部售罄。</strong>美国线路最近每天北京时间 13:13 左右上架，NTT 首批一般半小时左右卖完（<a href="novixlink-restock.html#pattern">14 天数据</a>）。</p>' +
+        '<div class="btn-row"><a class="btn btn-primary" href="https://t.me/novixlink_restock" rel="noopener" target="_blank">🔔 订阅补货提醒（Telegram）</a></div>' +
+        '<p class="muted">首批上架和卖完后再次上架都会推送；非官方频道，点进去可能已经卖完。' +
+        (others.length ? ' 现在有货的其他线路：' + others.map(function (l) { return esc(l.name.split(' · ')[0]); }).join('、') + '（<a href="novixlink-stock.html#stock">全部库存</a>）。' : '') + '</p></div>';
+    }
     ids.map(function (id) { return data.lines.filter(function (l) { return l.id === id.trim(); })[0]; }).filter(Boolean).forEach(function (line) {
       html += '<h3>' + esc(line.name) + (line.china ? '' : ' <span class="badge">无中国大陆优化</span>') + '</h3>';
       html += '<div class="table-wrap"><table><thead><tr><th>套餐</th><th>配置</th><th>月付（CAD）</th><th>库存</th><th></th></tr></thead><tbody>';
@@ -56,7 +66,7 @@ function renderStock() {
       });
       html += '</tbody></table></div>';
       if (line.plans.some(function (p) { return p.stock === 'out'; })) {
-        html += '<p class="muted">🔔 售罄的套餐补货时，会自动推送到 Telegram 频道 <a href="https://t.me/novixlink_restock" rel="noopener" target="_blank">@novixlink_restock</a>，频道每天还会发一条当日库存。</p>';
+        html += '<p class="muted">🔔 售罄的套餐上架时（首批和卖完后再次上架），会自动推送到 Telegram 频道 <a href="https://t.me/novixlink_restock" rel="noopener" target="_blank">@novixlink_restock</a>，频道每天还会发一条当日库存。</p>';
       }
     });
     holder.innerHTML = html;
