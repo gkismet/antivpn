@@ -21,6 +21,9 @@
 <script>
 (function () {
   var AFF = 'https://novixlink.com/aff.php?aff=580';
+  // 2026-12-13：?pid=34 之类直接打开某个套餐的下单页（Telegram 补货推送用），返佣不变
+  var pm = /[?&]pid=([0-9]{1,3})(?:&|$)/.exec(location.search);
+  if (pm) { AFF += '&pid=' + pm[1]; document.getElementById('go').href = AFF; }
   var GA_ID = 'G-6YG5RJMF2M';
   var m = /[?&]f=([A-Za-z0-9_-]{1,40})(?:&|$)/.exec(location.search);
   var src = m ? m[1] : 'none';
