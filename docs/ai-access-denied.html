@@ -76,7 +76,10 @@
 
   <section id="steps">
     <h2>排查步骤</h2>
-    <p class="muted">🎬 这几步的 1 分钟视频版：<a href="https://youtu.be/ftKK2pPb2zE" rel="noopener" target="_blank">ChatGPT 提示 Access denied / Error 1020？按这 5 步查出口 IP</a>（在 YouTube 上）</p>
+    <p class="muted">🎬 完整 3 分钟报错排查 + 两条 curl 命令演示视频（不掉线的阿柴 @steadyshibalab）：</p>
+    <div class="video">
+      <a class="video-facade" href="https://www.youtube.com/watch?v=81rej2pMMKQ" data-yt="81rej2pMMKQ" data-title="Claude / ChatGPT 提示 Access Denied 或地区不支持？3 步命令行自测 + Gemini 送中急救指南" rel="noopener" target="_blank"><img src="assets/video-81rej2pMMKQ.jpg" alt="视频封面：Claude / ChatGPT Access Denied 3 步自测与 Gemini 送中急救指南" width="960" height="540" loading="lazy"><span class="video-play" aria-hidden="true"></span><span class="video-hint">点击播放（视频在 YouTube 上）</span></a>
+    </div>
     <ol>
       <li><strong>先确认出口 IP。</strong>打开 <code>ipinfo.io</code>，看 IP、国家和 <code>org</code>（运营商）。如果 org 是某某 Hosting、Cloud、Datacenter，就是机房 IP。</li>
       <li><strong>查 IP 风险。</strong>在 <code>scamalytics.com</code> 输入 IP 看风险分（越低越好）；如果你有自己的服务器，可以运行开源的 <a href="https://github.com/xykt/IPQuality" rel="noopener">IPQuality</a> 脚本，一次看完 5 个数据库的 IP 类型、风险分、黑名单和 ChatGPT 解锁情况。每一项怎么读见 <a href="ip-check.html">IP 纯净度怎么检测</a>。</li>
@@ -106,7 +109,7 @@
       <li><strong>要不要让客服登录服务器，自己决定。</strong>如果同意，我的建议是给临时 SSH 公钥而不是 root 密码，装完就把公钥删掉。</li>
     </ol>
     <p class="muted">这是住宅 IP 也会遇到的问题，和 IP 类型无关。买之前可以先问商家遇到这种情况怎么处理。</p>
-    <p class="muted">🎬 这一节的 1 分半视频版：<a href="https://youtu.be/1qSoCvSxdJw" rel="noopener" target="_blank">Gemini / Antigravity 提示当前国家不支持？IP 明明在美国</a>（在 YouTube 上）</p>
+    <p class="muted">🎬 这一节的精准空降视频版（02:08 开始）：<a href="https://www.youtube.com/watch?v=81rej2pMMKQ&amp;t=128s" rel="noopener" target="_blank">Gemini / Antigravity 提示当前国家不支持？免费 Google 分流急救与 SSH 安全建议</a>（不掉线的阿柴 @steadyshibalab）</p>
   </section>
 
   <section>
