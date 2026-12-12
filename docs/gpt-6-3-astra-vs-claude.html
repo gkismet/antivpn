@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GPT-6.3 Astra 和 Claude 比怎么样？跑分、新功能、谁能用、API 价格（2026-12）</title>
+<meta name="description" content="OpenAI 2026-12-11 发布 GPT-6.3 Astra：代码更强、原生音频视频理解、持续模式。OpenAI 自测 Terminal-Bench 4.1 为 67.3%，Claude Opus 5.5 和 Fable 5.2 都是 65.8%；综合指数和 FrontierCode 两项 Fable 5.2 略高。ChatGPT 付费版可用，API 输入 $8、输出 $40 每百万 token。按官方发布帖整理。">
+<link rel="canonical" href="https://lab.gkismet.com/antivpn/gpt-6-3-astra-vs-claude.html">
+<meta property="og:title" content="GPT-6.3 Astra 和 Claude 比怎么样？">
+<meta property="og:description" content="新功能、OpenAI 自测跑分、谁能用、API 价格。按官方发布帖整理。">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://lab.gkismet.com/antivpn/gpt-6-3-astra-vs-claude.html">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<meta property="og:image" content="https://lab.gkismet.com/antivpn/assets/og-guide.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:site_name" content="AntiVPN">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="assets/style.css">
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "Article", "headline": "GPT-6.3 Astra 和 Claude 比怎么样？跑分、新功能、谁能用、API 价格", "inLanguage": "zh-CN", "datePublished": "2026-12-12", "dateModified": "2026-12-12", "author": {"@type": "Organization", "name": "AntiVPN"}, "mainEntityOfPage": "https://lab.gkismet.com/antivpn/gpt-6-3-astra-vs-claude.html", "image": "https://lab.gkismet.com/antivpn/assets/og-guide.jpg"}
+</script>
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "GPT-6.3 Astra 免费版能用吗？", "acceptedAnswer": {"@type": "Answer", "text": "官方发布帖列出的是 ChatGPT 和 Codex 的 Plus、Pro、Business、Edu、Enterprise 用户，名单里没有免费版（2026-12-12 读）。"}}, {"@type": "Question", "name": "GPT-6.3 Astra 比 Claude 强吗？", "acceptedAnswer": {"@type": "Answer", "text": "按 OpenAI 自己公布的跑分，Terminal-Bench 4.1 等多数项目 Astra 领先，但 AA Intelligence Index 和 FrontierCode-AA 2.0 两项 Claude Fable 5.2 略高，而且差距都在几个百分点以内。这些是厂商自测，独立评测还没出来。"}}, {"@type": "Question", "name": "API 多少钱？", "acceptedAnswer": {"@type": "Answer", "text": "模型名 gpt-6.3-astra，每百万 token 输入 $8.00、缓存输入 $0.40、输出 $40.00，和 GPT-6.2 Astra 相同。"}}, {"@type": "Question", "name": "持续模式（persistent mode）是什么？", "acceptedAnswer": {"@type": "Answer", "text": "让模型在一个复杂任务上自己多花时间，试不同做法、回头检查假设，官方说有时会超过一天。目前在 Codex 和 Responses API 里提供。"}}, {"@type": "Question", "name": "音频和视频理解在哪里能用？", "acceptedAnswer": {"@type": "Answer", "text": "官方写的是通过 Responses API 和 Agents API 提供。"}}]}
+</script>
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap">
+    <a class="logo" href="./">Anti<span>VPN</span></a>
+    <nav class="nav">
+      <a href="./">首页</a>
+      <a href="plans.html">选 VPS</a>
+      <a href="review.html">测评</a>
+      <a href="guide.html">部署教程</a>
+      <a href="faq.html">常见问题</a>
+      <a href="https://github.com/gkismet/antivpn" rel="noopener">GitHub</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="hero">
+    <h1>GPT-6.3 Astra 和 Claude 比怎么样？</h1>
+    <p class="lead">一句话：<strong>OpenAI 自测的 8 项跑分里，GPT-6.3 Astra 赢了 6 项，Claude Fable 5.2 赢了 2 项，差距大多在几个百分点。</strong>新东西是更强的写代码能力、能直接听音频看视频、可以长时间独立干活的持续模式。下面按 OpenAI 2026-12-11 的官方发布帖整理（<strong>2026-12-12</strong> 读）。</p>
+    <p class="note">跑分全部来自 OpenAI 自己的发布，还没有独立评测。本站不是 OpenAI 或 Anthropic 的官方网站。</p>
+    <p>1 分钟视频版：<a href="https://youtube.com/shorts/GKH53cB6t1M" rel="noopener" target="_blank">GPT-6.3 Astra 跟 Claude 比强在哪</a>（YouTube）</p>
+  </section>
+
+  <section>
+    <h2>有什么新东西</h2>
+    <ul>
+      <li><strong>写代码和工程更强</strong>：官方说更会读懂现有代码库、遵守项目约定、独立解决问题、从头到尾做完一个应用；前端和视觉设计、大规模代码迁移和重构、调试和自动化测试也有提升。</li>
+      <li><strong>原生音频和视频理解</strong>：Astra 系列第一次能直接感知声音和画面变化，能把语音、背景声、动作和屏幕上的事件联系起来。通过 Responses API 和 Agents API 提供。</li>
+      <li><strong>持续模式（persistent mode）</strong>：给模型更多时间自己处理复杂问题，试不同做法、回头检查假设，官方说有时会超过一天。在 Codex 和 Responses API 里提供。</li>
+      <li><strong>更多用量、更快</strong>：ChatGPT Plus、Pro、Business 的用量是 GPT-6.2 Astra 的 3 倍；API 在标准和快速模式下都快 25%。</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>跑分：OpenAI 公布的对比表</h2>
+    <p>下面是 OpenAI 发布帖里的原表，加粗是该项最高。OpenAI 还说：在 Terminal-Bench 4.1 上，Astra 每个任务的成本约是 Fable 的十分之一。</p>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>测试</th><th>GPT-6.3 Astra</th><th>Claude Opus 5.5</th><th>Claude Fable 5.2</th><th>Gemini 4 Neon</th></tr></thead>
+        <tbody>
+          <tr><td>Terminal-Bench 4.1</td><td><strong>67.3%</strong></td><td>65.8%</td><td>65.8%</td><td>61.2%</td></tr>
+          <tr><td>Vals Code Migration</td><td><strong>89.6%</strong></td><td>80.5%</td><td>85.8%</td><td>75.8%</td></tr>
+          <tr><td>Vals Index v2.3</td><td><strong>71.7%</strong></td><td>68.6%</td><td>70.4%</td><td>69.8%</td></tr>
+          <tr><td>Terminal-Bench-Science</td><td><strong>78.9%</strong></td><td>63.3%</td><td>74.6%</td><td>70.5%</td></tr>
+          <tr><td>FrontierCode-AA 2.0</td><td>48.4%</td><td>46.9%</td><td><strong>48.8%</strong></td><td>44.4%</td></tr>
+          <tr><td>Julius DeepFinance</td><td><strong>64.7%</strong></td><td>54.8%</td><td>62.0%</td><td>—</td></tr>
+          <tr><td>Data Science（OpenAI 内部）</td><td><strong>51.0%</strong></td><td>38.9%</td><td>43.5%</td><td>45.7%</td></tr>
+          <tr><td>AA Intelligence Index</td><td>64.0</td><td>59.1</td><td><strong>64.8</strong></td><td>61.5</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>怎么看：Astra 在多数编程和终端类测试领先；综合性的 AA Intelligence Index 和 FrontierCode-AA 2.0 两项，Claude Fable 5.2 略高。领先幅度最大的是 OpenAI 内部的 Data Science 测试和 Terminal-Bench-Science。厂商挑选、自己跑的分数只能作参考。</p>
+  </section>
+
+  <section>
+    <h2>谁能用、多少钱</h2>
+    <div class="table-wrap">
+      <table>
+        <tbody>
+          <tr><td>ChatGPT / Codex</td><td>Plus、Pro、Business、Edu、Enterprise 用户陆续开放；官方名单里没有免费版</td></tr>
+          <tr><td>API 模型名</td><td><code>gpt-6.3-astra</code></td></tr>
+          <tr><td>API 价格（每百万 token）</td><td>输入 $8.00 · 缓存输入 $0.40 · 输出 $40.00（和 GPT-6.2 Astra 相同）</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section>
+    <h2>已经在用 Claude，要不要换</h2>
+    <ol>
+      <li>跑分差距不大，而且是 OpenAI 自测，单凭这张表不足以换工具。</li>
+      <li>拿你自己项目里一个真实的小任务，两边各跑一次，比结果和花费。</li>
+      <li>如果需要模型直接看视频、听音频，或者要把一个任务丢给它长时间自己跑，这两项是 Astra 这次新增的，值得专门试。</li>
+    </ol>
+    <p>Claude 这边的工具对比见 <a href="codex-vs-claude-code.html">Codex 和 Claude Code 有什么区别</a>。</p>
+  </section>
+
+  <section id="faq">
+    <h2>常见问题</h2>
+    <h3>GPT-6.3 Astra 免费版能用吗？</h3>
+    <p>官方发布帖列出的是 ChatGPT 和 Codex 的 Plus、Pro、Business、Edu、Enterprise 用户，名单里没有免费版（2026-12-12 读）。</p>
+    <h3>GPT-6.3 Astra 比 Claude 强吗？</h3>
+    <p>按 OpenAI 自己公布的跑分，Terminal-Bench 4.1 等多数项目 Astra 领先，但 AA Intelligence Index 和 FrontierCode-AA 2.0 两项 Claude Fable 5.2 略高，而且差距都在几个百分点以内。这些是厂商自测，独立评测还没出来。</p>
+    <h3>API 多少钱？</h3>
+    <p>模型名 gpt-6.3-astra，每百万 token 输入 $8.00、缓存输入 $0.40、输出 $40.00，和 GPT-6.2 Astra 相同。</p>
+    <h3>持续模式（persistent mode）是什么？</h3>
+    <p>让模型在一个复杂任务上自己多花时间，试不同做法、回头检查假设，官方说有时会超过一天。目前在 Codex 和 Responses API 里提供。</p>
+    <h3>音频和视频理解在哪里能用？</h3>
+    <p>官方写的是通过 Responses API 和 Agents API 提供。</p>
+  </section>
+
+  <section>
+    <h2>来源</h2>
+    <ul>
+      <li>OpenAI（2026-12-11 发布，12-12 读）：<a href="https://community.openai.com/t/introducing-gpt-6-3-astra-with-stronger-coding-native-audio-and-video-understanding-and-persistent-mode/1429732" rel="noopener nofollow" target="_blank">Introducing GPT-6.3 Astra（OpenAI 开发者社区公告）</a></li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>相关页面</h2>
+    <ul>
+      <li><a href="claude-code-guide.html">Claude Code 新手入门：按顺序看这几篇</a></li>
+      <li><a href="codex-vs-claude-code.html">Codex 和 Claude Code 有什么区别？</a></li>
+      <li><a href="antigravity-vs-claude-code.html">Antigravity 和 Claude Code 有什么区别？</a></li>
+      <li><a href="claude-code-vs-grok-build.html">Cursor 改名 Grok Build 了：和 Claude Code 有什么区别？</a></li>
+    </ul>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <p class="disclosure">📢 推广说明：本站的 NovixLink 链接为推广链接，通过它购买作者会获得一定返佣，你的价格不变。本文的功能和价格信息按所注日期的官方文档整理，以官网为准。</p>
+    <p class="disclosure">⚖️ 本项目仅用于学习、开发测试与合法的跨境办公用途，请遵守当地法律法规。</p>
+    <p>© 2026 AntiVPN · <a href="https://github.com/gkismet/antivpn" rel="noopener">GitHub</a></p>
+  </div>
+</footer>
+<script src="assets/site.js"></script>
+</body>
+</html>
