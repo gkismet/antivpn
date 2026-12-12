@@ -25,6 +25,17 @@ var holders = document.querySelectorAll('[data-stock]');
 var LIVE_API = 'https://stockping.meowvps.com/v1/products?merchant=novix';
 var LIVE_EVERY = 30000;
 var stockData = null, liveAt = null, liveFail = false;
+// 2026-12-12：六六云美西 9929 优化线路（同一个公开监测接口，line p187）是否有货；查不到就不显示六六云提示。
+var c666 = false;
+function poll666() {
+  fetch('https://stockping.meowvps.com/v1/products?merchant=clouds666', { cache: 'no-store' })
+    .then(function (r) { if (!r.ok) { throw new Error(r.status); } return r.json(); })
+    .then(function (j) {
+      var ok = (j.products || []).some(function (x) { return x.line === 'p187' && x.in_stock; });
+      if (ok !== c666) { c666 = ok; if (stockData) { renderStock(); } }
+    })
+    .catch(function () {});
+}
 
 function hhmm(d) { return ('0' + d.getHours()).slice(-2) + ':' + ('0' + d.getMinutes()).slice(-2); }
 function changeText(iso, stock) {
@@ -41,9 +52,18 @@ function renderStock() {
   var bfLine = byId('bf'), bfIn = bfLine && !lineOut(bfLine);
   var usOut = ['ntt', 'gtt', 'cg', 'idc', 'ddos'].every(function (id) { return lineOut(byId(id)); });
   document.querySelectorAll('[data-bf-hint]').forEach(function (el) {
-    el.innerHTML = (usOut && bfIn) ?
-      '<div class="note"><p><strong>' + (liveAt ? '现在' : esc(data.updated) + ' 核对时') + '美国线路全部售罄，加拿大 Beanfield 家宽线路有货</strong>（Lite $24.99 CAD/月起）。它没有中国大陆优化、基本不能退款，适合人在海外或自备跨境网络的人；人在国内想直连的，还是等美国线路补货。</p>' +
-      '<div class="btn-row"><a class="btn btn-primary" href="novixlink-beanfield.html">看 Beanfield 线路适不适合你 →</a></div></div>' : '';
+    var parts = [], btns = [];
+    if (usOut && c666) {
+      parts.push('<strong>同类有货的替代：六六云美西原生 IP 双 ISP · 9929 优化线路</strong>，¥55/月起，支付宝付款，48 小时内不满意可退；官网没写是住宅 IP，我没买过。');
+      btns.push('<a class="btn btn-primary" href="666clouds.html">看六六云线路怎么样 →</a>');
+    }
+    if (usOut && bfIn) {
+      parts.push('<strong>NovixLink 加拿大 Beanfield 家宽线路有货</strong>（$24.99 CAD/月起），但没有中国大陆优化、基本不能退款，适合人在海外的用户。');
+      btns.push('<a class="btn ' + (btns.length ? 'btn-ghost' : 'btn-primary') + '" href="novixlink-beanfield.html">看 Beanfield 线路 →</a>');
+    }
+    el.innerHTML = parts.length ?
+      '<div class="note"><p><strong>' + (liveAt ? '现在' : esc(data.updated) + ' 核对时') + ' NovixLink 美国线路全部售罄。</strong>想马上买的话：</p><ul><li>' + parts.join('</li><li>') + '</li></ul>' +
+      '<div class="btn-row">' + btns.join('') + '</div><p class="muted">愿意等的，订阅 Telegram 补货提醒；六六云链接是推广链接。</p></div>' : '';
   });
   holders.forEach(function (holder) {
     var ids = holder.getAttribute('data-stock').split(',');
@@ -61,6 +81,7 @@ function renderStock() {
       var others = data.lines.filter(function (l) { return shown.indexOf(l) < 0 && l.plans.some(function (p) { return p.stock !== 'out'; }); });
       html += '<div class="note warn"><p><strong>' + (liveAt ? '现在' : esc(data.updated) + ' 核对时') + '这里的套餐全部售罄。</strong>美国线路最近每天北京时间 13:13 左右上架，NTT 首批一般半小时左右卖完（<a href="novixlink-restock.html#pattern">14 天数据</a>）。</p>' +
         '<div class="btn-row"><a class="btn btn-primary" href="https://t.me/novixlink_restock" rel="noopener" target="_blank">🔔 订阅补货提醒（Telegram）</a>' +
+        (c666 ? '<a class="btn btn-ghost" href="666clouds.html">同类有货：六六云 →</a>' : '') +
         (others.indexOf(bfLine) >= 0 ? '<a class="btn btn-ghost" href="novixlink-beanfield.html">加拿大 Beanfield 有货 →</a>' : '') + '</div>' +
         '<p class="muted">首批上架和卖完后再次上架都会推送；非官方频道，点进去可能已经卖完。' +
         (others.length ? ' 现在有货的其他线路：' + others.map(function (l) { return esc(l.name.split(' · ')[0]); }).join('、') + '（<a href="novixlink-stock.html#stock">全部库存</a>）。' : '') + '</p></div>';
@@ -116,7 +137,9 @@ if (holders.length) {
       document.querySelectorAll('[data-stock-updated]').forEach(function (el) { el.textContent = data.updated; });
       renderStock();
       pollLive();
+      poll666();
       setInterval(pollLive, LIVE_EVERY);
+      setInterval(poll666, LIVE_EVERY * 4);
       document.addEventListener('visibilitychange', function () { if (document.visibilityState === 'visible') { pollLive(); } });
     })
     .catch(function () {

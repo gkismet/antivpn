@@ -1,4 +1,5 @@
 User-agent: *
 Allow: /
 Disallow: /antivpn/go.html
+Disallow: /antivpn/go-666.html
 Sitemap: https://lab.gkismet.com/antivpn/sitemap.xml
