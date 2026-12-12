@@ -18,7 +18,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="assets/style.css">
 <script type="application/ld+json">
-{"@context": "https://schema.org", "@type": "Article", "headline": "静态住宅代理（ISP 代理）和住宅 IP VPS 有什么区别？", "inLanguage": "zh-CN", "datePublished": "2026-12-06", "dateModified": "2026-12-06", "author": {"@type": "Organization", "name": "AntiVPN"}, "mainEntityOfPage": "https://lab.gkismet.com/antivpn/isp-proxy-vs-vps.html", "image": "https://lab.gkismet.com/antivpn/assets/og-guide.jpg"}
+{"@context": "https://schema.org", "@type": "Article", "headline": "静态住宅代理（ISP 代理）和住宅 IP VPS 有什么区别？", "inLanguage": "zh-CN", "datePublished": "2026-12-06", "dateModified": "2026-12-12", "author": {"@type": "Organization", "name": "AntiVPN"}, "mainEntityOfPage": "https://lab.gkismet.com/antivpn/isp-proxy-vs-vps.html", "image": "https://lab.gkismet.com/antivpn/assets/og-guide.jpg"}
 </script>
 <script type="application/ld+json">
 {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "静态住宅代理和住宅 IP VPS 有什么区别？", "acceptedAnswer": {"@type": "Answer", "text": "IP 是同一类：都是属于运营商（ISP）的固定 IP，机器放在机房里。区别在卖给你的东西不一样。静态住宅代理只给一个 HTTP 或 SOCKS5 的地址、端口和账号密码，通常要先连自己的 VPS 再转过去；住宅 IP VPS 是一整台服务器，这个 IP 直接绑在机器上，不用再接一层。"}}, {"@type": "Question", "name": "已经有一台 VPS，还要再接 ISP 代理吗？", "acceptedAnswer": {"@type": "Answer", "text": "先查现有 VPS 的 IP。如果已经是注册地和使用地一致的原生 IP，风险分低、没上黑名单，可以先不加。如果是广播 IP 或者评分差，再考虑接一个 ISP 代理当出口，或者换一台自带住宅 IP 的 VPS。接了代理会多一段路，延迟和出故障的环节都会增加。"}}, {"@type": "Question", "name": "ISP 代理和住宅 IP VPS 是真的家庭宽带吗？", "acceptedAnswer": {"@type": "Answer", "text": "都不是。真正的家庭宽带 IP 是流量从一户人家的宽带出去，资源少，一般按流量收费。几美元一个月的 ISP 代理和住宅 IP VPS，都是机房里的服务器配了运营商名下的固定 IP，多数数据库会把它标成住宅或 ISP，也有数据库标成机房。买之前弄清楚买的是什么，拿到手自己查一遍。"}}, {"@type": "Question", "name": "VPS 加 ISP 代理和住宅 IP VPS 哪个便宜？", "acceptedAnswer": {"@type": "Answer", "text": "看你有没有 VPS。按公开实测里 2026-12-03 的价格，一个 ISP 代理每月 3 到 4.9 美元，加一台每月 8 美元的 VPS 是 11 到 13 美元。NovixLink 的住宅 IP VPS，2026-12-06 在官网看到的月付是 CG 线路 5.99 加元、NTT 和 GTT 线路 7.99 加元（官网标注约 5.59 美元）。已经有 VPS 的话只加代理更省，从零开始的话一台住宅 IP VPS 更省。"}}]}
@@ -114,7 +114,7 @@
     <h3>问题</h3>
     <ul>
       <li><strong>线路没得挑。</strong>IP 和线路是绑在一起卖的。以 NovixLink 为例，带中国大陆回程优化的只有 <a href="novixlink-ntt.html">NTT</a> 和 <a href="novixlink-gtt.html">GTT</a> 两条，便宜的 <a href="novixlink-cg.html">CG</a> 没有优化。</li>
-      <li><strong>不好买。</strong>NTT、GTT 每天下午上架，一个小时左右卖完，时间表见<a href="novixlink-restock.html">几点补货</a>。</li>
+      <li><strong>不好买。</strong>NTT、GTT 每天下午上架，一个小时左右卖完，时间表见<a href="novixlink-restock.html">几点补货</a>，也可以订阅 <a href="https://t.me/novixlink_restock" rel="noopener" target="_blank">Telegram 补货提醒 @novixlink_restock</a>（非官方频道，上架后一般一分钟内推送）。</li>
       <li><strong>配置低。</strong>Lite 档 1 核、768MB 内存、10GB 硬盘，当出口够用，跑别的要算着来。</li>
       <li><strong>IP 不满意不能像代理那样随手换。</strong>换 IP 和退款的规则各家不同，下单前看商家的政策。</li>
       <li><strong>我只测过一台。</strong>NTT 之外的线路我没买过。</li>
