@@ -35,6 +35,16 @@ function changeText(iso, stock) {
 }
 function renderStock() {
   var data = stockData;
+  // 2026-12-12：美国 5 条线路全部售罄、加拿大 Beanfield 有货时，在 data-bf-hint 位置提示（只按当前数据）。
+  var byId = function (id) { return data.lines.filter(function (l) { return l.id === id; })[0]; };
+  var lineOut = function (l) { return !l || l.plans.every(function (p) { return p.stock === 'out'; }); };
+  var bfLine = byId('bf'), bfIn = bfLine && !lineOut(bfLine);
+  var usOut = ['ntt', 'gtt', 'cg', 'idc', 'ddos'].every(function (id) { return lineOut(byId(id)); });
+  document.querySelectorAll('[data-bf-hint]').forEach(function (el) {
+    el.innerHTML = (usOut && bfIn) ?
+      '<div class="note"><p><strong>' + (liveAt ? '现在' : esc(data.updated) + ' 核对时') + '美国线路全部售罄，加拿大 Beanfield 家宽线路有货</strong>（Lite $24.99 CAD/月起）。它没有中国大陆优化、基本不能退款，适合人在海外或自备跨境网络的人；人在国内想直连的，还是等美国线路补货。</p>' +
+      '<div class="btn-row"><a class="btn btn-primary" href="novixlink-beanfield.html">看 Beanfield 线路适不适合你 →</a></div></div>' : '';
+  });
   holders.forEach(function (holder) {
     var ids = holder.getAttribute('data-stock').split(',');
     var html = '';
@@ -50,7 +60,8 @@ function renderStock() {
     if (allOut) {
       var others = data.lines.filter(function (l) { return shown.indexOf(l) < 0 && l.plans.some(function (p) { return p.stock !== 'out'; }); });
       html += '<div class="note warn"><p><strong>' + (liveAt ? '现在' : esc(data.updated) + ' 核对时') + '这里的套餐全部售罄。</strong>美国线路最近每天北京时间 13:13 左右上架，NTT 首批一般半小时左右卖完（<a href="novixlink-restock.html#pattern">14 天数据</a>）。</p>' +
-        '<div class="btn-row"><a class="btn btn-primary" href="https://t.me/novixlink_restock" rel="noopener" target="_blank">🔔 订阅补货提醒（Telegram）</a></div>' +
+        '<div class="btn-row"><a class="btn btn-primary" href="https://t.me/novixlink_restock" rel="noopener" target="_blank">🔔 订阅补货提醒（Telegram）</a>' +
+        (others.indexOf(bfLine) >= 0 ? '<a class="btn btn-ghost" href="novixlink-beanfield.html">加拿大 Beanfield 有货 →</a>' : '') + '</div>' +
         '<p class="muted">首批上架和卖完后再次上架都会推送；非官方频道，点进去可能已经卖完。' +
         (others.length ? ' 现在有货的其他线路：' + others.map(function (l) { return esc(l.name.split(' · ')[0]); }).join('、') + '（<a href="novixlink-stock.html#stock">全部库存</a>）。' : '') + '</p></div>';
     }
