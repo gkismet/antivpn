@@ -92,7 +92,7 @@ function renderStock() {
       html += '<h3>' + esc(line.name) + (line.china ? '' : ' <span class="badge">无中国大陆优化</span>') + '</h3>';
       html += '<div class="table-wrap"><table><thead><tr><th>套餐</th><th>配置</th><th>月付（CAD）</th><th>库存</th><th></th></tr></thead><tbody>';
       line.plans.forEach(function (p) {
-        var when = p.change ? '<br><span class="muted stock-when">' + esc(changeText(p.change, p.stock)) + '</span>' : '';
+        var when = p.change ? '<br><span class="muted stock-when">' + esc(changeText(p.change, p.stock)).replace('，已连续', '<br>已连续') + '</span>' : '';
         html += '<tr><td><strong>' + esc(p.name) + '</strong></td><td>' + esc(p.spec) + '</td>' +
           '<td class="price">' + esc(p.price) + ' <span class="muted">' + esc(p.cny) + '</span></td>' +
           '<td class="stock ' + esc(p.stock) + '">' + STOCK_LABEL[p.stock] + when + '</td>' +
