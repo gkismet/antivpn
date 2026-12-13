@@ -42,7 +42,9 @@ function changeText(iso, stock) {
   if (!iso) { return ''; }
   var d = new Date(iso), now = new Date();
   var day = d.toDateString() === now.toDateString() ? '今天 ' : (d.getMonth() + 1) + '-' + d.getDate() + ' ';
-  return (Math.abs(now - d) < 86400000 * 7) ? day + hhmm(d) + (stock === 'out' ? ' 卖完' : ' 上架') : '';
+  var h = Math.floor((now - d) / 3600000);
+  var held = (stock !== 'out' && h >= 1) ? '，已连续有货 ' + h + ' 小时' : '';
+  return (Math.abs(now - d) < 86400000 * 7) ? day + hhmm(d) + (stock === 'out' ? ' 卖完' : ' 上架') + held : '';
 }
 function renderStock() {
   var data = stockData;
