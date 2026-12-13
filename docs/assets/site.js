@@ -82,7 +82,9 @@ function renderStock() {
     if (allOut) {
       var others = data.lines.filter(function (l) { return shown.indexOf(l) < 0 && l.plans.some(function (p) { return p.stock !== 'out'; }); });
       html += '<div class="note warn"><p><strong>' + (liveAt ? '现在' : esc(data.updated) + ' 核对时') + '这里的套餐全部售罄。</strong>美国线路最近每天北京时间 13:13 左右上架，NTT 首批一般半小时左右卖完（<a href="novixlink-restock.html#pattern">14 天数据</a>）。</p>' +
+        '<p>首批常常几分钟就卖完，补货时才注册来不及。<strong>先注册好 NovixLink 账号、保持登录</strong>，再在售罄的套餐上点「预订补货」收邮件，上架时直接下单。</p>' +
         '<div class="btn-row"><a class="btn btn-primary" href="https://t.me/novixlink_restock" rel="noopener" target="_blank">🔔 订阅补货提醒（Telegram）</a>' +
+        '<a class="btn btn-ghost" href="go.html?f=web_prereg" rel="sponsored noopener" target="_blank">先注册账号（推广链接）→</a>' +
         (c666 ? '<a class="btn btn-ghost" href="666clouds.html">同类有货：六六云 →</a>' : '') +
         (others.indexOf(bfLine) >= 0 ? '<a class="btn btn-ghost" href="novixlink-beanfield.html">加拿大 Beanfield 有货 →</a>' : '') + '</div>' +
         '<p class="muted">首批上架和卖完后再次上架都会推送；非官方频道，点进去可能已经卖完。' +
@@ -100,7 +102,7 @@ function renderStock() {
       });
       html += '</tbody></table></div>';
       if (line.plans.some(function (p) { return p.stock === 'out'; })) {
-        html += '<p class="muted">🔔 售罄的套餐上架时（首批和卖完后再次上架），会自动推送到 Telegram 频道 <a href="https://t.me/novixlink_restock" rel="noopener" target="_blank">@novixlink_restock</a>，频道每天还会发一条当日库存。</p>';
+        html += '<p class="muted">🔔 售罄的套餐上架时（首批和卖完后再次上架），会自动推送到 Telegram 频道 <a href="https://t.me/novixlink_restock" rel="noopener" target="_blank">@novixlink_restock</a>，频道每天还会发一条当日库存。想抢到，先 <a href="go.html?f=web_prereg_line" rel="sponsored noopener" target="_blank">注册账号</a>（推广链接）并保持登录，「预订补货」也要登录后才能点。</p>';
       }
     });
     holder.innerHTML = html;
