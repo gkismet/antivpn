@@ -45,6 +45,7 @@
     <h1>一键部署教程</h1>
     <p class="lead">全程约 5 分钟，不需要域名、不需要证书，也不需要懂 Linux。</p>
     <p class="muted">还没有 VPS？NovixLink 住宅 IP 线路经常售罄，基本每天 13:10 左右补货，可以订阅 <a href="https://t.me/novixlink_restock" rel="noopener" target="_blank">Telegram 补货提醒 @novixlink_restock</a>（非官方频道），选哪条线路见 <a href="plans.html">选 VPS</a>。</p>
+    <p class="muted">🛠 通过本站链接买了 NovixLink、自己装不上？<a href="#help">可以找我免费帮你装</a>。</p>
   </section>
 
   <section>
@@ -106,6 +107,17 @@
     <p>普通「系统代理」只对浏览器生效。开启 TUN 模式后，终端命令、Git、Python、Cursor / Antigravity 等 IDE 都会走代理，开发时不用逐个配置。</p>
     <p class="note">在 v2rayN 里开 TUN 模式后，要到「参数设置 → Tun 模式 → 路由排除地址」里加上 <code>你的服务器IP/32</code>。不加的话，发往服务器的流量会再进一次虚拟网卡，表现为网速很慢或断流。</p>
     <p class="muted">详细步骤、怎么确认终端真的走了节点、不开 TUN 的替代办法，见 <a href="tun-mode.html">v2rayN TUN 模式怎么设置</a>。</p>
+  </section>
+
+  <section>
+    <h2 id="help">搭不好？找我帮你装</h2>
+    <p>如果你是<strong>通过本站链接买的 NovixLink VPS</strong>，自己装不上，可以在 Telegram 私信我 <a href="https://t.me/tala_alicia" rel="noopener" target="_blank">@tala_alicia</a>，我帮你把一键脚本装好，免费。</p>
+    <ol>
+      <li>私信里先发 NovixLink 的<strong>订单截图</strong>（能看到套餐和下单日期）。我在推广后台核对到这笔订单就帮你装。</li>
+      <li>核对后再把服务器 IP 和 root 密码<strong>只发私信</strong>，不要发在评论区、群里或任何公开的地方。</li>
+      <li>装好后我把三条链接发给你，你导入客户端试通。<strong>然后马上改掉 root 密码</strong>：登录服务器输入 <code>passwd</code> 回车，按提示输两次新密码（屏幕不显示字符是正常的）。</li>
+    </ol>
+    <p class="muted">说明：这是推广者个人提供的帮忙，不是 NovixLink 官方客服；只负责把脚本装好、能连上，不提供长期维护，也不保证任何第三方平台的使用结果。机器本身的问题（开不了机、退款、换 IP）请找 NovixLink 官方工单。回复可能要等几个小时。</p>
   </section>
 
   <section>
