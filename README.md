@@ -37,6 +37,7 @@
 🧩 **ChatGPT 一直让验证你是真人怎么办**：<https://lab.gkismet.com/antivpn/chatgpt-verify-loop.html>  
 🤖 **Claude 用住宅 IP VPS 行不行：一个月的记录和 3 步自测**：<https://lab.gkismet.com/antivpn/claude-residential-ip.html>  
 📖 **双 ISP、住宅 IP、家宽 IP、原生 IP、广播 IP 是什么意思**：<https://lab.gkismet.com/antivpn/ip-terms.html>  
+🛒 **跨境电商卖家（亚马逊 / TikTok Shop / Etsy）怎么选住宅 IP 线路，哪些用法条款不允许**：<https://lab.gkismet.com/antivpn/cross-border-ecommerce.html>  
 🏠 **Cox / Beanfield 家宽 IP 线路和住宅 IP 线路差在哪**：<https://lab.gkismet.com/antivpn/novixlink-cox.html>  
 🏷️ **NovixLink 有优惠码吗、怎么买更便宜**：<https://lab.gkismet.com/antivpn/novixlink-coupon.html>  
 🚧 **Gemini / Antigravity 提示当前国家不支持、Access Denied 怎么排查**：<https://lab.gkismet.com/antivpn/ai-access-denied.html>  
