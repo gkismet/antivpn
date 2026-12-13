@@ -92,6 +92,8 @@ Things to know before buying:
 - **There are no coupon codes.** Support confirmed this on 2026-12-01.
 - Prices and stock are what the official site showed on the date above. Check the site for the current state.
 
+**Can't get it installed?** If you bought a NovixLink VPS through the affiliate link above, message [@tala_alicia](https://t.me/tala_alicia) on Telegram with your order screenshot and I'll install the script for you, free. This is personal help from the author, not NovixLink support.
+
 More detail: [NovixLink review with test results](https://lab.gkismet.com/antivpn/review-en.html). Daily stock for all lines (Chinese): <https://lab.gkismet.com/antivpn/novixlink-stock.html>. Restock alerts (unofficial Telegram channel, Chinese): <https://t.me/novixlink_restock>.
 
 > **Disclosure.** The NovixLink link above is an affiliate link. If you buy through it, the author earns a commission and your price stays the same. This is what pays for maintaining the project.

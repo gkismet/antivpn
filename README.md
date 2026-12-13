@@ -25,6 +25,8 @@
 
 ### 👉 [点击前往 NovixLink 购买（支持支付宝 / 微信）](https://novixlink.com/aff.php?aff=580)
 
+🛠 **买了不会装？** 通过上面链接买的 NovixLink VPS，可以在 Telegram 私信 [@tala_alicia](https://t.me/tala_alicia)（先发订单截图核对），免费帮你装好。说明见 <https://lab.gkismet.com/antivpn/guide.html#help>  
+
 📊 **实时库存 + 三条线路详细对比**：<https://lab.gkismet.com/antivpn/plans.html>  
 📦 **全部 8 条线路每日库存**：<https://lab.gkismet.com/antivpn/novixlink-stock.html>  
 🔍 **NovixLink 怎么样？我的实测测评（IPQuality 检测结果）**：<https://lab.gkismet.com/antivpn/review.html>  

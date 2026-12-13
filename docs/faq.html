@@ -19,6 +19,7 @@
 <link rel="stylesheet" href="assets/style.css">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"买了 VPS 自己装不上，能帮忙装吗？","acceptedAnswer":{"@type":"Answer","text":"可以。通过本站链接买的 NovixLink VPS，在 Telegram 私信 @tala_alicia，先发订单截图核对，再私信发服务器 IP 和 root 密码，帮你免费装好；装好后请马上用 passwd 改密码。这是推广者个人帮忙，不是 NovixLink 官方客服。"}},
 {"@type":"Question","name":"部署成功但客户端连不上怎么办？","acceptedAnswer":{"@type":"Answer","text":"先在服务器运行 systemctl status antivpn 确认服务在运行，再检查云服务商控制台的安全组是否放行了节点的主用端口（TCP 和 UDP）以及 UDP 20000-50000，然后确认客户端时间与服务器时间相差不超过 90 秒。Hysteria2 链接连不上时换 VLESS 链接试一次，能连说明所在网络不通 UDP。"}},
 {"@type":"Question","name":"安卓手机怎么导入节点？","acceptedAnswer":{"@type":"Answer","text":"安卓用 v2rayNG，从官方 GitHub 发布页下载 2.x 版本。打开后点右上角加号：扫描二维码只能导入第 1 条链接；想三条都导入，把链接复制到手机上再点「从剪贴板导入」。点一下要用的那条，再点右下角的圆形按钮，第一次会弹出系统的 VPN 请求，点确定。2026-12-05 在一台 Pixel 6a 上实测，三条链接都能连上。"}},
 {"@type":"Question","name":"住宅 IP 套餐售罄怎么办？","acceptedAnswer":{"@type":"Answer","text":"NTT 和 GTT 线路配置价格相同，哪个有货买哪个。按 11-28 到 12-12 的公开监测记录，它们基本每天北京时间 13:10 左右补一批，十几到几十分钟卖完，12-12 晚上 23:20 还出现过一次深夜补货。可以订阅非官方 Telegram 补货提醒 @novixlink_restock；等不了的可以看一直有货的加拿大 Beanfield 线路（无大陆优化），或其他商家的同类线路。"}},
@@ -52,6 +53,10 @@
 
   <section>
     <h2>部署与连接</h2>
+    <details>
+      <summary>买了 VPS 自己装不上，能帮忙装吗？</summary>
+      <p>可以。通过本站链接买的 NovixLink VPS，在 Telegram 私信 <a href="https://t.me/tala_alicia" rel="noopener" target="_blank">@tala_alicia</a>，先发订单截图核对，再私信发服务器 IP 和 root 密码，我帮你装好，免费。装好后请马上用 <code>passwd</code> 改密码。这是推广者个人帮忙，不是 NovixLink 官方客服，详细说明见 <a href="guide.html#help">部署教程：搭不好找我帮你装</a>。</p>
+    </details>
     <details open>
       <summary>部署成功，但客户端连不上</summary>
       <ol>
