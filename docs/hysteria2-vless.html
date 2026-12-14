@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Hysteria2 和 VLESS-Reality 怎么选？脚本给的三条链接分别什么时候用</title>
-<meta name="description" content="AntiVPN 脚本部署后会给出三条链接：Hysteria2、Hysteria2 加端口跳跃、VLESS + Reality。这篇讲每条什么时候用、晚高峰变慢先换哪条、v2rayN 开 TUN 模式后变慢怎么设置，以及换协议解决不了的情况。">
+<title>Hysteria2 和 VLESS-Reality 怎么选？三条节点链接什么时候用、怎么导入、能不能做成订阅</title>
+<meta name="description" content="AntiVPN 脚本部署后会给出三条链接：Hysteria2、Hysteria2 加端口跳跃、VLESS + Reality。这篇讲每条什么时候用、晚高峰变慢先换哪条、v2rayN 开 TUN 模式后变慢怎么设置，换协议解决不了的情况，以及能不能做成订阅链接。">
 <link rel="canonical" href="https://lab.gkismet.com/antivpn/hysteria2-vless.html">
 <meta property="og:title" content="Hysteria2 和 VLESS-Reality 怎么选？三条链接分别什么时候用">
-<meta property="og:description" content="平时用哪条、晚高峰变慢换哪条、网络不通 UDP 用哪条，以及换协议解决不了的情况。">
+<meta property="og:description" content="平时用哪条、晚高峰变慢换哪条、网络不通 UDP 用哪条，换协议解决不了的情况，以及能不能做成订阅链接。">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://lab.gkismet.com/antivpn/hysteria2-vless.html">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
@@ -18,7 +18,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="assets/style.css">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"Article","headline":"Hysteria2 和 VLESS-Reality 怎么选？脚本给的三条链接分别什么时候用","inLanguage":"zh-CN","datePublished":"2026-12-02","dateModified":"2026-12-02","author":{"@type":"Organization","name":"AntiVPN"},"mainEntityOfPage":"https://lab.gkismet.com/antivpn/hysteria2-vless.html","image":"https://lab.gkismet.com/antivpn/assets/og-guide.jpg"}
+{"@context":"https://schema.org","@type":"Article","headline":"Hysteria2 和 VLESS-Reality 怎么选？脚本给的三条链接分别什么时候用","inLanguage":"zh-CN","datePublished":"2026-12-02","dateModified":"2026-12-14","author":{"@type":"Organization","name":"AntiVPN"},"mainEntityOfPage":"https://lab.gkismet.com/antivpn/hysteria2-vless.html","image":"https://lab.gkismet.com/antivpn/assets/og-guide.jpg"}
 </script>
 </head>
 <body>
@@ -84,6 +84,24 @@
     <h2>手机上三条都能用吗</h2>
     <p>安卓的 v2rayNG 2.x 三条都支持。2026-12-05 我在一台 Pixel 6a（Android 16，v2rayNG 2.3.11，Wi-Fi）上逐条测过：三条都能连上，应用显示的延迟是 207、209、203 毫秒，差别可以忽略。也就是说，在一个通 UDP、没被限速的网络里，三条用起来差不多，按上面的规则选就行。</p>
     <p class="muted">这是一台手机、一个 Wi-Fi、一个时间点的结果，延迟是应用自己测的，不等于下载速度。手机上怎么导入见 <a href="android-v2rayng.html">安卓手机 v2rayNG 导入教程</a>。iPhone 我没有实际操作过。</p>
+  </section>
+
+  <section id="subscribe">
+    <h2>能不能做成订阅链接？</h2>
+    <p>脚本<strong>不生成订阅链接</strong>，只给三条节点链接（两条 <code>hysteria2://</code>、一条 <code>vless://</code>），终端里还会显示二维码。自己用的话，其实用不着订阅：</p>
+    <ul>
+      <li><strong>电脑 v2rayN</strong>：把三条链接一起复制（一行一条），在 v2rayN 里点「从剪贴板导入」，三条一次就进来了。</li>
+      <li><strong>手机</strong>：用 v2rayNG 扫终端里的二维码，或者把链接发到手机上复制导入（见 <a href="android-v2rayng.html">安卓导入教程</a>）。</li>
+      <li><strong>链接找不到了</strong>：SSH 登录 VPS，输入 <code>vpn</code>，选 <code>3</code>，会重新显示三条链接和二维码。链接也存在 <code>/usr/local/etc/antivpn/node_info.env</code> 里。</li>
+    </ul>
+    <p>如果几台自己的设备想用同一个订阅地址，自己做一个也不难：订阅就是把节点链接一行一条，整体做 Base64 编码。在 VPS 上运行：</p>
+    <pre><code>source /usr/local/etc/antivpn/node_info.env
+printf '%s\n' "$HY2_URL" "$HY2_HOP_URL" "$VLESS_URL" | base64 -w0 &gt; sub.txt</code></pre>
+    <p>再把 <code>sub.txt</code> 放到只有你知道地址的私人位置，客户端里填这个地址。两点要注意：</p>
+    <ul>
+      <li>谁拿到订阅地址，谁就拿到了你的节点密钥。不要放在公开仓库、网盘公开分享链接或群里。</li>
+      <li>NovixLink 可接受使用政策 4.3 禁止把 VPS 做成公开或共享的出口。订阅只给你自己或你明确授权的人用，不要分发出去。</li>
+    </ul>
   </section>
 
   <section>
