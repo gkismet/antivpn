@@ -105,6 +105,7 @@ code { font-family: ui-monospace, SFMono-Regular, Consolas, "Liberation Mono", m
 .shots img { width: 100%; height: auto; border: 1px solid var(--border); border-radius: 10px; display: block; }
 .shots figcaption { font-size: .85rem; color: var(--muted); margin-top: 6px; }
 .note.warn { border-left-color: var(--warn); }
+.note.instock { border-left-color: #22c55e; }
 .disclosure { font-size: 14px; color: var(--muted); }
 
 /* video */

@@ -186,3 +186,29 @@ document.querySelectorAll('a.video-facade[data-yt]').forEach(function (a) {
     if (window.gtag) { window.gtag('event', 'video_play', { video_id: f.src.split('/embed/')[1].split('?')[0], page_path: location.pathname }); }
   });
 });
+
+// 2026-12-14：NTT / GTT（有大陆优化、平时常几分钟卖完）有货时，在页面顶部显示一条提示；售罄或查不到就什么都不显示。
+// Claude Code / AI 工具类页面和六六云页面不显示（这些页面不放 NovixLink 推广入口）。
+(function () {
+  if (/claude-code|codex|antigravity|grok|gpt-6|666|404|go\.html/.test(location.pathname)) { return; }
+  var main = document.querySelector('main');
+  if (!main || !window.fetch) { return; }
+  fetch(LIVE_API, { cache: 'no-store' })
+    .then(function (r) { if (!r.ok) { throw new Error(r.status); } return r.json(); })
+    .then(function (j) {
+      var have = { nttispipvps: 0, 'us-lacup-isp': 0 };
+      (j.products || []).forEach(function (p) { if (p.in_stock && have.hasOwnProperty(p.line)) { have[p.line]++; } });
+      var parts = [];
+      if (have.nttispipvps) { parts.push('NTT ' + have.nttispipvps + ' 档'); }
+      if (have['us-lacup-isp']) { parts.push('GTT ' + have['us-lacup-isp'] + ' 档'); }
+      if (!parts.length) { return; }
+      var now = new Date();
+      var hm = ('0' + now.getHours()).slice(-2) + ':' + ('0' + now.getMinutes()).slice(-2);
+      var bar = document.createElement('p');
+      bar.className = 'note instock';
+      bar.innerHTML = '🟢 <strong>刚查到（' + hm + '）：有大陆优化的 ' + parts.join('、') + ' 现在有货。</strong>这两条平时经常几分钟就卖完，想买趁现在：' +
+        '<a href="go.html?f=web_instock_bar" rel="sponsored noopener" target="_blank">去 NovixLink 官网（推广链接）→</a>';
+      main.insertBefore(bar, main.firstChild);
+    })
+    .catch(function () {});
+})();
