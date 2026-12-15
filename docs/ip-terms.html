@@ -18,7 +18,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="assets/style.css">
 <script type="application/ld+json">
-{"@context": "https://schema.org", "@type": "Article", "headline": "双 ISP 是什么意思？住宅 IP、家宽 IP、原生 IP、广播 IP、机房 IP 的区别", "inLanguage": "zh-CN", "datePublished": "2026-12-06", "dateModified": "2026-12-06", "author": {"@type": "Organization", "name": "AntiVPN"}, "mainEntityOfPage": "https://lab.gkismet.com/antivpn/ip-terms.html", "image": "https://lab.gkismet.com/antivpn/assets/og-guide.jpg"}
+{"@context": "https://schema.org", "@type": "Article", "headline": "双 ISP 是什么意思？住宅 IP、家宽 IP、原生 IP、广播 IP、机房 IP 的区别", "inLanguage": "zh-CN", "datePublished": "2026-12-06", "dateModified": "2026-12-15", "author": {"@type": "Organization", "name": "AntiVPN"}, "mainEntityOfPage": "https://lab.gkismet.com/antivpn/ip-terms.html", "image": "https://lab.gkismet.com/antivpn/assets/og-guide.jpg"}
 </script>
 <script type="application/ld+json">
 {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "双 ISP 是什么意思？", "acceptedAnswer": {"@type": "Answer", "text": "不是指两条线路。按 NovixLink 客服 2026-12-01 向我的说明，双 ISP 指的是在 IP 查询结果里，ASN 名称和运营公司这两项的类型标签都是 ISP。不同商家用这个词的含义可能不完全一样，买之前看对方的书面标准。"}}, {"@type": "Question", "name": "住宅 IP 和家宽 IP 有什么区别？", "acceptedAnswer": {"@type": "Answer", "text": "按 NovixLink 官网知识库的说法：ISP 类型 ASN 下的 IP 是住宅 IP；如果这家 ISP 本身就是面向家庭零售宽带的运营商，就是家宽 IP。家宽 IP 是住宅 IP 里更窄的一类，价格也更高。"}}, {"@type": "Question", "name": "原生 IP 和广播 IP 有什么区别？", "acceptedAnswer": {"@type": "Answer", "text": "看的是 IP 的注册地和实际使用地是不是同一个国家。一致的叫原生 IP，不一致的通常叫广播 IP。它和住宅还是机房是两回事：机房 IP 可以是原生的，也可以是广播的。"}}, {"@type": "Question", "name": "原生 IP 和住宅 IP 是一回事吗？", "acceptedAnswer": {"@type": "Answer", "text": "不是。原生看的是注册地和使用地是否一致，住宅看的是 IP 属于哪类运营商。一个 IP 可以是原生的机房 IP，也可以是原生的住宅 IP。"}}, {"@type": "Question", "name": "怎么查自己的 IP 属于哪一类？", "acceptedAnswer": {"@type": "Answer", "text": "用 IP 查询网站或检测脚本看三项：ASN 和运营公司的类型（ISP 还是 Hosting）、使用类型（住宅、家宽还是机房）、注册地和使用地是否一致。不同数据库的判定会不一样，我自己的一台住宅 IP VPS 在 5 个数据库里有 4 个判为家宽、1 个判为机房。"}}]}
@@ -107,6 +107,7 @@
       <li><strong>广播 IP</strong>：注册在一个国家，被拿到另一个国家使用。有的平台按注册地判断地区，就可能把你认成别的国家。</li>
     </ul>
     <p>它和「住宅还是机房」是两回事，可以任意组合。NovixLink 的两条洛杉矶机房线路就是例子：官网写的是 IDC 双程线路为原生机房 IP，IDC 高防线路为广播 IP，并且写明高防线路不保证任何流媒体解锁。</p>
+    <p>你可以自己查一个现成的例子：Google 公共 DNS <code>8.8.8.8</code>。2026-12-15 我在 ping0.cc 上查，它同时标着「原生 IP」和「IDC 机房 IP」。所以看到「原生」两个字，不能推出它是住宅 IP。同一个 IP 在另外 3 个网站的结果见 <a href="ip-check.html#sites">检测网站对照表</a>。</p>
     <p>所以常有人问的「原生 IP 和住宅 IP 哪个好」其实不是二选一：原生说的是地区，住宅说的是类型，要登录对地区和类型都敏感的平台，两样都要看。</p>
   </section>
 
@@ -130,7 +131,7 @@
       <li><strong>注册地和使用地</strong>：是否一致。对应「原生 / 广播」。</li>
     </ol>
     <p>要有心理准备的是，<strong>不同数据库的判定会不一样</strong>。我自己那台 NTT 线路的住宅 IP VPS（AS2914），2026-11-27 用开源脚本检测：综合判定是原生 IP；5 个 IP 数据库里 4 个判为家宽，IP2Location 判为机房。没有哪一家是标准答案，平台实际用哪家数据、怎么判断，外人也不知道。</p>
-    <p>具体用哪些网站、每一项怎么读，见 <a href="ip-check.html">IP 纯净度怎么检测</a>。</p>
+    <p>具体用哪些网站、每一项怎么读，见 <a href="ip-check.html#sites">IP 纯净度检测网站对照表</a>。</p>
   </section>
 
   <section>
@@ -166,7 +167,7 @@
     <h2>相关页面</h2>
     <ul>
       <li><a href="cross-border-ecommerce.html">跨境电商店铺用住宅 IP VPS：线路怎么选、条款不允许什么</a></li>
-      <li><a href="ip-check.html">IP 纯净度怎么检测？3 种查法和结果怎么读</a></li>
+      <li><a href="ip-check.html">IP 纯净度检测网站怎么用？3 种查法和结果怎么读</a></li>
       <li><a href="idc-vs-residential.html">机房 IP 还是住宅 IP？</a></li>
       <li><a href="isp-proxy-vs-vps.html">静态住宅代理（ISP 代理）和住宅 IP VPS 有什么区别？</a></li>
       <li><a href="novixlink-cox.html">NovixLink Cox 家宽 IP 线路怎么样？</a></li>
