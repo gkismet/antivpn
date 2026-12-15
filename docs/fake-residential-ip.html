@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>伪家宽是什么意思？怎么查自己买的是真家宽还是伪家宽（2026-12）</title>
+<meta name="description" content="伪家宽一般指查询结果标着 ISP 或住宅，运营商却不卖家庭宽带的 IP。附 4 步自查方法、两个 IP 的实查对照，我自己那台 NTT 线路算不算伪家宽，以及登录 ChatGPT、Claude、Gemini、Antigravity 有没有必要多花钱买真家宽。">
+<link rel="canonical" href="https://lab.gkismet.com/antivpn/fake-residential-ip.html">
+<meta property="og:title" content="伪家宽是什么意思？怎么查">
+<meta property="og:description" content="4 步自查方法、两个 IP 的实查对照，以及有没有必要多花钱买真家宽。">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://lab.gkismet.com/antivpn/fake-residential-ip.html">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<meta property="og:image" content="https://lab.gkismet.com/antivpn/assets/og-guide.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:site_name" content="AntiVPN">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="assets/style.css">
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "Article", "headline": "伪家宽是什么意思？怎么查", "inLanguage": "zh-CN", "datePublished": "2026-12-15", "dateModified": "2026-12-15", "author": {"@type": "Organization", "name": "AntiVPN"}, "mainEntityOfPage": "https://lab.gkismet.com/antivpn/fake-residential-ip.html", "image": "https://lab.gkismet.com/antivpn/assets/og-guide.jpg"}
+</script>
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "伪家宽是什么意思？", "acceptedAnswer": {"@type": "Answer", "text": "网友的习惯叫法，没有统一标准。一般指 IP 在一些数据库里标着 ISP 或住宅，但它所属的运营商并不向家庭卖宽带，比如骨干网运营商。它和住宅 IP 的范围有重叠：按商家的分类可以叫住宅 IP，按更严的看法不算真家宽。"}}, {"@type": "Question", "name": "怎么查是真家宽还是伪家宽？", "acceptedAnswer": {"@type": "Answer", "text": "先查 ASN，看运营商是不是向当地家庭卖宽带，这一步最关键；再对照两家以上数据库的使用类型；然后看注册信息里的 IP 段归谁；最后看反向解析的主机名。查询结果只能说明归属，证明不了机器真的放在居民家里。"}}, {"@type": "Question", "name": "NovixLink 是伪家宽吗？", "acceptedAnswer": {"@type": "Answer", "text": "看线路。我用的 NTT 线路 IP 归 AS2914 NTT America，它是骨干网运营商，按论坛的说法属于伪家宽，官网把它归为住宅 IP，没有叫它家宽 IP。官网归为家宽 IP 的是 Cox 和 Beanfield 两条线路，月付 $24.99 CAD 起。"}}, {"@type": "Question", "name": "伪家宽能用 ChatGPT、Claude 吗？", "acceptedAnswer": {"@type": "Answer", "text": "我那台 NTT 线路的机器，2026-11-27 检测 ChatGPT 为解锁，2026-12-07 用浏览器打开 Claude 能正常对话。这是一台机器、一个账号的结果，不代表别的 IP 也一样。平台还会看账号和使用行为，并且各有支持地区条款，IP 只是其中一个因素。"}}, {"@type": "Question", "name": "伪家宽和机房 IP 是一回事吗？", "acceptedAnswer": {"@type": "Answer", "text": "不完全是。典型的机房 IP，ASN 和运营公司都标成 Hosting。伪家宽至少有一部分数据库会标成 ISP 或住宅，所以不同网站的结果常常互相矛盾。"}}]}
+</script>
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap">
+    <a class="logo" href="./">Anti<span>VPN</span></a>
+    <nav class="nav">
+      <a href="./">首页</a>
+      <a href="plans.html">选 VPS</a>
+      <a href="review.html">测评</a>
+      <a href="guide.html">部署教程</a>
+      <a href="faq.html">常见问题</a>
+      <a href="https://github.com/gkismet/antivpn" rel="noopener">GitHub</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="hero">
+    <h1>伪家宽是什么意思？怎么查</h1>
+    <p class="lead"><strong>伪家宽，一般指查询结果标着「ISP」或「住宅」，但运营商并不向家庭卖宽带的 IP。</strong>想分辨，先查 IP 归哪家运营商（ASN），再看这家公司卖不卖家庭宽带。只看某个检测网站给的「家宽」标签不够。</p>
+    <p class="note">先说明我的立场：我推广 NovixLink，自己用的是它的 NTT 住宅 IP 线路。按论坛上的说法，<strong>这条线路就属于伪家宽</strong>，下面会用它当例子。</p>
+  </section>
+
+  <section>
+    <h2>真家宽、伪家宽、机房 IP 差在哪</h2>
+    <p>「伪家宽」是网友的习惯叫法，没有统一标准。下面按常见的用法整理：</p>
+    <div class="table-wrap">
+      <table style="min-width:0">
+        <thead><tr><th>叫法</th><th>IP 归谁</th><th>数据库里常见的结果</th></tr></thead>
+        <tbody>
+          <tr><td>真家宽</td><td>向当地家庭卖宽带的运营商，例如美国的 Cox</td><td>多数标成 ISP 或家宽</td></tr>
+          <tr><td>伪家宽</td><td>ISP 类型的公司，但主要做骨干网或企业业务，例如 NTT America</td><td>有的标家宽，有的标机房</td></tr>
+          <tr><td>机房 IP</td><td>云服务商、数据中心</td><td>多数标成 Hosting 或 DCH</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>商家说的「住宅 IP」范围更宽。NovixLink 官网知识库的分法是：ISP 类型 ASN 下的 IP 叫住宅 IP，其中运营商本身做家庭零售宽带的才叫家宽 IP。所以一个 IP 可以在商家那里叫「住宅 IP」，同时被论坛网友叫「伪家宽」。这些词的完整解释见<a href="ip-terms.html">双 ISP、住宅 IP、家宽 IP 的区别</a>。</p>
+  </section>
+
+  <section id="check">
+    <h2>4 步自己查</h2>
+    <ol>
+      <li><strong>查 ASN。</strong>在 ipinfo.io 输入 IP，看 AS 编号和公司名，再去这家公司的官网看它卖不卖家庭宽带。这一步最关键。</li>
+      <li><strong>对照使用类型。</strong>在 ip2location.com 看 Usage Type 和 AS Usage Type 两项：<code>ISP</code> 是固定宽带运营商，<code>DCH</code> 是数据中心。再找一家别的网站对照。</li>
+      <li><strong>看 IP 段登记在谁名下。</strong>美国的 IP 可以在 ARIN（search.arin.net）查。登记的是主机商或机房公司，就不是家宽。</li>
+      <li><strong>看反向解析的主机名。</strong>带 <code>hosting</code>、<code>vps</code>、<code>server</code> 这类字样的多半是机房。没有主机名说明不了什么，这一项只做参考。</li>
+    </ol>
+    <p>各个网站看什么、分数怎么读，见 <a href="ip-check.html#sites">IP 纯净度检测网站对照表</a>。</p>
+    <p class="note">这几步查到的都是<strong>归属</strong>。IP 归家庭宽带运营商，也证明不了机器真的放在居民家里，公开数据库看不出这一点。</p>
+  </section>
+
+  <section>
+    <h2>实查对照：Cox 和 NTT 各一个 IP</h2>
+    <p>2026-12-15 我查了两家公司各一个公开的 DNS 服务器 IP，你可以照着查一遍：</p>
+    <div class="table-wrap">
+      <table style="min-width:0">
+        <thead><tr><th>查询项</th><th>68.105.28.11</th><th>129.250.35.250</th></tr></thead>
+        <tbody>
+          <tr><td>ASN</td><td>AS22773 Cox</td><td>AS2914 NTT America</td></tr>
+          <tr><td>Usage Type</td><td>ISP</td><td>DCH（机房）</td></tr>
+          <tr><td>AS Usage Type</td><td>ISP</td><td>DCH（机房）</td></tr>
+          <tr><td>ARIN 登记</td><td>Cox Communications</td><td>NTT America</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="muted">ASN 来自 ipinfo.io，两项类型来自 ip2location.com。这两个是运营商自己的服务器，不是 NovixLink 卖的 IP，只用来示范怎么读结果。</p>
+    <p>可以看到，IP2Location 把 AS2914 这家运营商的类型标成了机房。我那台机器的结果很可能也是这个原因：2026-11-27 用开源脚本检测，5 个数据库里 IPinfo、ipregistry、ipapi、AbuseIPDB 判为家宽，只有 IP2Location 判为机房。<strong>几家结果打架，是伪家宽的常见表现。</strong></p>
+  </section>
+
+  <section>
+    <h2>伪家宽能用吗，要不要多花钱买真家宽</h2>
+    <p>看用途。我那台 NTT 线路的机器，检测时 ChatGPT 为解锁，风险分低，423 个黑名单命中 0 个；Claude 在 2026-12-07 用浏览器打开能正常对话。Gemini 和 Antigravity 我没有逐个测试。这只是一台机器的情况，完整数据见<a href="review.html">实测测评</a>。</p>
+    <div class="table-wrap">
+      <table style="min-width:0">
+        <thead><tr><th>你的情况</th><th>建议</th></tr></thead>
+        <tbody>
+          <tr><td>主要登录 ChatGPT、Claude、Gemini 这类 AI 平台</td><td>先用便宜的住宅 IP 线路试一个月，不合适损失小</td></tr>
+          <tr><td>人在中国大陆，要直连</td><td>选带大陆优化的线路。NovixLink 的家宽线路没有这项优化</td></tr>
+          <tr><td>平台明确要求和当地居民同一类运营商的 IP</td><td>再考虑真家宽</td></tr>
+          <tr><td>只建站、跑服务</td><td>机房 IP 就够</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>以 NovixLink 为例，NTT 住宅 IP 线路 Lite 月付 $7.99 CAD，Cox 家宽 IP 线路 Lite 月付 $24.99 CAD（2026-12-15 核对）。Cox 线路不能换 IP，退款条件也更严，下单前先看 <a href="novixlink-cox.html">Cox 家宽线路要知道的 4 件事</a>。</p>
+    <p>不管买哪种，都不能保证账号不被风控。平台还会看账号资料、设备和使用行为，也各有支持地区条款，IP 只是其中一个因素。</p>
+    <div class="btn-row">
+      <a class="btn btn-primary" href="go.html?f=web_fake_residential" rel="sponsored noopener" target="_blank">去 NovixLink 官网看各线路 →</a>
+      <a class="btn btn-ghost" href="novixlink-stock.html">看现在哪些有货</a>
+    </div>
+    <p class="muted">上面的官网按钮是推广链接，通过它购买价格不变，我会获得返佣。</p>
+  </section>
+
+  <section>
+    <h2>下单前问商家 3 个问题</h2>
+    <ol>
+      <li>IP 属于哪个 ASN？</li>
+      <li>交付标准以哪个检测工具为准？</li>
+      <li>不符合标准时，能换 IP 或退款吗？</li>
+    </ol>
+    <p>NovixLink 客服 2026-12-01 的答复是：只认 <strong>IPLense 快速模式的首次交付结果</strong>，其他第三方数据库怎么判、纯净度多少、会不会被风控，都不在保证范围内。所以拿「IP2Location 显示机房」去要求退款，按这个标准不成立。详见<a href="review.html#standard">官方交付标准</a>。</p>
+  </section>
+
+  <section id="faq">
+    <h2>常见问题</h2>
+    <h3>伪家宽是什么意思？</h3>
+    <p>网友的习惯叫法，没有统一标准。一般指 IP 在一些数据库里标着 ISP 或住宅，但它所属的运营商并不向家庭卖宽带，比如骨干网运营商。它和住宅 IP 的范围有重叠：按商家的分类可以叫住宅 IP，按更严的看法不算真家宽。</p>
+    <h3>怎么查是真家宽还是伪家宽？</h3>
+    <p>先查 ASN，看运营商是不是向当地家庭卖宽带，这一步最关键；再对照两家以上数据库的使用类型；然后看注册信息里的 IP 段归谁；最后看反向解析的主机名。查询结果只能说明归属，证明不了机器真的放在居民家里。</p>
+    <h3>NovixLink 是伪家宽吗？</h3>
+    <p>看线路。我用的 NTT 线路 IP 归 AS2914 NTT America，它是骨干网运营商，按论坛的说法属于伪家宽，官网把它归为住宅 IP，没有叫它家宽 IP。官网归为家宽 IP 的是 Cox 和 Beanfield 两条线路，月付 $24.99 CAD 起。</p>
+    <h3>伪家宽能用 ChatGPT、Claude 吗？</h3>
+    <p>我那台 NTT 线路的机器，2026-11-27 检测 ChatGPT 为解锁，2026-12-07 用浏览器打开 Claude 能正常对话。这是一台机器、一个账号的结果，不代表别的 IP 也一样。平台还会看账号和使用行为，并且各有支持地区条款，IP 只是其中一个因素。</p>
+    <h3>伪家宽和机房 IP 是一回事吗？</h3>
+    <p>不完全是。典型的机房 IP，ASN 和运营公司都标成 Hosting。伪家宽至少有一部分数据库会标成 ISP 或住宅，所以不同网站的结果常常互相矛盾。</p>
+  </section>
+
+  <section>
+    <h2>相关页面</h2>
+    <ul>
+      <li><a href="ip-check.html">IP 纯净度检测网站怎么用？</a></li>
+      <li><a href="ip-terms.html">双 ISP、原生 IP、住宅 IP、家宽 IP 是什么意思？</a></li>
+      <li><a href="idc-vs-residential.html">机房 IP 还是住宅 IP？</a></li>
+      <li><a href="novixlink-ntt.html">NovixLink NTT 线路怎么样？</a></li>
+      <li><a href="plans.html">住宅 IP VPS 怎么选？</a></li>
+    </ul>
+    <p class="muted">来源：ipinfo.io、ip2location.com、ARIN 的查询结果（2026-12-15）；NovixLink 官网知识库和客服 2026-12-01 的工单答复；我自己机器的检测（2026-11-27、2026-12-07）。</p>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <p class="disclosure">📢 推广说明：本站的 NovixLink、六六云链接为推广链接，通过它们购买作者会获得一定返佣，你的价格不变。本文的价格和规则是作者在所注日期看到的官网状态，以官网为准。</p>
+    <p class="disclosure">⚖️ 本项目仅用于学习、开发测试与合法的跨境办公用途，请遵守当地法律法规。</p>
+    <p>© 2026 AntiVPN · <a href="https://github.com/gkismet/antivpn" rel="noopener">GitHub</a></p>
+  </div>
+</footer>
+<script src="assets/site.js"></script>
+</body>
+</html>
