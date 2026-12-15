@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>IP 纯净度检测网站怎么用？住宅 IP 还是机房 IP、风险分、黑名单：3 种查法和结果怎么读（2026）</title>
-<meta name="description" content="IP 质量（纯净度）没有统一分数，要分开看 4 件事：IP 类型（住宅还是机房）、是不是原生 IP、风险评分、黑名单和代理标记。附网页查询、IPQuality 脚本、浏览器泄露检查 3 种方法，用一台美国住宅 IP VPS 的实测结果逐项说明怎么读，以及各家数据库结果不一致时怎么办。">
+<meta name="description" content="常用 IP 纯净度检测网站对照：ipinfo、Scamalytics、IP2Location、Ping0、BrowserLeaks 各看什么。同一个 IP 实查 4 家：风险分很低，类型却都是机房，分数低不等于住宅 IP。附 IPQuality 脚本和一台住宅 IP VPS 的实测结果怎么读。">
 <link rel="canonical" href="https://lab.gkismet.com/antivpn/ip-check.html">
 <meta property="og:title" content="IP 纯净度检测网站怎么用？3 种查法和结果怎么读">
 <meta property="og:description" content="分开看 4 件事：IP 类型、是否原生、风险分、黑名单。附一台住宅 IP VPS 的实测结果。">
@@ -21,7 +21,7 @@
 {"@context":"https://schema.org","@type":"Article","headline":"IP 纯净度检测网站怎么用？3 种查法和结果怎么读","inLanguage":"zh-CN","datePublished":"2026-12-05","dateModified":"2026-12-15","author":{"@type":"Organization","name":"AntiVPN"},"mainEntityOfPage":"https://lab.gkismet.com/antivpn/ip-check.html"}
 </script>
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"IP 纯净度有没有一个统一的分数？","acceptedAnswer":{"@type":"Answer","text":"没有。所谓纯净度是几项指标的合称：IP 类型（住宅还是机房）、是不是原生 IP、各数据库的风险评分、有没有进黑名单或被标成代理。不同网站给的分数算法不同，不能互相比较。"}},{"@type":"Question","name":"不同网站查出来的 IP 类型不一样，信哪个？","acceptedAnswer":{"@type":"Answer","text":"都只是各家数据库自己的判断，没有哪一家是标准答案。我的一台住宅 IP VPS 在 2026-11-27 的检测里，5 个数据库有 4 个判为家宽，IP2Location 判为机房。看多数结果，并且以你实际要用的平台能不能正常使用为准。"}},{"@type":"Question","name":"检测结果很干净，是不是就不会被风控？","acceptedAnswer":{"@type":"Answer","text":"不是。检测只能说明这个 IP 在公开数据库里的记录，平台还会看账号、浏览器环境、使用行为。结果干净只是少了一个常见的触发原因。"}}]}
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"IP 纯净度检测网站用哪个？","acceptedAnswer":{"@type":"Answer","text":"没有一个网站能看全。看 IP 类型用 ipinfo.io 或 ip2location.com，看风险分用 scamalytics.com，想要中文界面一次看类型、风控值和是否原生用 ping0.cc，查浏览器有没有泄露用 browserleaks.com。至少对照两家，先看类型再看分数。"}},{"@type":"Question","name":"IP 纯净度有没有一个统一的分数？","acceptedAnswer":{"@type":"Answer","text":"没有。所谓纯净度是几项指标的合称：IP 类型（住宅还是机房）、是不是原生 IP、各数据库的风险评分、有没有进黑名单或被标成代理。不同网站给的分数算法不同，不能互相比较。"}},{"@type":"Question","name":"不同网站查出来的 IP 类型不一样，信哪个？","acceptedAnswer":{"@type":"Answer","text":"都只是各家数据库自己的判断，没有哪一家是标准答案。我的一台住宅 IP VPS 在 2026-11-27 的检测里，5 个数据库有 4 个判为家宽，IP2Location 判为机房。看多数结果，并且以你实际要用的平台能不能正常使用为准。"}},{"@type":"Question","name":"检测结果很干净，是不是就不会被风控？","acceptedAnswer":{"@type":"Answer","text":"不是。检测只能说明这个 IP 在公开数据库里的记录，平台还会看账号、浏览器环境、使用行为。结果干净只是少了一个常见的触发原因。"}}]}
 </script>
 </head>
 <body>
@@ -41,9 +41,10 @@
 
 <main class="wrap">
   <section class="hero">
-    <h1>IP 质量（纯净度）怎么检测？3 种查法和结果怎么读</h1>
-    <p class="lead">用 ChatGPT、Claude、Gemini 老弹验证码，或者刚买了一台 VPS 想知道它的 IP 干不干净？「纯净度」没有统一的分数，要分开看 4 件事。这篇讲清楚看什么、用什么查、结果怎么读，例子用的是我自己一台住宅 IP VPS 的实测。更新于 <strong>2026-12-05</strong>。</p>
+    <h1>IP 纯净度检测网站怎么用？3 种查法和结果怎么读</h1>
+    <p class="lead">用 ChatGPT、Claude、Gemini 老弹验证码，或者刚买了一台 VPS 想知道它的 IP 干不干净？「纯净度」没有统一的分数，要分开看 4 件事。这篇讲清楚看什么、用什么查、结果怎么读，例子用的是我自己一台住宅 IP VPS 的实测。更新于 <strong>2026-12-15</strong>。</p>
     <div class="btn-row">
+      <a class="btn btn-ghost" href="#sites">检测网站对照表</a>
       <a class="btn btn-ghost" href="#how">直接看怎么查</a>
       <a class="btn btn-ghost" href="#read">结果怎么读</a>
     </div>
@@ -73,6 +74,36 @@
     <p class="muted">⏱ 没时间看长版？<a href="https://www.youtube.com/shorts/hyPJrbZkgF0" rel="noopener" target="_blank">43 秒竖屏快看版：月付 ¥40 一体化双 ISP 真机 4 连测</a></p>
     <p class="muted">🎬 更多实测视频：<a href="https://www.youtube.com/playlist?list=PLOseHnSLwIsk" rel="noopener" target="_blank">AI 稳定环境实测｜Claude · Cursor · ChatGPT</a>（不掉线的阿柴 @steadyshibalab）</p>
     <p class="muted">视频用本机实测的美国 NTT 双 ISP 节点（AS2914）演示了 ipinfo、Ping0（6% 极度纯净）、晚高峰 338 节点延迟与 Claude Opus 5.5 直连结果。</p>
+  </section>
+
+  <section id="sites">
+    <h2>常用 IP 纯净度检测网站：各看什么</h2>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>网站</th><th>主要看哪一项</th><th>注意</th></tr></thead>
+        <tbody>
+          <tr><td><code>ipinfo.io</code></td><td>运营商、ASN 类型（AS Type）、有没有被标成 VPN / 代理 / 机房</td><td>没有风险分</td></tr>
+          <tr><td><code>scamalytics.com</code></td><td>欺诈风险分（0–100，越低越好）、是否机房、几个外部黑名单</td><td>分数只反映它自己看得到的网页流量</td></tr>
+          <tr><td><code>ip2location.com</code></td><td>使用类型（Usage Type，DCH 就是机房）、代理标记、风险分</td><td>判定有时和别家不一样</td></tr>
+          <tr><td><code>ping0.cc</code></td><td>IP 类型、风控值、是否原生 IP、共享人数，中文界面</td><td>页面有广告；「适合 AI / 电商」的星级是它自己的估计</td></tr>
+          <tr><td><code>browserleaks.com</code></td><td>WebRTC、DNS 有没有泄露真实 IP</td><td>查的是浏览器，不是 IP 干不干净</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <h3>同一个 IP，4 个网站查出来是这样</h3>
+    <p>拿大家都能复查的 Google 公共 DNS <code>8.8.8.8</code> 做例子，2026-12-15 逐个打开查的：</p>
+    <div class="table-wrap">
+      <table style="min-width:0">
+        <thead><tr><th>网站</th><th>风险分</th><th>IP 类型</th></tr></thead>
+        <tbody>
+          <tr><td>ipinfo.io</td><td>不提供</td><td>机房（Hosting）</td></tr>
+          <tr><td>scamalytics.com</td><td>0（低风险）</td><td>机房（Datacenter）</td></tr>
+          <tr><td>ip2location.com</td><td>0</td><td>机房（DCH）</td></tr>
+          <tr><td>ping0.cc</td><td>22%（纯净）</td><td>机房（IDC）</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p><strong>分数低不等于住宅 IP。</strong>这个 IP 的风险分很低，但 4 家都判为机房。想确认是不是住宅 IP，要看「类型」那一栏，不要只看分数。另外同样是低风险，Scamalytics 给 0，Ping0 给 22%，不同网站的分数不能放在一起比。</p>
   </section>
 
   <section id="how">
@@ -140,6 +171,7 @@
 
   <section>
     <h2>常见问题</h2>
+    <details><summary>IP 纯净度检测网站用哪个？</summary><p>没有一个网站能看全。看 IP 类型用 ipinfo.io 或 ip2location.com，看风险分用 scamalytics.com，想要中文界面一次看类型、风控值和是否原生用 ping0.cc，查浏览器有没有泄露用 browserleaks.com。至少对照两家，先看类型再看分数。</p></details>
     <details><summary>IP 纯净度有没有一个统一的分数？</summary><p>没有。所谓纯净度是几项指标的合称：IP 类型（住宅还是机房）、是不是原生 IP、各数据库的风险评分、有没有进黑名单或被标成代理。不同网站给的分数算法不同，不能互相比较。</p></details>
     <details><summary>不同网站查出来的 IP 类型不一样，信哪个？</summary><p>都只是各家数据库自己的判断，没有哪一家是标准答案。我的一台住宅 IP VPS 在 2026-11-27 的检测里，5 个数据库有 4 个判为家宽，IP2Location 判为机房。看多数结果，并且以你实际要用的平台能不能正常使用为准。</p></details>
     <details><summary>检测结果很干净，是不是就不会被风控？</summary><p>不是。检测只能说明这个 IP 在公开数据库里的记录，平台还会看账号、浏览器环境、使用行为。结果干净只是少了一个常见的触发原因。</p></details>
