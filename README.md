@@ -23,7 +23,7 @@
 
 自建独享节点最重要的一步是拥有一台干净、稳定的海外 VPS。我自己视频里用的是 **NovixLink 原生双 ISP 住宅 IP**：
 
-### 👉 [点击前往 NovixLink 购买（支持支付宝 / 微信）](https://novixlink.com/aff.php?aff=580)
+### 👉 [点击前往 NovixLink 购买（支持支付宝 / 微信）](https://lab.gkismet.com/antivpn/go.html?f=gh_readme)
 
 🛠 **买了不会装？** 通过上面链接买的 NovixLink VPS，可以在 Telegram 私信 [@tala_alicia](https://t.me/tala_alicia)（先发订单截图核对），免费帮你装好。说明见 <https://lab.gkismet.com/antivpn/guide.html#help>  
 

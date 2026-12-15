@@ -77,7 +77,7 @@ Any VPS with a public IPv4 address and one of the supported systems will work.
 
 The author runs this on a NovixLink VPS with a residential ISP IP. Services such as OpenAI, Anthropic and Google tend to challenge or block datacenter IP ranges more often than IPs that are classified as residential, so the IP type matters for this use case.
 
-**[NovixLink (affiliate link)](https://novixlink.com/aff.php?aff=580)**
+**[NovixLink (affiliate link)](https://lab.gkismet.com/antivpn/go.html?f=gh_readme_en)**
 
 | Line | IP type | China route optimization | Monthly price from | Stock on 2026-12-05, 22:25 UTC+8 |
 | :--- | :--- | :--- | :--- | :--- |
