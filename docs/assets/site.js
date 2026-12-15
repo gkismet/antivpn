@@ -90,21 +90,32 @@ function renderStock() {
         '<p class="muted">首批上架和卖完后再次上架都会推送；非官方频道，点进去可能已经卖完。' +
         (others.length ? ' 现在有货的其他线路：' + others.map(function (l) { return esc(l.name.split(' · ')[0]); }).join('、') + '（<a href="novixlink-stock.html#stock">全部库存</a>）。' : '') + '</p></div>';
     }
-    ids.map(function (id) { return data.lines.filter(function (l) { return l.id === id.trim(); })[0]; }).filter(Boolean).forEach(function (line) {
-      html += '<h3>' + esc(line.name) + (line.china ? '' : ' <span class="badge">无中国大陆优化</span>') + '</h3>';
-      html += '<div class="table-wrap"><table><thead><tr><th>套餐</th><th>配置</th><th>月付（CAD）</th><th>库存</th><th></th></tr></thead><tbody>';
+    // 2026-12-15：有货的线路排在前面（同组内保持页面写的顺序）；线路多时先给一行汇总，点线路名跳到对应表格。
+    var inLines = shown.filter(function (l) { return !lineOut(l); }), outLines = shown.filter(lineOut);
+    if (shown.length > 4 && inLines.length) {
+      html += '<p class="note instock"><strong>' + (liveAt ? '现在' : esc(data.updated) + ' 核对时') + '有货：</strong>' + inLines.map(function (l) {
+        return '<a href="#line-' + esc(l.id) + '">' + esc(l.name.split(' · ')[0]) + '</a>（' + l.plans.filter(function (p) { return p.stock !== 'out'; }).length + ' 档' + (l.china ? '，有大陆优化' : '') + '）';
+      }).join('、') + (outLines.length ? '。<span class="muted">其余 ' + outLines.length + ' 条线路售罄。</span>' : '。') + '</p>';
+    }
+    // 单条线路的专页加 data-stock-keep，按页面写的顺序，不重排。
+    (holder.hasAttribute('data-stock-keep') ? shown : inLines.concat(outLines)).forEach(function (line) {
+      html += '<h3 id="line-' + esc(line.id) + '">' + esc(line.name) + (line.china ? '' : ' <span class="badge">无中国大陆优化</span>') + '</h3>';
+      html += '<div class="table-wrap"><table><thead><tr><th>套餐和配置</th><th>月付 CAD</th><th>库存</th></tr></thead><tbody>';
       line.plans.forEach(function (p) {
         var when = p.change ? '<br><span class="muted stock-when">' + esc(changeText(p.change, p.stock)).replace('，已连续', '<br>已连续') + '</span>' : '';
-        html += '<tr><td><strong>' + esc(p.name) + '</strong></td><td>' + esc(p.spec) + '</td>' +
+        html += '<tr><td><strong>' + esc(p.name) + '</strong><br><span class="muted stock-spec">' + esc(p.spec) + '</span></td>' +
           '<td class="price">' + esc(p.price) + ' <span class="muted">' + esc(p.cny) + '</span></td>' +
-          '<td class="stock ' + esc(p.stock) + '">' + STOCK_LABEL[p.stock] + when + '</td>' +
-          '<td><a href="go.html?f=web_stock_' + esc(line.id) + '" rel="sponsored noopener" target="_blank">' + (p.stock === 'out' ? '预订补货' : '去购买') + ' →</a></td></tr>';
+          '<td class="stock ' + esc(p.stock) + '">' + STOCK_LABEL[p.stock] + when + '<br>' +
+          // 有货时直接打开这个套餐的下单页（go.html 的 pid 参数），少找一次；售罄时还是去官网。
+          (p.stock === 'out' ? '<a class="stock-go" href="go.html?f=web_stock_' + esc(line.id) + '" rel="sponsored noopener" target="_blank">预订补货 →</a>' :
+            '<a class="stock-go buy" href="go.html?f=web_buy_' + esc(line.id) + (p.pid ? '&amp;pid=' + esc(p.pid) : '') + '" rel="sponsored noopener" target="_blank">去购买 →</a>') + '</td></tr>';
       });
       html += '</tbody></table></div>';
-      if (line.plans.some(function (p) { return p.stock === 'out'; })) {
-        html += '<p class="muted">🔔 售罄的套餐上架时（首批和卖完后再次上架），会自动推送到 Telegram 频道 <a href="https://t.me/novixlink_restock" rel="noopener" target="_blank">@novixlink_restock</a>，频道每天还会发一条当日库存。想抢到，先 <a href="go.html?f=web_prereg_line" rel="sponsored noopener" target="_blank">注册账号</a>（推广链接）并保持登录，「预订补货」也要登录后才能点。</p>';
-      }
     });
+    // 有售罄套餐时只在最后提示一次，不再每条线路重复。
+    if (!allOut && shown.some(function (l) { return l.plans.some(function (p) { return p.stock === 'out'; }); })) {
+      html += '<p class="muted">🔔 售罄的套餐上架时（首批和卖完后再次上架），会自动推送到 Telegram 频道 <a href="https://t.me/novixlink_restock" rel="noopener" target="_blank">@novixlink_restock</a>，频道每天还会发一条当日库存。想抢到，先 <a href="go.html?f=web_prereg_line" rel="sponsored noopener" target="_blank">注册账号</a>（推广链接）并保持登录，「预订补货」也要登录后才能点。</p>';
+    }
     holder.innerHTML = html;
   });
 }
@@ -118,6 +129,7 @@ function applyLive(products) {
       n++;
       p.stock = m.in_stock ? (m.stock_qty !== null && m.stock_qty <= 3 ? 'low' : 'ok') : 'out';
       p.change = m.last_change || '';
+      p.pid = (/:([0-9]{1,3})$/.exec(m.id || '') || [])[1] || '';
       if (m.price && m.price.amount && ('$' + m.price.amount) !== p.price) { p.price = '$' + m.price.amount; p.cny = ''; }
     });
   });

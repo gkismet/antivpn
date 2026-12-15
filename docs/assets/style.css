@@ -87,6 +87,11 @@ tr:last-child td { border-bottom: 0; }
 .stock.low { color: var(--warn); }
 .stock.out { color: var(--bad); }
 .stock-when { font-size: 12px; font-weight: 400; }
+[data-stock] table { min-width: 0; }
+.stock-spec { font-size: 13px; }
+.stock-go { display: inline-block; margin-top: 4px; font-size: 14px; }
+.stock-go.buy { padding: 4px 12px; border-radius: 8px; background: #15803d; color: #fff; font-weight: 700; text-decoration: none; }
+[data-stock] h3, #stock { scroll-margin-top: 130px; }
 .stock-live { font-size: 13px; color: var(--muted); margin: 0 0 4px; }
 .stock-live .dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: var(--ok); margin-right: 6px; vertical-align: 1px; animation: livepulse 2s ease-in-out infinite; }
 @keyframes livepulse { 50% { opacity: .35; } }
@@ -130,4 +135,7 @@ details[open] summary { margin-bottom: 8px; }
 @media (max-width: 600px) {
   .hero { padding: 36px 0 20px; }
   .nav a { padding: 6px 8px; font-size: 14px; }
+  [data-stock] th, [data-stock] td { padding: 10px 8px; }
+  [data-stock] th { white-space: nowrap; }
+  [data-stock] .price .muted { display: block; font-size: 13px; font-weight: 400; }
 }
