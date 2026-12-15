@@ -23,6 +23,8 @@
   var AFF = 'https://novixlink.com/aff.php?aff=580';
   // 2026-12-13：?pid=34 之类直接打开某个套餐的下单页（Telegram 补货推送用），返佣不变
   var pm = /[?&]pid=([0-9]{1,3})(?:&|$)/.exec(location.search);
+  // 2026-12-15：m=zoro 跳 ZoroCloud（推广编号 3099），pid 用法相同
+  if (/[?&]m=zoro(?:&|$)/.test(location.search)) { AFF = 'https://my.zorocloud.com/aff.php?aff=3099'; document.getElementById('go').href = AFF; document.title = '正在前往 ZoroCloud 官网（推广链接）'; document.querySelector('main p').textContent = '正在前往 ZoroCloud 官网…'; }
   if (pm) { AFF += '&pid=' + pm[1]; document.getElementById('go').href = AFF; }
   var GA_ID = 'G-6YG5RJMF2M';
   var m = /[?&]f=([A-Za-z0-9_-]{1,40})(?:&|$)/.exec(location.search);

@@ -202,7 +202,7 @@ document.querySelectorAll('a.video-facade[data-yt]').forEach(function (a) {
 // 2026-12-14：NTT / GTT（有大陆优化、平时常几分钟卖完）有货时，在页面顶部显示一条提示；售罄或查不到就什么都不显示。
 // Claude Code / AI 工具类页面和六六云页面不显示（这些页面不放 NovixLink 推广入口）。
 (function () {
-  if (/claude-code|codex|antigravity|grok|gpt-6|666|404|go\.html|-en\.html/.test(location.pathname)) { return; }
+  if (/claude-code|codex|antigravity|grok|gpt-6|666|cheap-residential|404|go\.html|-en\.html/.test(location.pathname)) { return; }
   var main = document.querySelector('main');
   if (!main || !window.fetch) { return; }
   fetch(LIVE_API, { cache: 'no-store' })
