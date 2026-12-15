@@ -109,15 +109,16 @@
   </section>
 
   <section id="after">
-    <h2>第三步：换完 IP，节点要手动改</h2>
+    <h2>第三步：换完 IP，更新节点链接</h2>
     <p>用本站脚本装的节点，服务器上的端口和密钥不会变，<strong>不用重装</strong>，但客户端里写的还是旧 IP：</p>
     <ol>
-      <li>在客户端里编辑每一条节点，把「地址」改成新 IP，其他不动。</li>
+      <li>用新 IP 登录服务器，运行下面这行，在菜单里选 <strong>3</strong>。脚本发现 IP 换了，会自动更新三条链接。
+        <pre><code>curl -fsSL https://raw.githubusercontent.com/gkismet/antivpn/main/install.sh -o install.sh &amp;&amp; bash install.sh</code></pre></li>
+      <li>删掉客户端里的旧节点，把新链接导入。也可以不重新导入，直接编辑每条节点，把「地址」改成新 IP。</li>
       <li>v2rayN 开了 TUN 模式的，把「路由排除地址」里的旧 IP 也换成新的，见 <a href="tun-mode.html">TUN 模式设置</a>。</li>
-      <li>再用第一步的方法测一遍新 IP。</li>
-      <li>到 ip-check 里列的网站查一下新 IP 的类型和风险分，见 <a href="ip-check.html">IP 纯净度怎么查</a>。</li>
+      <li>用第一步的方法测一遍新 IP，再查一下它的类型和风险分，方法见 <a href="ip-check.html">IP 纯净度怎么查</a>。</li>
     </ol>
-    <p class="note">注意：在服务器上输入 <code>vpn</code> 选 3 看到的链接，用的是安装时保存的旧 IP，选 2 升级也不会更新它。别直接重新导入那几条链接。</p>
+    <p class="note">2026-12-15 之前装的节点，直接输入 <code>vpn</code> 选 3 运行的是旧版脚本，看到的还是旧 IP，所以要用上面这行命令。如果脚本问你最近有没有换过 IP，换过就输入 <code>y</code>。</p>
   </section>
 
   <section>

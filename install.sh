@@ -502,6 +502,35 @@ install_xray_dual() {
     echo -e "${GREEN}✓ AntiVPN 双协议极速引擎 (Hysteria2 Brutal + Reality) 启动成功！${PLAIN}"
 }
 
+# 换过 VPS IP 后，让已保存的链接跟着更新（端口、UUID、密钥都不变）
+refresh_server_ip() {
+    local OLD_IP="$SERVER_IP" NEW_IP="" LOCAL_IPS="" answer=""
+    local IPV4_RE='^([0-9]{1,3}\.){3}[0-9]{1,3}$'
+    [[ "$OLD_IP" =~ $IPV4_RE ]] || return 0
+
+    # 保存的 IP 还在本机网卡上，说明没换过
+    LOCAL_IPS=$(ip -o -4 addr show scope global 2>/dev/null | awk '{sub(/\/.*/, "", $4); print $4}')
+    grep -qxF "$OLD_IP" <<< "$LOCAL_IPS" && return 0
+
+    NEW_IP=$(curl -s4m 5 https://api.ipify.org || curl -s4m 5 https://ip.sb || curl -s4m 5 https://icanhazip.com)
+    NEW_IP="${NEW_IP//[[:space:]]/}"
+    [[ "$NEW_IP" =~ $IPV4_RE && "$NEW_IP" != "$OLD_IP" ]] || return 0
+
+    # 新 IP 不在网卡上（NAT 机器，或装了 WARP 之类改变出口的软件）时无法确定，让用户决定
+    if ! grep -qxF "$NEW_IP" <<< "$LOCAL_IPS"; then
+        echo -e "${YELLOW}! 保存的 IP 是 ${OLD_IP}，现在检测到的出口 IP 是 ${NEW_IP}。${PLAIN}"
+        read -rp "最近换过 VPS 的 IP 吗？换过输入 y 更新链接，没换过直接回车: " answer
+        [[ "$answer" == "y" || "$answer" == "Y" ]] || return 0
+    fi
+
+    SERVER_IP="$NEW_IP"
+    VLESS_URL="${VLESS_URL//"$OLD_IP"/$NEW_IP}"
+    HY2_URL="${HY2_URL//"$OLD_IP"/$NEW_IP}"
+    HY2_HOP_URL="${HY2_HOP_URL//"$OLD_IP"/$NEW_IP}"
+    sed -i "s/${OLD_IP//./\\.}/${NEW_IP}/g" "$INFO_FILE"
+    echo -e "${GREEN}✓ 检测到 VPS 的 IP 已从 ${OLD_IP} 换成 ${NEW_IP}，链接已更新，请重新导入客户端。${PLAIN}"
+}
+
 # 无损升级现有节点（保留原有端口 / UUID / Reality 密钥，补齐 Hysteria2 + 端口跳跃 + 64MB 调优）
 upgrade_existing_node() {
     if [[ ! -f "$INFO_FILE" ]]; then
@@ -513,6 +542,7 @@ upgrade_existing_node() {
     [[ -z "$DEST_SNI" ]] && DEST_SNI="gateway.icloud.com"
     [[ -z "$DEST_TARGET" ]] && DEST_TARGET="${DEST_SNI}:443"
     [[ -z "$SERVER_IP" ]] && get_public_ip
+    refresh_server_ip
 
     [[ -f "$CONFIG_FILE" && ! -f "${CONFIG_FILE}.bak" ]] && cp "$CONFIG_FILE" "${CONFIG_FILE}.bak"
 
@@ -539,6 +569,7 @@ show_node_info() {
     fi
 
     source "$INFO_FILE"
+    refresh_server_ip
 
     echo ""
     echo -e "${GREEN}${BOLD}══════════════════════════════════════════════════════════════════${PLAIN}"
