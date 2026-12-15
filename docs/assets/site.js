@@ -67,6 +67,15 @@ function renderStock() {
       '<div class="note"><p><strong>' + (liveAt ? '现在' : esc(data.updated) + ' 核对时') + ' NovixLink 美国线路全部售罄。</strong>想马上买的话：</p><ul><li>' + parts.join('</li><li>') + '</li></ul>' +
       '<div class="btn-row">' + btns.join('') + '</div><p class="muted">愿意等的，订阅 Telegram 补货提醒；六六云链接是推广链接。</p></div>' : '';
   });
+  // 2026-12-15：页面主讲的线路售罄时，先列出 NovixLink 现在有货的美国住宅 IP 线路，按钮直达有货的最低档。只按当前数据。
+  var altHtml = function (shown) {
+    var rows = ['ntt', 'gtt', 'cg'].map(byId).filter(function (l) { return l && shown.indexOf(l) < 0 && !lineOut(l); }).map(function (l) {
+      var p = l.plans.filter(function (x) { return x.stock !== 'out'; })[0];
+      return '<li><strong>' + esc(l.id.toUpperCase()) + ' 线路有货</strong>：住宅 IP，' + (l.china ? '有中国大陆回程优化' : '没有中国大陆优化') + '，' + esc(p.price) + ' CAD/月起。' +
+        '<a href="go.html?f=web_alt_' + esc(l.id) + (p.pid ? '&amp;pid=' + esc(p.pid) : '') + '" rel="sponsored noopener" target="_blank">去购买（推广链接）→</a></li>';
+    });
+    return rows.length ? '<p><strong>不想等的话，NovixLink ' + (liveAt ? '现在' : esc(data.updated) + ' 核对时') + '有货的美国线路：</strong></p><ul>' + rows.join('') + '</ul>' : '';
+  };
   holders.forEach(function (holder) {
     var ids = holder.getAttribute('data-stock').split(',');
     var html = '';
@@ -79,13 +88,20 @@ function renderStock() {
     // 2026-12-11：这一块显示的线路全部售罄时，在表格上面提示订阅补货提醒，并列出别的有货线路（只按当前数据，不猜）。
     var shown = ids.map(function (id) { return data.lines.filter(function (l) { return l.id === id.trim(); })[0]; }).filter(Boolean);
     var allOut = shown.length && shown.every(function (l) { return l.plans.every(function (p) { return p.stock === 'out'; }); });
+    var keep = holder.hasAttribute('data-stock-keep');
+    var alt = altHtml(keep ? shown.slice(0, 1) : shown);
+    // 单条线路的专页：主讲的第一条售罄、同表的另一条有货时，也给出替代（比如 Cox 售罄、Beanfield 有货）。
+    if (!allOut && alt && keep && lineOut(shown[0])) {
+      html += '<div class="note warn"><p><strong>' + esc(shown[0].name.split(' · ')[0]) + (liveAt ? '现在' : ' ' + esc(data.updated) + ' 核对时') + '全部售罄。</strong></p>' + alt +
+        (shown[0].id === 'cox' ? '<p class="muted">注意：这几条是住宅 IP，不是家宽 IP。一定要家宽的，只能等 Cox，或者看下面的加拿大 Beanfield。</p>' : '') + '</div>';
+    }
     if (allOut) {
       var others = data.lines.filter(function (l) { return shown.indexOf(l) < 0 && l.plans.some(function (p) { return p.stock !== 'out'; }); });
-      html += '<div class="note warn"><p><strong>' + (liveAt ? '现在' : esc(data.updated) + ' 核对时') + '这里的套餐全部售罄。</strong>美国线路最近每天北京时间 13:13 左右上架，NTT 首批一般半小时左右卖完（<a href="novixlink-restock.html#pattern">14 天数据</a>）。</p>' +
-        '<p>首批常常几分钟就卖完，补货时才注册来不及。<strong>先注册好 NovixLink 账号、保持登录</strong>，再在售罄的套餐上点「预订补货」收邮件，上架时直接下单。</p>' +
+      html += '<div class="note warn"><p><strong>' + (liveAt ? '现在' : esc(data.updated) + ' 核对时') + '这里的套餐全部售罄。</strong>美国线路最近每天北京时间 13:13 左右上架，NTT 首批一般半小时左右卖完（<a href="novixlink-restock.html#pattern">14 天数据</a>）。</p>' + alt +
+        '<p>' + (alt ? '愿意等这条线路的：' : '') + '首批常常几分钟就卖完，补货时才注册来不及。<strong>先注册好 NovixLink 账号、保持登录</strong>，再在售罄的套餐上点「预订补货」收邮件，上架时直接下单。</p>' +
         '<div class="btn-row"><a class="btn btn-primary" href="https://t.me/novixlink_restock" rel="noopener" target="_blank">🔔 订阅补货提醒（Telegram）</a>' +
         '<a class="btn btn-ghost" href="go.html?f=web_prereg" rel="sponsored noopener" target="_blank">先注册账号（推广链接）→</a>' +
-        (c666 ? '<a class="btn btn-ghost" href="666clouds.html">同类有货：六六云 →</a>' : '') +
+        (c666 && !alt ? '<a class="btn btn-ghost" href="666clouds.html">同类有货：六六云 →</a>' : '') +
         (others.indexOf(bfLine) >= 0 ? '<a class="btn btn-ghost" href="novixlink-beanfield.html">加拿大 Beanfield 有货 →</a>' : '') + '</div>' +
         '<p class="muted">首批上架和卖完后再次上架都会推送；非官方频道，点进去可能已经卖完。' +
         (others.length ? ' 现在有货的其他线路：' + others.map(function (l) { return esc(l.name.split(' · ')[0]); }).join('、') + '（<a href="novixlink-stock.html#stock">全部库存</a>）。' : '') + '</p></div>';
