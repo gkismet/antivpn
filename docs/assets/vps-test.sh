@@ -6,6 +6,10 @@
 export LC_ALL=C
 
 NAMES=(北京电信 北京联通 北京移动 上海电信 上海联通 上海移动 广州电信 广州联通 广州移动)
+# 电信的测试地址有的不回应 ping，所以每个城市给几个候选：按顺序取第一个 10 个包能回 9 个以上的，都达不到就取回得最多的。
+CT_BJ="219.141.136.12 219.141.136.10 106.37.67.1 219.142.76.3 219.141.140.10"
+CT_SH="116.228.111.118 180.168.255.18 202.96.209.5 202.96.209.133"
+CT_GZ="14.215.116.1 202.96.128.86 202.96.128.166 202.96.134.33 202.96.134.133 58.60.188.222"
 HOSTS=(219.141.140.10 202.106.50.1 221.179.155.161 202.96.209.133 210.22.97.1 211.136.112.200 58.60.188.222 210.21.196.6 120.196.165.24)
 
 # 包在函数里：整份下载完才执行，避免网络中断只跑一半
@@ -39,6 +43,17 @@ head -c 25000000 /dev/zero > "$TMP/u"
 echo "上传：$(mbps "$(curl -4 -s -o /dev/null -m 40 -w '%{speed_upload}' -H 'Content-Type: application/octet-stream' --data-binary @"$TMP/u" 'https://speed.cloudflare.com/__up')")"
 rm -f "$TMP/u"
 echo
+pick() {
+  for h in $1; do ( ping -n -q -c 10 -i 0.3 -W 2 "$h" 2>/dev/null | awk -F', *' '/received/{split($2,a," "); print a[1]+0}' >"$TMP/c$h" ) & done
+  wait
+  best=""; bn=0
+  for h in $1; do n=$(cat "$TMP/c$h"); n=${n:-0}
+    [ "$n" -ge 9 ] && { echo "$h"; return; }
+    [ "$n" -gt "$bn" ] && { best=$h; bn=$n; }
+  done
+  echo "${best:-${1%% *}}"
+}
+HOSTS[0]=$(pick "$CT_BJ"); HOSTS[3]=$(pick "$CT_SH"); HOSTS[6]=$(pick "$CT_GZ")
 echo "【到国内三网】每个目标 100 个包"
 for i in "${!HOSTS[@]}"; do ping -n -q -c 100 -i 0.3 -W 2 "${HOSTS[$i]}" >"$TMP/p$i" 2>&1 & done
 wait
@@ -48,6 +63,7 @@ for i in "${!HOSTS[@]}"; do
     /min\/avg\/max/ { split($0,a,"= "); split(a[2],v,"/"); avg=v[2]; max=v[3] }
     END { if (avg=="") printf "%s：不回应 ping（不代表不通）\n", n; else printf "%s：平均 %.0f ms，最高 %.0f ms，丢包 %s\n", n, avg, max, loss }' "$TMP/p$i"
 done
+echo "（电信用的测试地址：北京 ${HOSTS[0]}，上海 ${HOSTS[3]}，广州 ${HOSTS[6]}）"
 echo
 echo "【回程经过的骨干网】从服务器到国内"
 hop() { ping -n -c 1 -t "$2" -W 1 "$1" 2>/dev/null | awk '/[Tt]ime to live exceeded|bytes from/{ if (match($0,/[0-9]+\.[0-9]+\.[0-9]+\.[0-9]+/)) { print substr($0,RSTART,RLENGTH); exit } }'; }
