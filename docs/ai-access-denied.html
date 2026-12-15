@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>ChatGPT / Claude / Gemini / Antigravity 提示 Access Denied、"不支持你所在的地区"怎么办？按 IP 原因逐项排查（2026）</title>
-<meta name="description" content="ChatGPT 出现 Access denied、Error 1020、unsupported_country，Claude 提示 App unavailable in region，Gemini、Antigravity 提示所在地区不可用？大多和你的出口 IP 有关：机房 IP、共享 IP 被滥用、时区与 IP 不一致。附排查步骤和 IP 检测方法。">
+<title>Access Denied / Error 1020 怎么办？ChatGPT、Claude、Gemini 报错码对照和排查步骤（2026-12）</title>
+<meta name="description" content="ChatGPT、Claude 打不开，提示 Access denied？先看错误码：1015 是请求太频繁，等一等就行；1009 是地区被拦；1006 是 IP 被封；1020 是命中了网站的安全规则。按 Cloudflare 官方说明整理，附 6 步排查和 IP 检测方法。">
 <link rel="canonical" href="https://lab.gkismet.com/antivpn/ai-access-denied.html">
-<meta property="og:title" content="ChatGPT / Claude / Gemini 提示 Access Denied 怎么办？">
-<meta property="og:description" content="按 IP 原因逐项排查：机房 IP、共享 IP、时区不一致，附检测方法。">
+<meta property="og:title" content="Access Denied / Error 1020 怎么办？ChatGPT、Claude、Gemini 报错码对照">
+<meta property="og:description" content="1015 等一等就行，1009 是地区，1006 是 IP 被封，1020 是安全规则。先看错误码，再决定要不要换 IP。">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://lab.gkismet.com/antivpn/ai-access-denied.html">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
@@ -18,7 +18,10 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="assets/style.css">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"Article","headline":"ChatGPT / Claude / Gemini / Antigravity 提示 Access Denied、不支持你所在的地区怎么办？","inLanguage":"zh-CN","datePublished":"2026-11-30","dateModified":"2026-12-05","author":{"@type":"Organization","name":"AntiVPN"},"mainEntityOfPage":"https://lab.gkismet.com/antivpn/ai-access-denied.html","image":"https://lab.gkismet.com/antivpn/assets/og-guide.jpg"}
+{"@context":"https://schema.org","@type":"Article","headline":"ChatGPT / Claude / Gemini / Antigravity 提示 Access Denied、不支持你所在的地区怎么办？","inLanguage":"zh-CN","datePublished":"2026-11-30","dateModified":"2026-12-15","author":{"@type":"Organization","name":"AntiVPN"},"mainEntityOfPage":"https://lab.gkismet.com/antivpn/ai-access-denied.html","image":"https://lab.gkismet.com/antivpn/assets/og-guide.jpg"}
+</script>
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Error 1020 Access denied 是什么意思？", "acceptedAnswer": {"@type": "Answer", "text": "你的请求命中了网站在 Cloudflare 上设置的安全规则，被直接拦下。规则由网站设定，IP 只是可能的原因之一。可以先换浏览器、清 Cookie、检查 IP，再把报错截图发给网站客服。"}}, {"@type": "Question", "name": "Error 1015 要换 IP 吗？", "acceptedAnswer": {"@type": "Answer", "text": "一般不用。1015 是请求太频繁被临时限流，等一段时间再试。不要反复刷新，Cloudflare 官方说明写了，反复访问可能会延长限制。"}}, {"@type": "Question", "name": "怎么判断是不是 IP 的问题？", "acceptedAnswer": {"@type": "Answer", "text": "人在平台支持的地区的话，用手机流量打开同一个网站对比。手机流量正常、原来的网络不正常，多半是原来那个出口 IP 的问题；两边都不行，更可能是账号、地区或平台自身的问题。"}}]}
 </script>
 </head>
 <body>
@@ -39,8 +42,9 @@
 <main class="wrap">
   <section class="hero">
     <h1>ChatGPT / Claude / Gemini 提示 Access Denied 怎么办？</h1>
-    <p class="lead">打开 ChatGPT、Claude、Gemini，或者用 Antigravity、Cursor 写代码时，看到"Access denied""不支持你所在的地区"，大多数情况下问题出在<strong>你的出口 IP</strong>，而不是账号本身。这篇按常见原因逐项排查。更新于 <strong>2026-12-05</strong>。</p>
+    <p class="lead">打开 ChatGPT、Claude、Gemini，或者用 Antigravity、Cursor 写代码时，看到"Access denied""不支持你所在的地区"，常见原因是<strong>你的出口 IP</strong>，但不是每种都要换 IP。<strong>先看页面上的错误码：是 1015 的话，等一段时间再试就行，不用花钱。</strong>更新于 <strong>2026-12-15</strong>。</p>
     <div class="btn-row">
+      <a class="btn btn-primary" href="#codes">查错误码</a>
       <a class="btn btn-ghost" href="#steps">直接看排查步骤</a>
     </div>
   </section>
@@ -51,7 +55,7 @@
       <table>
         <thead><tr><th>你看到的提示</th><th>通常意味着</th></tr></thead>
         <tbody>
-          <tr><td>ChatGPT：<code>Access denied</code> / <code>Error code 1020</code></td><td>请求被网站的防火墙（Cloudflare）拦下，常见于 IP 信誉差或被标记为机房、代理</td></tr>
+          <tr><td>ChatGPT：<code>Access denied</code> / <code>Error code 1020</code></td><td>请求命中了网站在 Cloudflare 上设的安全规则。规则内容不公开，IP 只是可能的原因之一，见<a href="#codes">错误码对照</a></td></tr>
           <tr><td>ChatGPT：<code>unsupported_country_region_territory</code>、"OpenAI's services are not available in your country"</td><td>平台根据 IP 判断你所在的地区不在服务范围内</td></tr>
           <tr><td>Claude：<code>App unavailable</code>、"not available in your region"</td><td>同上，按 IP 判断地区</td></tr>
           <tr><td>Gemini：提示当前所在的国家 / 地区不支持</td><td>同样按 IP 判断地区；Google 还会参考账号的国家设置。IP 明明在美国也这样提示，见<a href="#google-region">下面这一节</a></td></tr>
@@ -64,10 +68,30 @@
     <p class="note">⚖️ 先确认你所在地区在该服务的支持范围内，并遵守它的使用条款。本文讨论的是"人在支持地区、却因为 IP 被误判"这类问题。</p>
   </section>
 
+  <section id="codes">
+    <h2>错误码对照：1020、1015、1009、1006 分别是什么意思</h2>
+    <p>页面上写着 <code>Error 1020</code>、<code>Error 1015</code> 这类四位数字的，是 Cloudflare 的拦截页。每个数字的意思不一样，处理方法也不一样：</p>
+    <div class="table-wrap">
+      <table style="min-width:0">
+        <thead><tr><th>错误码和意思</th><th>先做什么</th></tr></thead>
+        <tbody>
+          <tr><td><strong>1015</strong><br>请求太频繁，被临时限流</td><td>等一段时间再试，<strong>不要反复刷新</strong>，官方说反复访问可能会延长限制<br><span class="muted">换 IP：不用</span></td></tr>
+          <tr><td><strong>1020</strong><br>命中了网站设的安全规则</td><td>截图发给网站客服；同时按下面的步骤排查浏览器和 IP<br><span class="muted">换 IP：先排查</span></td></tr>
+          <tr><td><strong>1010</strong><br>浏览器特征被拦</td><td>关掉改浏览器标识的插件，换个常规浏览器再试；用脚本请求的，多半是这个<br><span class="muted">换 IP：不用</span></td></tr>
+          <tr><td><strong>1006 / 1007 / 1008 / 1106</strong><br>你的 IP 被这个网站封了</td><td>请网站放行；公共节点的 IP 常被多人共用，可以换成自己独享的<br><span class="muted">换 IP：可以考虑</span></td></tr>
+          <tr><td><strong>1005</strong><br>你的 IP 所在的整个网络（ASN）被封了</td><td>同一家机房换个 IP 一般没用，要换成别的网络<br><span class="muted">换 IP：可以考虑</span></td></tr>
+          <tr><td><strong>1009</strong><br>网站不对你 IP 所在的国家或地区开放</td><td>先看平台的支持地区名单；人在支持地区却被误判，再查 IP 归属地<br><span class="muted">换 IP：看情况</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="muted">左边一栏的意思来自 <a href="https://developers.cloudflare.com/support/troubleshooting/http-status-codes/cloudflare-1xxx-errors/" rel="noopener" target="_blank">Cloudflare 官方错误码文档</a>（2026-12-15 查看），右边一栏是我按官方说明加上的建议。拦截规则是网站自己设的，Cloudflare 客服也改不了；页面底部的 Ray ID 截图留着，找网站客服时用得上。</p>
+    <p class="note">没有四位数字、只写着「不支持你所在的地区」的，不是 Cloudflare 的错误码，看上面的报错表。</p>
+  </section>
+
   <section>
     <h2>4 个最常见的原因</h2>
     <ol>
-      <li><strong>用的是机房（数据中心）IP。</strong>大多数 VPS 和公共节点都是机房 IP。AI 平台对机房 IP 的风控普遍更严，同样的操作，换成住宅 IP 往往就正常了。两种 IP 的区别见 <a href="idc-vs-residential.html">机房 IP 还是住宅 IP</a>。</li>
+      <li><strong>用的是机房（数据中心）IP。</strong>大多数 VPS 和公共节点都是机房 IP。AI 平台对机房 IP 的风控普遍更严，同样的操作，换成住宅 IP 有时就正常了，但不保证。两种 IP 的区别见 <a href="idc-vs-residential.html">机房 IP 还是住宅 IP</a>。</li>
       <li><strong>共享 IP 被别人用坏了。</strong>公共节点上一个 IP 同时有几十上百人在用，只要有人刷接口、批量注册，整个 IP 都可能被拉黑，你也跟着受影响。</li>
       <li><strong>IP 归属地被数据库判错。</strong>有些 IP 在不同数据库里登记的国家不一样，平台查到的可能不是你以为的地区。</li>
       <li><strong>浏览器环境和 IP 对不上。</strong>例如 IP 在美国，系统时区、浏览器语言却是另一个地区；或者浏览器走了一条线路，DNS 或 WebRTC 却从本地出去了。这类不一致会提高风险分。</li>
@@ -87,7 +111,7 @@
       <li><strong>检查泄露。</strong>在 <code>browserleaks.com</code> 看 WebRTC 和 DNS 显示的 IP 是否和第 1 步一致，不一致就是有流量绕开了你设置的线路。</li>
       <li><strong>统一时区和语言。</strong>系统时区、浏览器语言尽量与 IP 所在地一致。</li>
       <li><strong>清掉旧状态再试。</strong>退出登录、清除该网站的 Cookie，或者用无痕窗口重新打开。</li>
-      <li><strong>以上都正常仍被拦</strong>：基本就是这个 IP 本身的信誉问题，换一个干净的 IP 最省事。</li>
+      <li><strong>以上都正常仍被拦</strong>：人在平台支持的地区的话，先用手机流量打开同一个网站对比。手机流量正常，多半是原来那个 IP 的问题，这时再考虑换 IP；手机流量也不行，就把截图和 Ray ID 发给平台客服。</li>
     </ol>
   </section>
 
@@ -114,8 +138,8 @@
   </section>
 
   <section>
-    <h2>根本的解决办法：一个只有你自己用的干净 IP</h2>
-    <p>如果你每天都要用 ChatGPT、Claude、Gemini，或者 Antigravity、Cursor 写代码，与其反复换节点，不如有一个<strong>独享的住宅 IP</strong>：IP 只有你一个人在用，不会被别人连累；数据库识别为家庭宽带，平台把你当普通家庭用户。</p>
+    <h2>确认是 IP 的问题：换成只有你自己用的 IP</h2>
+    <p>如果你每天都要用 ChatGPT、Claude、Gemini，或者 Antigravity、Cursor 写代码，与其反复换节点，不如有一个<strong>独享的住宅 IP</strong>：IP 只有你一个人在用，不会被同一个节点上的其他人连累。平台怎么判断由它自己决定，住宅 IP 也不保证一定不被拦。</p>
     <p>我自己用的是 NovixLink 的美国住宅 IP VPS。用 IPQuality 实测：5 个数据库里 4 个判定为家宽，风险分全部偏低，423 个黑名单 0 命中，ChatGPT 原生解锁（详见 <a href="review.html">测评</a>，单台机器的结果，不同 IP 会有差异）。起价 $5.99 CAD/月，用开源脚本约 30 秒就能部署好自己的节点。</p>
     <div data-stock="cg,ntt,gtt">
       <p class="muted">正在加载库存…</p>
@@ -125,6 +149,15 @@
       <a class="btn btn-ghost" href="plans.html">先看线路怎么选</a>
     </div>
     <p class="muted">买好之后按 <a href="guide.html">部署教程</a> 操作，遇到问题看 <a href="faq.html">常见问题</a>。</p>
+  </section>
+  <section id="faq">
+    <h2>常见问题</h2>
+    <h3>Error 1020 Access denied 是什么意思？</h3>
+    <p>你的请求命中了网站在 Cloudflare 上设置的安全规则，被直接拦下。规则由网站设定，IP 只是可能的原因之一。可以先换浏览器、清 Cookie、检查 IP，再把报错截图发给网站客服。</p>
+    <h3>Error 1015 要换 IP 吗？</h3>
+    <p>一般不用。1015 是请求太频繁被临时限流，等一段时间再试。不要反复刷新，Cloudflare 官方说明写了，反复访问可能会延长限制。</p>
+    <h3>怎么判断是不是 IP 的问题？</h3>
+    <p>人在平台支持的地区的话，用手机流量打开同一个网站对比。手机流量正常、原来的网络不正常，多半是原来那个出口 IP 的问题；两边都不行，更可能是账号、地区或平台自身的问题。</p>
   </section>
 </main>
 

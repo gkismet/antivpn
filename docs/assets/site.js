@@ -224,8 +224,8 @@ document.querySelectorAll('a.video-facade[data-yt]').forEach(function (a) {
   fetch(LIVE_API, { cache: 'no-store' })
     .then(function (r) { if (!r.ok) { throw new Error(r.status); } return r.json(); })
     .then(function (j) {
-      var have = { nttispipvps: 0, 'us-lacup-isp': 0 };
-      (j.products || []).forEach(function (p) { if (p.in_stock && have.hasOwnProperty(p.line)) { have[p.line]++; } });
+      var have = { nttispipvps: 0, 'us-lacup-isp': 0 }, pid = '';
+      (j.products || []).forEach(function (p) { if (p.in_stock && have.hasOwnProperty(p.line)) { have[p.line]++; if (!pid) { pid = (/:([0-9]{1,3})$/.exec(p.id || '') || [])[1] || ''; } } });
       var parts = [];
       if (have.nttispipvps) { parts.push('NTT ' + have.nttispipvps + ' 档'); }
       if (have['us-lacup-isp']) { parts.push('GTT ' + have['us-lacup-isp'] + ' 档'); }
@@ -234,8 +234,8 @@ document.querySelectorAll('a.video-facade[data-yt]').forEach(function (a) {
       var hm = ('0' + now.getHours()).slice(-2) + ':' + ('0' + now.getMinutes()).slice(-2);
       var bar = document.createElement('p');
       bar.className = 'note instock';
-      bar.innerHTML = '🟢 <strong>刚查到（' + hm + '）：有大陆优化的 ' + parts.join('、') + ' 现在有货。</strong>这两条平时经常几分钟就卖完，想买趁现在：' +
-        '<a href="go.html?f=web_instock_bar" rel="sponsored noopener" target="_blank">去 NovixLink 官网（推广链接）→</a>';
+      bar.innerHTML = '🟢 <strong>刚查到（' + hm + '）：有大陆优化的 ' + parts.join('、') + ' 现在有货。</strong>补货后快的时候几分钟就卖完，需要的可以现在买：' +
+        '<a href="go.html?f=web_instock_bar' + (pid ? '&amp;pid=' + pid : '') + '" rel="sponsored noopener" target="_blank">打开下单页（推广链接）→</a>';
       main.insertBefore(bar, main.firstChild);
     })
     .catch(function () {});
