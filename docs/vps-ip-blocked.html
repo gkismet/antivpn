@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VPS 的 IP 被墙了怎么办？先确认是不是，再看能不能换 IP（2026-12）</title>
+<meta name="description" content="VPS 突然从国内连不上，先用 ping.pe 对照国内外的端口结果，分清是 IP 在大陆不可达、服务器故障还是自己的网络问题。附 NovixLink 免费换 IP、付费换 IP 和退款的官方规则，以及换完 IP 后节点怎么改。">
+<link rel="canonical" href="https://lab.gkismet.com/antivpn/vps-ip-blocked.html">
+<meta property="og:title" content="VPS 的 IP 被墙了怎么办？">
+<meta property="og:description" content="先分清是 IP 不可达、服务器故障还是自己的网络，再看能不能免费换 IP。">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://lab.gkismet.com/antivpn/vps-ip-blocked.html">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<meta property="og:image" content="https://lab.gkismet.com/antivpn/assets/og-guide.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:site_name" content="AntiVPN">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="assets/style.css">
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "Article", "headline": "VPS 的 IP 被墙了怎么办？", "inLanguage": "zh-CN", "datePublished": "2026-12-15", "dateModified": "2026-12-15", "author": {"@type": "Organization", "name": "AntiVPN"}, "mainEntityOfPage": "https://lab.gkismet.com/antivpn/vps-ip-blocked.html", "image": "https://lab.gkismet.com/antivpn/assets/og-guide.jpg"}
+</script>
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "怎么判断 IP 是不是被墙了？", "acceptedAnswer": {"@type": "Answer", "text": "测同一个 IP 的同一个 TCP 端口。海外测试点大多能连，大陆测试点全部失败，就基本可以判断是这个 IP 或端口在大陆不可达。海外也连不上，是服务器或防火墙的问题。不要只看 ping，有的服务器本来就不回应 ping。"}}, {"@type": "Question", "name": "NovixLink 的 IP 被墙了能免费换吗？", "acceptedAnswer": {"@type": "Answer", "text": "只有开通时分到的 IP 在中国大陆就不可达，才可以免费换一次，机房 IP 和住宅 IP 线路适用。用了一段时间后才连不上的，只能按客户门户显示的价格付费换。Cox、Beanfield 家宽线路不支持换 IP。以官网服务条款为准。"}}, {"@type": "Question", "name": "用了几天才被墙，能退款吗？", "acceptedAnswer": {"@type": "Answer", "text": "按官网规则不能。IP 交付后新增阻断的，不符合 24 小时退款条件，也不属于初始交付问题。"}}, {"@type": "Question", "name": "换了 IP 会不会再被墙？", "acceptedAnswer": {"@type": "Answer", "text": "有可能，没有人能保证。NovixLink 服务条款也写明，除开通时的情形外，不保证 IP 在中国大陆的可达性。"}}, {"@type": "Question", "name": "能连上节点，但 ChatGPT、Claude 打不开，是被墙了吗？", "acceptedAnswer": {"@type": "Answer", "text": "不是。能连上节点就说明 IP 可达。ChatGPT、Claude、Gemini、Antigravity 提示 Access Denied 或地区不支持，是平台那边的判断，要按另一套步骤排查。"}}]}
+</script>
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap">
+    <a class="logo" href="./">Anti<span>VPN</span></a>
+    <nav class="nav">
+      <a href="./">首页</a>
+      <a href="plans.html">选 VPS</a>
+      <a href="review.html">测评</a>
+      <a href="guide.html">部署教程</a>
+      <a href="faq.html">常见问题</a>
+      <a href="https://github.com/gkismet/antivpn" rel="noopener">GitHub</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="hero">
+    <h1>VPS 的 IP 被墙了怎么办？</h1>
+    <p class="lead"><strong>先别急着花钱换 IP，用 2 分钟确认是不是真的被墙。</strong>「海外能连、国内全都连不上」才是。确认之后，刚开通的机器可能可以免费换一次 IP；用了一段时间的，通常只能付费换。</p>
+    <p class="note">排查步骤是按原理和官网说明整理的，不是每种情况我都亲手碰到过。换 IP 和退款规则以 NovixLink 为例，2026-12-15 读自官网，别家商家请看各自的条款。</p>
+  </section>
+
+  <section id="check">
+    <h2>第一步：确认是不是 IP 的问题</h2>
+    <ol>
+      <li><strong>找到端口号。</strong>用本站脚本的，看节点链接里 IP 后面冒号跟着的数字；没装节点就用 SSH 端口，一般是 22。</li>
+      <li><strong>打开 tcp.ping.pe，输入「IP:端口」。</strong>它会从世界各地同时连一次，其中有中国大陆的测试点。</li>
+      <li><strong>对照下表看结果。</strong></li>
+    </ol>
+    <div class="table-wrap">
+      <table style="min-width:0">
+        <thead><tr><th>海外测试点</th><th>大陆测试点</th><th>说明什么</th></tr></thead>
+        <tbody>
+          <tr><td>大多能连</td><td>全部失败</td><td><strong>IP 或端口在大陆不可达</strong>，看第二步</td></tr>
+          <tr><td>全部失败</td><td>全部失败</td><td>服务器关机、服务没启动，或防火墙没放行</td></tr>
+          <tr><td>大多能连</td><td>大多能连</td><td>问题在你自己的网络或客户端</td></tr>
+          <tr><td>大多能连</td><td>有的能连，有的不能</td><td>可能是某家运营商或线路波动，过几小时再测</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>想先看看「不可达」长什么样，可以测 <code>8.8.8.8:443</code>。2026-12-15 我测的结果是：美国和香港的测试点都能连，大陆 13 个测试点（电信、联通、移动、阿里云、腾讯云）全部失败。</p>
+    <p class="note">不要只用 ping 判断，有的服务器本来就不回应 ping。另外，这个测试只测 TCP。Hysteria2 走的是 UDP，TCP 能连而 Hysteria2 连不上，多半是你所在的网络不通 UDP，换第 3 条 VLESS 链接试，见 <a href="hysteria2-vless.html">三条链接怎么选</a>。</p>
+  </section>
+
+  <section>
+    <h2>不是 IP 的问题，先修这些</h2>
+    <p><strong>国内外都连不上：</strong></p>
+    <ol>
+      <li>到商家控制台看机器是不是开着，有没有到期暂停。</li>
+      <li>用控制台里的 VNC 登录，运行 <code>systemctl status antivpn</code>，看是不是 <code>active (running)</code>。</li>
+      <li>检查防火墙有没有放行节点端口，TCP 和 UDP 都要。</li>
+    </ol>
+    <p><strong>只有你自己连不上：</strong></p>
+    <ol>
+      <li>换手机流量试一次。能连，就是原来那个网络的问题。</li>
+      <li>核对电脑或手机的系统时间，误差大会导致连接失败。</li>
+      <li>重新复制一次节点链接导入。</li>
+    </ol>
+    <p>更细的步骤见<a href="faq.html">常见问题：客户端连不上</a>。</p>
+  </section>
+
+  <section id="change">
+    <h2>第二步：确认不可达，看能不能换 IP</h2>
+    <p>关键看<strong>什么时候开始连不上的</strong>。NovixLink 服务条款的规则整理如下：</p>
+    <div class="table-wrap">
+      <table style="min-width:0">
+        <thead><tr><th>你的情况</th><th>能怎么办</th></tr></thead>
+        <tbody>
+          <tr><td>刚开通，第一次就连不上（机房 IP、住宅 IP 线路）</td><td>控制面板<strong>免费换一次 IP</strong>；或在付款后 24 小时内提工单，核实后修复或全额退款（流量不超过 10GB）</td></tr>
+          <tr><td>用了一段时间才连不上（机房 IP、住宅 IP 线路）</td><td>在客户门户<strong>付费换 IP</strong>，价格以门户显示为准；不能以此退款</td></tr>
+          <tr><td>Cox、Beanfield 家宽线路</td><td>不支持换 IP，大陆不可达也不算交付问题</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>所以<strong>新机器一开通就要测</strong>，别放几天再用。过了 24 小时，就很难说明它是开通时就连不上的。退款的完整条件见 <a href="novixlink-refund.html">NovixLink 能退款吗</a>。</p>
+    <h3>付费换之前要知道</h3>
+    <ul>
+      <li>入口在官网菜单「客户服务 → 自助更换 IP」，费用从网站余额扣，不退。没换成的会退回余额。</li>
+      <li><strong>换 IP 会强制关机</strong>，没保存的数据可能丢，先备份。</li>
+      <li>新 IP 也不保证一直能连。条款写明，除开通时的情形外，不保证 IP 在中国大陆的可达性。</li>
+      <li>快到期的月付机器，可以先算一下：换 IP 的钱，和到期后重新买一台比，哪个划算。</li>
+    </ul>
+  </section>
+
+  <section id="after">
+    <h2>第三步：换完 IP，节点要手动改</h2>
+    <p>用本站脚本装的节点，服务器上的端口和密钥不会变，<strong>不用重装</strong>，但客户端里写的还是旧 IP：</p>
+    <ol>
+      <li>在客户端里编辑每一条节点，把「地址」改成新 IP，其他不动。</li>
+      <li>v2rayN 开了 TUN 模式的，把「路由排除地址」里的旧 IP 也换成新的，见 <a href="tun-mode.html">TUN 模式设置</a>。</li>
+      <li>再用第一步的方法测一遍新 IP。</li>
+      <li>到 ip-check 里列的网站查一下新 IP 的类型和风险分，见 <a href="ip-check.html">IP 纯净度怎么查</a>。</li>
+    </ol>
+    <p class="note">注意：在服务器上输入 <code>vpn</code> 选 3 看到的链接，用的是安装时保存的旧 IP，选 2 升级也不会更新它。别直接重新导入那几条链接。</p>
+  </section>
+
+  <section>
+    <h2>还没买，怎么降低损失</h2>
+    <ul>
+      <li><strong>第一次先月付。</strong>IP 以后能不能连，谁也保证不了，年付的风险更大。</li>
+      <li><strong>人在大陆要直连，别买家宽线路。</strong>它不能换 IP，也没有大陆优化。</li>
+      <li><strong>开通后 24 小时内测完。</strong>测可达、测速度、测你要用的平台，流量留在 10GB 以内。</li>
+    </ul>
+    <div class="btn-row">
+      <a class="btn btn-primary" href="go.html?f=web_ip_blocked" rel="sponsored noopener" target="_blank">去 NovixLink 官网看各线路 →</a>
+      <a class="btn btn-ghost" href="novixlink-stock.html">看现在哪些有货</a>
+    </div>
+    <p class="muted">上面的官网按钮是推广链接，通过它购买价格不变，我会获得返佣。我自己用的是 NTT 住宅 IP 线路。</p>
+  </section>
+
+  <section id="faq">
+    <h2>常见问题</h2>
+    <h3>怎么判断 IP 是不是被墙了？</h3>
+    <p>测同一个 IP 的同一个 TCP 端口。海外测试点大多能连，大陆测试点全部失败，就基本可以判断是这个 IP 或端口在大陆不可达。海外也连不上，是服务器或防火墙的问题。不要只看 ping，有的服务器本来就不回应 ping。</p>
+    <h3>NovixLink 的 IP 被墙了能免费换吗？</h3>
+    <p>只有开通时分到的 IP 在中国大陆就不可达，才可以免费换一次，机房 IP 和住宅 IP 线路适用。用了一段时间后才连不上的，只能按客户门户显示的价格付费换。Cox、Beanfield 家宽线路不支持换 IP。以官网服务条款为准。</p>
+    <h3>用了几天才被墙，能退款吗？</h3>
+    <p>按官网规则不能。IP 交付后新增阻断的，不符合 24 小时退款条件，也不属于初始交付问题。</p>
+    <h3>换了 IP 会不会再被墙？</h3>
+    <p>有可能，没有人能保证。NovixLink 服务条款也写明，除开通时的情形外，不保证 IP 在中国大陆的可达性。</p>
+    <h3>能连上节点，但 ChatGPT、Claude 打不开，是被墙了吗？</h3>
+    <p>不是。能连上节点就说明 IP 可达。ChatGPT、Claude、Gemini、Antigravity 提示 Access Denied 或地区不支持，是平台那边的判断，要按另一套步骤排查。</p>
+    <p>平台报错的排查步骤见 <a href="ai-access-denied.html">Access Denied 怎么办</a>。</p>
+  </section>
+
+  <section>
+    <h2>相关页面</h2>
+    <ul>
+      <li><a href="novixlink-refund.html">NovixLink 能退款吗？</a></li>
+      <li><a href="faq.html">部署与连接常见问题</a></li>
+      <li><a href="fake-residential-ip.html">伪家宽是什么意思？怎么查</a></li>
+      <li><a href="plans.html">住宅 IP VPS 怎么选？</a></li>
+    </ul>
+    <p class="muted">来源：NovixLink 服务条款第 4.4、5.13、5.14、6.1、6.4、6.5 条（页面标注最后更新 2026-11-09）和知识库「机房及住宅 IP 退款政策说明」，2026-12-15 查看；tcp.ping.pe 对 8.8.8.8:443 的测试结果（2026-12-15）；本站脚本源码。</p>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <p class="disclosure">📢 推广说明：本站的 NovixLink、六六云链接为推广链接，通过它们购买作者会获得一定返佣，你的价格不变。本文的价格和规则是作者在所注日期看到的官网状态，以官网为准。</p>
+    <p class="disclosure">⚖️ 本项目仅用于学习、开发测试与合法的跨境办公用途，请遵守当地法律法规。</p>
+    <p>© 2026 AntiVPN · <a href="https://github.com/gkismet/antivpn" rel="noopener">GitHub</a></p>
+  </div>
+</footer>
+<script src="assets/site.js"></script>
+</body>
+</html>
