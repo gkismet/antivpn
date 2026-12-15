@@ -8,7 +8,7 @@
 # -------------- [在此处修改你的推广与频道信息] --------------
 AUTHOR_NAME="我的科技频道"
 AFF_VPS_NAME="NovixLink 原生双ISP住宅IP (中国优化高速云)"
-AFF_VPS_URL="https://novixlink.com/aff.php?aff=580"  # 👈 用户的专属 VPS 返佣推广链接
+AFF_VPS_URL="https://lab.gkismet.com/antivpn/go.html?f=gh_install"  # 👈 用户的专属 VPS 返佣推广链接
 YOUTUBE_CHANNEL="https://youtu.be/1YFYq-buko0"  # 👈 你的 YouTube 视频教程链接
 TG_GROUP="https://t.me/yourgroup"                  # 👈 你的 TG 交流群（可选）
 SCRIPT_URL="https://raw.githubusercontent.com/gkismet/antivpn/main/install.sh"  # 👈 本脚本 raw 地址（用于安装 vpn 快捷命令）

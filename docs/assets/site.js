@@ -159,7 +159,7 @@ if (holders.length) {
       document.addEventListener('visibilitychange', function () { if (document.visibilityState === 'visible') { pollLive(); } });
     })
     .catch(function () {
-      holders.forEach(function (h) { h.innerHTML = '<p class="muted">库存数据加载失败，请直接查看 <a href="https://novixlink.com/aff.php?aff=580" rel="sponsored noopener">NovixLink 官网</a>。</p>'; });
+      holders.forEach(function (h) { h.innerHTML = '<p class="muted">库存数据加载失败，请直接查看 <a href="go.html?f=web_fallback" rel="sponsored noopener">NovixLink 官网</a>（推广链接）。</p>'; });
     });
 }
 
