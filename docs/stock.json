@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-15",
+  "updated": "2026-12-16",
   "aff": "https://novixlink.com/aff.php?aff=580",
   "lines": [
     {
@@ -49,7 +49,7 @@
           "spec": "1 核 / 768MB / 10GB SSD / 100Mbps / 500GB 每月",
           "price": "$7.99",
           "cny": "约 ¥40",
-          "stock": "ok"
+          "stock": "low"
         },
         {
           "name": "LAX-CUPN Basic 基础版",
