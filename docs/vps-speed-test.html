@@ -21,7 +21,7 @@
 {"@context": "https://schema.org", "@type": "Article", "headline": "VPS 怎么测速、看回程线路", "inLanguage": "zh-CN", "datePublished": "2026-12-16", "dateModified": "2026-12-16", "author": {"@type": "Organization", "name": "AntiVPN"}, "mainEntityOfPage": "https://lab.gkismet.com/antivpn/vps-speed-test.html", "image": "https://lab.gkismet.com/antivpn/assets/og-guide.jpg"}
 </script>
 <script type="application/ld+json">
-{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "VPS 测速用什么命令？", "acceptedAnswer": {"@type": "Answer", "text": "可以用本页的脚本：curl -fsSL https://lab.gkismet.com/antivpn/assets/vps-test.sh | bash。它测带宽、到国内三网的延迟和丢包、回程经过的骨干网，不安装软件，也不上传结果。大约跑 2 分钟，用 80MB 左右流量。"}}, {"@type": "Question", "name": "怎么看 VPS 是不是 9929 或 CN2 线路？", "acceptedAnswer": {"@type": "Answer", "text": "看回程经过的 IP 段：218.105、210.51 开头是联通 9929，59.43 开头是电信 CN2，202.97 是电信 163，219.158 是联通 4837。要从服务器往国内测，从自己电脑测到的是去程。"}}, {"@type": "Question", "name": "丢包多少算正常？", "acceptedAnswer": {"@type": "Answer", "text": "没有统一标准。我的看法是：白天和晚上都接近 0 最好，晚上长期超过 5% 用起来会有感觉。只有一个测试地址丢包时先别下结论，可能是对方限制了 ping，换个地址再测。"}}, {"@type": "Question", "name": "晚上 VPS 变慢怎么办？", "acceptedAnswer": {"@type": "Answer", "text": "先在白天和晚上 9 点左右各测一次，对比延迟和丢包。只有晚上变差，多半是线路高峰拥堵；还在退款期内可以按商家规则申请退款，过了就考虑换成有回程优化的线路。"}}]}
+{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "VPS 测速用什么命令？", "acceptedAnswer": {"@type": "Answer", "text": "可以用本页的脚本：curl -fsSL https://lab.gkismet.com/antivpn/assets/vps-test.sh | bash。它测带宽、到国内三网的延迟和丢包、回程经过的骨干网，不安装软件，也不上传结果。大约跑 2 分钟，用 80MB 左右流量。"}}, {"@type": "Question", "name": "怎么看 VPS 是不是 9929 或 CN2 线路？", "acceptedAnswer": {"@type": "Answer", "text": "看回程经过的 IP 段：218.105、210.51 开头是联通 9929，59.43 开头是电信 CN2，202.97 是电信 163，219.158 是联通 4837。要从服务器往国内测，从自己电脑测到的是去程。"}}, {"@type": "Question", "name": "丢包多少算正常？", "acceptedAnswer": {"@type": "Answer", "text": "没有统一标准。我的看法是：白天和晚上都接近 0 最好，晚上长期超过 5% 就要留意，最后以自己用着顺不顺为准。只有一个测试地址丢包时先别下结论，可能是对方限制了 ping，换个地址再测。"}}, {"@type": "Question", "name": "晚上 VPS 变慢怎么办？", "acceptedAnswer": {"@type": "Answer", "text": "先在白天和晚上 9 点左右各测一次，对比延迟和丢包。只有晚上变差，多半是线路高峰拥堵；还在退款期内可以按商家规则申请退款，过了就考虑换成有回程优化的线路。"}}]}
 </script>
 </head>
 <body>
@@ -61,24 +61,24 @@
 
   <section id="result">
     <h2>真实结果：一台 NovixLink NTT</h2>
-    <p>这是我自己的机器：NTT 线路 Pro 档，2 核 2GB，官网标 150Mbps，2026-10-22 开通。下面是 2026-12-16 上午 10:07 和傍晚 19:12 两次的结果。</p>
+    <p>这是我自己的机器：NTT 线路 Pro 档，2 核 2GB，官网标 150Mbps，2026-10-22 开通。下面是 2026-12-16 上午 10:07、傍晚 19:12 和晚上 21:12 三次的结果。</p>
     <div class="table-wrap">
       <table style="min-width:0">
-        <thead><tr><th>项目</th><th>10:07</th><th>19:12</th></tr></thead>
+        <thead><tr><th>项目</th><th>10:07</th><th>19:12</th><th>21:12</th></tr></thead>
         <tbody>
-          <tr><td>下载 / 上传</td><td>136 / 137 Mbps</td><td>134 / 129 Mbps</td></tr>
-          <tr><td><strong>联通</strong><br><span class="muted">北京 / 上海 / 广州</span></td><td>149 / 146 / 182 ms<br><span class="muted">丢包 0 / 0 / 7%</span></td><td>149 / 146 / 182 ms<br><span class="muted">丢包 0 / 0 / 21%</span></td></tr>
-          <tr><td><strong>移动</strong><br><span class="muted">北京 / 上海 / 广州</span></td><td>178 / 157 / 180 ms<br><span class="muted">丢包 1 / 0 / 0%</span></td><td>179 / 155 / 180 ms<br><span class="muted">丢包 0 / 0 / 0%</span></td></tr>
-          <tr><td><strong>电信</strong><br><span class="muted">北京 / 上海 / 广州</span></td><td>217 / 152 / 267 ms<br><span class="muted">丢包 5 / 9 / 3%</span></td><td>179 / 174 / 166 ms<br><span class="muted">丢包 9 / 12 / 12%</span></td></tr>
+          <tr><td>下载 / 上传</td><td>136 / 137 Mbps</td><td>134 / 129 Mbps</td><td>136 / 140 Mbps</td></tr>
+          <tr><td><strong>联通</strong><br><span class="muted">北京 / 上海 / 广州</span></td><td>149 / 146 / 182 ms<br><span class="muted">丢包 0 / 0 / 7%</span></td><td>149 / 146 / 182 ms<br><span class="muted">丢包 0 / 0 / 21%</span></td><td>149 / 146 / 182 ms<br><span class="muted">丢包 0 / 0 / 13%</span></td></tr>
+          <tr><td><strong>移动</strong><br><span class="muted">北京 / 上海 / 广州</span></td><td>178 / 157 / 180 ms<br><span class="muted">丢包 1 / 0 / 0%</span></td><td>179 / 155 / 180 ms<br><span class="muted">丢包 0 / 0 / 0%</span></td><td>179 / 160 / 180 ms<br><span class="muted">丢包 3 / 3 / 4%</span></td></tr>
+          <tr><td><strong>电信</strong><br><span class="muted">北京 / 上海 / 广州</span></td><td>217 / 152 / 267 ms<br><span class="muted">丢包 5 / 9 / 3%</span></td><td>179 / 174 / 166 ms<br><span class="muted">丢包 9 / 12 / 12%</span></td><td>180 / 174 / 166 ms<br><span class="muted">丢包 11 / 11 / 15%</span></td></tr>
         </tbody>
       </table>
     </div>
     <ul>
-      <li><strong>移动最稳</strong>：三个城市两次丢包都在 1% 以内，走的是移动自己的国际线路。</li>
-      <li><strong>联通分地方</strong>：北京和上海延迟最低、没有丢包；<strong>广州到傍晚丢了 21%</strong>。三个城市的回程都看到了 9929。</li>
-      <li><strong>电信最弱</strong>：傍晚三个城市丢包 9% 到 12%。官网只写了联通和移动有优化，<strong>用电信宽带的，买之前要把这点算进去</strong>。</li>
+      <li><strong>移动比较稳</strong>：白天和傍晚丢包都在 1% 以内，晚上 9 点是 3% 到 4%，走的是移动自己的国际线路。</li>
+      <li><strong>联通分地方</strong>：北京和上海延迟最低、没有丢包；<strong>广州傍晚丢了 21%，晚上 9 点 13%</strong>。三个城市的回程都看到了 9929。</li>
+      <li><strong>电信的 ping 丢包偏高，但实际能用</strong>：傍晚和晚上三个城市丢包 9% 到 15%，延迟都在 180ms 以内。我自己就是电信宽带，主要用 Claude、Antigravity 和看网页，<strong>晚上也顺</strong>。官网只写了联通和移动有优化，打游戏、视频通话这类怕丢包的用途我没试过，建议先买最低档试。</li>
     </ul>
-    <p class="muted">只有一台机器、两次测试，不代表每台都这样。电信和广州联通每次只测一个地址，丢包也可能是对方限制了 ping。晚上 9 点的数据正在连测，测完补到这里。</p>
+    <p class="muted">只有一台机器、一天三次测试，不代表每台都这样。电信和广州联通每次只测一个地址，丢包也可能是对方限制了 ping。接下来两天还会继续测。</p>
   </section>
 
   <section id="read">
@@ -129,7 +129,7 @@
     <h3>怎么看 VPS 是不是 9929 或 CN2 线路？</h3>
     <p>看回程经过的 IP 段：218.105、210.51 开头是联通 9929，59.43 开头是电信 CN2，202.97 是电信 163，219.158 是联通 4837。要从服务器往国内测，从自己电脑测到的是去程。</p>
     <h3>丢包多少算正常？</h3>
-    <p>没有统一标准。我的看法是：白天和晚上都接近 0 最好，晚上长期超过 5% 用起来会有感觉。只有一个测试地址丢包时先别下结论，可能是对方限制了 ping，换个地址再测。</p>
+    <p>没有统一标准。我的看法是：白天和晚上都接近 0 最好，晚上长期超过 5% 就要留意，最后以自己用着顺不顺为准。只有一个测试地址丢包时先别下结论，可能是对方限制了 ping，换个地址再测。</p>
     <h3>晚上 VPS 变慢怎么办？</h3>
     <p>先在白天和晚上 9 点左右各测一次，对比延迟和丢包。只有晚上变差，多半是线路高峰拥堵；还在退款期内可以按商家规则申请退款，过了就考虑换成有回程优化的线路。</p>
   </section>
