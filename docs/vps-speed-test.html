@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VPS 怎么测速、看回程线路？一条命令测三网延迟和丢包（附 NTT 实测）</title>
+<meta name="description" content="VPS 到手先测什么？一条命令测带宽、到电信联通移动的延迟和丢包、回程走 9929 还是 163，不装软件、不上传结果。附一台 NovixLink NTT 的真实结果和每一项怎么读。">
+<link rel="canonical" href="https://lab.gkismet.com/antivpn/vps-speed-test.html">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<meta property="og:title" content="VPS 怎么测速、看回程线路？一条命令测三网延迟和丢包（附 NTT 实测）">
+<meta property="og:description" content="VPS 到手先测什么？一条命令测带宽、到电信联通移动的延迟和丢包、回程走 9929 还是 163，不装软件、不上传结果。附一台 NovixLink NTT 的真实结果和每一项怎么读。">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://lab.gkismet.com/antivpn/vps-speed-test.html">
+<meta property="og:image" content="https://lab.gkismet.com/antivpn/assets/og-guide.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:site_name" content="AntiVPN">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="assets/style.css">
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "Article", "headline": "VPS 怎么测速、看回程线路", "inLanguage": "zh-CN", "datePublished": "2026-12-16", "dateModified": "2026-12-16", "author": {"@type": "Organization", "name": "AntiVPN"}, "mainEntityOfPage": "https://lab.gkismet.com/antivpn/vps-speed-test.html", "image": "https://lab.gkismet.com/antivpn/assets/og-guide.jpg"}
+</script>
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "VPS 测速用什么命令？", "acceptedAnswer": {"@type": "Answer", "text": "可以用本页的脚本：curl -fsSL https://lab.gkismet.com/antivpn/assets/vps-test.sh | bash。它测带宽、到国内三网的延迟和丢包、回程经过的骨干网，不安装软件，也不上传结果。大约跑 2 分钟，用 80MB 左右流量。"}}, {"@type": "Question", "name": "怎么看 VPS 是不是 9929 或 CN2 线路？", "acceptedAnswer": {"@type": "Answer", "text": "看回程经过的 IP 段：218.105、210.51 开头是联通 9929，59.43 开头是电信 CN2，202.97 是电信 163，219.158 是联通 4837。要从服务器往国内测，从自己电脑测到的是去程。"}}, {"@type": "Question", "name": "丢包多少算正常？", "acceptedAnswer": {"@type": "Answer", "text": "没有统一标准。我的看法是：白天和晚上都接近 0 最好，晚上长期超过 5% 用起来会有感觉。只有一个测试地址丢包时先别下结论，可能是对方限制了 ping，换个地址再测。"}}, {"@type": "Question", "name": "晚上 VPS 变慢怎么办？", "acceptedAnswer": {"@type": "Answer", "text": "先在白天和晚上 9 点左右各测一次，对比延迟和丢包。只有晚上变差，多半是线路高峰拥堵；还在退款期内可以按商家规则申请退款，过了就考虑换成有回程优化的线路。"}}]}
+</script>
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap">
+    <a class="logo" href="./">Anti<span>VPN</span></a>
+    <nav class="nav">
+      <a href="./">首页</a>
+      <a href="plans.html">选 VPS</a>
+      <a href="review.html">测评</a>
+      <a href="guide.html">部署教程</a>
+      <a href="faq.html">常见问题</a>
+      <a href="https://github.com/gkismet/antivpn" rel="noopener">GitHub</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="hero">
+    <h1>VPS 到手怎么测速、看回程线路？</h1>
+    <p class="lead"><strong>先说结论：别只看下载速度。国内用起来快不快，主要看延迟、丢包和回程线路，而且要在晚上 9 点左右再测一次。</strong>下面这条命令会把这几项一次测完，大约 2 分钟。</p>
+    <p class="note"><strong>说明：</strong>脚本是我写的，可以先打开看完再运行。我在推 NovixLink，页面里的 NovixLink 链接是推广链接，价格不变；脚本本身哪家的 VPS 都能用。</p>
+    <div class="btn-row"><a class="btn btn-primary" href="#run">看命令</a><a class="btn btn-ghost" href="#result">看真实结果</a></div>
+  </section>
+
+  <section id="run">
+    <h2>一条命令测完</h2>
+    <p>用 SSH 登录服务器，粘贴运行：</p>
+    <pre><code>curl -fsSL https://lab.gkismet.com/antivpn/assets/vps-test.sh | bash</code></pre>
+    <ul>
+      <li><strong>不安装软件、不改设置</strong>，会临时写一个 256MB 的文件测硬盘，测完就删。</li>
+      <li><strong>不上传结果，也不显示你的服务器 IP</strong>，所以结果可以直接贴出来请别人看。它会访问 Cloudflare、ipinfo.io、ChatGPT 和 Claude 的公开地址来测试。</li>
+      <li>大约用 80MB 流量。想先看内容，打开<a href="assets/vps-test.sh">脚本源码</a>。</li>
+      <li>在 Ubuntu 上跑过；提示缺少 curl 或 ping 的话，按它给的命令装上再跑。</li>
+    </ul>
+  </section>
+
+  <section id="result">
+    <h2>真实结果：一台 NovixLink NTT</h2>
+    <p>这是我自己的机器：NTT 线路 Pro 档，2 核 2GB，官网标 150Mbps，2026-10-22 开通。下面是 2026-12-16 上午 10:07 和傍晚 19:12 两次的结果。</p>
+    <div class="table-wrap">
+      <table style="min-width:0">
+        <thead><tr><th>项目</th><th>10:07</th><th>19:12</th></tr></thead>
+        <tbody>
+          <tr><td>下载 / 上传</td><td>136 / 137 Mbps</td><td>134 / 129 Mbps</td></tr>
+          <tr><td><strong>联通</strong><br><span class="muted">北京 / 上海 / 广州</span></td><td>149 / 146 / 182 ms<br><span class="muted">丢包 0 / 0 / 7%</span></td><td>149 / 146 / 182 ms<br><span class="muted">丢包 0 / 0 / 21%</span></td></tr>
+          <tr><td><strong>移动</strong><br><span class="muted">北京 / 上海 / 广州</span></td><td>178 / 157 / 180 ms<br><span class="muted">丢包 1 / 0 / 0%</span></td><td>179 / 155 / 180 ms<br><span class="muted">丢包 0 / 0 / 0%</span></td></tr>
+          <tr><td><strong>电信</strong><br><span class="muted">北京 / 上海 / 广州</span></td><td>217 / 152 / 267 ms<br><span class="muted">丢包 5 / 9 / 3%</span></td><td>179 / 174 / 166 ms<br><span class="muted">丢包 9 / 12 / 12%</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <ul>
+      <li><strong>移动最稳</strong>：三个城市两次丢包都在 1% 以内，走的是移动自己的国际线路。</li>
+      <li><strong>联通分地方</strong>：北京和上海延迟最低、没有丢包；<strong>广州到傍晚丢了 21%</strong>。三个城市的回程都看到了 9929。</li>
+      <li><strong>电信最弱</strong>：傍晚三个城市丢包 9% 到 12%。官网只写了联通和移动有优化，<strong>用电信宽带的，买之前要把这点算进去</strong>。</li>
+    </ul>
+    <p class="muted">只有一台机器、两次测试，不代表每台都这样。电信和广州联通每次只测一个地址，丢包也可能是对方限制了 ping。晚上 9 点的数据正在连测，测完补到这里。</p>
+  </section>
+
+  <section id="read">
+    <h2>每一项怎么读</h2>
+    <h3>带宽：接近官网标的就行</h3>
+    <p>脚本测的是到 Cloudflare 最近节点的速度，用来核对商家给没给够带宽，<strong>不是你在国内能跑到的速度</strong>。</p>
+    <h3>延迟：美国西海岸 150 毫秒上下算好的</h3>
+    <p>这是服务器到国内来回一趟的时间，距离决定了下限。超过 250 毫秒，打字和打开网页会感觉慢半拍。</p>
+    <h3>丢包：比延迟更影响体验</h3>
+    <p>接近 0 最好。每个地址发 100 个包，差一两个很正常；<strong>只有一个地址丢得多，先换地址再测</strong>，有些服务器会限制 ping。</p>
+    <h3 id="route">回程：看 IP 段就知道走哪条线</h3>
+    <div class="table-wrap">
+      <table style="min-width:0">
+        <thead><tr><th>经过的 IP 段</th><th>线路</th></tr></thead>
+        <tbody>
+          <tr><td>218.105、210.51</td><td><strong>联通 9929</strong>，优化线路</td></tr>
+          <tr><td>59.43</td><td><strong>电信 CN2</strong>，优化线路</td></tr>
+          <tr><td>223.118 到 223.121</td><td><strong>移动国际（CMI / CMIN2）</strong>，光看这个段分不清是哪一种</td></tr>
+          <tr><td>202.97</td><td>电信 163，普通线路</td></tr>
+          <tr><td>219.158</td><td>联通 4837，普通线路</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>回程是服务器发给你的方向，看网页、看视频的数据都走这个方向，所以要在服务器上测。在自己电脑上跑 tracert，看到的是去程。先经过 9929、最后一段进 4837 也常见，那是到了国内再分到当地。名词解释看<a href="plans.html#names">NTT、GTT、9929、CMIN2 是什么意思</a>。</p>
+  </section>
+
+  <section id="when">
+    <h2>什么时候测，测完怎么办</h2>
+    <ol>
+      <li><strong>到手当天就测。</strong>NovixLink 是付款后 24 小时内、流量不超过 10GB 可以申请退款（<a href="novixlink-refund.html">详细规则</a>），别家的期限不一样，先看清楚。</li>
+      <li><strong>当天晚上 9 点左右再测一次。</strong>这时用的人最多，普通线路容易在这个点变慢。</li>
+      <li><strong>只看你自己的运营商。</strong>家里是移动宽带，就看移动那三行，别被联通的好成绩带偏。</li>
+      <li><strong>线路没问题、软件里还是慢，</strong>再去查客户端和节点设置，看<a href="faq.html">常见问题</a>。</li>
+    </ol>
+    <p>这个脚本不查 IP 类型和风险分，那一项看<a href="ip-check.html">IP 纯净度怎么检测</a>。完全连不上的，看<a href="vps-ip-blocked.html">VPS 连不上怎么判断</a>。</p>
+  </section>
+
+  <section>
+    <h2>想要联通、移动回程有优化的住宅 IP</h2>
+    <p>上面测的这条是 NovixLink 的 NTT 线路，Lite 档 $7.99 CAD/月，约 ¥40，官网写明住宅 IP。它经常卖完，先看<a href="novixlink-stock.html">实时库存</a>；想多比几家，看<a href="cheap-residential-ip-vps.html">4 家 7 款对比</a>。</p>
+    <div class="btn-row"><a class="btn btn-primary" href="go.html?f=web_speedtest&amp;pid=34" rel="sponsored noopener" target="_blank">看 NTT Lite（推广链接）→</a><a class="btn btn-ghost" href="novixlink-ntt.html">NTT 线路详情和缺点</a></div>
+  </section>
+
+  <section>
+    <h2>常见问题</h2>
+    <h3>VPS 测速用什么命令？</h3>
+    <p>可以用本页的脚本：curl -fsSL https://lab.gkismet.com/antivpn/assets/vps-test.sh | bash。它测带宽、到国内三网的延迟和丢包、回程经过的骨干网，不安装软件，也不上传结果。大约跑 2 分钟，用 80MB 左右流量。</p>
+    <h3>怎么看 VPS 是不是 9929 或 CN2 线路？</h3>
+    <p>看回程经过的 IP 段：218.105、210.51 开头是联通 9929，59.43 开头是电信 CN2，202.97 是电信 163，219.158 是联通 4837。要从服务器往国内测，从自己电脑测到的是去程。</p>
+    <h3>丢包多少算正常？</h3>
+    <p>没有统一标准。我的看法是：白天和晚上都接近 0 最好，晚上长期超过 5% 用起来会有感觉。只有一个测试地址丢包时先别下结论，可能是对方限制了 ping，换个地址再测。</p>
+    <h3>晚上 VPS 变慢怎么办？</h3>
+    <p>先在白天和晚上 9 点左右各测一次，对比延迟和丢包。只有晚上变差，多半是线路高峰拥堵；还在退款期内可以按商家规则申请退款，过了就考虑换成有回程优化的线路。</p>
+  </section>
+
+  <section>
+    <h2>相关页面</h2>
+    <ul>
+      <li><a href="plans.html">NovixLink 三条住宅 IP 线路怎么选？</a></li>
+      <li><a href="ip-check.html">IP 纯净度检测网站怎么用？</a></li>
+      <li><a href="review.html">NovixLink 测评：优点、缺点和实测</a></li>
+      <li><a href="guide.html">买到之后怎么部署</a></li>
+    </ul>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <p class="disclosure">📢 推广说明：本页的 NovixLink 链接为推广链接，通过它购买作者会获得一定返佣，你的价格不变。测试结果来自作者自己的一台机器，价格与库存以官网为准。</p>
+    <p class="disclosure">⚖️ 本项目仅用于学习、开发测试与合法的跨境办公用途，请遵守当地法律法规。</p>
+    <p>© 2026 AntiVPN · <a href="https://github.com/gkismet/antivpn" rel="noopener">GitHub</a></p>
+  </div>
+</footer>
+<script src="assets/site.js"></script>
+</body>
+</html>
