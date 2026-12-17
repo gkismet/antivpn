@@ -27,6 +27,9 @@ var LIVE_EVERY = 30000;
 var stockData = null, liveAt = null, liveFail = false;
 // 2026-12-12：六六云美西 9929 优化线路（同一个公开监测接口，line p187）是否有货；查不到就不显示六六云提示。
 var c666 = false;
+// 2026-12-17：官网圣诞活动（仅 Beanfield，季付 5 折、年付 4 折），北京时间 12-31 24 点后自动不再显示。
+var XMAS = Date.now() < Date.parse('2026-12-31T16:00:00Z');
+document.querySelectorAll('[data-until]').forEach(function (el) { if (Date.now() >= Date.parse(el.getAttribute('data-until'))) { el.hidden = true; } });
 function poll666() {
   fetch('https://stockping.meowvps.com/v1/products?merchant=clouds666', { cache: 'no-store' })
     .then(function (r) { if (!r.ok) { throw new Error(r.status); } return r.json(); })
@@ -60,7 +63,7 @@ function renderStock() {
       btns.push('<a class="btn btn-primary" href="666clouds.html">看六六云线路怎么样 →</a>');
     }
     if (usOut && bfIn) {
-      parts.push('<strong>NovixLink 加拿大 Beanfield 家宽线路有货</strong>（$24.99 CAD/月起），但没有中国大陆优化、基本不能退款，适合人在海外的用户。');
+      parts.push('<strong>NovixLink 加拿大 Beanfield 家宽线路有货</strong>（$24.99 CAD/月起' + (XMAS ? '；圣诞活动到 12-31，季付 5 折、年付 4 折' : '') + '），但没有中国大陆优化、基本不能退款，适合人在海外的用户。');
       btns.push('<a class="btn ' + (btns.length ? 'btn-ghost' : 'btn-primary') + '" href="novixlink-beanfield.html">看 Beanfield 线路 →</a>');
     }
     el.innerHTML = parts.length ?
@@ -102,7 +105,7 @@ function renderStock() {
         '<div class="btn-row"><a class="btn btn-primary" href="https://t.me/novixlink_restock" rel="noopener" target="_blank">🔔 订阅补货提醒（Telegram）</a>' +
         '<a class="btn btn-ghost" href="go.html?f=web_prereg" rel="sponsored noopener" target="_blank">先注册账号（推广链接）→</a>' +
         (c666 && !alt ? '<a class="btn btn-ghost" href="666clouds.html">同类有货：六六云 →</a>' : '') +
-        (others.indexOf(bfLine) >= 0 ? '<a class="btn btn-ghost" href="novixlink-beanfield.html">加拿大 Beanfield 有货 →</a>' : '') + '</div>' +
+        (others.indexOf(bfLine) >= 0 ? '<a class="btn btn-ghost" href="novixlink-beanfield.html">加拿大 Beanfield 有货' + (XMAS ? '，季付 5 折' : '') + ' →</a>' : '') + '</div>' +
         '<p class="muted">首批上架和卖完后再次上架都会推送；非官方频道，点进去可能已经卖完。' +
         (others.length ? ' 现在有货的其他线路：' + others.map(function (l) { return esc(l.name.split(' · ')[0]); }).join('、') + '（<a href="novixlink-stock.html#stock">全部库存</a>）。' : '') + '</p></div>';
     }
@@ -229,7 +232,16 @@ document.querySelectorAll('a.video-facade[data-yt]').forEach(function (a) {
       var parts = [];
       if (have.nttispipvps) { parts.push('NTT ' + have.nttispipvps + ' 档'); }
       if (have['us-lacup-isp']) { parts.push('GTT ' + have['us-lacup-isp'] + ' 档'); }
-      if (!parts.length) { return; }
+      if (!parts.length) {
+        // 没有带大陆优化的货时，提示圣诞活动（Beanfield 自己的页面不重复提示）。
+        if (XMAS && !/novixlink-beanfield|novixlink-coupon|vps-speed|hysteria|tun-mode|android/.test(location.pathname) && (j.products || []).some(function (p) { return p.line === 'beanfield-isp-vps' && p.in_stock; })) {
+          var xb = document.createElement('p');
+          xb.className = 'note';
+          xb.innerHTML = '🎄 <strong>NovixLink 圣诞活动到 12-31：</strong>加拿大 Beanfield 家宽线路季付 5 折、年付 4 折，现在有货。没有大陆优化、基本不能退款，适合人在海外的。<a href="novixlink-beanfield.html#xmas">看活动价 →</a>';
+          main.insertBefore(xb, main.firstChild);
+        }
+        return;
+      }
       var now = new Date();
       var hm = ('0' + now.getHours()).slice(-2) + ':' + ('0' + now.getMinutes()).slice(-2);
       var bar = document.createElement('p');
