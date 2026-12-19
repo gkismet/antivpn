@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Claude Code 的 Skills 是什么？SKILL.md 怎么写、放哪里、和 CLAUDE.md 的区别（2026-12）</title>
+<meta name="description" content="Claude Code 的 Skill 就是一个文件夹加一个 SKILL.md：把常做的事写成步骤，Claude 用得上时自动加载，也能输入 /技能名 直接调用。附最小示例、description 怎么写、个人和项目放哪、常用字段、和 CLAUDE.md 的区别，按官方文档 2026-12-19 整理。">
+<link rel="canonical" href="https://lab.gkismet.com/antivpn/claude-code-skills.html">
+<meta property="og:title" content="Claude Code 的 Skills 是什么？">
+<meta property="og:description" content="一个文件夹加一个 SKILL.md：怎么写、怎么调用、放哪里、和 CLAUDE.md 的区别。按官方文档整理。">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://lab.gkismet.com/antivpn/claude-code-skills.html">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<meta property="og:image" content="https://lab.gkismet.com/antivpn/assets/og-guide.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:site_name" content="AntiVPN">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="assets/style.css">
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "Article", "headline": "Claude Code 的 Skills 是什么？怎么写、放哪里、和 CLAUDE.md 的区别", "inLanguage": "zh-CN", "datePublished": "2026-12-20", "dateModified": "2026-12-20", "author": {"@type": "Organization", "name": "AntiVPN"}, "mainEntityOfPage": "https://lab.gkismet.com/antivpn/claude-code-skills.html", "image": "https://lab.gkismet.com/antivpn/assets/og-guide.jpg"}
+</script>
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Claude Code 的 Skill 是什么？", "acceptedAnswer": {"@type": "Answer", "text": "一个文件夹，里面放一个 SKILL.md，写清楚某件事怎么做，也可以附参考文档、脚本、模板。Claude 用得上时会自动加载，你也可以输入 /技能名 直接调用。"}}, {"@type": "Question", "name": "Skill 和 CLAUDE.md 有什么区别？", "acceptedAnswer": {"@type": "Answer", "text": "CLAUDE.md 每次会话都整份读进上下文，适合放项目的长期规矩；Skill 平时只把描述放进上下文，用到时才读全文，适合放较长的操作步骤。官方原话的意思是：和 CLAUDE.md 不同，Skill 的正文只在用到时才加载。"}}, {"@type": "Question", "name": "Skill 放在哪里？", "acceptedAnswer": {"@type": "Answer", "text": "个人的放在 ~/.claude/skills/技能名/SKILL.md，你自己的所有项目都能用；项目的放在 .claude/skills/技能名/SKILL.md，提交到仓库就能和团队共享。"}}, {"@type": "Question", "name": "原来的自定义斜杠命令还能用吗？", "acceptedAnswer": {"@type": "Answer", "text": "能。官方写明自定义命令已经并进 Skills，原来 .claude/commands/ 里的文件照样能用；新写的建议用 Skills，因为它能带附属文件。"}}, {"@type": "Question", "name": "改了 SKILL.md 要重启吗？", "acceptedAnswer": {"@type": "Answer", "text": "一般不用。Claude Code 会监视 Skill 目录，当前会话里就能用上改动；新加的 Skill 没出现时可以运行 /reload-skills。"}}]}
+</script>
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap">
+    <a class="logo" href="./">Anti<span>VPN</span></a>
+    <nav class="nav">
+      <a href="./">首页</a>
+      <a href="plans.html">选 VPS</a>
+      <a href="review.html">测评</a>
+      <a href="guide.html">部署教程</a>
+      <a href="faq.html">常见问题</a>
+      <a href="https://github.com/gkismet/antivpn" rel="noopener">GitHub</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="hero">
+    <h1>Claude Code 的 Skills 是什么？</h1>
+    <p class="lead">一句话：<strong>一个文件夹 + 一个 <code>SKILL.md</code></strong>，把你常让 Claude 做的事写成步骤。Claude 用得上时会<strong>自动加载</strong>，你也可以输入 <code>/技能名</code> <strong>直接调用</strong>。下面按官方文档整理，<strong>2026-12-19</strong> 读；以官方为准。</p>
+    <p class="note">本站不是 Anthropic 的官方网站。Claude 有支持地区条款，能不能用以官方说明为准。</p>
+    <p>1 分钟视频版：<a href="https://youtube.com/shorts/_fQwtKdAx04" rel="noopener" target="_blank">Claude Code 的 Skills 是什么？把常做的事写成一个文件夹</a>（YouTube）</p>
+  </section>
+
+  <section>
+    <h2>最小的一个 Skill</h2>
+    <p>建一个文件夹 <code>~/.claude/skills/explain-diff/</code>，里面放 <code>SKILL.md</code>：</p>
+<pre><code>---
+description: 总结还没提交的改动，并指出有风险的地方。用户问"改了什么"、要写提交说明或让你看 diff 时使用。
+---
+
+## 当前改动
+
+!`git diff HEAD`
+
+## 要求
+
+用两三条要点总结上面的改动，再列出你看到的风险，比如缺少错误处理、写死的值、需要更新的测试。如果没有改动，就说没有未提交的改动。</code></pre>
+    <p>这是照官方「Create your first skill」的例子译的。开头 <code>---</code> 之间是设置（frontmatter），下面是正文。<code>!`命令`</code> 这一行会先在本机运行，把输出放进正文再交给 Claude。保存后不用重启，在会话里输入 <code>/explain-diff</code> 就能用；问它「改了什么」时，它也可能自己用上这个 Skill。</p>
+  </section>
+
+  <section>
+    <h2>description 最关键</h2>
+    <p>平时 Claude 只看得到每个 Skill 的 <strong>description</strong>，靠它判断什么时候该加载。所以要写清楚两件事：<strong>它做什么</strong>、<strong>什么时候用</strong>。用户常说的说法也写进去，比如上面例子里的「改了什么」「写提交说明」。</p>
+    <ul>
+      <li>官方：所有字段都可以不写，<strong>只推荐写 description</strong>；不写时用正文第一段代替。</li>
+      <li>列表里 description 加 <code>when_to_use</code> 合计超过 <strong>1,536 个字符</strong>会被截断，所以把关键用途写在最前面。</li>
+      <li><code>name</code> 不写就用文件夹名，它也是 <code>/</code> 后面要输入的名字。</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>放哪里</h2>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>位置</th><th>路径</th><th>谁能用</th></tr></thead>
+        <tbody>
+          <tr><td>个人</td><td><code>~/.claude/skills/技能名/SKILL.md</code></td><td>你这台电脑上的所有项目</td></tr>
+          <tr><td>项目</td><td><code>.claude/skills/技能名/SKILL.md</code></td><td>这个仓库；提交后和团队共享</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="muted">官方还列了企业统一下发、插件自带等位置。原来 <code>.claude/commands/</code> 里的自定义命令已经并进 Skills，旧文件照样能用。</p>
+  </section>
+
+  <section>
+    <h2>和 CLAUDE.md 有什么区别</h2>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th></th><th>CLAUDE.md</th><th>Skill</th></tr></thead>
+        <tbody>
+          <tr><td>什么时候读</td><td>每次会话开始，整份读进来</td><td>平时只读 description，用到时才读全文</td></tr>
+          <tr><td>适合放</td><td>项目长期规矩：构建命令、代码规范、目录结构</td><td>某件事的完整步骤：发版、写周报、排查某类报错</td></tr>
+          <tr><td>怎么触发</td><td>自动</td><td>自动，或输入 <code>/技能名</code></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>判断方法：每次都要知道的放 CLAUDE.md；只在做某件事时才需要、又写得比较长的，做成 Skill，不占平时的上下文。</p>
+  </section>
+
+  <section>
+    <h2>几个常用字段</h2>
+    <ul>
+      <li><code>disable-model-invocation: true</code>：不让 Claude 自动用，只能你手动 <code>/技能名</code>。适合发版、部署这类要自己决定时机的事。</li>
+      <li><code>user-invocable: false</code>：反过来，不出现在 <code>/</code> 菜单里，只给 Claude 自己用。</li>
+      <li><code>argument-hint</code> 和 <code>$ARGUMENTS</code>：调用时可以带参数，比如 <code>/fix-issue 123</code>，正文里的 <code>$ARGUMENTS</code> 会换成 <code>123</code>。</li>
+      <li><code>allowed-tools</code>：这个 Skill 运行时可以不经确认使用的工具。</li>
+      <li><code>context: fork</code>：放到子代理里单独跑，不挤占主对话。</li>
+    </ul>
+    <p class="muted">完整字段表见官方文档。不认识的字段会被忽略，不会报错。</p>
+  </section>
+
+  <section>
+    <h2>写长了怎么办</h2>
+    <p>官方建议 <strong>SKILL.md 控制在 500 行以内</strong>，详细资料拆到同一文件夹的其他文件里（比如 <code>reference.md</code>、<code>scripts/helper.py</code>），在 SKILL.md 里用链接指过去，Claude 需要时才去读。</p>
+    <p>改了 Skill 一般当场生效；新加的没出现，运行 <code>/reload-skills</code>。想看有哪些 Skill，用 <code>/skills</code> 菜单，或者直接问 Claude「有哪些 Skill 可用？」。</p>
+  </section>
+
+  <section id="faq">
+    <h2>常见问题</h2>
+    <h3>Claude Code 的 Skill 是什么？</h3>
+    <p>一个文件夹，里面放一个 SKILL.md，写清楚某件事怎么做，也可以附参考文档、脚本、模板。Claude 用得上时会自动加载，你也可以输入 /技能名 直接调用。</p>
+    <h3>Skill 和 CLAUDE.md 有什么区别？</h3>
+    <p>CLAUDE.md 每次会话都整份读进上下文，适合放项目的长期规矩；Skill 平时只把描述放进上下文，用到时才读全文，适合放较长的操作步骤。官方原话的意思是：和 CLAUDE.md 不同，Skill 的正文只在用到时才加载。</p>
+    <h3>Skill 放在哪里？</h3>
+    <p>个人的放在 ~/.claude/skills/技能名/SKILL.md，你自己的所有项目都能用；项目的放在 .claude/skills/技能名/SKILL.md，提交到仓库就能和团队共享。</p>
+    <h3>原来的自定义斜杠命令还能用吗？</h3>
+    <p>能。官方写明自定义命令已经并进 Skills，原来 .claude/commands/ 里的文件照样能用；新写的建议用 Skills，因为它能带附属文件。</p>
+    <h3>改了 SKILL.md 要重启吗？</h3>
+    <p>一般不用。Claude Code 会监视 Skill 目录，当前会话里就能用上改动；新加的 Skill 没出现时可以运行 /reload-skills。</p>
+  </section>
+
+  <section>
+    <h2>来源</h2>
+    <ul>
+      <li>Claude Code 官方文档（2026-12-19 读）：<a href="https://code.claude.com/docs/en/skills" rel="noopener nofollow" target="_blank">Extend Claude with skills</a>、<a href="https://code.claude.com/docs/en/memory" rel="noopener nofollow" target="_blank">Memory（CLAUDE.md）</a></li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>相关页面</h2>
+    <ul>
+      <li><a href="claude-code-guide.html">Claude Code 新手入门：按顺序看这几篇</a></li>
+      <li><a href="claude-code-commands.html">Claude Code 常用命令：新手先记这 5 个</a></li>
+      <li><a href="claude-code-permission-modes.html">Claude Code 权限模式怎么选？</a></li>
+      <li><a href="claude-code-vscode.html">VS Code 里怎么用 Claude Code？</a></li>
+      <li><a href="codex-vs-claude-code.html">Codex 和 Claude Code 有什么区别？</a></li>
+    </ul>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <p class="disclosure">📢 推广说明：本站的 NovixLink、六六云链接为推广链接，通过它们购买作者会获得一定返佣，你的价格不变。本文的功能和价格信息按所注日期的官方文档整理，以官网为准。</p>
+    <p class="disclosure">⚖️ 本项目仅用于学习、开发测试与合法的跨境办公用途，请遵守当地法律法规。</p>
+    <p>© 2026 AntiVPN · <a href="https://github.com/gkismet/antivpn" rel="noopener">GitHub</a></p>
+  </div>
+</footer>
+<script src="assets/site.js"></script>
+</body>
+</html>
