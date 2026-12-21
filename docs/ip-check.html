@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>IP 纯净度检测网站怎么用？住宅 IP 还是机房 IP、风险分、黑名单：3 种查法和结果怎么读（2026）</title>
+<title>IP 纯净度检测：一键查我的 IP，再看类型、风险分、黑名单怎么读（2026）</title>
 <meta name="description" content="常用 IP 纯净度检测网站对照：ipinfo、Scamalytics、IP2Location、Ping0、BrowserLeaks 各看什么。同一个 IP 实查 4 家：风险分很低，类型却都是机房，分数低不等于住宅 IP。附 IPQuality 脚本和一台住宅 IP VPS 的实测结果怎么读。">
 <link rel="canonical" href="https://lab.gkismet.com/antivpn/ip-check.html">
 <meta property="og:title" content="IP 纯净度检测网站怎么用？3 种查法和结果怎么读">
@@ -18,7 +18,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="assets/style.css">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"Article","headline":"IP 纯净度检测网站怎么用？3 种查法和结果怎么读","inLanguage":"zh-CN","datePublished":"2026-12-05","dateModified":"2026-12-15","author":{"@type":"Organization","name":"AntiVPN"},"mainEntityOfPage":"https://lab.gkismet.com/antivpn/ip-check.html"}
+{"@context":"https://schema.org","@type":"Article","headline":"IP 纯净度检测网站怎么用？3 种查法和结果怎么读","inLanguage":"zh-CN","datePublished":"2026-12-05","dateModified":"2026-12-21","author":{"@type":"Organization","name":"AntiVPN"},"mainEntityOfPage":"https://lab.gkismet.com/antivpn/ip-check.html"}
 </script>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"IP 纯净度检测网站用哪个？","acceptedAnswer":{"@type":"Answer","text":"没有一个网站能看全。看 IP 类型用 ipinfo.io 或 ip2location.com，看风险分用 scamalytics.com，想要中文界面一次看类型、风控值和是否原生用 ping0.cc，查浏览器有没有泄露用 browserleaks.com。至少对照两家，先看类型再看分数。"}},{"@type":"Question","name":"IP 纯净度有没有一个统一的分数？","acceptedAnswer":{"@type":"Answer","text":"没有。所谓纯净度是几项指标的合称：IP 类型（住宅还是机房）、是不是原生 IP、各数据库的风险评分、有没有进黑名单或被标成代理。不同网站给的分数算法不同，不能互相比较。"}},{"@type":"Question","name":"不同网站查出来的 IP 类型不一样，信哪个？","acceptedAnswer":{"@type":"Answer","text":"都只是各家数据库自己的判断，没有哪一家是标准答案。我的一台住宅 IP VPS 在 2026-11-27 的检测里，5 个数据库有 4 个判为家宽，IP2Location 判为机房。看多数结果，并且以你实际要用的平台能不能正常使用为准。"}},{"@type":"Question","name":"检测结果很干净，是不是就不会被风控？","acceptedAnswer":{"@type":"Answer","text":"不是。检测只能说明这个 IP 在公开数据库里的记录，平台还会看账号、浏览器环境、使用行为。结果干净只是少了一个常见的触发原因。"}}]}
@@ -42,11 +42,22 @@
 <main class="wrap">
   <section class="hero">
     <h1>IP 纯净度检测网站怎么用？3 种查法和结果怎么读</h1>
-    <p class="lead">用 ChatGPT、Claude、Gemini 老弹验证码，或者刚买了一台 VPS 想知道它的 IP 干不干净？「纯净度」没有统一的分数，要分开看 4 件事。这篇讲清楚看什么、用什么查、结果怎么读，例子用的是我自己一台住宅 IP VPS 的实测。更新于 <strong>2026-12-15</strong>。</p>
+    <p class="lead">用 ChatGPT、Claude、Gemini 老弹验证码，或者刚买了一台 VPS 想知道它的 IP 干不干净？「纯净度」没有统一的分数，要分开看 4 件事。这篇讲清楚看什么、用什么查、结果怎么读，例子用的是我自己一台住宅 IP VPS 的实测。更新于 <strong>2026-12-21</strong>。</p>
     <div class="btn-row">
+      <a class="btn btn-primary" href="#my-ip">查我现在的 IP</a>
       <a class="btn btn-ghost" href="#sites">检测网站对照表</a>
       <a class="btn btn-ghost" href="#how">直接看怎么查</a>
       <a class="btn btn-ghost" href="#read">结果怎么读</a>
+    </div>
+  </section>
+
+  <section id="my-ip">
+    <h2>查一下我现在的 IP</h2>
+    <div class="card" id="ipt">
+      <p>点一下按钮，看你现在对外的 IP 属于哪家运营商、在哪个国家，再一键打开几家检测网站查同一个 IP。</p>
+      <div class="btn-row"><button class="btn btn-primary" id="ipt-run" type="button" style="font:inherit;font-weight:700;cursor:pointer">查我的 IP</button></div>
+      <div id="ipt-out" aria-live="polite"></div>
+      <p class="muted" style="margin-bottom:0">点按钮后，你的浏览器会直接向 ipinfo.io 和 ipapi.is 查询，这两家会看到你的 IP；本站不保存你的 IP。查的是<strong>你此刻访问网页用的出口</strong>，开着代理就是代理的 IP。</p>
     </div>
   </section>
 
@@ -72,6 +83,7 @@
       <a class="video-facade" href="https://www.youtube.com/watch?v=VeR_sApCwT0" data-yt="VeR_sApCwT0" data-title="用 Claude / ChatGPT 总是降智弹验证？5 步 IP 纯净度实测指南" rel="noopener" target="_blank"><img src="assets/video-VeR_sApCwT0.jpg" alt="视频封面：用 Claude / ChatGPT 总是降智弹验证？5 步 IP 纯净度实测指南" width="960" height="540" loading="lazy"><span class="video-play" aria-hidden="true"></span><span class="video-hint">点击播放（视频在 YouTube 上）</span></a>
     </div>
     <p class="muted">⏱ 没时间看长版？<a href="https://www.youtube.com/shorts/hyPJrbZkgF0" rel="noopener" target="_blank">43 秒竖屏快看版：月付 ¥40 一体化双 ISP 真机 4 连测</a></p>
+    <p class="muted">🎬 竖屏短片：<a href="https://www.youtube.com/shorts/4tJ7zrshnkE" rel="noopener" target="_blank">IP 纯净度检测怎么看</a></p>
     <p class="muted">🎬 更多实测视频：<a href="https://www.youtube.com/playlist?list=PLOseHnSLwIsk" rel="noopener" target="_blank">AI 稳定环境实测｜Claude · Cursor · ChatGPT</a>（不掉线的阿柴 @steadyshibalab）</p>
     <p class="muted">视频用本机实测的美国 NTT 双 ISP 节点（AS2914）演示了 ipinfo、Ping0（6% 极度纯净）、晚高峰 338 节点延迟与 Claude Opus 5.5 直连结果。</p>
   </section>
@@ -186,5 +198,71 @@
   </div>
 </footer>
 <script src="assets/site.js"></script>
+<script>
+(function () {
+  var btn = document.getElementById('ipt-run'), out = document.getElementById('ipt-out');
+  if (!btn || !window.fetch) return;
+  // 常见云服务商和机房的 ASN。只列能确定的，列不全
+  var DC = [16509, 14618, 15169, 396982, 8075, 14061, 63949, 20473, 24940, 16276, 45102, 37963, 132203, 45090, 13335, 31898, 25820, 36352, 60068, 9009, 62240, 212238, 51167, 53667, 8100, 40065];
+  var WORDS = /hosting|cloud|data ?cent|server|vps|colo(cation|crossing)|amazon|google|microsoft|digitalocean|linode|akamai|vultr|choopa|hetzner|ovh|oracle|alibaba|tencent|cloudflare|contabo/i;
+  function el(tag, text, cls) { var e = document.createElement(tag); if (text != null) e.textContent = text; if (cls) e.className = cls; return e; }
+  function get(url) {
+    var c = new AbortController(), t = setTimeout(function () { c.abort(); }, 10000);
+    return fetch(url, { signal: c.signal, cache: 'no-store', referrerPolicy: 'no-referrer' }).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
+      .then(function (d) { clearTimeout(t); return d && d.ip ? d : null; }, function () { clearTimeout(t); return null; });
+  }
+  function country(code) {
+    if (!/^[A-Z]{2}$/.test(code || '')) return code || '';
+    try { return new Intl.DisplayNames(['zh-CN'], { type: 'region' }).of(code); } catch (e) { return code; }
+  }
+  function show(a, b) {
+    out.textContent = '';
+    var rows = [];
+    if (a) rows.push(['ipinfo.io', a.ip, a.org || '没给', [country(a.country), a.city].filter(Boolean).join(' · ')]);
+    if (b) rows.push(['ipapi.is', b.ip, b.asn || b.company || '没给', [b.country, b.city].filter(Boolean).join(' · ')]);
+    if (!rows.length) {
+      out.appendChild(el('p', '两家都没查到，可能是网络连不上，或者今天的免费次数用完了。可以稍后再试，或直接打开 ipinfo.io、ping0.cc 查看。', 'note warn'));
+      return;
+    }
+    rows.forEach(function (x, i) {
+      var p = el('p'); if (!i) p.style.marginTop = '20px'; p.style.overflowWrap = 'anywhere';
+      p.appendChild(el('strong', x[0] + ' 查到：')); p.appendChild(el('br'));
+      p.appendChild(document.createTextNode('IP：' + x[1])); p.appendChild(el('br'));
+      p.appendChild(document.createTextNode('运营商：' + x[2])); p.appendChild(el('br'));
+      p.appendChild(document.createTextNode('位置：' + (x[3] || '没给')));
+      out.appendChild(p);
+    });
+
+    var ips = rows.map(function (x) { return x[1]; }).filter(function (x, i, all) { return all.indexOf(x) === i; });
+    if (ips.length > 1) out.appendChild(el('p', '两家看到的 IP 不一样。常见原因是一个走 IPv4、一个走 IPv6，或者你的代理按网站分流。'));
+
+    var p = el('p', null, 'note'), org = rows[0][2], m = /AS(\d+)/.exec(org), dc = (m && DC.indexOf(+m[1]) > -1) || WORDS.test(org);
+    p.appendChild(el('strong', dc ? '粗看：很可能是机房 IP。' : '粗看：不像常见的云服务商，但光看名字定不了。'));
+    p.appendChild(document.createTextNode(dc
+      ? '运营商「' + org.replace(/^AS\d+\s*/, '') + '」是云服务商或机房一类。'
+      : '是不是住宅 IP，要看检测网站里「IP 类型」那一栏。'));
+    out.appendChild(p);
+
+    ips.forEach(function (ip) {
+      var q = encodeURIComponent(ip), box = el('div', null, 'btn-row');
+      out.appendChild(el('p', '接着查 ' + ip + '（会打开新页面）：'));
+      [['Ping0：看类型和风控值', 'https://ping0.cc/ip/' + q], ['Scamalytics：看风险分', 'https://scamalytics.com/ip/' + q], ['ipinfo：看运营商详情', 'https://ipinfo.io/' + q]].forEach(function (l) {
+        var k = el('a', l[0], 'btn btn-ghost'); k.href = l[1]; k.target = '_blank'; k.rel = 'noopener noreferrer nofollow'; box.appendChild(k);
+      });
+      out.appendChild(box);
+    });
+    var n = el('p'); n.appendChild(document.createTextNode('结果怎么看：')); var x = el('a', '每一项怎么读'); x.href = '#read'; n.appendChild(x);
+    n.appendChild(document.createTextNode('；')); x = el('a', '机房 IP 和住宅 IP 差在哪'); x.href = 'idc-vs-residential.html'; n.appendChild(x); n.appendChild(document.createTextNode('。'));
+    out.appendChild(n);
+  }
+  btn.addEventListener('click', function () {
+    btn.disabled = true; btn.textContent = '正在查…';
+    if (window.gtag) window.gtag('event', 'ip_check_run', { page_path: location.pathname });
+    Promise.all([get('https://ipinfo.io/json'), get('https://api.ipapi.is/')]).then(function (d) {
+      show(d[0], d[1]); btn.disabled = false; btn.textContent = '再查一次';
+    });
+  });
+})();
+</script>
 </body>
 </html>
