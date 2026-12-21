@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Claude Code hooks 怎么用？改完自动格式化、弹通知、拦截命令的配置示例（2026-12）</title>
+<meta name="description" content="Claude Code 的 hooks 是你写好的命令，到了固定时间点一定会执行。附可直接用的配置：改完文件自动跑 Prettier、等你回复时弹桌面通知（macOS / Windows），以及 PreToolUse 用退出码 2 拦截、/hooks 检查、怎么关闭和安全提醒。按官方文档 2026-12-21 整理。">
+<link rel="canonical" href="https://lab.gkismet.com/antivpn/claude-code-hooks.html">
+<meta property="og:title" content="Claude Code 的 hooks 是什么？">
+<meta property="og:description" content="自动格式化、弹通知、拦截操作的配置示例，写在哪、怎么检查、怎么关。按官方文档整理。">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://lab.gkismet.com/antivpn/claude-code-hooks.html">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<meta property="og:image" content="https://lab.gkismet.com/antivpn/assets/og-guide.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:site_name" content="AntiVPN">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="assets/style.css">
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "Article", "headline": "Claude Code hooks 怎么用？自动格式化、弹通知、拦截操作的配置示例", "inLanguage": "zh-CN", "datePublished": "2026-12-21", "dateModified": "2026-12-21", "author": {"@type": "Organization", "name": "AntiVPN"}, "mainEntityOfPage": "https://lab.gkismet.com/antivpn/claude-code-hooks.html", "image": "https://lab.gkismet.com/antivpn/assets/og-guide.jpg"}
+</script>
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Claude Code 的 hooks 是什么？", "acceptedAnswer": {"@type": "Answer", "text": "hooks 是用户自己定义的命令，Claude Code 在固定的时间点执行它们，比如工具执行前、改完文件后、等你输入时。好处是一定会执行，不靠模型自己决定要不要做。"}}, {"@type": "Question", "name": "hooks 写在哪个文件里？", "acceptedAnswer": {"@type": "Answer", "text": "写在设置文件的 hooks 里：.claude/settings.json 管当前项目，可以提交给团队；.claude/settings.local.json 只给自己；~/.claude/settings.json 管你的所有项目。"}}, {"@type": "Question", "name": "hook 为什么没拦住操作？", "acceptedAnswer": {"@type": "Answer", "text": "先看退出码。PreToolUse 的脚本要用退出码 2 才会拦下来，用 1 等其他退出码时，多数情况操作会照样继续。另外 PostToolUse 是执行之后才触发，不能撤销。"}}, {"@type": "Question", "name": "怎么知道 hook 有没有生效？", "acceptedAnswer": {"@type": "Answer", "text": "在 Claude Code 里输入 /hooks，看它有没有出现在对应的事件下面。自动格式化这类 hook 成功时不会在对话里显示，直接看文件有没有变化。"}}, {"@type": "Question", "name": "hooks 和 CLAUDE.md 有什么区别？", "acceptedAnswer": {"@type": "Answer", "text": "CLAUDE.md 是写给模型看的说明，模型可能漏掉；hook 是到了时间点就执行的命令。每次都必须做的事，比如格式化，适合用 hook。"}}]}
+</script>
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap">
+    <a class="logo" href="./">Anti<span>VPN</span></a>
+    <nav class="nav">
+      <a href="./">首页</a>
+      <a href="plans.html">选 VPS</a>
+      <a href="review.html">测评</a>
+      <a href="guide.html">部署教程</a>
+      <a href="faq.html">常见问题</a>
+      <a href="https://github.com/gkismet/antivpn" rel="noopener">GitHub</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="hero">
+    <h1>Claude Code 的 hooks 是什么？</h1>
+    <p class="lead">一句话：<strong>hook 是你写好的命令，Claude Code 到了固定的时间点一定会执行，不靠模型自己记得</strong>。最常见的用法是改完文件自动格式化。下面按官方文档整理，<strong>2026-12-21</strong> 读；以官方为准。</p>
+    <p class="note">本站不是 Anthropic 的官方网站。Claude 有支持地区条款，能不能用以官方说明为准。</p>
+    <p>1 分钟视频版：<a href="https://youtube.com/shorts/UxgMBzqScZY" rel="noopener" target="_blank">Claude Code 的 hooks 是什么？改完文件自动格式化</a>（YouTube）</p>
+  </section>
+
+  <section>
+    <h2>常用的几个时间点</h2>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>事件</th><th>什么时候触发</th><th>能拿来做什么</th></tr></thead>
+        <tbody>
+          <tr><td><code>PreToolUse</code></td><td>工具执行之前</td><td>可以拦下来，比如不让改 <code>.env</code></td></tr>
+          <tr><td><code>PostToolUse</code></td><td>工具执行成功之后</td><td>改完文件自动格式化。已经做完了，不能撤销</td></tr>
+          <tr><td><code>Notification</code></td><td>Claude Code 发通知时，比如等你输入或授权</td><td>弹桌面提醒，不用盯着终端</td></tr>
+          <tr><td><code>Stop</code></td><td>Claude 回复完</td><td>收尾检查。你手动打断时不触发</td></tr>
+          <tr><td><code>SessionStart</code></td><td>会话开始或恢复时</td><td>自动带上一段项目说明</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>官方还有更多事件，完整清单看文末的参考文档。</p>
+  </section>
+
+  <section>
+    <h2>例子 1：改完文件自动格式化</h2>
+    <p>写进项目里的 <code>.claude/settings.json</code>：</p>
+<pre><code>{
+  "hooks": {
+    "PostToolUse": [
+      {
+        "matcher": "Edit|Write",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "f=$(jq -r '.tool_input.file_path') &amp;&amp; npx prettier --write --ignore-unknown \"$f\""
+          }
+        ]
+      }
+    ]
+  }
+}</code></pre>
+    <ul>
+      <li><code>matcher</code> 写 <code>Edit|Write</code>，意思是只在用编辑文件的工具之后才跑。</li>
+      <li>命令先用 <code>jq</code> 取出刚改的文件路径，再交给 Prettier。所以电脑上要先装 <code>jq</code>，macOS 是 <code>brew install jq</code>，Debian / Ubuntu 是 <code>apt-get install jq</code>。</li>
+      <li>成功时对话里<strong>什么都不显示</strong>，打开文件看有没有变整齐就知道了。</li>
+      <li>Claude 用终端命令改的文件，这个 hook 管不到。</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>例子 2：等你回复时弹提醒</h2>
+    <p>macOS 写进 <code>~/.claude/settings.json</code>，所有项目都生效：</p>
+<pre><code>{
+  "hooks": {
+    "Notification": [
+      {
+        "matcher": "",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "osascript -e 'display notification \"Claude Code needs your attention\" with title \"Claude Code\"'"
+          }
+        ]
+      }
+    ]
+  }
+}</code></pre>
+    <p>Windows 把 <code>command</code> 引号里的内容换成下面这行。它弹的是一个对话框，可能被终端窗口挡住：</p>
+<pre><code>powershell.exe -Command \"[System.Reflection.Assembly]::LoadWithPartialName('System.Windows.Forms'); [System.Windows.Forms.MessageBox]::Show('Claude Code needs your attention', 'Claude Code')\"</code></pre>
+    <p>macOS 没反应时，先在终端单独运行一次 <code>osascript -e 'display notification "test"'</code>，再到「系统设置 → 通知」里允许 Script Editor（脚本编辑器）。</p>
+    <p>不想自己写，也可以直接用中文告诉 Claude 你要什么，让它帮你写。设置文件里已经有 <code>hooks</code> 的，把新事件加到同一个 <code>hooks</code> 里，别整段覆盖。</p>
+  </section>
+
+  <section>
+    <h2>怎么拦下一个操作</h2>
+    <p>用 <code>PreToolUse</code>，让脚本决定放不放行，靠的是退出码：</p>
+    <ul>
+      <li><strong>退出码 0</strong>：没意见，照常走（该问你授权的还是会问）。</li>
+      <li><strong>退出码 2</strong>：拦下来，写到 stderr 的原因会告诉 Claude，它会换个做法。</li>
+      <li><strong>其他退出码</strong>：多数情况下操作<strong>照样继续</strong>。想拦就一定要用 2，用 1 拦不住。</li>
+    </ul>
+    <p>官方也提醒：拦住编辑工具后，Claude 仍可能用终端命令改到同一个文件。真正重要的文件，还要配合权限规则和沙盒。</p>
+  </section>
+
+  <section>
+    <h2>写在哪、怎么检查、怎么关</h2>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>文件</th><th>管哪里</th></tr></thead>
+        <tbody>
+          <tr><td><code>.claude/settings.json</code></td><td>当前项目，可以提交给团队共用</td></tr>
+          <tr><td><code>.claude/settings.local.json</code></td><td>当前项目，只给自己用</td></tr>
+          <tr><td><code>~/.claude/settings.json</code></td><td>你自己的所有项目</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <ul>
+      <li>检查：会话里输入 <code>/hooks</code>，看它有没有出现在对应的事件下面。</li>
+      <li>全部关掉：在设置文件里写 <code>"disableAllHooks": true</code>。组织统一下发的 hook 不受影响。</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>安全提醒</h2>
+    <p>官方警告的意思：命令类 hook 用的是<strong>你电脑账号的全部权限</strong>，你能改、能删的文件它都能改、能删。所以加之前每一条都要看懂、先测试，网上抄来的配置和陌生仓库里的 <code>.claude/settings.json</code> 尤其要看。</p>
+  </section>
+
+
+  <section id="faq">
+    <h2>常见问题</h2>
+    <h3>Claude Code 的 hooks 是什么？</h3>
+    <p>hooks 是用户自己定义的命令，Claude Code 在固定的时间点执行它们，比如工具执行前、改完文件后、等你输入时。好处是一定会执行，不靠模型自己决定要不要做。</p>
+    <h3>hooks 写在哪个文件里？</h3>
+    <p>写在设置文件的 hooks 里：.claude/settings.json 管当前项目，可以提交给团队；.claude/settings.local.json 只给自己；~/.claude/settings.json 管你的所有项目。</p>
+    <h3>hook 为什么没拦住操作？</h3>
+    <p>先看退出码。PreToolUse 的脚本要用退出码 2 才会拦下来，用 1 等其他退出码时，多数情况操作会照样继续。另外 PostToolUse 是执行之后才触发，不能撤销。</p>
+    <h3>怎么知道 hook 有没有生效？</h3>
+    <p>在 Claude Code 里输入 /hooks，看它有没有出现在对应的事件下面。自动格式化这类 hook 成功时不会在对话里显示，直接看文件有没有变化。</p>
+    <h3>hooks 和 CLAUDE.md 有什么区别？</h3>
+    <p>CLAUDE.md 是写给模型看的说明，模型可能漏掉；hook 是到了时间点就执行的命令。每次都必须做的事，比如格式化，适合用 hook。</p>
+  </section>
+
+  <section>
+    <h2>来源</h2>
+    <ul>
+      <li>Claude Code 官方文档（2026-12-21 读）：<a href="https://code.claude.com/docs/en/hooks-guide" rel="noopener nofollow" target="_blank">Automate actions with hooks</a></li>
+      <li>Claude Code 官方文档（2026-12-21 读）：<a href="https://code.claude.com/docs/en/hooks" rel="noopener nofollow" target="_blank">Hooks reference</a></li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>相关页面</h2>
+    <ul>
+      <li><a href="claude-code-guide.html">Claude Code 新手入门：按顺序看这几篇</a></li>
+      <li><a href="claude-code-subagents.html">Claude Code 子代理是什么？</a></li>
+      <li><a href="claude-code-permission-modes.html">Claude Code 权限模式怎么选？</a></li>
+      <li><a href="claude-code-skills.html">Claude Code 的 Skills 是什么？</a></li>
+    </ul>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <p class="disclosure">📢 推广说明：本站的 NovixLink、六六云链接为推广链接，通过它们购买作者会获得一定返佣，你的价格不变。本文的功能和价格信息按所注日期的官方文档整理，以官网为准。</p>
+    <p class="disclosure">⚖️ 本项目仅用于学习、开发测试与合法的跨境办公用途，请遵守当地法律法规。</p>
+    <p>© 2026 AntiVPN · <a href="https://github.com/gkismet/antivpn" rel="noopener">GitHub</a></p>
+  </div>
+</footer>
+<script src="assets/site.js"></script>
+</body>
+</html>

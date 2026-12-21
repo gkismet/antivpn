@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Claude Code 子代理（subagents）是什么？怎么建、放哪里、什么时候用（2026-12）</title>
+<meta name="description" content="Claude Code 子代理有自己独立的上下文，干完只把结果交回主对话。自带 Explore、Plan、general-purpose；自己做一个只要在 .claude/agents/ 放一个 Markdown 文件，写上 name 和 description。附文件示例、放哪里、三种叫法、什么时候不该用。按官方文档 2026-12-21 整理。">
+<link rel="canonical" href="https://lab.gkismet.com/antivpn/claude-code-subagents.html">
+<meta property="og:title" content="Claude Code 子代理是什么？">
+<meta property="og:description" content="独立上下文、自带三个、自己建一个的文件示例，以及什么时候不该用。按官方文档整理。">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://lab.gkismet.com/antivpn/claude-code-subagents.html">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<meta property="og:image" content="https://lab.gkismet.com/antivpn/assets/og-guide.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:site_name" content="AntiVPN">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="assets/style.css">
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "Article", "headline": "Claude Code 子代理是什么？怎么建、放哪里、什么时候用", "inLanguage": "zh-CN", "datePublished": "2026-12-21", "dateModified": "2026-12-21", "author": {"@type": "Organization", "name": "AntiVPN"}, "mainEntityOfPage": "https://lab.gkismet.com/antivpn/claude-code-subagents.html", "image": "https://lab.gkismet.com/antivpn/assets/og-guide.jpg"}
+</script>
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Claude Code 的子代理是什么？", "acceptedAnswer": {"@type": "Answer", "text": "子代理（subagent）是处理某类任务的专门助手，有自己独立的上下文、提示词和工具权限。它在自己的上下文里干活，只把总结交回主对话。"}}, {"@type": "Question", "name": "怎么新建一个子代理？", "acceptedAnswer": {"@type": "Answer", "text": "在 .claude/agents/（当前项目）或 ~/.claude/agents/（你的所有项目）放一个 Markdown 文件，开头写 name 和 description，下面写给它的说明。也可以直接让 Claude 帮你写。"}}, {"@type": "Question", "name": "用子代理能省 token 吗？", "acceptedAnswer": {"@type": "Answer", "text": "不一定。它能让主对话保持干净，但子代理自己也要发请求，用量算在同一份额度里，而且要从头收集信息。简单的活可以给它指定更便宜的模型。"}}, {"@type": "Question", "name": "子代理和 Skills 有什么区别？", "acceptedAnswer": {"@type": "Answer", "text": "子代理在独立的上下文里干活，只交回结果；Skills 是可以重复使用的说明或流程，在主对话里运行。想在主对话里复用一套步骤，官方建议用 Skills。"}}, {"@type": "Question", "name": "子代理能看到之前的对话吗？", "acceptedAnswer": {"@type": "Answer", "text": "普通子代理看不到之前的对话，也不知道 Claude 已经读过哪些文件，只能看到 Claude 交给它的任务说明等启动信息。重要的要求要在交代任务时说清楚。"}}]}
+</script>
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap">
+    <a class="logo" href="./">Anti<span>VPN</span></a>
+    <nav class="nav">
+      <a href="./">首页</a>
+      <a href="plans.html">选 VPS</a>
+      <a href="review.html">测评</a>
+      <a href="guide.html">部署教程</a>
+      <a href="faq.html">常见问题</a>
+      <a href="https://github.com/gkismet/antivpn" rel="noopener">GitHub</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="hero">
+    <h1>Claude Code 子代理是什么？</h1>
+    <p class="lead">一句话：<strong>子代理是帮 Claude Code 干专门活的助手，有自己独立的上下文，干完只把结果交回来</strong>。搜整个项目这种大活交给它，主对话就不会被塞满。下面按官方文档整理，<strong>2026-12-21</strong> 读；以官方为准。</p>
+    <p class="note">本站不是 Anthropic 的官方网站。Claude 有支持地区条款，能不能用以官方说明为准。</p>
+    <p>1 分钟视频版：<a href="https://youtube.com/shorts/JNqFn9NYq3I" rel="noopener" target="_blank">Claude Code 子代理是什么？大活交给它，主对话不被塞满</a>（YouTube）</p>
+  </section>
+
+  <section>
+    <h2>什么时候用子代理，什么时候直接问</h2>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>交给子代理</th><th>留在主对话</th></tr></thead>
+        <tbody>
+          <tr><td>会产生一大堆输出，而你只要结论（搜整个项目、看日志、跑测试）</td><td>需要来回讨论、一点点改</td></tr>
+          <tr><td>想限制它只能用某些工具</td><td>规划、写代码、测试几步要共用很多上下文</td></tr>
+          <tr><td>任务能独立完成，最后给一段总结就行</td><td>只是改一小处，或者你急着要结果</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>原因：子代理<strong>从零开始</strong>，看不到你们之前聊过什么、读过哪些文件，要花时间重新收集信息。它自己发请求，用量也算在你同一份额度里。</p>
+  </section>
+
+  <section>
+    <h2>自带的三个</h2>
+    <ul>
+      <li><strong>Explore</strong>：搜索和看懂代码。没有编辑文件的工具，但能运行终端命令。</li>
+      <li><strong>Plan</strong>：计划模式里用来调研、设计方案，同样没有编辑工具。</li>
+      <li><strong>general-purpose</strong>：既要查又要改的多步骤任务，子代理能用的工具它都有。</li>
+    </ul>
+    <p>Claude 会在合适的时候自己用。Explore 和 Plan 启动时不读你的 CLAUDE.md，有必须遵守的规矩，要在交代任务时再说一遍。</p>
+  </section>
+
+  <section>
+    <h2>自己做一个</h2>
+    <p>子代理就是一个 Markdown 文件，开头几行写设置，下面写给它的说明。最省事的办法是让 Claude 帮你写，比如：</p>
+<pre><code>在 ~/.claude/agents/ 建一个叫 code-improver 的子代理，检查代码并给出改进建议，只读，用 Sonnet</code></pre>
+    <p>写出来大概是这样（按官方例子改成中文）：</p>
+<pre><code>---
+name: code-improver
+description: 检查代码，给出可读性、性能方面的改进建议。写完或改完代码后使用。
+tools: Read, Grep, Glob
+model: sonnet
+---
+
+你是代码改进专家。每发现一个问题，先说明问题，
+再给出现在的代码和改进后的版本。</code></pre>
+    <ul>
+      <li>必填的只有 <code>name</code> 和 <code>description</code>。Claude 靠 <code>description</code> 判断什么时候用它，写清楚、写短；想让它更主动，官方建议加上 “use proactively” 这类话。</li>
+      <li><code>tools</code>：限定能用的工具；不写就继承子代理能用的全部工具。上面的例子没给编辑工具，所以改不了文件。</li>
+      <li><code>model</code>：可以写 <code>haiku</code>、<code>sonnet</code>、<code>opus</code> 等，简单的活换便宜的模型能省用量。</li>
+      <li>字段名写错了，Claude Code 会直接忽略，不会报错。</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>放在哪</h2>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>位置</th><th>谁能用</th></tr></thead>
+        <tbody>
+          <tr><td><code>.claude/agents/</code></td><td>当前项目；提交到仓库，团队也能用</td></tr>
+          <tr><td><code>~/.claude/agents/</code></td><td>你自己的所有项目</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>两边重名时，用项目里的那个。新建后 Claude 找不到它，重启 Claude Code 再试。</p>
+  </section>
+
+  <section>
+    <h2>怎么叫它干活</h2>
+    <ul>
+      <li><strong>自动</strong>：Claude 看你的要求和 <code>description</code>，自己决定要不要派。</li>
+      <li><strong>点名</strong>：直接说「用 code-improver 子代理看一下这个项目」，Claude 一般会照做。</li>
+      <li><strong>@ 指定</strong>：输入 <code>@</code>，在列表里选它，这次任务就会交给它。</li>
+    </ul>
+  </section>
+
+
+  <section id="faq">
+    <h2>常见问题</h2>
+    <h3>Claude Code 的子代理是什么？</h3>
+    <p>子代理（subagent）是处理某类任务的专门助手，有自己独立的上下文、提示词和工具权限。它在自己的上下文里干活，只把总结交回主对话。</p>
+    <h3>怎么新建一个子代理？</h3>
+    <p>在 .claude/agents/（当前项目）或 ~/.claude/agents/（你的所有项目）放一个 Markdown 文件，开头写 name 和 description，下面写给它的说明。也可以直接让 Claude 帮你写。</p>
+    <h3>用子代理能省 token 吗？</h3>
+    <p>不一定。它能让主对话保持干净，但子代理自己也要发请求，用量算在同一份额度里，而且要从头收集信息。简单的活可以给它指定更便宜的模型。</p>
+    <h3>子代理和 Skills 有什么区别？</h3>
+    <p>子代理在独立的上下文里干活，只交回结果；Skills 是可以重复使用的说明或流程，在主对话里运行。想在主对话里复用一套步骤，官方建议用 Skills。</p>
+    <h3>子代理能看到之前的对话吗？</h3>
+    <p>普通子代理看不到之前的对话，也不知道 Claude 已经读过哪些文件，只能看到 Claude 交给它的任务说明等启动信息。重要的要求要在交代任务时说清楚。</p>
+  </section>
+
+  <section>
+    <h2>来源</h2>
+    <ul>
+      <li>Claude Code 官方文档（2026-12-21 读）：<a href="https://code.claude.com/docs/en/sub-agents" rel="noopener nofollow" target="_blank">Create custom subagents</a></li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>相关页面</h2>
+    <ul>
+      <li><a href="claude-code-guide.html">Claude Code 新手入门：按顺序看这几篇</a></li>
+      <li><a href="claude-code-skills.html">Claude Code 的 Skills 是什么？</a></li>
+      <li><a href="claude-code-hooks.html">Claude Code 的 hooks 是什么？</a></li>
+      <li><a href="claude-code-mcp.html">Claude Code 怎么接 MCP？</a></li>
+    </ul>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <p class="disclosure">📢 推广说明：本站的 NovixLink、六六云链接为推广链接，通过它们购买作者会获得一定返佣，你的价格不变。本文的功能和价格信息按所注日期的官方文档整理，以官网为准。</p>
+    <p class="disclosure">⚖️ 本项目仅用于学习、开发测试与合法的跨境办公用途，请遵守当地法律法规。</p>
+    <p>© 2026 AntiVPN · <a href="https://github.com/gkismet/antivpn" rel="noopener">GitHub</a></p>
+  </div>
+</footer>
+<script src="assets/site.js"></script>
+</body>
+</html>

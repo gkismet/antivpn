@@ -48,6 +48,8 @@
 - [Claude Code 权限模式怎么选？Shift+Tab 切换默认、自动接受编辑、计划模式（2026-12）](https://lab.gkismet.com/antivpn/claude-code-permission-modes.html)
 - [Claude Code 的 Skills 是什么？SKILL.md 怎么写、放哪里、和 CLAUDE.md 的区别（2026-12）](https://lab.gkismet.com/antivpn/claude-code-skills.html)
 - [Claude Code 怎么接 MCP？claude mcp add 用法、local / project / user 范围和安全提醒（2026-12）](https://lab.gkismet.com/antivpn/claude-code-mcp.html)
+- [Claude Code 子代理（subagents）是什么？怎么建、放哪里、什么时候用（2026-12）](https://lab.gkismet.com/antivpn/claude-code-subagents.html)
+- [Claude Code hooks 怎么用？改完自动格式化、弹通知、拦截命令的配置示例（2026-12）](https://lab.gkismet.com/antivpn/claude-code-hooks.html)
 - [Codex 和 Claude Code 有什么区别？公司和模型、付费方式、说明文件三点讲清（2026-12）](https://lab.gkismet.com/antivpn/codex-vs-claude-code.html)
 - [Cursor 改名 Grok Build 了：和 Claude Code 有什么区别？模型、价格、说明文件（2026-12）](https://lab.gkismet.com/antivpn/claude-code-vs-grok-build.html)
 - [Antigravity 和 Claude Code 有什么区别？模型、免费版、价格、说明文件（2026-12）](https://lab.gkismet.com/antivpn/antigravity-vs-claude-code.html)

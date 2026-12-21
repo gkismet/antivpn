@@ -18,7 +18,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="assets/style.css">
 <script type="application/ld+json">
-{"@context": "https://schema.org", "@type": "Article", "headline": "Claude Code 新手入门：从安装到常用命令，按顺序看这几篇", "inLanguage": "zh-CN", "datePublished": "2026-12-11", "dateModified": "2026-12-20", "author": {"@type": "Organization", "name": "AntiVPN"}, "mainEntityOfPage": "https://lab.gkismet.com/antivpn/claude-code-guide.html", "image": "https://lab.gkismet.com/antivpn/assets/og-guide.jpg"}
+{"@context": "https://schema.org", "@type": "Article", "headline": "Claude Code 新手入门：从安装到常用命令，按顺序看这几篇", "inLanguage": "zh-CN", "datePublished": "2026-12-11", "dateModified": "2026-12-21", "author": {"@type": "Organization", "name": "AntiVPN"}, "mainEntityOfPage": "https://lab.gkismet.com/antivpn/claude-code-guide.html", "image": "https://lab.gkismet.com/antivpn/assets/og-guide.jpg"}
 </script>
 </head>
 <body>
@@ -89,6 +89,18 @@
     <h2>第 6 步：接上外部工具（MCP）</h2>
     <p>想让它直接查数据库、读问题跟踪？用 claude mcp add 接 MCP 服务，默认只对当前项目生效，写进 .mcp.json 可和团队共享；会话里 /mcp 看状态。只接信任的服务。</p>
     <p>👉 <a href="claude-code-mcp.html">Claude Code 怎么接 MCP？</a>　·　<a href="https://youtube.com/shorts/zucHAsunJhc" rel="noopener" target="_blank">视频版</a></p>
+  </section>
+
+  <section>
+    <h2>第 7 步：大活交给子代理</h2>
+    <p>要搜整个项目、看一大堆日志时，交给子代理：它有自己独立的上下文，干完只把结果交回来，主对话不会被塞满。小事直接问更快。</p>
+    <p>👉 <a href="claude-code-subagents.html">Claude Code 子代理是什么？</a>　·　<a href="https://youtube.com/shorts/JNqFn9NYq3I" rel="noopener" target="_blank">视频版</a></p>
+  </section>
+
+  <section>
+    <h2>第 8 步：每次都要做的事写成 hook</h2>
+    <p>改完文件自动格式化、等你回复时弹个通知，写进 settings.json 就会自动执行；会话里 /hooks 检查。它有你账号的全部权限，别人给的配置先看懂再用。</p>
+    <p>👉 <a href="claude-code-hooks.html">Claude Code 的 hooks 是什么？</a>　·　<a href="https://youtube.com/shorts/UxgMBzqScZY" rel="noopener" target="_blank">视频版</a></p>
   </section>
 
   <section>
