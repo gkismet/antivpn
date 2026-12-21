@@ -1,0 +1,245 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Claude Code 报错怎么办？session limit、529、401、连不上、command not found 对照表（2026-12）</title>
+<meta name="description" content="Claude Code 常见报错的意思和处理办法：You've hit your session limit、529 Overloaded、429、Not logged in、401、403、Unable to connect to API、Context limit reached、command not found。按官方文档 2026-12-21 整理。">
+<link rel="canonical" href="https://lab.gkismet.com/antivpn/claude-code-errors.html">
+<meta property="og:title" content="Claude Code 报错怎么办？">
+<meta property="og:description" content="用量上限、529、401、连不上、装完找不到命令：每条报错的意思和处理办法。按官方文档整理。">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://lab.gkismet.com/antivpn/claude-code-errors.html">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<meta property="og:image" content="https://lab.gkismet.com/antivpn/assets/og-guide.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:site_name" content="AntiVPN">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="assets/style.css">
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "Article", "headline": "Claude Code 报错怎么办？常见报错的意思和处理办法", "inLanguage": "zh-CN", "datePublished": "2026-12-21", "dateModified": "2026-12-21", "author": {"@type": "Organization", "name": "AntiVPN"}, "mainEntityOfPage": "https://lab.gkismet.com/antivpn/claude-code-errors.html", "image": "https://lab.gkismet.com/antivpn/assets/og-guide.jpg"}
+</script>
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "You've hit your session limit 是什么意思？要等多久？", "acceptedAnswer": {"@type": "Answer", "text": "订阅套餐这一段时间的用量用完了，等到提示里写的 resets 时间就恢复。session（会话）和 weekly（每周）上限所有模型共用，换模型没用；只有写着 Opus limit 或 Sonnet limit 时，用 /model 换到别的系列才能接着用。"}}, {"@type": "Question", "name": "529 Overloaded 是我的用量用完了吗？", "acceptedAnswer": {"@type": "Answer", "text": "不是。529 是服务端暂时满载，不算进你的用量。等几分钟再试，或者用 /model 换一个模型，也可以到 status.claude.com 看有没有公告。"}}, {"@type": "Question", "name": "明明有订阅，为什么提示 Credit balance is too low？", "acceptedAnswer": {"@type": "Answer", "text": "多半是电脑里设了 ANTHROPIC_API_KEY，请求走了那个 API key，没走订阅。用 /status 看 API key 那一行，把这个环境变量去掉，再重新打开 claude。"}}, {"@type": "Question", "name": "登录老是失败怎么办？", "acceptedAnswer": {"@type": "Answer", "text": "官方给的办法是重来一遍：先 /logout，关掉 Claude Code，再运行 claude 重新登录。浏览器没自动打开时，按 c 复制登录网址，自己粘贴到浏览器里。"}}, {"@type": "Question", "name": "安装完提示 command not found: claude 怎么办？", "acceptedAnswer": {"@type": "Answer", "text": "多半是安装目录没加进 PATH。macOS 和 Linux 装在 ~/.local/bin，Windows 装在 %USERPROFILE%\\.local\\bin。把这个目录加进 PATH，再开一个新终端。只装了 VS Code 插件的，终端里本来就没有 claude 命令，要另外装一次。"}}]}
+</script>
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap">
+    <a class="logo" href="./">Anti<span>VPN</span></a>
+    <nav class="nav">
+      <a href="./">首页</a>
+      <a href="plans.html">选 VPS</a>
+      <a href="review.html">测评</a>
+      <a href="guide.html">部署教程</a>
+      <a href="faq.html">常见问题</a>
+      <a href="https://github.com/gkismet/antivpn" rel="noopener">GitHub</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="hero">
+    <h1>Claude Code 报错怎么办？</h1>
+    <p class="lead"><strong>先看报错属于哪一类</strong>：用量用完了、服务端忙、登录失效、网络不通，还是对话太长。大多数临时故障它会自动重试，最多 10 次；你看到报错时，该重试的已经试过了。下面按官方文档整理，<strong>2026-12-21</strong> 读；以官方为准。</p>
+    <p class="note">本站不是 Anthropic 的官方网站。Claude 有支持地区条款，能不能用以官方说明为准。</p>
+  </section>
+
+  <section id="table">
+    <h2>速查表</h2>
+    <p>找到报错里的字，点后面的做法跳到详细说明。</p>
+    <ul>
+      <li><code>hit your session / weekly limit</code><br>套餐用量用完 → <a href="#limit">等到 resets 时间</a></li>
+      <li><code>hit your Opus / Sonnet limit</code><br>这个系列的用量用完 → <a href="#limit"><code>/model</code> 换系列</a></li>
+      <li><code>529 Overloaded</code>、<code>500</code><br>服务端 → <a href="#server">等几分钟再发</a></li>
+      <li><code>Not logged in</code>、<code>Login expired</code>、<code>401</code><br>登录或 API key → <a href="#login"><code>/status</code>，再 <code>/login</code></a></li>
+      <li><code>Credit balance is too low</code><br>走了 API key，或充值余额用完 → <a href="#login"><code>/status</code> 看 API key 行</a></li>
+      <li><code>Unable to connect to API</code><br>你这边的网络或代理设置 → <a href="#network">用 curl 测一下</a></li>
+      <li><code>Context limit reached</code><br>对话太长 → <a href="#context"><code>/compact</code> 或 <code>/clear</code></a></li>
+      <li><code>command not found: claude</code><br>安装目录不在 PATH → <a href="#path">加进 PATH</a></li>
+    </ul>
+  </section>
+
+  <section id="limit">
+    <h2>用量上限：session limit、weekly limit</h2>
+    <h3><code>You've hit your session limit · resets 3:45pm</code></h3>
+    <p><strong>意思：</strong>订阅套餐这一段的用量用完了，<code>resets</code> 后面就是恢复时间。写 weekly limit 的是每周用量用完了。两种用量同时在扣，一次跑很多并行任务，可能会话上限还没重置，每周的先用完。</p>
+    <ul>
+      <li><strong>换模型没用</strong>：会话和每周上限是所有模型共用的。</li>
+      <li>只有写着 <code>Opus limit</code> 或 <code>Sonnet limit</code> 时，才可以用 <code>/model</code> 换到别的系列接着用。</li>
+      <li>输入 <code>/usage</code> 看还剩多少、什么时候恢复。</li>
+      <li>任务做到一半被打断，<strong>窗口别关</strong>：新版本（v2.1.234 起，用 claude.ai 订阅登录）默认会等到恢复后自己接着做，按 <kbd>Esc</kbd> 可以取消。中途要你授权的，它还是会停下来等你。</li>
+      <li>不想等，可以用 <code>/usage-credits</code> 加购额外用量，要另外花钱。</li>
+    </ul>
+  </section>
+
+  <section id="server">
+    <h2>服务端忙：529、500、429</h2>
+    <h3><code>API Error: Repeated 529 Overloaded errors</code></h3>
+    <p><strong>意思：</strong>服务端暂时满载，所有人都可能遇到。<strong>不是你的用量用完，也不扣你的用量。</strong></p>
+    <ul>
+      <li>到 <a href="https://status.claude.com" rel="noopener nofollow" target="_blank">status.claude.com</a> 看有没有公告，等几分钟再试。</li>
+      <li>容量是按模型分开算的，用 <code>/model</code> 换一个模型常常就能接着用。</li>
+    </ul>
+    <h3><code>API Error: 500 Internal server error</code></h3>
+    <p><strong>意思：</strong>服务端内部出错，和你的提问、设置、账号无关。</p>
+    <ul>
+      <li>等一分钟再发。原来的话还在对话里，直接输入 <code>try again</code> 就行，不用重新粘贴。</li>
+    </ul>
+    <h3><code>Server is temporarily limiting requests (not your usage limit)</code></h3>
+    <p><strong>意思：</strong>短时间限速，括号里已经写明不是你的用量上限。</p>
+    <ul>
+      <li>等一会儿再试。</li>
+    </ul>
+    <h3><code>API Error: Request rejected (429)</code></h3>
+    <p><strong>意思：</strong>你用的 API key、网关或代理在限流。</p>
+    <ul>
+      <li>先用 <code>/status</code> 看现在用的是不是你以为的那个账号。电脑里残留的 <code>ANTHROPIC_API_KEY</code> 会让请求走一个低额度的 key，而不是你的订阅。</li>
+      <li>减少同时跑的子代理数量。</li>
+    </ul>
+  </section>
+
+  <section id="login">
+    <h2>登录和账号：Not logged in、401、403</h2>
+    <p>先输入 <code>/status</code>，看现在用的是<strong>订阅登录</strong>还是 <strong>API key</strong>。两种的处理办法不一样。</p>
+    <h3><code>Not logged in · Please run /login</code></h3>
+    <p><strong>意思：</strong>没有可用的登录。写 <code>Login expired</code> 或 <code>OAuth token revoked</code> 的，是原来的登录失效了。</p>
+    <ul>
+      <li>输入 <code>/login</code> 重新登录。</li>
+      <li>反复失败就重来一遍：<code>/logout</code> → 关掉 Claude Code → 运行 <code>claude</code> 重新登录。</li>
+      <li>浏览器没自动打开，按 <code>c</code> 复制登录网址，自己粘贴到浏览器。</li>
+      <li>提示 <code>That doesn't look like the full code</code>，是登录码没复制全，中间的 <code>#</code> 也要带上。</li>
+    </ul>
+    <h3><code>API Error: 401 Invalid authentication credentials</code></h3>
+    <p><strong>意思：</strong>格式没错，但背后的账号或组织被拒绝了。常见原因是登录或 key 刚被撤销，或者账号、组织已停用。</p>
+    <ul>
+      <li><code>/status</code> 里有在用的 <code>API key</code> 一行：它优先于订阅登录，这时 <code>/login</code> 没用。去掉它：macOS / Linux 用 <code>unset ANTHROPIC_API_KEY</code>，PowerShell 用 <code>Remove-Item Env:ANTHROPIC_API_KEY</code>。</li>
+      <li>只有订阅登录：<code>/login</code> 一次。同一个账号还是报这个，说明账号或组织已经不可用，要找组织管理员或官方。</li>
+    </ul>
+    <h3><code>Credit balance is too low</code></h3>
+    <p><strong>意思：</strong>API 账户的预付余额用完了；或者你有订阅，但请求走了 API key。</p>
+    <ul>
+      <li>有 Pro、Max 等订阅的，按上一条去掉 <code>ANTHROPIC_API_KEY</code>，再从 shell 配置文件里删掉，重新打开 <code>claude</code>。</li>
+      <li>本来就用 API 的，到 Console 充值。</li>
+    </ul>
+    <h3><code>API Error: 403 Request not allowed</code></h3>
+    <p><strong>意思：</strong>登录成功了，但请求不被允许。</p>
+    <ul>
+      <li>用订阅的，到 claude.ai/settings 看订阅是不是还有效。</li>
+      <li>在公司代理后面的，代理可能干扰了请求，找 IT 确认。</li>
+    </ul>
+    <h3><code>Request blocked before it reached Anthropic's API (HTTP 403)</code></h3>
+    <p><strong>意思：</strong>请求还没到 Anthropic 就被挡住了。官方给了两个检查方向：代理设置，和你所在的地区。</p>
+    <ul>
+      <li>用了代理，检查代理设置；没用的，看官方的<a href="https://www.anthropic.com/supported-countries" rel="noopener nofollow" target="_blank">支持地区列表</a>。不在列表里的地区，官方不提供服务。</li>
+    </ul>
+  </section>
+
+  <section id="network">
+    <h2>网络：Unable to connect to API</h2>
+    <h3><code>Unable to connect to API</code></h3>
+    <p><strong>意思：</strong>没连上服务器。新版本会写得更具体，括号里是代码：<code>ConnectionRefused</code> 是连接被拒绝，<code>ENOTFOUND</code> 是域名解析不到，<code>ECONNRESET</code> 是连接中途断了，<code>ERR_PROXY_TUNNEL</code> 是代理拒绝了连接。</p>
+    <ul>
+      <li>在<strong>同一个终端</strong>里测：<code>curl -I https://api.anthropic.com</code>，Windows PowerShell 要写 <code>curl.exe -I https://api.anthropic.com</code>。</li>
+      <li>curl 通、Claude Code 不通：看 <code>ANTHROPIC_BASE_URL</code> 是不是还指着一个已经关掉的本地代理或网关。macOS / Linux 用 <code>echo $ANTHROPIC_BASE_URL</code>，PowerShell 用 <code>echo $env:ANTHROPIC_BASE_URL</code>。设置文件的 <code>env</code> 里也要看。</li>
+      <li>公司网络要走代理的，启动前设好 <code>HTTPS_PROXY</code>。</li>
+    </ul>
+    <h3><code>SSL certificate verification failed</code></h3>
+    <p><strong>意思：</strong>没法验证证书，常见于公司会检查加密流量的代理。</p>
+    <ul>
+      <li>向 IT 要公司的证书文件，设置 <code>NODE_EXTRA_CA_CERTS=/path/to/ca-bundle.pem</code>。</li>
+      <li>官方提醒：不要设 <code>NODE_TLS_REJECT_UNAUTHORIZED=0</code>，那会把证书验证整个关掉。</li>
+    </ul>
+  </section>
+
+  <section id="context">
+    <h2>对话太长、模型用不了</h2>
+    <h3><code>Context limit reached · /compact or /clear to continue</code></h3>
+    <p><strong>意思：</strong>对话加上附带的文件，超过了模型一次能看的量。也可能显示 <code>Prompt is too long</code>。</p>
+    <ul>
+      <li><code>/compact</code> 把前面的对话压缩成摘要，接着聊；换新任务就用 <code>/clear</code>。</li>
+      <li>提示 <code>Not enough messages to compact</code>，说明是这一条本身太大：<code>/clear</code> 后少贴点内容再发。</li>
+      <li><code>/context</code> 能看到是什么占了地方。用不到的 MCP 服务关掉，太长的 CLAUDE.md 删短。</li>
+    </ul>
+    <h3><code>There's an issue with the selected model</code></h3>
+    <p><strong>意思：</strong>模型名写错了，或者你的账号用不了它。</p>
+    <ul>
+      <li>输入 <code>/model</code>，从列表里选一个。</li>
+    </ul>
+    <h3><code>Claude Opus is not available with the Claude Pro plan</code></h3>
+    <p><strong>意思：</strong>提示里写的套餐不包含这个模型。</p>
+    <ul>
+      <li><code>/model</code> 换一个。刚升级过套餐的，要 <code>/logout</code> 再 <code>/login</code> 才会生效。</li>
+    </ul>
+  </section>
+
+  <section id="path">
+    <h2>装完提示 command not found: claude</h2>
+    <p><strong>意思：</strong>程序多半装好了，但终端不知道去哪里找。Windows 上显示的是 <code>'claude' is not recognized…</code>。</p>
+    <p>先看程序在不在：</p>
+<pre><code># macOS / Linux
+ls -la ~/.local/bin/claude
+
+# Windows PowerShell
+Test-Path "$env:USERPROFILE\.local\bin\claude.exe"</code></pre>
+    <p>在的话，把目录加进 PATH。macOS（Zsh）：</p>
+<pre><code>echo 'export PATH="$HOME/.local/bin:$PATH"' &gt;&gt; ~/.zshrc
+source ~/.zshrc</code></pre>
+    <p>Linux（Bash）把两处 <code>~/.zshrc</code> 换成 <code>~/.bashrc</code>。Windows 在「编辑系统环境变量 → 环境变量」里，给用户的 <code>Path</code> 加一条 <code>%USERPROFILE%\.local\bin</code>，再开一个新终端。</p>
+    <p>只装了 VS Code 插件的，终端里本来就没有 <code>claude</code> 命令，要<a href="claude-code-install.html">另外装一次</a>。</p>
+  </section>
+
+  <section id="more">
+    <h2>还是解决不了</h2>
+    <ul>
+      <li>在普通终端里运行 <code>claude doctor</code>，它会检查安装和设置。</li>
+      <li>更新到最新版：<code>claude update</code>。有些报错是旧版本的问题。</li>
+      <li>在会话里用 <code>/feedback</code> 把问题报给官方。</li>
+      <li>表里没有的报错，到官方的 <a href="https://code.claude.com/docs/en/errors" rel="noopener nofollow" target="_blank">Error reference</a> 按 <kbd>Ctrl</kbd>+<kbd>F</kbd> 搜原文。</li>
+    </ul>
+  </section>
+
+  <section id="faq">
+    <h2>常见问题</h2>
+    <h3>You've hit your session limit 是什么意思？要等多久？</h3>
+    <p>订阅套餐这一段时间的用量用完了，等到提示里写的 resets 时间就恢复。session（会话）和 weekly（每周）上限所有模型共用，换模型没用；只有写着 Opus limit 或 Sonnet limit 时，用 /model 换到别的系列才能接着用。</p>
+    <h3>529 Overloaded 是我的用量用完了吗？</h3>
+    <p>不是。529 是服务端暂时满载，不算进你的用量。等几分钟再试，或者用 /model 换一个模型，也可以到 status.claude.com 看有没有公告。</p>
+    <h3>明明有订阅，为什么提示 Credit balance is too low？</h3>
+    <p>多半是电脑里设了 ANTHROPIC_API_KEY，请求走了那个 API key，没走订阅。用 /status 看 API key 那一行，把这个环境变量去掉，再重新打开 claude。</p>
+    <h3>登录老是失败怎么办？</h3>
+    <p>官方给的办法是重来一遍：先 /logout，关掉 Claude Code，再运行 claude 重新登录。浏览器没自动打开时，按 c 复制登录网址，自己粘贴到浏览器里。</p>
+    <h3>安装完提示 command not found: claude 怎么办？</h3>
+    <p>多半是安装目录没加进 PATH。macOS 和 Linux 装在 ~/.local/bin，Windows 装在 %USERPROFILE%\.local\bin。把这个目录加进 PATH，再开一个新终端。只装了 VS Code 插件的，终端里本来就没有 claude 命令，要另外装一次。</p>
+  </section>
+
+  <section>
+    <h2>来源</h2>
+    <ul>
+      <li>Claude Code 官方文档（2026-12-21 读）：<a href="https://code.claude.com/docs/en/errors" rel="noopener nofollow" target="_blank">Error reference</a>、<a href="https://code.claude.com/docs/en/troubleshoot-install" rel="noopener nofollow" target="_blank">Troubleshoot installation and login</a>、<a href="https://code.claude.com/docs/en/interactive-mode" rel="noopener nofollow" target="_blank">Interactive mode</a></li>
+    </ul>
+    <p class="muted">这里按官方文档整理，没有逐条复现。各版本的提示文字可能不同。</p>
+  </section>
+
+  <section>
+    <h2>相关页面</h2>
+    <ul>
+      <li><a href="claude-code-guide.html">Claude Code 新手入门：按顺序看这几篇</a></li>
+      <li><a href="claude-code-install.html">Claude Code 怎么安装？</a></li>
+      <li><a href="claude-code-commands.html">Claude Code 常用命令</a></li>
+      <li><a href="ai-access-denied.html">网页版提示 Access Denied / Error 1020</a></li>
+    </ul>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <p class="disclosure">📢 推广说明：本站的 NovixLink、六六云链接为推广链接，通过它们购买作者会获得一定返佣，你的价格不变。本文的功能和价格信息按所注日期的官方文档整理，以官网为准。</p>
+    <p class="disclosure">⚖️ 本项目仅用于学习、开发测试与合法的跨境办公用途，请遵守当地法律法规。</p>
+    <p>© 2026 AntiVPN · <a href="https://github.com/gkismet/antivpn" rel="noopener">GitHub</a></p>
+  </div>
+</footer>
+<script src="assets/site.js"></script>
+</body>
+</html>
