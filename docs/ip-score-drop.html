@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>IP 用久了评分变差怎么办？先看这 3 点，别急着花钱换 IP（2026-12）</title>
+<meta name="description" content="VPS 的住宅 IP 用了几个月，Scamalytics、Ping0 分数变差或从家宽变成机房？多数时候不是你弄坏的：邻居 IP、数据库更新都会影响。讲清多少分才算有问题、怎么排查、什么情况值得花钱换 IP。">
+<link rel="canonical" href="https://lab.gkismet.com/antivpn/ip-score-drop.html">
+<meta property="og:title" content="IP 用久了评分变差怎么办？">
+<meta property="og:description" content="分数为什么会变、多少分才算有问题、什么情况值得花钱换 IP。">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://lab.gkismet.com/antivpn/ip-score-drop.html">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<meta property="og:image" content="https://lab.gkismet.com/antivpn/assets/og-guide.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:site_name" content="AntiVPN">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="assets/style.css">
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "Article", "headline": "IP 用久了评分变差怎么办？", "inLanguage": "zh-CN", "datePublished": "2026-12-22", "dateModified": "2026-12-22", "author": {"@type": "Organization", "name": "AntiVPN"}, "mainEntityOfPage": "https://lab.gkismet.com/antivpn/ip-score-drop.html", "image": "https://lab.gkismet.com/antivpn/assets/og-guide.jpg"}
+</script>
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "自己没干什么，为什么 IP 风险分变高了？", "acceptedAnswer": {"@type": "Answer", "text": "有一种常见原因是邻居。Scamalytics 官网写明，它收到的欺诈反馈会延伸到同网段、同 ASN、同机房段的地址，所以靠近问题 IP 的地址，自己没被举报过也可能分数变高。另外数据库会定期更新，标签也可能跟着变。"}}, {"@type": "Question", "name": "Scamalytics 多少分算高？", "acceptedAnswer": {"@type": "Answer", "text": "按它官网的建议：0 到 19 是低风险，20 到 59 中风险，60 到 89 高风险，90 到 100 极高风险。从 5 变成 15 仍在低风险档，不用管。"}}, {"@type": "Question", "name": "评分变差了，换一个 IP 有用吗？", "acceptedAnswer": {"@type": "Answer", "text": "不一定。如果是整个网段的问题，换到同一网段的新 IP，分数可能差不多。先确认平台真的出了问题、并且问题出在 IP 上，再考虑花钱换。"}}, {"@type": "Question", "name": "评分能自己降回来吗？", "acceptedAnswer": {"@type": "Answer", "text": "有的可以。AbuseIPDB 默认只看最近 30 天的举报，没有新举报，分数可能随时间下降。Scamalytics 没有公开写多久更新一次，我没查到，所以没法给出确定时间。"}}, {"@type": "Question", "name": "IP 评分变差能找 NovixLink 退款吗？", "acceptedAnswer": {"@type": "Answer", "text": "按官方说法不行。客服 2026-12-01 说明，交付标准只看 IPLense 快速模式的首次交付结果，风险值和纯净度评分都不算；2026-12-19 又在官方 Telegram 群说，从来没有保证过任何平台的评分。"}}]}
+</script>
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap">
+    <a class="logo" href="./">Anti<span>VPN</span></a>
+    <nav class="nav">
+      <a href="./">首页</a>
+      <a href="plans.html">选 VPS</a>
+      <a href="review.html">测评</a>
+      <a href="guide.html">部署教程</a>
+      <a href="faq.html">常见问题</a>
+      <a href="https://github.com/gkismet/antivpn" rel="noopener">GitHub</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="hero">
+    <h1>IP 用久了评分变差怎么办？</h1>
+    <p class="lead"><strong>先别急着花钱换。</strong>分数变了，不等于 IP 坏了，也不一定是你弄的。先看是不是还在低风险档，再看你要用的网站有没有真的出问题。两样都没事，就不用管。</p>
+    <p class="muted">更新于 2026-12-22。常有人说自己的住宅 IP「用了半年评分不如刚买的时候」，这页按各检测网站自己的说明来讲原因。</p>
+  </section>
+
+  <section id="quick">
+    <h2>先对号入座</h2>
+    <ul>
+      <li><strong>分数升了一点，网站都能正常用</strong>：不用处理。</li>
+      <li><strong>标签从「家宽」变成「机房」，网站都能正常用</strong>：不用处理。换两家网站再查，看运营商（ASN）有没有变。</li>
+      <li><strong>只有一个网站老弹验证码</strong>：先查账号和浏览器，不要先怪 IP。步骤见<a href="chatgpt-verify-loop.html">一直弹验证怎么办</a>。</li>
+      <li><strong>很多网站同时变得难用，几家检测都到了高风险档</strong>：查一遍自己的服务器，再考虑换 IP。</li>
+    </ul>
+  </section>
+
+  <section id="why">
+    <h2>没干什么，分数为什么会变</h2>
+    <ol>
+      <li><strong>邻居影响。</strong>Scamalytics 官网写明，它收到的欺诈反馈会延伸到同网段、同 ASN、同机房段的地址。所以离问题 IP 近，自己没被举报过，分数也可能升高。便宜的 VPS 一个网段里住着很多用户，这种情况很难避免。</li>
+      <li><strong>数据库更新了。</strong>IP2Location 说明它的库按授权不同，每天、每周或每月两次更新。每家网站更新快慢不一样，所以同一天查，几家结果也会对不上。</li>
+      <li><strong>你的 IP 真的被举报了。</strong>比如服务器密码太弱被人登录，拿去扫描或发垃圾邮件；或者节点分享给了太多人，其中有人乱用。</li>
+      <li><strong>检测网站自己的规则。</strong>NovixLink 客服 2026-12-21 在官方 Telegram 群说，Ping0 上查询次数多了以后，标签可能从「家庭宽带」变成「IDC 机房」，ASN 和运营公司却没变。这是卖家的说法，我没有验证过。</li>
+    </ol>
+  </section>
+
+  <section id="score">
+    <h2>多少分才算有问题</h2>
+    <p>以 Scamalytics 为例，这是它官网给网站的建议做法（2026-12-22 查看）：</p>
+    <ul>
+      <li><strong>0–19，低风险：</strong>直接放行</li>
+      <li><strong>20–59，中风险：</strong>弹验证码</li>
+      <li><strong>60–89，高风险：</strong>要求短信等加强验证</li>
+      <li><strong>90–100，极高风险：</strong>拦下，或转人工审核</li>
+    </ul>
+    <p>这只是建议，每个网站可以自己定标准，也不一定用 Scamalytics。我自己那台机器 2026-11-27 查出来是 9 分，就算涨到 15 分，也还在低风险档。</p>
+    <p><strong>不同网站的分数不能放在一起比。</strong>Ping0 的 20% 和 Scamalytics 的 20 分不是一回事。要看变化，就用同一个网站，隔一段时间查一次。各网站看什么，见<a href="ip-check.html">IP 纯净度检测网站对照</a>。</p>
+  </section>
+
+  <section id="steps">
+    <h2>真的变差了，按这个顺序查</h2>
+    <ol>
+      <li><strong>同一个 IP 查两三家。</strong>只有一家变差，先当成那一家的判断。几家一起变差，再往下查。</li>
+      <li><strong>看 AbuseIPDB 有没有举报记录。</strong>它会列出举报时间和原因。时间在你买这台机器之前的，是上一个用户留下的。在你用的这段时间里、你又没做过的，要当心服务器被人登录过。</li>
+      <li><strong>查服务器有没有被别人用。</strong>登录后运行 <code>last -n 20</code>，看最近的登录里有没有陌生 IP。有的话，备份好自己的东西，重装系统，换新密码或改用密钥登录。</li>
+      <li><strong>收回分享出去的节点。</strong>很多人共用一个 IP，任何一个人乱来都会记在这个 IP 上。</li>
+      <li><strong>等一段时间再查。</strong>AbuseIPDB 默认只看最近 30 天的举报，没有新的举报，分数可能会降。Scamalytics 没写多久更新一次，我没查到确切说法。</li>
+    </ol>
+  </section>
+
+  <section id="change-ip">
+    <h2>什么时候值得花钱换 IP</h2>
+    <p>三条都符合再换：你要用的网站确实受影响；换个网络、同一个账号就正常；上面的步骤都查过了。</p>
+    <p><strong>换之前要知道：</strong>如果是整个网段被拖累，换到的新 IP 很可能还在差不多的网段，分数未必更好。换 IP 也不能保证账号不被风控，平台还会看账号和使用行为。</p>
+    <p>以 NovixLink 为例：</p>
+    <ul>
+      <li>换 IP 在客户中心的「网络」页自己操作，滚动 30 天最多 3 次、累计最多 20 次。</li>
+      <li>客服 2026-12-17 说，CG（LAX-BGP）和 CUII 线路每次 5 加元；其他线路看控制面板显示的价格。Cox 和 Beanfield 家宽线路不支持换 IP。</li>
+      <li><strong>评分变差不能退款。</strong>官方只认 IPLense 快速模式的首次交付结果。客服 2026-12-19 在群里也说过，从来没有保证过任何平台的评分。</li>
+    </ul>
+    <p>完整规则见<a href="vps-ip-blocked.html">IP 连不上怎么办、换 IP 的规则</a>。</p>
+  </section>
+
+  <section id="before-buy">
+    <h2>还没买的话，怎么少踩这个坑</h2>
+    <ul>
+      <li><strong>先月付，别一上来就年付。</strong>IP 以后会不会变差，谁也说不准。月付的话，用着不合适，下个月可以不续。</li>
+      <li><strong>刚拿到机器就截图存档。</strong>把几家检测的结果和日期存下来，以后才知道到底变了多少。</li>
+      <li><strong>别信「评分永远干净」的承诺。</strong>分数是第三方打的，卖家控制不了。</li>
+    </ul>
+    <p>想看现在有货的住宅 IP 线路和月付价格，见<a href="plans.html">三条住宅 IP 线路怎么选</a>。</p>
+  </section>
+
+  <section id="faq">
+    <h2>常见问题</h2>
+    <h3>自己没干什么，为什么 IP 风险分变高了？</h3>
+    <p>有一种常见原因是邻居。Scamalytics 官网写明，它收到的欺诈反馈会延伸到同网段、同 ASN、同机房段的地址，所以靠近问题 IP 的地址，自己没被举报过也可能分数变高。另外数据库会定期更新，标签也可能跟着变。</p>
+    <h3>Scamalytics 多少分算高？</h3>
+    <p>按它官网的建议：0 到 19 是低风险，20 到 59 中风险，60 到 89 高风险，90 到 100 极高风险。从 5 变成 15 仍在低风险档，不用管。</p>
+    <h3>评分变差了，换一个 IP 有用吗？</h3>
+    <p>不一定。如果是整个网段的问题，换到同一网段的新 IP，分数可能差不多。先确认平台真的出了问题、并且问题出在 IP 上，再考虑花钱换。</p>
+    <h3>评分能自己降回来吗？</h3>
+    <p>有的可以。AbuseIPDB 默认只看最近 30 天的举报，没有新举报，分数可能随时间下降。Scamalytics 没有公开写多久更新一次，我没查到，所以没法给出确定时间。</p>
+    <h3>IP 评分变差能找 NovixLink 退款吗？</h3>
+    <p>按官方说法不行。客服 2026-12-01 说明，交付标准只看 IPLense 快速模式的首次交付结果，风险值和纯净度评分都不算；2026-12-19 又在官方 Telegram 群说，从来没有保证过任何平台的评分。</p>
+  </section>
+
+  <section>
+    <h2>相关页面</h2>
+    <ul>
+      <li><a href="ip-check.html">IP 纯净度检测网站怎么用？</a></li>
+      <li><a href="fake-residential-ip.html">伪家宽是什么意思？怎么查</a></li>
+      <li><a href="vps-ip-blocked.html">VPS 的 IP 连不上了怎么办？</a></li>
+      <li><a href="chatgpt-verify-loop.html">ChatGPT 一直弹验证怎么办？</a></li>
+    </ul>
+    <p class="muted">来源：<a href="https://www.scamalytics.com/products/" rel="noopener">Scamalytics 产品页</a>（评分来源和分档）、<a href="https://docs.abuseipdb.com/" rel="noopener">AbuseIPDB 接口文档</a>（默认统计 30 天）、<a href="https://www.ip2location.com/faqs" rel="noopener">IP2Location 常见问题</a>（更新频率），均为 2026-12-22 查看；NovixLink 客服 2026-12-01 的工单答复，以及 12-17、12-19、12-21 在官方 Telegram 群的说明；我自己机器 2026-11-27 的检测。我没有对同一个 IP 做过几个月的连续记录。</p>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <p class="disclosure">📢 推广说明：本站的 NovixLink、六六云链接为推广链接，通过它们购买作者会获得一定返佣，你的价格不变。本文的价格和规则是作者在所注日期看到的官网状态，以官网为准。</p>
+    <p class="disclosure">⚖️ 本项目仅用于学习、开发测试与合法的跨境办公用途，请遵守当地法律法规。</p>
+    <p>© 2026 AntiVPN · <a href="https://github.com/gkismet/antivpn" rel="noopener">GitHub</a></p>
+  </div>
+</footer>
+<script src="assets/site.js"></script>
+</body>
+</html>
