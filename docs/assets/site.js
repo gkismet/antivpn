@@ -211,6 +211,8 @@ if (holders.length) {
 // Visitor statistics (Google Analytics 4). Empty GA_ID = disabled.
 // Only runs on the live site, so local previews are not counted.
 var GA_ID = 'G-6YG5RJMF2M';
+// 2026-12-21：Telegram 网页预览会把链接里的 & 多转义成 &amp;，统计前先还原，来源标记才认得全。
+if (location.search.indexOf('&amp;') > -1 && history.replaceState) { history.replaceState(null, '', location.pathname + location.search.replace(/&amp;/g, '&') + location.hash); }
 if (GA_ID && location.hostname === 'lab.gkismet.com') {
   var gaScript = document.createElement('script');
   gaScript.async = true;
