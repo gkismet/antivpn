@@ -27,6 +27,8 @@ var LIVE_EVERY = 30000;
 var stockData = null, liveAt = null, liveFail = false;
 // 2026-12-12：六六云美西 9929 优化线路（同一个公开监测接口，line p187）是否有货；查不到就不显示六六云提示。
 var c666 = false;
+// 2026-12-21：库存页的六六云提示用：9929 线路里有货的最低档 { name, price } 和查到的时间。
+var p666 = null, p666At = null;
 // 2026-12-17：官网圣诞活动（仅 Beanfield，季付 5 折、年付 4 折），北京时间 12-31 24 点后自动不再显示。
 var XMAS = Date.now() < Date.parse('2026-12-31T16:00:00Z');
 document.querySelectorAll('[data-until]').forEach(function (el) { if (Date.now() >= Date.parse(el.getAttribute('data-until'))) { el.hidden = true; } });
@@ -34,8 +36,13 @@ function poll666() {
   fetch('https://stockping.meowvps.com/v1/products?merchant=clouds666', { cache: 'no-store' })
     .then(function (r) { if (!r.ok) { throw new Error(r.status); } return r.json(); })
     .then(function (j) {
+      var inStock = (j.products || []).filter(function (x) { return x.line === 'p187' && x.in_stock && x.price && x.price.cycle === 'month'; })
+        .sort(function (a, b) { return a.price.amount - b.price.amount; });
       var ok = (j.products || []).some(function (x) { return x.line === 'p187' && x.in_stock; });
-      if (ok !== c666) { c666 = ok; if (stockData) { renderStock(); } }
+      p666 = inStock.length ? { name: inStock[0].name.replace(/^.*线路\s*/, ''), price: inStock[0].price.text } : null;
+      p666At = new Date();
+      if (ok !== c666) { c666 = ok; }
+      if (stockData) { renderStock(); }
     })
     .catch(function () {});
 }
@@ -69,6 +76,14 @@ function renderStock() {
     el.innerHTML = parts.length ?
       '<div class="note"><p><strong>' + (liveAt ? '现在' : esc(data.updated) + ' 核对时') + ' NovixLink 美国线路全部售罄。</strong>想马上买的话：</p><ul><li>' + parts.join('</li><li>') + '</li></ul>' +
       '<div class="btn-row">' + btns.join('') + '</div><p class="muted">愿意等的，订阅 Telegram 补货提醒；六六云链接是推广链接。</p></div>' : '';
+  });
+  // 2026-12-21：库存页：NovixLink 有大陆优化的住宅 IP 线路（NTT、GTT）都售罄、六六云 9929 线路有货时才显示。
+  document.querySelectorAll('[data-666-hint]').forEach(function (el) {
+    el.innerHTML = (p666 && lineOut(byId('ntt')) && lineOut(byId('gtt'))) ?
+      '<div class="note"><p><strong>NTT、GTT 都售罄了，等不到补货？</strong>另一家商家六六云的「美西原生 IP 双 ISP · 9929 优化线路」有货：' + esc(p666.name) + '，' + esc(p666.price) + '（' + hhmm(p666At) + ' 查到，数据来自同一个第三方监测）。支付宝付款，48 小时内不满意可退。</p>' +
+      '<p class="muted">官网没写它是住宅 IP；我没买过，也没测过。建议先月付试用。</p>' +
+      '<div class="btn-row"><a class="btn btn-ghost" href="666clouds.html">先看介绍和区别 →</a>' +
+      '<a class="btn btn-ghost" href="go-666.html?f=web_stock_666&amp;p=187" rel="sponsored noopener" target="_blank">去六六云官网（推广链接）→</a></div></div>' : '';
   });
   // 2026-12-15：页面主讲的线路售罄时，先列出 NovixLink 现在有货的美国住宅 IP 线路，按钮直达有货的最低档。只按当前数据。
   var altHtml = function (shown) {
