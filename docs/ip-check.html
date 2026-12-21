@@ -18,7 +18,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="assets/style.css">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"Article","headline":"IP 纯净度检测网站怎么用？3 种查法和结果怎么读","inLanguage":"zh-CN","datePublished":"2026-12-05","dateModified":"2026-12-21","author":{"@type":"Organization","name":"AntiVPN"},"mainEntityOfPage":"https://lab.gkismet.com/antivpn/ip-check.html"}
+{"@context":"https://schema.org","@type":"Article","headline":"IP 纯净度检测网站怎么用？3 种查法和结果怎么读","inLanguage":"zh-CN","datePublished":"2026-12-05","dateModified": "2026-12-21","author":{"@type":"Organization","name":"AntiVPN"},"mainEntityOfPage":"https://lab.gkismet.com/antivpn/ip-check.html"}
 </script>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"IP 纯净度检测网站用哪个？","acceptedAnswer":{"@type":"Answer","text":"没有一个网站能看全。看 IP 类型用 ipinfo.io 或 ip2location.com，看风险分用 scamalytics.com，想要中文界面一次看类型、风控值和是否原生用 ping0.cc，查浏览器有没有泄露用 browserleaks.com。至少对照两家，先看类型再看分数。"}},{"@type":"Question","name":"IP 纯净度有没有一个统一的分数？","acceptedAnswer":{"@type":"Answer","text":"没有。所谓纯净度是几项指标的合称：IP 类型（住宅还是机房）、是不是原生 IP、各数据库的风险评分、有没有进黑名单或被标成代理。不同网站给的分数算法不同，不能互相比较。"}},{"@type":"Question","name":"不同网站查出来的 IP 类型不一样，信哪个？","acceptedAnswer":{"@type":"Answer","text":"都只是各家数据库自己的判断，没有哪一家是标准答案。我的一台住宅 IP VPS 在 2026-11-27 的检测里，5 个数据库有 4 个判为家宽，IP2Location 判为机房。看多数结果，并且以你实际要用的平台能不能正常使用为准。"}},{"@type":"Question","name":"检测结果很干净，是不是就不会被风控？","acceptedAnswer":{"@type":"Answer","text":"不是。检测只能说明这个 IP 在公开数据库里的记录，平台还会看账号、浏览器环境、使用行为。结果干净只是少了一个常见的触发原因。"}}]}
@@ -116,6 +116,7 @@
       </table>
     </div>
     <p><strong>分数低不等于住宅 IP。</strong>这个 IP 的风险分很低，但 4 家都判为机房。想确认是不是住宅 IP，要看「类型」那一栏，不要只看分数。另外同样是低风险，Scamalytics 给 0，Ping0 给 22%，不同网站的分数不能放在一起比。</p>
+    <p><strong>同一个 IP 的标签也会变。</strong>NovixLink 客服 2026-12-21 在官方 Telegram 群说，Ping0 上查询次数多了以后，标签可能从「家庭宽带」变成「IDC 机房」，而 ASN 和运营公司都没变；他们建议用 IPLense 核对。这是卖家自己的说法，我没有验证过。稳妥的做法是多查两家，重点看 ASN 和运营公司。</p>
   </section>
 
   <section id="how">
