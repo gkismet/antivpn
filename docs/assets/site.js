@@ -64,15 +64,16 @@ function renderStock() {
   // 2026-12-21：库存页开头直接回答「现在有没有货」（只按当前数据）。
   document.querySelectorAll('[data-stock-now]').forEach(function (el) {
     var at = liveAt ? '现在（' + hhmm(liveAt) + '）' : esc(data.updated) + ' 核对时';
+    var here = [].map.call(holders, function (h) { return h.getAttribute('data-stock'); }).join(',').split(','), src = el.getAttribute('data-stock-now') || 'now';
     var short = function (l) { return esc(l.name.split(' · ')[0]); };
     var buy = function (l) {
       var p = l.plans.filter(function (x) { return x.stock !== 'out'; })[0];
-      return '<a class="btn btn-primary" href="go.html?f=web_now_' + esc(l.id) + (p.pid ? '&amp;pid=' + esc(p.pid) : '') + '" rel="sponsored noopener" target="_blank">买 ' + esc(l.id.toUpperCase()) + ' ' + esc(p.name.split(' ')[1] || '') + '，' + esc(p.price) + '/月 →</a>';
+      return '<a class="btn btn-primary" href="go.html?f=web_' + src + '_' + esc(l.id) + (p.pid ? '&amp;pid=' + esc(p.pid) : '') + '" rel="sponsored noopener" target="_blank">买 ' + esc(l.id.toUpperCase()) + ' ' + esc(p.name.split(' ')[1] || '') + '，' + esc(p.price) + '/月 →</a>';
     };
     var home = [byId('ntt'), byId('gtt')], got = home.filter(function (l) { return !lineOut(l); });
     var others = data.lines.filter(function (l) { return home.indexOf(l) < 0 && !lineOut(l); });
     var rest = others.length ? '<p>' + (got.length ? '另外有货：' : '现在就能买的：') + others.map(function (l) {
-      return '<a href="#line-' + esc(l.id) + '">' + short(l) + '</a>（' + (l.china ? '有大陆优化' : '没有大陆优化') + (l.id === 'bf' ? '，基本不能退款' + (XMAS ? '；<a href="novixlink-beanfield.html#xmas">季付 5 折到 12-31</a>' : '') : '') + '）';
+      return '<a href="' + (here.indexOf(l.id) > -1 ? '#line-' + esc(l.id) : l.id === 'bf' ? 'novixlink-beanfield.html' : 'novixlink-stock.html#stock') + '">' + short(l) + '</a>（' + (l.china ? '有大陆优化' : '没有大陆优化') + (l.id === 'bf' ? '，基本不能退款' + (XMAS ? '；<a href="novixlink-beanfield.html#xmas">季付 5 折到 12-31</a>' : '') : '') + '）';
     }).join('、') + '。</p>' : '';
     if (got.length) {
       el.innerHTML = '<div class="note instock"><p><strong>🟢 ' + at + '有货：' + got.map(short).join('、') + '</strong>，住宅 IP，有大陆优化。快的时候几分钟就卖完，下单后马上付款。</p><div class="btn-row">' + got.map(buy).join('') + '</div>' + rest + '<p class="muted">按钮是推广链接，价格是加元，你的价格不变。</p></div>';
@@ -86,7 +87,7 @@ function renderStock() {
       : '多数日子的首批在北京时间 <strong>13:10 到 13:21</strong> 上架，' + (bm < 780 ? '今天到点再来看。' : '今天没买到，可以明天这个时间再来。');
     el.innerHTML = '<div class="note warn"><p><strong>' + at + ' NTT、GTT 都售罄。</strong>' + tip + '（<a href="novixlink-restock.html#pattern">补货记录</a>）</p>' + rest +
       '<div class="btn-row"><a class="btn btn-primary" href="https://t.me/novixlink_restock" rel="noopener" target="_blank">🔔 上架时提醒我（Telegram）</a>' +
-      '<a class="btn btn-ghost" href="go.html?f=web_now_prereg" rel="sponsored noopener" target="_blank">先注册账号（推广链接）→</a></div></div>';
+      '<a class="btn btn-ghost" href="go.html?f=web_' + src + '_prereg" rel="sponsored noopener" target="_blank">先注册账号（推广链接）→</a></div></div>';
   });
   // 2026-12-21：库存页：NovixLink 有大陆优化的住宅 IP 线路（NTT、GTT）都售罄、六六云 9929 线路有货时才显示。
   document.querySelectorAll('[data-666-hint]').forEach(function (el) {
@@ -249,9 +250,9 @@ document.querySelectorAll('a.video-facade[data-yt]').forEach(function (a) {
 // 2026-12-14：NTT / GTT（有大陆优化、平时常几分钟卖完）有货时，在页面顶部显示一条提示；售罄或查不到就什么都不显示。
 // Claude Code / AI 工具类页面和六六云页面不显示（这些页面不放 NovixLink 推广入口）。
 (function () {
-  if (/claude-code|codex|antigravity|grok|gpt-6|666|cheap-residential|novixlink-stock|404|go\.html|-en\.html/.test(location.pathname)) { return; }
+  if (/claude-code|codex|antigravity|grok|gpt-6|666|cheap-residential|404|go\.html|-en\.html/.test(location.pathname)) { return; }
   var main = document.querySelector('main');
-  if (!main || !window.fetch) { return; }
+  if (!main || !window.fetch || document.querySelector('[data-stock-now]')) { return; }  // 页面开头已有实时答案块的不重复
   fetch(LIVE_API, { cache: 'no-store' })
     .then(function (r) { if (!r.ok) { throw new Error(r.status); } return r.json(); })
     .then(function (j) {
