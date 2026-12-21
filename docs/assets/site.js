@@ -58,24 +58,35 @@ function changeText(iso, stock) {
 }
 function renderStock() {
   var data = stockData;
-  // 2026-12-12：美国 5 条线路全部售罄、加拿大 Beanfield 有货时，在 data-bf-hint 位置提示（只按当前数据）。
   var byId = function (id) { return data.lines.filter(function (l) { return l.id === id; })[0]; };
   var lineOut = function (l) { return !l || l.plans.every(function (p) { return p.stock === 'out'; }); };
   var bfLine = byId('bf'), bfIn = bfLine && !lineOut(bfLine);
-  var usOut = ['ntt', 'gtt', 'cg', 'idc', 'ddos'].every(function (id) { return lineOut(byId(id)); });
-  document.querySelectorAll('[data-bf-hint]').forEach(function (el) {
-    var parts = [], btns = [];
-    if (usOut && c666) {
-      parts.push('<strong>同类有货的替代：六六云美西原生 IP 双 ISP · 9929 优化线路</strong>，¥55/月起，支付宝付款，48 小时内不满意可退；官网没写是住宅 IP，我没买过。');
-      btns.push('<a class="btn btn-primary" href="666clouds.html">看六六云线路怎么样 →</a>');
+  // 2026-12-21：库存页开头直接回答「现在有没有货」（只按当前数据）。
+  document.querySelectorAll('[data-stock-now]').forEach(function (el) {
+    var at = liveAt ? '现在（' + hhmm(liveAt) + '）' : esc(data.updated) + ' 核对时';
+    var short = function (l) { return esc(l.name.split(' · ')[0]); };
+    var buy = function (l) {
+      var p = l.plans.filter(function (x) { return x.stock !== 'out'; })[0];
+      return '<a class="btn btn-primary" href="go.html?f=web_now_' + esc(l.id) + (p.pid ? '&amp;pid=' + esc(p.pid) : '') + '" rel="sponsored noopener" target="_blank">买 ' + esc(l.id.toUpperCase()) + ' ' + esc(p.name.split(' ')[1] || '') + '，' + esc(p.price) + '/月 →</a>';
+    };
+    var home = [byId('ntt'), byId('gtt')], got = home.filter(function (l) { return !lineOut(l); });
+    var others = data.lines.filter(function (l) { return home.indexOf(l) < 0 && !lineOut(l); });
+    var rest = others.length ? '<p>' + (got.length ? '另外有货：' : '现在就能买的：') + others.map(function (l) {
+      return '<a href="#line-' + esc(l.id) + '">' + short(l) + '</a>（' + (l.china ? '有大陆优化' : '没有大陆优化') + (l.id === 'bf' ? '，基本不能退款' + (XMAS ? '；<a href="novixlink-beanfield.html#xmas">季付 5 折到 12-31</a>' : '') : '') + '）';
+    }).join('、') + '。</p>' : '';
+    if (got.length) {
+      el.innerHTML = '<div class="note instock"><p><strong>🟢 ' + at + '有货：' + got.map(short).join('、') + '</strong>，住宅 IP，有大陆优化。快的时候几分钟就卖完，下单后马上付款。</p><div class="btn-row">' + got.map(buy).join('') + '</div>' + rest + '<p class="muted">按钮是推广链接，价格是加元，你的价格不变。</p></div>';
+      return;
     }
-    if (usOut && bfIn) {
-      parts.push('<strong>NovixLink 加拿大 Beanfield 家宽线路有货</strong>（$24.99 CAD/月起' + (XMAS ? '；圣诞活动到 12-31，季付 5 折、年付 4 折' : '') + '），但没有中国大陆优化、基本不能退款，适合人在海外的用户。');
-      btns.push('<a class="btn ' + (btns.length ? 'btn-ghost' : 'btn-primary') + '" href="novixlink-beanfield.html">看 Beanfield 线路 →</a>');
-    }
-    el.innerHTML = parts.length ?
-      '<div class="note"><p><strong>' + (liveAt ? '现在' : esc(data.updated) + ' 核对时') + ' NovixLink 美国线路全部售罄。</strong>想马上买的话：</p><ul><li>' + parts.join('</li><li>') + '</li></ul>' +
-      '<div class="btn-row">' + btns.join('') + '</div><p class="muted">愿意等的，订阅 Telegram 补货提醒；六六云链接是推广链接。</p></div>' : '';
+    var last = 0;
+    home.forEach(function (l) { if (l) { l.plans.forEach(function (p) { var t = Date.parse(p.change || ''); if (t > last) { last = t; } }); } });
+    var mins = last ? Math.floor((Date.now() - last) / 60000) : 9999, bj = new Date(Date.now() + 8 * 3600000), bm = bj.getUTCHours() * 60 + bj.getUTCMinutes();
+    var tip = (liveAt && mins >= 0 && mins <= 30) ? '<strong>' + (mins < 1 ? '刚刚' : mins + ' 分钟前') + '才卖完，先别走</strong>：多数日子一小时内还会再上架，每次往往只挂几分钟，留在这页，它会自己刷新。'
+      : (bm >= 780 && bm < 870) ? '<strong>现在正是常补货的时段</strong>，留在这页，它会自己刷新。'
+      : '多数日子的首批在北京时间 <strong>13:10 到 13:21</strong> 上架，' + (bm < 780 ? '今天到点再来看。' : '今天没买到，可以明天这个时间再来。');
+    el.innerHTML = '<div class="note warn"><p><strong>' + at + ' NTT、GTT 都售罄。</strong>' + tip + '（<a href="novixlink-restock.html#pattern">补货记录</a>）</p>' + rest +
+      '<div class="btn-row"><a class="btn btn-primary" href="https://t.me/novixlink_restock" rel="noopener" target="_blank">🔔 上架时提醒我（Telegram）</a>' +
+      '<a class="btn btn-ghost" href="go.html?f=web_now_prereg" rel="sponsored noopener" target="_blank">先注册账号（推广链接）→</a></div></div>';
   });
   // 2026-12-21：库存页：NovixLink 有大陆优化的住宅 IP 线路（NTT、GTT）都售罄、六六云 9929 线路有货时才显示。
   document.querySelectorAll('[data-666-hint]').forEach(function (el) {
@@ -236,7 +247,7 @@ document.querySelectorAll('a.video-facade[data-yt]').forEach(function (a) {
 // 2026-12-14：NTT / GTT（有大陆优化、平时常几分钟卖完）有货时，在页面顶部显示一条提示；售罄或查不到就什么都不显示。
 // Claude Code / AI 工具类页面和六六云页面不显示（这些页面不放 NovixLink 推广入口）。
 (function () {
-  if (/claude-code|codex|antigravity|grok|gpt-6|666|cheap-residential|404|go\.html|-en\.html/.test(location.pathname)) { return; }
+  if (/claude-code|codex|antigravity|grok|gpt-6|666|cheap-residential|novixlink-stock|404|go\.html|-en\.html/.test(location.pathname)) { return; }
   var main = document.querySelector('main');
   if (!main || !window.fetch) { return; }
   fetch(LIVE_API, { cache: 'no-store' })
