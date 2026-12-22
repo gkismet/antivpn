@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Claude Code 用量用得太快？/usage 看去向，10 个官方省用量办法（2026-12）</title>
+<meta name="description" content="Claude Code 老是撞到 session limit？按官方文档 2026-12-22 整理：用 /usage 看用量花在哪，/clear 和 /compact、换 Sonnet、/effort 调低思考、关掉不用的 MCP、CLAUDE.md 控制在 200 行、子代理、具体的提问，以及不打字时也会花用量的几种情况。">
+<link rel="canonical" href="https://lab.gkismet.com/antivpn/claude-code-save-usage.html">
+<meta property="og:title" content="Claude Code 用量用得太快？">
+<meta property="og:description" content="先用 /usage 看花在哪，再按官方办法省。">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://lab.gkismet.com/antivpn/claude-code-save-usage.html">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<meta property="og:image" content="https://lab.gkismet.com/antivpn/assets/og-guide.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:site_name" content="AntiVPN">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="assets/style.css">
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "Article", "headline": "Claude Code 用量用得太快？官方给的省用量办法", "inLanguage": "zh-CN", "datePublished": "2026-12-22", "dateModified": "2026-12-22", "author": {"@type": "Organization", "name": "AntiVPN"}, "mainEntityOfPage": "https://lab.gkismet.com/antivpn/claude-code-save-usage.html", "image": "https://lab.gkismet.com/antivpn/assets/og-guide.jpg"}
+</script>
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Claude Code 用量用得太快怎么办？", "acceptedAnswer": {"@type": "Answer", "text": "先输入 /usage 看用量花在哪里（订阅用户能看到技能、子代理、插件、MCP 各占多少）。最有效的几条：换任务前 /clear，对话太长 /compact，简单活用 /model 换 Sonnet，/effort 调低思考强度，关掉不用的 MCP 服务器，CLAUDE.md 控制在 200 行以内。"}}, {"@type": "Question", "name": "/clear 会花用量吗？", "acceptedAnswer": {"@type": "Answer", "text": "不会。官方写明 /clear 不花用量；/compact 在对话很长时要花一些，因为它要先总结。"}}, {"@type": "Question", "name": "/usage 里的 Estimated cost 是我要付的钱吗？", "acceptedAnswer": {"@type": "Answer", "text": "不是。用 Pro、Max、Ultra 订阅时，官方说那个金额不是你的账单，只是按标价在本地估算的。订阅用户主要看下面的套餐用量分布。"}}, {"@type": "Question", "name": "不打字的时候也会花用量吗？", "acceptedAnswer": {"@type": "Answer", "text": "可能会。官方列了几种空闲时也会发请求的情况：会话回顾和空闲时自动压缩、每次回答后的提示建议、定时任务、后台命令的检查、别的会话发来的消息。不用的定时任务和后台任务可以在 /tasks 里结束。"}}, {"@type": "Question", "name": "换成 Sonnet 能省多少？", "acceptedAnswer": {"@type": "Answer", "text": "官方没给具体比例，只说 Sonnet 比 Opus 便宜，建议复杂的多步骤工作用 Opus，其他换 Sonnet；子代理做简单任务可以设成 haiku。"}}]}
+</script>
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap">
+    <a class="logo" href="./">Anti<span>VPN</span></a>
+    <nav class="nav">
+      <a href="./">首页</a>
+      <a href="plans.html">选 VPS</a>
+      <a href="review.html">测评</a>
+      <a href="guide.html">部署教程</a>
+      <a href="faq.html">常见问题</a>
+      <a href="https://github.com/gkismet/antivpn" rel="noopener">GitHub</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="hero">
+    <h1>Claude Code 用量用得太快？</h1>
+    <p class="lead"><strong>先看用量花在哪，再对症省</strong>。下面按官方文档整理，<strong>2026-12-22</strong> 读，以官方为准。已经撞到上限的，看 <a href="claude-code-errors.html#limit">session limit 是什么意思</a>。</p>
+    <p class="note">本站不是 Anthropic 的官方网站。</p>
+  </section>
+
+  <section id="see">
+    <h2>第一步：/usage 看用量花在哪</h2>
+    <ul>
+      <li>在输入框打 <code>/usage</code>。用 Pro、Max、Ultra、Team、Enterprise 订阅的，会看到<strong>技能、子代理、插件、MCP 服务器各占多少</strong>，占到近期用量 10% 以上的还会给建议。</li>
+      <li>按 <kbd>d</kbd> 或 <kbd>w</kbd> 在最近 24 小时和 7 天之间切换。</li>
+      <li>上面的 Estimated cost（估算费用）是按标价在本地算的，<strong>订阅用户这个数不是账单</strong>。</li>
+      <li><code>/context</code> 看当前上下文被什么占着。</li>
+    </ul>
+  </section>
+
+  <section id="tips">
+    <h2>10 个省用量的办法</h2>
+    <ol>
+      <li><strong>换任务就 <code>/clear</code></strong>。旧对话每轮都会带着，越长越费。<code>/clear</code> 本身不花用量。想以后接着做，用 <code>/clear 名字</code>，回来时 <code>/resume</code>。</li>
+      <li><strong>对话太长用 <code>/compact</code></strong>，可以带要求，比如 <code>/compact 只保留代码示例和接口用法</code>。</li>
+      <li><strong>简单活换 Sonnet</strong>：<code>/model</code> 切换。官方建议复杂的多步骤工作用 Opus，其他用更便宜的 Sonnet；子代理做简单任务可以设 <code>model: haiku</code>。</li>
+      <li><strong>调低思考强度</strong>：思考默认打开，官方说默认预算<strong>每次请求可能几万个 token</strong>。用 <code>/effort</code> 调低。</li>
+      <li><strong>关掉不用的 MCP 服务器</strong>：<code>/mcp</code> 里关。能用命令行工具（比如 <code>gh</code>）的，官方建议优先用命令行。</li>
+      <li><strong>CLAUDE.md 控制在 200 行以内</strong>，它每次都整份读。只在特定流程用的说明挪到 <a href="claude-code-skills.html">Skills</a>，用到时才加载。写法见 <a href="claude-code-claude-md.html">CLAUDE.md 怎么写</a>。</li>
+      <li><strong>啰嗦的活交给子代理</strong>：跑测试、查日志、看文档，输出留在子代理里，不撑大主对话。注意子代理一样算用量。</li>
+      <li><strong>用 hooks 先过滤输出</strong>：官方例子是测试只保留最后 100 行再给 Claude 看。见 <a href="claude-code-hooks.html">hooks 怎么用</a>。</li>
+      <li><strong>问得具体</strong>：说“给 auth.ts 的登录函数加输入校验”，别说“改进一下这个项目”，后者会让它到处读文件。</li>
+      <li><strong>大任务先用计划模式，走偏了马上停</strong>：<kbd>Esc</kbd> 打断，<code>/rewind</code> 或连按两下 <kbd>Esc</kbd> 回到之前的状态。</li>
+    </ol>
+  </section>
+
+  <section id="idle">
+    <h2>不打字也在花用量的几种情况</h2>
+    <ul>
+      <li>空闲时的会话回顾和自动压缩。</li>
+      <li>每次回答后的提示建议（主要是缓存读取，接近上限时会跳过）。</li>
+      <li>会话里设了定时任务，到点就带着整段上下文发一次。</li>
+      <li>后台命令的检查，部分账号会每次带上整段上下文。用 <code>/tasks</code> 结束不需要的。</li>
+      <li>别的会话发来的消息，也会在空闲时开始一轮。</li>
+    </ul>
+    <p>另外，多人协作的 agent teams 默认关闭；官方说队友在计划模式下大约要<strong>普通会话的 7 倍</strong> token。</p>
+  </section>
+
+  <section id="ref">
+    <h2>参考：官方给的花费数字</h2>
+    <p>官方说企业用户平均每人每个使用日<strong>约 13 美元</strong>，每月 150 到 250 美元；90% 的用户每个使用日不到 30 美元。这是按 API 计费的平均数，订阅用户看 <code>/usage</code> 里的套餐用量就行。</p>
+  </section>
+
+  <section id="faq">
+    <h2>常见问题</h2>
+    <h3>Claude Code 用量用得太快怎么办？</h3>
+    <p>先输入 /usage 看用量花在哪里（订阅用户能看到技能、子代理、插件、MCP 各占多少）。最有效的几条：换任务前 /clear，对话太长 /compact，简单活用 /model 换 Sonnet，/effort 调低思考强度，关掉不用的 MCP 服务器，CLAUDE.md 控制在 200 行以内。</p>
+    <h3>/clear 会花用量吗？</h3>
+    <p>不会。官方写明 /clear 不花用量；/compact 在对话很长时要花一些，因为它要先总结。</p>
+    <h3>/usage 里的 Estimated cost 是我要付的钱吗？</h3>
+    <p>不是。用 Pro、Max、Ultra 订阅时，官方说那个金额不是你的账单，只是按标价在本地估算的。订阅用户主要看下面的套餐用量分布。</p>
+    <h3>不打字的时候也会花用量吗？</h3>
+    <p>可能会。官方列了几种空闲时也会发请求的情况：会话回顾和空闲时自动压缩、每次回答后的提示建议、定时任务、后台命令的检查、别的会话发来的消息。不用的定时任务和后台任务可以在 /tasks 里结束。</p>
+    <h3>换成 Sonnet 能省多少？</h3>
+    <p>官方没给具体比例，只说 Sonnet 比 Opus 便宜，建议复杂的多步骤工作用 Opus，其他换 Sonnet；子代理做简单任务可以设成 haiku。</p>
+  </section>
+
+  <section>
+    <h2>来源</h2>
+    <ul>
+      <li>Claude Code 官方文档（2026-12-22 读）：<a href="https://code.claude.com/docs/en/costs" rel="noopener nofollow" target="_blank">Manage costs effectively</a></li>
+    </ul>
+    <p class="muted">这里按官方文档整理，没有逐条实测省了多少。版本更新后命令和数字可能变化。</p>
+  </section>
+
+  <section>
+    <h2>相关页面</h2>
+    <ul>
+      <li><a href="claude-code-errors.html">Claude Code 报错怎么办（含 session limit）</a></li>
+      <li><a href="claude-code-commands.html">Claude Code 常用命令</a></li>
+      <li><a href="claude-code-claude-md.html">CLAUDE.md 怎么写</a></li>
+      <li><a href="claude-code-subagents.html">Claude Code 子代理是什么？</a></li>
+      <li><a href="claude-code-guide.html">Claude Code 新手入门合集</a></li>
+    </ul>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <p class="disclosure">📢 推广说明：本站的 NovixLink、六六云链接为推广链接，通过它们购买作者会获得一定返佣，你的价格不变。本文的功能和价格信息按所注日期的官方文档整理，以官网为准。</p>
+    <p class="disclosure">⚖️ 本项目仅用于学习、开发测试与合法的跨境办公用途，请遵守当地法律法规。</p>
+    <p>© 2026 AntiVPN · <a href="https://github.com/gkismet/antivpn" rel="noopener">GitHub</a></p>
+  </div>
+</footer>
+<script src="assets/site.js"></script>
+</body>
+</html>

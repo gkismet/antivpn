@@ -18,7 +18,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="assets/style.css">
 <script type="application/ld+json">
-{"@context": "https://schema.org", "@type": "Article", "headline": "Claude Code 报错怎么办？常见报错的意思和处理办法", "inLanguage": "zh-CN", "datePublished": "2026-12-21", "dateModified": "2026-12-21", "author": {"@type": "Organization", "name": "AntiVPN"}, "mainEntityOfPage": "https://lab.gkismet.com/antivpn/claude-code-errors.html", "image": "https://lab.gkismet.com/antivpn/assets/og-guide.jpg"}
+{"@context": "https://schema.org", "@type": "Article", "headline": "Claude Code 报错怎么办？常见报错的意思和处理办法", "inLanguage": "zh-CN", "datePublished": "2026-12-21", "dateModified": "2026-12-22", "author": {"@type": "Organization", "name": "AntiVPN"}, "mainEntityOfPage": "https://lab.gkismet.com/antivpn/claude-code-errors.html", "image": "https://lab.gkismet.com/antivpn/assets/og-guide.jpg"}
 </script>
 <script type="application/ld+json">
 {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "You've hit your session limit 是什么意思？要等多久？", "acceptedAnswer": {"@type": "Answer", "text": "订阅套餐这一段时间的用量用完了，等到提示里写的 resets 时间就恢复。session（会话）和 weekly（每周）上限所有模型共用，换模型没用；只有写着 Opus limit 或 Sonnet limit 时，用 /model 换到别的系列才能接着用。"}}, {"@type": "Question", "name": "529 Overloaded 是我的用量用完了吗？", "acceptedAnswer": {"@type": "Answer", "text": "不是。529 是服务端暂时满载，不算进你的用量。等几分钟再试，或者用 /model 换一个模型，也可以到 status.claude.com 看有没有公告。"}}, {"@type": "Question", "name": "明明有订阅，为什么提示 Credit balance is too low？", "acceptedAnswer": {"@type": "Answer", "text": "多半是电脑里设了 ANTHROPIC_API_KEY，请求走了那个 API key，没走订阅。用 /status 看 API key 那一行，把这个环境变量去掉，再重新打开 claude。"}}, {"@type": "Question", "name": "登录老是失败怎么办？", "acceptedAnswer": {"@type": "Answer", "text": "官方给的办法是重来一遍：先 /logout，关掉 Claude Code，再运行 claude 重新登录。浏览器没自动打开时，按 c 复制登录网址，自己粘贴到浏览器里。"}}, {"@type": "Question", "name": "安装完提示 command not found: claude 怎么办？", "acceptedAnswer": {"@type": "Answer", "text": "多半是安装目录没加进 PATH。macOS 和 Linux 装在 ~/.local/bin，Windows 装在 %USERPROFILE%\\.local\\bin。把这个目录加进 PATH，再开一个新终端。只装了 VS Code 插件的，终端里本来就没有 claude 命令，要另外装一次。"}}]}
@@ -228,6 +228,7 @@ source ~/.zshrc</code></pre>
       <li><a href="claude-code-guide.html">Claude Code 新手入门：按顺序看这几篇</a></li>
       <li><a href="claude-code-install.html">Claude Code 怎么安装？</a></li>
       <li><a href="claude-code-commands.html">Claude Code 常用命令</a></li>
+      <li><a href="claude-code-save-usage.html">用量用得太快？官方省用量办法</a></li>
       <li><a href="ai-access-denied.html">网页版提示 Access Denied / Error 1020</a></li>
     </ul>
   </section>
