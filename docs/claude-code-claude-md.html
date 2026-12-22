@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Claude Code 的 CLAUDE.md 怎么写？放哪、写什么、多长合适（2026-12）</title>
+<meta name="description" content="CLAUDE.md 是 Claude Code 每次开始都会读的项目说明。按官方文档 2026-12-22 整理：四个位置怎么选、/init 生成、写什么不写什么、200 行以内、@ 引用别的文件、.claude/rules 按路径加载、自动记忆，以及它为什么不是强制规则。">
+<link rel="canonical" href="https://lab.gkismet.com/antivpn/claude-code-claude-md.html">
+<meta property="og:title" content="Claude Code 的 CLAUDE.md 怎么写？">
+<meta property="og:description" content="放哪、写什么、多长合适，按官方文档整理。">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://lab.gkismet.com/antivpn/claude-code-claude-md.html">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<meta property="og:image" content="https://lab.gkismet.com/antivpn/assets/og-guide.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:site_name" content="AntiVPN">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="assets/style.css">
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "Article", "headline": "Claude Code 的 CLAUDE.md 怎么写？放哪、写什么、多长合适", "inLanguage": "zh-CN", "datePublished": "2026-12-22", "dateModified": "2026-12-22", "author": {"@type": "Organization", "name": "AntiVPN"}, "mainEntityOfPage": "https://lab.gkismet.com/antivpn/claude-code-claude-md.html", "image": "https://lab.gkismet.com/antivpn/assets/og-guide.jpg"}
+</script>
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "CLAUDE.md 放在哪里？", "acceptedAnswer": {"@type": "Answer", "text": "最常用的是项目根目录的 ./CLAUDE.md（也可以放 ./.claude/CLAUDE.md），跟着代码库一起提交，团队共用。只想自己用的放 ~/.claude/CLAUDE.md，对所有项目生效。只对自己、只对这个项目的放 ./CLAUDE.local.md，并加进 .gitignore。"}}, {"@type": "Question", "name": "CLAUDE.md 写多长合适？", "acceptedAnswer": {"@type": "Answer", "text": "官方建议每个文件控制在 200 行以内。超过 200 行会多占上下文，Claude 也更容易不照做。内容多就拆到 .claude/rules/ 里，或者只在处理某类文件时才加载。"}}, {"@type": "Question", "name": "写进 CLAUDE.md 的规则，Claude 一定会照做吗？", "acceptedAnswer": {"@type": "Answer", "text": "不一定。官方说 CLAUDE.md 和自动记忆是给 Claude 看的上下文，不是强制配置，不保证严格遵守。必须执行的事要用 hooks，必须禁止的操作用权限设置里的 deny。"}}, {"@type": "Question", "name": "/init 会覆盖我已经写好的 CLAUDE.md 吗？", "acceptedAnswer": {"@type": "Answer", "text": "不会。已经有 CLAUDE.md 时，/init 只给出修改建议，不直接覆盖。"}}, {"@type": "Question", "name": "怎么看这次启动到底读了哪些 CLAUDE.md？", "acceptedAnswer": {"@type": "Answer", "text": "输入 /context all，看 Memory files 那一栏。/memory 会列出用户级和项目级所有记忆文件的位置，选一个就能在编辑器里打开。"}}]}
+</script>
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap">
+    <a class="logo" href="./">Anti<span>VPN</span></a>
+    <nav class="nav">
+      <a href="./">首页</a>
+      <a href="plans.html">选 VPS</a>
+      <a href="review.html">测评</a>
+      <a href="guide.html">部署教程</a>
+      <a href="faq.html">常见问题</a>
+      <a href="https://github.com/gkismet/antivpn" rel="noopener">GitHub</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="hero">
+    <h1>Claude Code 的 CLAUDE.md 怎么写？</h1>
+    <p class="lead"><strong>CLAUDE.md 是写给 Claude 看的项目说明</strong>，每次开始对话都会读进来。写清怎么构建、怎么测试、有哪些约定，就不用每次重新交代。下面按官方文档整理，<strong>2026-12-22</strong> 读，以官方为准。</p>
+    <p class="note">本站不是 Anthropic 的官方网站。</p>
+  </section>
+
+  <section id="quick">
+    <h2>先记这 5 条</h2>
+    <ul>
+      <li>第一次用：在项目里输入 <code>/init</code>，它会看代码，生成一份 CLAUDE.md。已经有的话只给修改建议，不会覆盖。</li>
+      <li>放在项目根目录 <code>./CLAUDE.md</code>，跟代码一起提交。</li>
+      <li><strong>每个文件 200 行以内</strong>。太长会多占上下文，也更容易不照做。</li>
+      <li>只写 Claude 自己看代码看不出来的东西：命令、约定、坑。</li>
+      <li>它是参考，不是强制规则。必须做的用 <a href="claude-code-hooks.html">hooks</a>。</li>
+    </ul>
+  </section>
+
+  <section id="where">
+    <h2>放在哪里：四个位置</h2>
+    <p>启动时，从当前目录往上每一层的 CLAUDE.md 都会读，<strong>全部拼在一起，不会互相覆盖</strong>。离你启动的目录越近，越晚读。</p>
+    <ul>
+      <li><strong>项目共用</strong>：<code>./CLAUDE.md</code> 或 <code>./.claude/CLAUDE.md</code>。提交到代码库，团队都用这份。</li>
+      <li><strong>自己的、所有项目</strong>：<code>~/.claude/CLAUDE.md</code>。比如“回复用中文”“提交信息用英文”。</li>
+      <li><strong>自己的、只这个项目</strong>：<code>./CLAUDE.local.md</code>。官方建议加进 <code>.gitignore</code>。同一个目录里，它排在 CLAUDE.md 后面读。</li>
+      <li><strong>公司统一下发</strong>：由管理员放在系统目录（Windows 是 <code>C:\Program Files\ClaudeCode\CLAUDE.md</code>），个人不能排除。</li>
+    </ul>
+    <p><strong>子目录里的 CLAUDE.md 启动时不读</strong>，要等 Claude 读写那个子目录里的文件时才加载。比如在 <code>shop/api/</code> 启动，会先读 <code>shop/CLAUDE.md</code>，再读 <code>shop/api/CLAUDE.md</code>；<code>shop/api/tests/CLAUDE.md</code> 要等用到 tests 里的文件才读。</p>
+  </section>
+
+  <section id="what">
+    <h2>写什么，不写什么</h2>
+    <p><strong>该写的：</strong></p>
+    <ul>
+      <li>构建、测试、格式化的命令，比如 <code>npm test</code> 只跑单个文件怎么写。</li>
+      <li>项目约定：目录怎么分、命名习惯、哪些文件不能改。</li>
+      <li>踩过的坑：比如“改了接口要同时改文档”。</li>
+    </ul>
+    <p><strong>不用写的：</strong></p>
+    <ul>
+      <li>看代码就能知道的东西，比如用的是什么框架。</li>
+      <li>只这一次用的要求，直接在对话里说就行。</li>
+      <li>大段文档。放到单独文件，用 <code>@</code> 引用，或者放进 <a href="#rules">.claude/rules</a>。</li>
+    </ul>
+    <p>想加一条：直接对 Claude 说“把这条加到 CLAUDE.md”，或者输入 <code>/memory</code> 选文件自己改。只说“记住……”的话，它会存进自动记忆，不是 CLAUDE.md。</p>
+    <p><code>&lt;!-- 注释 --&gt;</code> 这种 HTML 注释会在读进去之前删掉，可以写给人看的备注，不占上下文。</p>
+  </section>
+
+  <section id="import">
+    <h2>引用别的文件：@路径</h2>
+    <ul>
+      <li>在 CLAUDE.md 里写 <code>@docs/api-conventions.md</code>，那个文件会一起读进来。</li>
+      <li>相对路径从写引用的那个文件算起，不是从当前目录算。</li>
+      <li>被引用的文件还能再引用，<strong>最多 4 层</strong>。</li>
+      <li><strong>Windows 要用正斜杠</strong>：<code>@C:/Users/me/docs/a.md</code>。写反斜杠不会加载。</li>
+      <li>路径里有空格，每个空格前加反斜杠；加引号的不算引用。</li>
+      <li>只想提一下路径、不想加载，用反引号包起来。</li>
+      <li>注意：<strong>引用不省上下文</strong>，被引用的文件和 CLAUDE.md 一起读进来。</li>
+    </ul>
+  </section>
+
+  <section id="rules">
+    <h2>内容多了：拆到 .claude/rules/</h2>
+    <ul>
+      <li>在项目里建 <code>.claude/rules/</code>，放多个 <code>.md</code> 文件，子文件夹也行。</li>
+      <li>没写 <code>paths</code> 的规则，启动时就读，和 <code>.claude/CLAUDE.md</code> 一样。</li>
+      <li>只想在改某类文件时才读，在文件开头写：</li>
+    </ul>
+    <pre><code>---
+paths:
+  - "src/api/**/*.ts"
+---
+接口代码的约定写在这里</code></pre>
+    <ul>
+      <li>Claude 读写匹配的文件时才加载这条规则，平时不占上下文。</li>
+      <li>格式写错，<code>paths</code> 会被忽略，规则变成启动就读。用 <code>claude --debug</code> 看报错。</li>
+      <li>自己所有项目通用的规则放 <code>~/.claude/rules/</code>。</li>
+    </ul>
+  </section>
+
+  <section id="auto">
+    <h2>自动记忆：Claude 自己记的笔记</h2>
+    <ul>
+      <li>你纠正过它、告诉过它的偏好，它会自己记下来，下次还记得。本地使用默认打开。</li>
+      <li>存在 <code>~/.claude/projects/项目名/memory/</code>，里面的 <code>MEMORY.md</code> 是目录。</li>
+      <li>每次启动只读 <code>MEMORY.md</code> 的<strong>前 200 行或 25KB</strong>（先到哪个算哪个），具体笔记用到时才读。</li>
+      <li>关掉：<code>/memory</code> 里切换，或者设环境变量 <code>CLAUDE_CODE_DISABLE_AUTO_MEMORY=1</code>。</li>
+      <li>团队要共用的约定，还是写进 CLAUDE.md；自动记忆只在你这台电脑上。</li>
+    </ul>
+  </section>
+
+  <section id="check">
+    <h2>没照做？先查这几样</h2>
+    <ul>
+      <li><code>/context all</code>：看 Memory files 那栏，确认文件真的读进来了。</li>
+      <li><code>/memory</code>：列出所有记忆文件的位置，选一个直接打开。</li>
+      <li><code>/status</code>：文件太大时会提示。</li>
+      <li>是不是写在子目录里，还没用到那个目录的文件？</li>
+      <li>是不是两个文件写了互相矛盾的话？官方建议保持简短、有条理、前后一致。</li>
+      <li><code>/compact</code> 之后，项目根目录的 CLAUDE.md 会重新读；只在对话里说过的要求会丢，重要的写进文件。</li>
+      <li>必须执行的，比如“每次改完都跑格式化”，用 <a href="claude-code-hooks.html">hooks</a>。官方原话是 CLAUDE.md 不是强制配置。</li>
+    </ul>
+  </section>
+
+  <section id="agents">
+    <h2>已经有 AGENTS.md 怎么办</h2>
+    <p>当前目录和上层都没有 CLAUDE.md 时，新版本（v2.1.277 起）会读 AGENTS.md。两边都想用同一份：在 CLAUDE.md 里写一行 <code>@AGENTS.md</code>。</p>
+  </section>
+
+  <section id="faq">
+    <h2>常见问题</h2>
+    <h3>CLAUDE.md 放在哪里？</h3>
+    <p>最常用的是项目根目录的 ./CLAUDE.md（也可以放 ./.claude/CLAUDE.md），跟着代码库一起提交，团队共用。只想自己用的放 ~/.claude/CLAUDE.md，对所有项目生效。只对自己、只对这个项目的放 ./CLAUDE.local.md，并加进 .gitignore。</p>
+    <h3>CLAUDE.md 写多长合适？</h3>
+    <p>官方建议每个文件控制在 200 行以内。超过 200 行会多占上下文，Claude 也更容易不照做。内容多就拆到 .claude/rules/ 里，或者只在处理某类文件时才加载。</p>
+    <h3>写进 CLAUDE.md 的规则，Claude 一定会照做吗？</h3>
+    <p>不一定。官方说 CLAUDE.md 和自动记忆是给 Claude 看的上下文，不是强制配置，不保证严格遵守。必须执行的事要用 hooks，必须禁止的操作用权限设置里的 deny。</p>
+    <h3>/init 会覆盖我已经写好的 CLAUDE.md 吗？</h3>
+    <p>不会。已经有 CLAUDE.md 时，/init 只给出修改建议，不直接覆盖。</p>
+    <h3>怎么看这次启动到底读了哪些 CLAUDE.md？</h3>
+    <p>输入 /context all，看 Memory files 那一栏。/memory 会列出用户级和项目级所有记忆文件的位置，选一个就能在编辑器里打开。</p>
+  </section>
+
+  <section>
+    <h2>来源</h2>
+    <ul>
+      <li>Claude Code 官方文档（2026-12-22 读）：<a href="https://code.claude.com/docs/en/memory" rel="noopener nofollow" target="_blank">How Claude remembers your project</a></li>
+    </ul>
+    <p class="muted">这里按官方文档整理，没有逐条复现。版本更新后细节可能变化。</p>
+  </section>
+
+  <section>
+    <h2>相关页面</h2>
+    <ul>
+      <li><a href="claude-code-guide.html">Claude Code 新手入门：按顺序看这几篇</a></li>
+      <li><a href="claude-code-commands.html">Claude Code 常用命令</a></li>
+      <li><a href="claude-code-skills.html">Claude Code Skills 技能</a></li>
+      <li><a href="claude-code-hooks.html">Claude Code Hooks</a></li>
+      <li><a href="claude-code-errors.html">Claude Code 报错怎么办</a></li>
+    </ul>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <p class="disclosure">📢 推广说明：本站的 NovixLink、六六云链接为推广链接，通过它们购买作者会获得一定返佣，你的价格不变。本文的功能和价格信息按所注日期的官方文档整理，以官网为准。</p>
+    <p class="disclosure">⚖️ 本项目仅用于学习、开发测试与合法的跨境办公用途，请遵守当地法律法规。</p>
+    <p>© 2026 AntiVPN · <a href="https://github.com/gkismet/antivpn" rel="noopener">GitHub</a></p>
+  </div>
+</footer>
+<script src="assets/site.js"></script>
+</body>
+</html>

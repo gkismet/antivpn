@@ -51,6 +51,7 @@
 - [Claude Code 怎么接 MCP？claude mcp add 用法、local / project / user 范围和安全提醒（2026-12）](https://lab.gkismet.com/antivpn/claude-code-mcp.html)
 - [Claude Code 子代理（subagents）是什么？怎么建、放哪里、什么时候用（2026-12）](https://lab.gkismet.com/antivpn/claude-code-subagents.html)
 - [Claude Code hooks 怎么用？改完自动格式化、弹通知、拦截命令的配置示例（2026-12）](https://lab.gkismet.com/antivpn/claude-code-hooks.html)
+- [Claude Code 的 CLAUDE.md 怎么写？放哪、写什么、多长合适（2026-12）](https://lab.gkismet.com/antivpn/claude-code-claude-md.html)
 - [Claude Code 报错怎么办？session limit、529、401、连不上、command not found 对照表（2026-12）](https://lab.gkismet.com/antivpn/claude-code-errors.html)
 - [Codex 和 Claude Code 有什么区别？公司和模型、付费方式、说明文件三点讲清（2026-12）](https://lab.gkismet.com/antivpn/codex-vs-claude-code.html)
 - [Cursor 改名 Grok Build 了：和 Claude Code 有什么区别？模型、价格、说明文件（2026-12）](https://lab.gkismet.com/antivpn/claude-code-vs-grok-build.html)
