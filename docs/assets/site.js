@@ -87,7 +87,9 @@ function renderStock() {
       : '多数日子的首批在北京时间 <strong>13:10 到 13:21</strong> 上架，' + (bm < 780 ? '今天到点再来看。' : '今天没买到，可以明天这个时间再来。');
     el.innerHTML = '<div class="note warn"><p><strong>' + at + ' NTT、GTT 都售罄。</strong>' + tip + '（<a href="novixlink-restock.html#pattern">补货记录</a>）</p>' + rest +
       '<div class="btn-row"><a class="btn btn-primary" href="https://t.me/novixlink_restock" rel="noopener" target="_blank">🔔 上架时提醒我（Telegram）</a>' +
-      '<a class="btn btn-ghost" href="go.html?f=web_' + src + '_prereg" rel="sponsored noopener" target="_blank">先注册账号（推广链接）→</a></div></div>';
+      (window.AudioContext || window.webkitAudioContext ? '<button type="button" class="btn btn-ghost" data-sound-toggle style="cursor:pointer;font:inherit;font-weight:700">' + (soundOn ? '🔊 有货响铃：已开启（点这里关闭）' : '🔈 开着本页，有货时响铃') + '</button>' : '') +
+      '<a class="btn btn-ghost" href="go.html?f=web_' + src + '_prereg" rel="sponsored noopener" target="_blank">先注册账号（推广链接）→</a></div>' +
+      (soundOn ? '<p class="muted">已开启：NTT 或 GTT 一上架就响三声，标签页标题也会变成「🟢 有货了」。别关这个页面，电脑别静音；页面在后台时最多 2 分钟查一次。</p>' : '') + '</div>';
   });
   // 2026-12-21：库存页：NovixLink 有大陆优化的住宅 IP 线路（NTT、GTT）都售罄、六六云 9929 线路有货时才显示。
   document.querySelectorAll('[data-666-hint]').forEach(function (el) {
@@ -184,6 +186,30 @@ function applyLive(products) {
 // 2026-12-23：很多人开着库存页等补货。NTT、GTT 从全售罄变成有货时，把标签页标题改成「🟢 有货了」，放在后台也看得到。
 // 后台时只在 NTT、GTT 都售罄时查，最多 2 分钟一次（前台照旧 30 秒）。
 var baseTitle = document.title, homeWasOut = null, lastHiddenPoll = 0;
+// 有货响铃：浏览器要求先点一下才能出声，所以做成访客自己打开的开关（不记住，每次打开页面重新点）。
+var soundOn = false, actx = null;
+function beep(n) {
+  if (!actx) { return; }
+  var t = actx.currentTime + 0.05;
+  for (var i = 0; i < n; i++) {
+    var o = actx.createOscillator(), g = actx.createGain(), s = t + i * 0.45;
+    o.type = 'sine'; o.frequency.value = 880;
+    g.gain.setValueAtTime(0.0001, s); g.gain.exponentialRampToValueAtTime(0.3, s + 0.02); g.gain.exponentialRampToValueAtTime(0.0001, s + 0.3);
+    o.connect(g); g.connect(actx.destination); o.start(s); o.stop(s + 0.32);
+  }
+}
+document.addEventListener('click', function (e) {
+  var b = e.target && e.target.closest ? e.target.closest('[data-sound-toggle]') : null;
+  if (!b) { return; }
+  soundOn = !soundOn;
+  if (soundOn) {
+    actx = actx || new (window.AudioContext || window.webkitAudioContext)();
+    if (actx.resume) { actx.resume(); }
+    beep(1);
+  }
+  if (window.gtag) { window.gtag('event', soundOn ? 'sound_on' : 'sound_off', { page_path: location.pathname }); }
+  renderStock();
+});
 function homeOut() {
   if (!stockData) { return false; }
   return stockData.lines.filter(function (l) { return l.id === 'ntt' || l.id === 'gtt'; })
@@ -193,6 +219,7 @@ function markTitle() {
   var out = homeOut();
   if (homeWasOut === true && !out) {
     document.title = '🟢 NTT/GTT 有货了 · ' + baseTitle;
+    if (soundOn) { beep(3); }
     if (window.gtag) { window.gtag('event', 'restock_seen', { page_path: location.pathname, hidden: document.visibilityState === 'hidden' ? 1 : 0 }); }
   } else if (out) {
     document.title = baseTitle;
