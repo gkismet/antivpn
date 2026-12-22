@@ -125,6 +125,7 @@
       <li>VPS 本身可以正常访问 Google 服务，问题出在 Google 对这个 IP 的地区判断上。</li>
       <li>整段 IPv4 被误判时，他们有自动拉回在持续处理，用户不需要操作，<strong>通常半个月到一个月恢复</strong>，具体时间由 Google 决定。</li>
       <li>单个 IP 也可以按官网<a href="https://novixlink.com/knowledgebase/109/" rel="noopener">教程</a>自己提交，加快恢复。恢复后要清除浏览器缓存、Cookie 和相关 App 数据再测。</li>
+      <li><strong>IPv6 不在自动拉回范围内</strong>：客服 2026-12-22 在官方 Telegram 群说明，整段 IPv4 的自动拉回不包括 IPv6，IPv6 被误判要按上面的教程自己提交。</li>
       <li>另外可以免费帮忙安装「Google 分流」：只把 Google 服务的流量分到他们的美国出口，其他流量仍走 VPS 自己的 IP。办理要在工单里授权，并提供 root 登录方式。</li>
     </ul>
     <p><strong>我的结果：</strong>我选了让客服安装 Google 分流，装完之后 Gemini 马上就恢复正常了。自动拉回要等多久，我没有等，所以不知道实际是不是半个月到一个月。分流之后，Google 服务走的是商家的美国出口，不再是这台 VPS 自己的 IP，其他网站不受影响。</p>
