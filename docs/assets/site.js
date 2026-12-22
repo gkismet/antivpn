@@ -181,13 +181,34 @@ function applyLive(products) {
   });
   return n;
 }
+// 2026-12-23：很多人开着库存页等补货。NTT、GTT 从全售罄变成有货时，把标签页标题改成「🟢 有货了」，放在后台也看得到。
+// 后台时只在 NTT、GTT 都售罄时查，最多 2 分钟一次（前台照旧 30 秒）。
+var baseTitle = document.title, homeWasOut = null, lastHiddenPoll = 0;
+function homeOut() {
+  if (!stockData) { return false; }
+  return stockData.lines.filter(function (l) { return l.id === 'ntt' || l.id === 'gtt'; })
+    .every(function (l) { return l.plans.every(function (p) { return p.stock === 'out'; }); });
+}
+function markTitle() {
+  var out = homeOut();
+  if (homeWasOut === true && !out) {
+    document.title = '🟢 NTT/GTT 有货了 · ' + baseTitle;
+    if (window.gtag) { window.gtag('event', 'restock_seen', { page_path: location.pathname, hidden: document.visibilityState === 'hidden' ? 1 : 0 }); }
+  } else if (out) {
+    document.title = baseTitle;
+  }
+  homeWasOut = out;
+}
 function pollLive() {
-  if (document.visibilityState === 'hidden') { return; }
+  if (document.visibilityState === 'hidden') {
+    if (!homeOut() || Date.now() - lastHiddenPoll < 120000) { return; }
+    lastHiddenPoll = Date.now();
+  }
   fetch(LIVE_API, { cache: 'no-store' })
     .then(function (r) { if (!r.ok) { throw new Error(r.status); } return r.json(); })
     .then(function (j) {
       if (!j.products || applyLive(j.products) < 8) { throw new Error('no match'); }
-      liveAt = new Date(); liveFail = false; renderStock();
+      liveAt = new Date(); liveFail = false; renderStock(); markTitle();
     })
     .catch(function () { if (!liveAt) { liveFail = true; renderStock(); } });
 }
