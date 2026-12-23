@@ -26,7 +26,7 @@
 - [NovixLink（诺联）NTT 线路怎么样？我自己在用：配置价格、IP 实测、几点补货（2026-12）](https://lab.gkismet.com/antivpn/novixlink-ntt.html)
 - [NovixLink（诺联）GTT 线路（LAX-CUPG）怎么样？和 NTT 差在哪：配置价格、几点补货、多久卖完（2026-12）](https://lab.gkismet.com/antivpn/novixlink-gtt.html)
 - [NovixLink（诺联）CG 线路（LAX-BGP）怎么样？$5.99 的住宅 IP：配置价格、适合谁、库存记录（2026-12）](https://lab.gkismet.com/antivpn/novixlink-cg.html)
-- [NovixLink（诺联）Cox 家宽 IP 线路怎么样？$24.99 的家宽 IP 和 $7.99 的住宅 IP 差在哪（2026-12）](https://lab.gkismet.com/antivpn/novixlink-cox.html)
+- [诺联 Cox 家宽线路怎么样？有没有货、最近放货记录、值不值（NovixLink，2026-12）](https://lab.gkismet.com/antivpn/novixlink-cox.html)
 - [NovixLink 圣诞优惠：加拿大 Beanfield 家宽 VPS 季付 5 折、年付 4 折（到 12-31），适合谁](https://lab.gkismet.com/antivpn/novixlink-beanfield.html)
 - [NovixLink 怎么买？下单流程 4 步：选套餐、付款周期、注册和付款方式（2026-12）](https://lab.gkismet.com/antivpn/novixlink-order.html)
 - [NovixLink 能退款吗？24 小时、10GB 流量以内可退：退款规则、手续费和续费要注意的事（2026-12）](https://lab.gkismet.com/antivpn/novixlink-refund.html)
