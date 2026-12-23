@@ -1,0 +1,125 @@
+// 「我的 VPS」：到期日只存在这台设备的浏览器里（localStorage），不上传。统计只发动作名，不发用户填的内容。
+(function () {
+  var box = document.getElementById('mv-list'), form = document.getElementById('mv-form');
+  if (!box || !form) { return; }
+  var KEY = 'antivpn_my_vps', items = [], editing = null, memOnly = false;
+  var SITE = {
+    'NovixLink': 'https://novixlink.com/clientarea.php', '六六云': 'https://www.666clouds.com/', 'ZoroCloud': 'https://my.zorocloud.com/clientarea.php',
+    '丽萨主机': 'https://lisahost.com/clientarea.php', 'VMISS': 'https://app.vmiss.com/clientarea.php', 'ZgoVPS': 'https://clients.zgovps.com/'
+  };
+  var CYCLE = { 1: '月付', 3: '季付', 6: '半年付', 12: '年付' };
+  var msg = document.getElementById('mv-msg');
+  function ev(name, extra) { try { if (window.gtag) { window.gtag('event', name, extra || {}); } } catch (e) {} }
+  function say(t) { msg.textContent = t; }
+  function two(n) { return (n < 10 ? '0' : '') + n; }
+  function parse(s) { var m = /^(\d{4})-(\d\d)-(\d\d)$/.exec(s || ''); if (!m) { return null; } var d = new Date(Date.UTC(+m[1], m[2] - 1, +m[3])); return d.getUTCFullYear() === +m[1] && d.getUTCMonth() === m[2] - 1 && d.getUTCDate() === +m[3] ? d : null; }
+  function fmt(d) { return d.getUTCFullYear() + '-' + two(d.getUTCMonth() + 1) + '-' + two(d.getUTCDate()); }
+  function today() { var n = new Date(); return new Date(Date.UTC(n.getFullYear(), n.getMonth(), n.getDate())); }
+  function left(it) { return Math.round((parse(it.due) - today()) / 86400000); }
+  // 加月份：1-31 加一个月是 2 月最后一天；day 记住原来的日子，下次还能回到 31 号
+  function addMonths(due, n, day) {
+    var d = parse(due), y = d.getUTCFullYear(), m = d.getUTCMonth() + n, last = new Date(Date.UTC(y, m + 1, 0)).getUTCDate();
+    return fmt(new Date(Date.UTC(y, m, Math.min(day || d.getUTCDate(), last))));
+  }
+  function clean(x) {
+    if (!x || typeof x !== 'object' || !parse(x.due)) { return null; }
+    var s = function (v, n) { return typeof v === 'string' ? v.trim().slice(0, n) : ''; }, c = CYCLE[x.cycle] ? +x.cycle : 1;
+    var day = Math.floor(+x.day); if (!(day >= 1 && day <= 31)) { day = parse(x.due).getUTCDate(); }
+    return { id: s(x.id, 30) || newId(), host: s(x.host, 30) || '其他', name: s(x.name, 40), due: x.due, cycle: c, day: day, price: s(x.price, 20), note: s(x.note, 80) };
+  }
+  function newId() { return Date.now().toString(36) + Math.random().toString(36).slice(2, 7); }
+  function load() {
+    try { var a = JSON.parse(localStorage.getItem(KEY) || '[]'); items = (Array.isArray(a) ? a : []).map(clean).filter(Boolean); }
+    catch (e) { items = []; }
+  }
+  function save() {
+    try { localStorage.setItem(KEY, JSON.stringify(items)); memOnly = false; }
+    catch (e) { memOnly = true; say('这个浏览器不让保存（可能是无痕模式），关掉页面就没了。请换普通窗口，或先点「导出」。'); }
+  }
+  function el(tag, cls, text) { var e = document.createElement(tag); if (cls) { e.className = cls; } if (text != null) { e.textContent = text; } return e; }
+  function btn(text, fn) { var b = el('button', 'btn btn-ghost', text); b.type = 'button'; b.addEventListener('click', fn); return b; }
+  function title(it) { return it.host + (it.name ? ' · ' + it.name : ''); }
+
+  // 日历：到期前 3 天、前 1 天上午 10 点各一条，已经过去的不加
+  function reminders(it) {
+    return [3, 1].map(function (n) { var d = parse(it.due); d.setUTCDate(d.getUTCDate() - n); return { n: n, day: fmt(d) }; })
+      .filter(function (r) { var p = r.day.split('-'); return new Date(+p[0], p[1] - 1, +p[2], 10) > new Date(); });
+  }
+  function icsText(s) { return s.replace(/\\/g, '\\\\').replace(/;/g, '\\;').replace(/,/g, '\\,').replace(/\r?\n/g, '\\n'); }
+  function fold(line) { // 每行最多 75 字节，中文按 3 字节算
+    var out = '', n = 0;
+    Array.from(line).forEach(function (ch) { var c = ch.codePointAt(0), b = c < 128 ? 1 : c < 2048 ? 2 : c < 65536 ? 3 : 4; if (n + b > 73) { out += '\r\n '; n = 1; } out += ch; n += b; });
+    return out;
+  }
+  function ics(it) {
+    var stamp = new Date().toISOString().replace(/[-:]|\.\d+/g, ''), L = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//AntiVPN//My VPS//ZH', 'CALSCALE:GREGORIAN'];
+    reminders(it).forEach(function (r) {
+      var d = r.day.replace(/-/g, '');
+      L.push('BEGIN:VEVENT', 'UID:' + it.id + '-' + it.due + '-' + r.n + '@lab.gkismet.com', 'DTSTAMP:' + stamp, 'DTSTART:' + d + 'T100000', 'DTEND:' + d + 'T103000',
+        'SUMMARY:' + icsText('VPS 还有 ' + r.n + ' 天到期：' + title(it)), 'DESCRIPTION:' + icsText('到期日 ' + it.due + '。记得去商家后台续费。续完在「我的 VPS」点「已续费」：https://lab.gkismet.com/antivpn/my-vps.html'),
+        'BEGIN:VALARM', 'ACTION:DISPLAY', 'DESCRIPTION:' + icsText('VPS 续费提醒'), 'TRIGGER:PT0S', 'END:VALARM', 'END:VEVENT');
+    });
+    L.push('END:VCALENDAR');
+    return L.map(fold).join('\r\n') + '\r\n';
+  }
+  function download(name, type, text) {
+    var a = document.createElement('a'), u = URL.createObjectURL(new Blob([text], { type: type }));
+    a.href = u; a.download = name; document.body.appendChild(a); a.click(); a.remove(); setTimeout(function () { URL.revokeObjectURL(u); }, 10000);
+  }
+  function render() {
+    box.textContent = '';
+    items.sort(function (a, b) { return a.due < b.due ? -1 : a.due > b.due ? 1 : 0; });
+    document.getElementById('mv-tools').hidden = false;
+    document.getElementById('mv-export').hidden = !items.length;
+    if (!items.length) { box.appendChild(el('p', 'muted', '还没有记录。在下面填一台，下次打开就能看到还剩几天。')); return; }
+    items.forEach(function (it) {
+      var n = left(it), c = el('div', 'card mv-card');
+      c.appendChild(el('h3', '', title(it)));
+      c.appendChild(el('p', 'mv-days ' + (n < 0 ? 'bad' : n <= 5 ? 'warn' : 'ok'), n < 0 ? '已过期 ' + -n + ' 天' : n === 0 ? '今天到期' : '还剩 ' + n + ' 天'));
+      c.appendChild(el('p', 'muted', '到期 ' + it.due + ' · ' + CYCLE[it.cycle] + (it.price ? ' · ' + it.price : '') + (it.note ? ' · ' + it.note : '')));
+      if (it.host === 'NovixLink' && n <= 5) { c.appendChild(el('p', 'mv-tip', '用支付宝或加密货币付的不会自动扣款，要自己去付账单。到期没付当天就暂停，官方说一般保留约 48 小时。')); }
+      var row = el('div', 'btn-row');
+      if (SITE[it.host]) { var a = el('a', 'btn btn-ghost', '去官网后台续费'); a.href = SITE[it.host]; a.target = '_blank'; a.rel = 'nofollow noopener'; row.appendChild(a); }
+      row.appendChild(btn('已续费', function () {
+        var old = it.due; it.due = addMonths(it.due, it.cycle, it.day); save(); render(); say(title(it) + '：到期日从 ' + old + ' 改到 ' + it.due + '。日历提醒要重新加一次。'); ev('myvps_renewed');
+      }));
+      if (reminders(it).length) { row.appendChild(btn('加到手机日历', function () { download('vps-' + it.due + '.ics', 'text/calendar;charset=utf-8', ics(it)); say('已生成日历文件，打开它就能加入日历。没反应的话，换系统自带浏览器再试（微信、Telegram 里打开的网页常常不能下载）。'); ev('myvps_calendar'); })); }
+      row.appendChild(btn('修改', function () { editing = it.id; fill(it); form.scrollIntoView({ behavior: 'smooth', block: 'center' }); }));
+      row.appendChild(btn('删除', function () { items = items.filter(function (x) { return x !== it; }); if (editing === it.id) { reset(); } save(); render(); say('已删除 ' + title(it) + '。');
+        var u = btn('撤销', function () { items.push(it); save(); render(); say('已恢复。'); }); msg.appendChild(document.createTextNode(' ')); msg.appendChild(u); }));
+      c.appendChild(row); box.appendChild(c);
+    });
+  }
+  function fill(it) {
+    var known = SITE[it.host]; form.host.value = known ? it.host : '其他'; form.other.value = known || it.host === '其他' ? '' : it.host;
+    form.plan.value = it.name; form.due.value = it.due; form.cycle.value = it.cycle; form.price.value = it.price; form.note.value = it.note;
+    document.getElementById('mv-submit').textContent = '保存修改'; document.getElementById('mv-cancel').hidden = false; toggleOther();
+  }
+  function reset() { editing = null; form.reset(); document.getElementById('mv-submit').textContent = '保存到这台设备'; document.getElementById('mv-cancel').hidden = true; toggleOther(); }
+  function toggleOther() { document.getElementById('mv-other').hidden = form.host.value !== '其他'; }
+  form.host.addEventListener('change', toggleOther);
+  document.getElementById('mv-cancel').addEventListener('click', reset);
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var old = items.filter(function (x) { return x.id === editing; })[0];
+    var it = clean({ id: editing || newId(), host: form.host.value === '其他' ? form.other.value : form.host.value, name: form.plan.value, due: form.due.value, cycle: form.cycle.value, price: form.price.value, note: form.note.value, day: old && old.due === form.due.value ? old.day : 0 });
+    if (!it) { say('到期日没填对。'); return; }
+    items = items.filter(function (x) { return x.id !== it.id; }).concat(it);
+    ev(old ? 'myvps_edit' : 'myvps_add', { count: items.length });
+    say('已保存：' + title(it) + '。'); save(); reset(); render(); if (!memOnly) { box.scrollIntoView({ behavior: 'smooth', block: 'center' }); }
+  });
+  document.getElementById('mv-export').addEventListener('click', function () { download('my-vps-' + fmt(today()) + '.json', 'application/json', JSON.stringify({ app: 'antivpn-my-vps', items: items }, null, 2)); say('已导出。换设备时，在那边点「导入」选这个文件。'); ev('myvps_export'); });
+  document.getElementById('mv-import').addEventListener('change', function (e) {
+    var f = e.target.files[0], input = e.target; if (!f) { return; }
+    if (f.size > 200000) { say('文件太大，不像是从这里导出的。'); input.value = ''; return; }
+    f.text().then(function (t) {
+      var j = JSON.parse(t), a = (j && Array.isArray(j.items) ? j.items : []).map(clean).filter(Boolean).slice(0, 200);
+      if (!a.length) { throw new Error('empty'); }
+      var ids = a.map(function (x) { return x.id; });
+      items = items.filter(function (x) { return ids.indexOf(x.id) < 0; }).concat(a); say('已导入 ' + a.length + ' 台。'); save(); render(); ev('myvps_import');
+    }).catch(function () { say('读不出来，请选从这里导出的 .json 文件。'); }).then(function () { input.value = ''; });
+  });
+  window.addEventListener('storage', function (e) { if (e.key === KEY) { load(); render(); } });
+  load(); render(); toggleOther();
+  if (items.length) { ev('myvps_return', { count: items.length }); }
+})();
