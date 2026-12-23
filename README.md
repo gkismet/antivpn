@@ -1,4 +1,4 @@
-# 🚀 AntiVPN - 一键自建高速抗封锁节点 (Hysteria2 Brutal + VLESS-Reality + BBR)
+# 🚀 AntiVPN - 一键自建高速节点 (Hysteria2 Brutal + VLESS-Reality + BBR)
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 [![Platform](https://img.shields.io/badge/Platform-Ubuntu%20%7C%20Debian%20%7C%20CentOS%20%7C%20AlmaLinux-green.svg)]()
@@ -9,7 +9,7 @@
 **简体中文** | [English](README.en.md)
 
 > 专为 **外贸办公、科研检索、海外 AI 大模型开发（Antigravity、ChatGPT、Claude、Cursor）** 设计的轻量级自建节点工具。  
-> **真正小白化**：免自购域名、免配 SSL 证书、无感 TLS 伪装、抗 GFW DPI 封锁，一键生成全平台可用配置！
+> **真正小白化**：免自购域名、免配 SSL 证书、一键生成全平台可用配置！
 > 
 > 📺 **配套手把手视频教程**：[https://youtu.be/1YFYq-buko0](https://youtu.be/1YFYq-buko0)  
 > 🆕 **新版脚本教程（Hysteria2 + VLESS，12 分钟）**：[https://youtu.be/QffpVL8yazw](https://youtu.be/QffpVL8yazw)  
