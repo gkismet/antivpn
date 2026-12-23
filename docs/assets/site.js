@@ -75,9 +75,9 @@ function renderEn() {
     if (p) { inn.push('<li><strong>' + EN_LINES[l.id] + '</strong>: in stock, from ' + esc(p.price) + ' CAD/month. <a href="go.html?f=web_en_' + esc(l.id) + (p.pid ? '&amp;pid=' + esc(p.pid) : '') + '" rel="sponsored noopener" target="_blank">Buy (affiliate link) →</a></li>'); }
     else { out.push(EN_LINES[l.id].split(',')[0]); }
   });
-  var html = '<div class="note ' + (inn.length ? 'instock' : 'warn') + '"><p><strong>Live stock right now (' + t + ')</strong>, from a public third-party monitor of the NovixLink store; refreshes every 30 seconds. The store has the final word.</p>' +
+  var html = '<div class="note ' + (inn.length ? 'instock' : 'warn') + '"><p><strong>Live stock right now (' + t + ')</strong>, from a public third-party monitor of the NovixLink store; refreshes every ' + (inPeak() ? '10' : '30') + ' seconds. The store has the final word.</p>' +
     (inn.length ? '<ul>' + inn.join('') + '</ul>' : '<p>Every line is sold out right now.</p>') +
-    (out.length ? '<p class="muted">Sold out: ' + out.join(', ') + '. On weekdays NTT and GTT usually restock around 05:10 UTC (13:10 Beijing); see <a href="#stock">restock pattern</a>.</p>' : '') + '</div>';
+    (out.length ? '<p class="muted">Sold out: ' + out.join(', ') + '. On weekdays NTT and GTT usually restock around 05:10 UTC (13:10 Beijing); see <a href="' + (document.getElementById('stock') ? '#stock' : 'novixlink-prices-en.html#stock') + '">restock pattern</a>.</p>' : '') + '</div>';
   enNow.forEach(function (el) { el.innerHTML = html; });
 }
 function renderStock() {
