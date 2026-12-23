@@ -47,6 +47,15 @@ var holders = document.querySelectorAll('[data-stock]');
 // can't be reached, the daily data simply stays.
 var LIVE_API = 'https://stockping.meowvps.com/v1/products?merchant=novix';
 var LIVE_EVERY = 30000;
+// 实时库存：3 秒内的重复请求共用同一次结果（打开页面时表格和顶部提示都要用）。
+var liveReq = null, liveReqAt = 0;
+function getLive() {
+  if (!liveReq || Date.now() - liveReqAt > 3000) {
+    liveReqAt = Date.now();
+    liveReq = fetch(LIVE_API, { cache: 'no-store' }).then(function (r) { if (!r.ok) { throw new Error(r.status); } return r.json(); });
+  }
+  return liveReq;
+}
 // 2026-12-23：北京时间 13:05–14:30（最常补货的时段）前台改 10 秒一次，其他时间 30 秒。
 var PEAK_EVERY = 10000, lastLivePoll = 0;
 function inPeak() { var b = new Date(Date.now() + 8 * 3600000), m = b.getUTCHours() * 60 + b.getUTCMinutes(); return m >= 785 && m < 870; }
@@ -314,8 +323,7 @@ function pollLive() {
     lastHiddenPoll = Date.now();
   }
   lastLivePoll = Date.now();
-  fetch(LIVE_API, { cache: 'no-store' })
-    .then(function (r) { if (!r.ok) { throw new Error(r.status); } return r.json(); })
+  getLive()
     .then(function (j) {
       if (!j.products || applyLive(j.products) < 8) { throw new Error('no match'); }
       liveAt = new Date(); liveFail = false; renderStock(); markTitle();
@@ -323,6 +331,7 @@ function pollLive() {
     .catch(function () { if (!liveAt) { liveFail = true; renderStock(); } });
 }
 if (holders.length || enNow.length) {
+  getLive().catch(function () {}); // 先发出去，和 stock.json 同时加载，不用一个等一个
   fetch('stock.json', { cache: 'no-cache' })
     .then(function (r) { return r.json(); })
     .then(function (data) {
@@ -399,8 +408,7 @@ document.querySelectorAll('a.video-facade[data-yt]').forEach(function (a) {
   if (/claude-code|codex|antigravity|grok|gpt-6|666|cheap-residential|vps-stock|my-vps|404|go\.html|-en\.html/.test(location.pathname)) { return; }
   var main = document.querySelector('main');
   if (!main || !window.fetch || document.querySelector('[data-stock-now]')) { return; }  // 页面开头已有实时答案块的不重复
-  fetch(LIVE_API, { cache: 'no-store' })
-    .then(function (r) { if (!r.ok) { throw new Error(r.status); } return r.json(); })
+  getLive()
     .then(function (j) {
       var have = { nttispipvps: 0, 'us-lacup-isp': 0 }, pid = '';
       (j.products || []).forEach(function (p) { if (p.in_stock && have.hasOwnProperty(p.line)) { have[p.line]++; if (!pid) { pid = (/:([0-9]{1,3})$/.exec(p.id || '') || [])[1] || ''; } } });
