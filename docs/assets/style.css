@@ -91,7 +91,7 @@ tr:last-child td { border-bottom: 0; }
 .stock-spec { font-size: 13px; }
 .stock-go { display: inline-block; margin-top: 4px; font-size: 14px; }
 .stock-go.buy { padding: 4px 12px; border-radius: 8px; background: #15803d; color: #fff; font-weight: 700; text-decoration: none; }
-[data-stock] h3, #stock { scroll-margin-top: 130px; }
+main [id], [data-stock] h3, #stock { scroll-margin-top: 130px; }
 .stock-live { font-size: 13px; color: var(--muted); margin: 0 0 4px; }
 .stock-live .dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: var(--ok); margin-right: 6px; vertical-align: 1px; animation: livepulse 2s ease-in-out infinite; }
 @keyframes livepulse { 50% { opacity: .35; } }

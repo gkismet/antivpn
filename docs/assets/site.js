@@ -117,7 +117,7 @@ function renderStock() {
     el.innerHTML = '<div class="note warn"><p><strong>' + at + ' NTT、GTT 都售罄。</strong>' + tip + '（<a href="novixlink-restock.html#pattern">补货记录</a>）</p>' + rest +
       '<div class="btn-row"><a class="btn btn-primary" href="https://t.me/novixlink_restock" rel="noopener" target="_blank">🔔 上架时提醒我（Telegram）</a>' +
       bell('🔈 开着本页，有货时响铃') +
-      '<a class="btn btn-ghost" href="go.html?f=web_' + src + '_prereg" rel="sponsored noopener" target="_blank">先注册账号（推广链接）→</a></div>' +
+      '<a class="btn btn-ghost" href="go.html?f=web_' + src + '_prereg" rel="sponsored noopener" target="_blank">先注册账号（推广链接）→</a></div>' + MAIL_TIP +
       (soundOn ? '<p class="muted">已开启，刚才那一下就是试听，听不清就把音量调大。NTT 或 GTT 一上架会连着响，最多 1 分钟，点一下页面就停；标签页标题也会变成「🟢 有货了」。别关这个页面；页面在后台时最多 2 分钟查一次。</p>' : '') + '</div>';
   });
   // 2026-12-21：库存页：NovixLink 有大陆优化的住宅 IP 线路（NTT、GTT）都售罄、六六云 9929 线路有货时才显示。
@@ -159,12 +159,12 @@ function renderStock() {
     if (allOut) {
       var others = data.lines.filter(function (l) { return shown.indexOf(l) < 0 && l.plans.some(function (p) { return p.stock !== 'out'; }); });
       html += '<div class="note warn"><p><strong>' + (liveAt ? '现在' : esc(data.updated) + ' 核对时') + '这里的套餐全部售罄。</strong>美国线路最近多在北京时间 13:10 到 13:21 上架，快的几分钟就卖完，慢的能撑一两个小时（<a href="novixlink-restock.html#pattern">每天的时间表</a>）。<strong>刚卖完的话，过几分钟再刷一次</strong>，常会零星再上架（<a href="novixlink-restock.html#second-chance">记录</a>）。</p>' + alt +
-        '<p>' + (alt ? '愿意等这条线路的：' : '') + '首批常常几分钟就卖完，补货时才注册来不及。<strong>先注册好 NovixLink 账号、保持登录</strong>，再在售罄的套餐上点「预订补货」收邮件，上架时直接下单。</p>' +
+        '<p>' + (alt ? '愿意等这条线路的：' : '') + '首批常常几分钟就卖完，补货时才注册来不及。<strong>先注册好 NovixLink 账号、保持登录</strong>，上架时直接下单。</p>' +
         '<div class="btn-row"><a class="btn btn-primary" href="https://t.me/novixlink_restock" rel="noopener" target="_blank">🔔 订阅补货提醒（Telegram）</a>' +
         '<a class="btn btn-ghost" href="go.html?f=web_prereg" rel="sponsored noopener" target="_blank">先注册账号（推广链接）→</a>' +
         (c666 && !alt ? '<a class="btn btn-ghost" href="666clouds.html">同类有货：六六云 →</a>' : '') +
         (others.indexOf(bfLine) >= 0 ? '<a class="btn btn-ghost" href="novixlink-beanfield.html">加拿大 Beanfield 有货' + (XMAS ? '，季付 5 折' : '') + ' →</a>' : '') + '</div>' +
-        '<p class="muted">首批上架和卖完后再次上架都会推送；非官方频道，点进去可能已经卖完。' +
+        (document.querySelector('[data-stock-now]') ? '' : MAIL_TIP) + '<p class="muted">Telegram 频道：首批上架和卖完后再次上架都会推送；非官方频道，点进去可能已经卖完。' +
         (others.length ? ' 现在有货的其他线路：' + others.map(function (l) { return esc(l.name.split(' · ')[0]); }).join('、') + '（<a href="novixlink-stock.html#stock">全部库存</a>）。' : '') + '</p></div>';
     }
     // 2026-12-15：有货的线路排在前面（同组内保持页面写的顺序）；线路多时先给一行汇总，点线路名跳到对应表格。
@@ -214,6 +214,8 @@ function applyLive(products) {
 }
 // 2026-12-23：很多人开着库存页等补货。NTT、GTT 从全售罄变成有货时，把标签页标题改成「🟢 有货了」，放在后台也看得到。
 // 后台时只在 NTT、GTT 都售罄时查，最多 2 分钟一次（前台 30 秒，补货时段 10 秒）。
+// 2026-12-23：没有 Telegram 的人也有办法：官网「预订补货」发邮件，关掉网页也能收到。
+var MAIL_TIP = '<p>✉️ <strong>没有 Telegram？用官网的邮件提醒：</strong>登录 NovixLink，在售罄的套餐上点「预订补货」，通知方式选「每次补货都通知」。关掉网页也能收到，但不留货。<a href="novixlink-restock.html#email">怎么开 →</a></p>';
 var baseTitle = document.title, homeWasOut = null, lastHiddenPoll = 0;
 // 有货响铃：浏览器要求先点一下才能出声，所以做成访客自己打开的开关（不记住，每次打开页面重新点）。
 var soundOn = false, actx = null;
