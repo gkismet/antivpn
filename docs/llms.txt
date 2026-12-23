@@ -79,7 +79,7 @@
 ## AntiVPN 开源脚本（自建 Hysteria2 / VLESS-Reality 节点）
 
 - [Hysteria2 + VLESS-Reality 一键搭建教程：一行命令部署自用节点，免域名免证书（2026）](https://lab.gkismet.com/antivpn/guide.html)
-- [Hysteria2 和 VLESS-Reality 怎么选？三条节点链接什么时候用、怎么导入、能不能做成订阅](https://lab.gkismet.com/antivpn/hysteria2-vless.html)
+- [VLESS 和 Hysteria2 哪个好？区别、什么时候用哪个、能不能做成订阅](https://lab.gkismet.com/antivpn/hysteria2-vless.html)
 - [v2rayN TUN 模式怎么设置？让终端、Cursor 和命令行工具也走节点](https://lab.gkismet.com/antivpn/tun-mode.html)
 - [安卓手机怎么用？v2rayNG 导入 Hysteria2 / VLESS-Reality 链接图文教程](https://lab.gkismet.com/antivpn/android-v2rayng.html)
 - [常见问题与报错排查](https://lab.gkismet.com/antivpn/faq.html)

@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Hysteria2 和 VLESS-Reality 怎么选？三条节点链接什么时候用、怎么导入、能不能做成订阅</title>
-<meta name="description" content="AntiVPN 脚本部署后会给出三条链接：Hysteria2、Hysteria2 加端口跳跃、VLESS + Reality。这篇讲每条什么时候用、晚高峰变慢先换哪条、v2rayN 开 TUN 模式后变慢怎么设置，换协议解决不了的情况，以及能不能做成订阅链接。">
+<title>VLESS 和 Hysteria2 哪个好？区别、什么时候用哪个、能不能做成订阅</title>
+<meta name="description" content="没有哪个一直更好：网络通 UDP 就先用 Hysteria2，连接建立快；公司网、校园网不通 UDP，或客户端太旧，就用 VLESS + Reality。附区别对照表、晚高峰变慢先换哪条、手机实测延迟，以及换协议解决不了的情况。">
 <link rel="canonical" href="https://lab.gkismet.com/antivpn/hysteria2-vless.html">
-<meta property="og:title" content="Hysteria2 和 VLESS-Reality 怎么选？三条链接分别什么时候用">
+<meta property="og:title" content="VLESS 和 Hysteria2 哪个好？区别和什么时候用哪个">
 <meta property="og:description" content="平时用哪条、晚高峰变慢换哪条、网络不通 UDP 用哪条，换协议解决不了的情况，以及能不能做成订阅链接。">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://lab.gkismet.com/antivpn/hysteria2-vless.html">
@@ -18,7 +18,10 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="assets/style.css">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"Article","headline":"Hysteria2 和 VLESS-Reality 怎么选？脚本给的三条链接分别什么时候用","inLanguage":"zh-CN","datePublished":"2026-12-02","dateModified":"2026-12-14","author":{"@type":"Organization","name":"AntiVPN"},"mainEntityOfPage":"https://lab.gkismet.com/antivpn/hysteria2-vless.html","image":"https://lab.gkismet.com/antivpn/assets/og-guide.jpg"}
+{"@context":"https://schema.org","@type":"Article","headline":"VLESS 和 Hysteria2 哪个好？区别和什么时候用哪个","inLanguage":"zh-CN","datePublished":"2026-12-02","dateModified": "2026-12-23","author":{"@type":"Organization","name":"AntiVPN"},"mainEntityOfPage":"https://lab.gkismet.com/antivpn/hysteria2-vless.html","image":"https://lab.gkismet.com/antivpn/assets/og-guide.jpg"}
+</script>
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "VLESS 和 Hysteria2 哪个好？", "acceptedAnswer": {"@type": "Answer", "text": "没有哪个一直更好。网络通 UDP，先用 Hysteria2，建立连接更快；网络不通 UDP，或者客户端不支持 Hysteria2，用 VLESS + Reality。两个可以装在同一台服务器上，换着用。"}}, {"@type": "Question", "name": "晚上变慢，该换哪个？", "acceptedAnswer": {"@type": "Answer", "text": "先换成 Hysteria2 加端口跳跃。还是慢，再换 VLESS 对比几分钟。三条都慢，多半是线路本身的问题，换协议没用。"}}, {"@type": "Question", "name": "换协议能解决 ChatGPT、Claude 打不开吗？", "acceptedAnswer": {"@type": "Answer", "text": "一般不能。同一台服务器上的协议共用一个出口 IP，平台看到的都一样。先看 IP 类型和浏览器环境。"}}, {"@type": "Question", "name": "两个协议能同时开着吗？", "acceptedAnswer": {"@type": "Answer", "text": "服务器上可以同时运行，本站脚本就是这样装的。客户端里一次选一条用，随时可以切换。"}}]}
 </script>
 </head>
 <body>
@@ -39,9 +42,20 @@
 
 <main class="wrap">
   <section class="hero">
-    <h1>Hysteria2 和 VLESS-Reality 怎么选？</h1>
-    <p class="lead">用 <a href="guide.html">一键脚本</a> 部署完，终端里会打印三条导入链接。简单说：平时用第 1 条，晚高峰变慢换第 2 条，连不上再用第 3 条。下面讲每条的区别，以及换协议解决不了的情况。</p>
+    <h1>VLESS 和 Hysteria2 哪个好？</h1>
+    <p class="lead"><strong>没有哪个一直更好，看你的网络通不通 UDP。</strong>通 UDP，先用 Hysteria2，点开网页时等得更短；不通 UDP，或者客户端太旧，用 VLESS + Reality。最省事的是两个都装上，哪个顺用哪个。</p>
+    <p>用本站的<a href="guide.html">一键脚本</a>，两种会一起装好，给你三条链接：平时用第 1 条，晚高峰变慢换第 2 条，连不上用第 3 条。</p>
     <p class="muted">还没有 VPS？先看 <a href="novixlink-stock.html">NovixLink（诺联主机）现在哪条线路有货、多少钱</a>，再照 <a href="guide.html">部署教程</a> 装，全程约 5 分钟。</p>
+  </section>
+
+  <section id="compare">
+    <h2>两个协议的区别</h2>
+    <ul>
+      <li><strong>走的通道不同</strong>：Hysteria2 走 UDP（基于 QUIC），VLESS + Reality 走 TCP。</li>
+      <li><strong>Hysteria2 的长处</strong>：建立连接快，丢包时表现更好。短处是有的网络会限制 UDP。</li>
+      <li><strong>VLESS + Reality 的长处</strong>：网络不通 UDP 也能用，旧一点的客户端也支持。短处是新建连接时等得久一些。</li>
+      <li><strong>一样的地方</strong>：都不需要自己的域名和证书（按本站脚本的装法）；同一台服务器上，出口 IP 一样，对 ChatGPT、Claude 来说没有区别。</li>
+    </ul>
   </section>
 
   <section>
@@ -129,6 +143,18 @@ printf '%s\n' "$HY2_URL" "$HY2_HOP_URL" "$VLESS_URL" | base64 -w0 &gt; sub.txt</
   <section>
     <h2>我的节点只有一条 vless:// 链接</h2>
     <p>那是旧版脚本装的。在服务器输入 <code>vpn</code> → 选 <code>2</code>「无损升级现有节点」。原来的端口和 <code>vless://</code> 链接保持不变，已经导入的客户端不用动，另外会多出两条 <code>hysteria2://</code> 链接。</p>
+  </section>
+
+  <section id="faq">
+    <h2>常见问题</h2>
+    <h3>VLESS 和 Hysteria2 哪个好？</h3>
+    <p>没有哪个一直更好。网络通 UDP，先用 Hysteria2，建立连接更快；网络不通 UDP，或者客户端不支持 Hysteria2，用 VLESS + Reality。两个可以装在同一台服务器上，换着用。</p>
+    <h3>晚上变慢，该换哪个？</h3>
+    <p>先换成 Hysteria2 加端口跳跃。还是慢，再换 VLESS 对比几分钟。三条都慢，多半是线路本身的问题，换协议没用。</p>
+    <h3>换协议能解决 ChatGPT、Claude 打不开吗？</h3>
+    <p>一般不能。同一台服务器上的协议共用一个出口 IP，平台看到的都一样。先看 IP 类型和浏览器环境。</p>
+    <h3>两个协议能同时开着吗？</h3>
+    <p>服务器上可以同时运行，本站脚本就是这样装的。客户端里一次选一条用，随时可以切换。</p>
   </section>
 
   <section>
