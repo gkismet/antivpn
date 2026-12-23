@@ -27,6 +27,8 @@
   var pm = /[?&]pid=([0-9]{1,3})(?:&|$)/.exec(Q);
   // 2026-12-15：m=zoro 跳 ZoroCloud（推广编号 3099），pid 用法相同
   if (/[?&]m=zoro(?:&|$)/.test(Q)) { AFF = 'https://my.zorocloud.com/aff.php?aff=3099'; document.getElementById('go').href = AFF; document.title = '正在前往 ZoroCloud 官网（推广链接）'; document.querySelector('main p').textContent = '正在前往 ZoroCloud 官网…'; }
+  // 2026-12-23：m=lisa 跳丽萨主机（推广编号 17629），pid 用法相同
+  if (/[?&]m=lisa(?:&|$)/.test(Q)) { AFF = 'https://lisahost.com/aff.php?aff=17629'; document.getElementById('go').href = AFF; document.title = '正在前往丽萨主机官网（推广链接）'; document.querySelector('main p').textContent = '正在前往丽萨主机官网…'; }
   if (pm) { AFF += '&pid=' + pm[1]; document.getElementById('go').href = AFF; }
   var GA_ID = 'G-6YG5RJMF2M';
   var m = /[?&]f=([A-Za-z0-9_-]{1,40})(?:&|$)/.exec(Q);
