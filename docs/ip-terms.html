@@ -18,10 +18,10 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="assets/style.css">
 <script type="application/ld+json">
-{"@context": "https://schema.org", "@type": "Article", "headline": "双 ISP 是什么意思？住宅 IP、家宽 IP、原生 IP、广播 IP、机房 IP 的区别", "inLanguage": "zh-CN", "datePublished": "2026-12-06", "dateModified": "2026-12-15", "author": {"@type": "Organization", "name": "AntiVPN"}, "mainEntityOfPage": "https://lab.gkismet.com/antivpn/ip-terms.html", "image": "https://lab.gkismet.com/antivpn/assets/og-guide.jpg"}
+{"@context": "https://schema.org", "@type": "Article", "headline": "双 ISP 是什么意思？住宅 IP、家宽 IP、原生 IP、广播 IP、机房 IP 的区别", "inLanguage": "zh-CN", "datePublished": "2026-12-06", "dateModified": "2026-12-23", "author": {"@type": "Organization", "name": "AntiVPN"}, "mainEntityOfPage": "https://lab.gkismet.com/antivpn/ip-terms.html", "image": "https://lab.gkismet.com/antivpn/assets/og-guide.jpg"}
 </script>
 <script type="application/ld+json">
-{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "双 ISP 是什么意思？", "acceptedAnswer": {"@type": "Answer", "text": "不是指两条线路。按 NovixLink 客服 2026-12-01 向我的说明，双 ISP 指的是在 IP 查询结果里，ASN 名称和运营公司这两项的类型标签都是 ISP。不同商家用这个词的含义可能不完全一样，买之前看对方的书面标准。"}}, {"@type": "Question", "name": "住宅 IP 和家宽 IP 有什么区别？", "acceptedAnswer": {"@type": "Answer", "text": "按 NovixLink 官网知识库的说法：ISP 类型 ASN 下的 IP 是住宅 IP；如果这家 ISP 本身就是面向家庭零售宽带的运营商，就是家宽 IP。家宽 IP 是住宅 IP 里更窄的一类，价格也更高。"}}, {"@type": "Question", "name": "原生 IP 和广播 IP 有什么区别？", "acceptedAnswer": {"@type": "Answer", "text": "看的是 IP 的注册地和实际使用地是不是同一个国家。一致的叫原生 IP，不一致的通常叫广播 IP。它和住宅还是机房是两回事：机房 IP 可以是原生的，也可以是广播的。"}}, {"@type": "Question", "name": "原生 IP 和住宅 IP 是一回事吗？", "acceptedAnswer": {"@type": "Answer", "text": "不是。原生看的是注册地和使用地是否一致，住宅看的是 IP 属于哪类运营商。一个 IP 可以是原生的机房 IP，也可以是原生的住宅 IP。"}}, {"@type": "Question", "name": "怎么查自己的 IP 属于哪一类？", "acceptedAnswer": {"@type": "Answer", "text": "用 IP 查询网站或检测脚本看三项：ASN 和运营公司的类型（ISP 还是 Hosting）、使用类型（住宅、家宽还是机房）、注册地和使用地是否一致。不同数据库的判定会不一样，我自己的一台住宅 IP VPS 在 5 个数据库里有 4 个判为家宽、1 个判为机房。"}}]}
+{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "双 ISP 是什么意思？", "acceptedAnswer": {"@type": "Answer", "text": "不是指两条线路。按 NovixLink 客服 2026-12-01 向我的说明，双 ISP 指的是在 IP 查询结果里，ASN 名称和运营公司这两项的类型标签都是 ISP。不同商家用这个词的含义可能不完全一样，买之前看对方的书面标准。"}}, {"@type": "Question", "name": "双 ISP 就是住宅 IP 吗？", "acceptedAnswer": {"@type": "Answer", "text": "不一定。双 ISP 说的是查询结果里的两个标签，不说明机器放在哪里，也不说明是不是家庭宽带。有商家在商品页直接写明，它的双 ISP IP 托管在机房，不是住宅 IP。不过有的数据库就是按标签认住宅的，比如 IPinfo 只要有一个标签是 ISP 就算住宅。所以买之前看商家有没有书面写住宅，买到后多查几个网站。"}}, {"@type": "Question", "name": "住宅 IP 和家宽 IP 有什么区别？", "acceptedAnswer": {"@type": "Answer", "text": "按 NovixLink 官网知识库的说法：ISP 类型 ASN 下的 IP 是住宅 IP；如果这家 ISP 本身就是面向家庭零售宽带的运营商，就是家宽 IP。家宽 IP 是住宅 IP 里更窄的一类，价格也更高。"}}, {"@type": "Question", "name": "原生 IP 和广播 IP 有什么区别？", "acceptedAnswer": {"@type": "Answer", "text": "看的是 IP 的注册地和实际使用地是不是同一个国家。一致的叫原生 IP，不一致的通常叫广播 IP。它和住宅还是机房是两回事：机房 IP 可以是原生的，也可以是广播的。"}}, {"@type": "Question", "name": "原生 IP 和住宅 IP 是一回事吗？", "acceptedAnswer": {"@type": "Answer", "text": "不是。原生看的是注册地和使用地是否一致，住宅看的是 IP 属于哪类运营商。一个 IP 可以是原生的机房 IP，也可以是原生的住宅 IP。"}}, {"@type": "Question", "name": "怎么查自己的 IP 属于哪一类？", "acceptedAnswer": {"@type": "Answer", "text": "用 IP 查询网站或检测脚本看三项：ASN 和运营公司的类型（ISP 还是 Hosting）、使用类型（住宅、家宽还是机房）、注册地和使用地是否一致。不同数据库的判定会不一样，我自己的一台住宅 IP VPS 在 5 个数据库里有 4 个判为家宽、1 个判为机房。"}}]}
 </script>
 </head>
 <body>
@@ -101,7 +101,16 @@
       <li><strong>运营公司</strong>的类型：实际使用这段 IP 的公司是 ISP 还是机房。</li>
     </ul>
     <p>两项都显示 ISP，就叫「双 ISP」。NovixLink 客服 2026-12-01 向我说明，它们的住宅 IP 交付标准就是看这个：用 IPLense 快速模式查，ASN 名称和运营公司的类型标签都是「ISP」，IP 属性显示「住宅」或「家宽」。</p>
-    <p>反过来，如果只有一项是 ISP、另一项是机房，一些数据库就可能把它判成机房 IP。这也是商家强调「双」的原因。</p>
+    <h3 id="mixed-labels">一项是 ISP、一项是机房，算什么？</h3>
+    <p>看你用哪家数据库，各家的规则不一样：</p>
+    <ul>
+      <li><strong>两项都是 ISP：</strong>就是「双 ISP」。</li>
+      <li><strong>只有一项是 ISP：</strong>IPinfo 会算成住宅，别的数据库可能判成机房。</li>
+      <li><strong>两项都是机房：</strong>就是机房 IP。</li>
+    </ul>
+    <p>第二条的依据是 <a href="https://ipinfo.io/developers/terminology" rel="noopener" target="_blank">IPinfo 官方的名词表</a>（2026-12-23 查看）：ASN 类型或公司类型<strong>有一个是 ISP</strong>，它就把这个 IP 当成住宅。所以「双」比「单」更稳，但单看一家网站显示「住宅」，不能证明它是双 ISP。</p>
+    <p>标签本身也会判错。IPinfo 在<a href="https://community.ipinfo.io/t/hosting-vs-isp-how-we-decide-the-ip-connection-types/5521" rel="noopener" target="_blank">官方社区</a>解释过：有的小运营商用同一个 ASN 既卖宽带又卖服务器，有些数据库会给整段 IP 只贴一个标签，结果宽带 IP 被当成机房，机房 IP 也会被当成宽带。同一个 IP 在不同网站查出来不一样，这是常见原因之一。</p>
+    <p><strong>所以双 ISP 不等于家庭宽带。</strong>它说的是标签，不说明机器放在哪里。有商家在商品页直接写明，它的双 ISP IP 托管在机房，不是住宅 IP，见<a href="cheap-residential-ip-vps.html">便宜住宅 IP VPS 对比</a>。</p>
     <p class="note">「双 ISP」不代表有两条线路、两个 IP 或两家运营商，也不代表在所有第三方数据库里都会被判成住宅。NovixLink 的官方标准只认 IPLense 快速模式的首次交付结果，不保证其他平台的判定，详见<a href="review.html">测评页里的官方交付标准</a>。</p>
     <p class="muted">⏱ 44 秒竖屏速查：<a href="https://www.youtube.com/shorts/WX6Je0vDHfM" rel="noopener" target="_blank">双 ISP 绝不是双线路！45 秒拆穿 6 个 IP 名词话术（在 YouTube Shorts 上看）</a>。</p>
   </section>
@@ -160,6 +169,8 @@
     <h2>常见问题</h2>
     <h3>双 ISP 是什么意思？</h3>
     <p>不是指两条线路。按 NovixLink 客服 2026-12-01 向我的说明，双 ISP 指的是在 IP 查询结果里，ASN 名称和运营公司这两项的类型标签都是 ISP。不同商家用这个词的含义可能不完全一样，买之前看对方的书面标准。</p>
+    <h3>双 ISP 就是住宅 IP 吗？</h3>
+    <p>不一定。双 ISP 说的是查询结果里的两个标签，不说明机器放在哪里，也不说明是不是家庭宽带。有商家在商品页直接写明，它的双 ISP IP 托管在机房，不是住宅 IP。不过有的数据库就是按标签认住宅的，比如 IPinfo 只要有一个标签是 ISP 就算住宅。所以买之前看商家有没有书面写住宅，买到后多查几个网站。</p>
     <h3>住宅 IP 和家宽 IP 有什么区别？</h3>
     <p>按 NovixLink 官网知识库的说法：ISP 类型 ASN 下的 IP 是住宅 IP；如果这家 ISP 本身就是面向家庭零售宽带的运营商，就是家宽 IP。家宽 IP 是住宅 IP 里更窄的一类，价格也更高。</p>
     <h3>原生 IP 和广播 IP 有什么区别？</h3>
@@ -183,7 +194,7 @@
       <li><a href="plans.html">住宅 IP VPS 怎么选？</a></li>
       <li><a href="review.html">NovixLink 怎么样？住宅 IP VPS 实测测评</a></li>
     </ul>
-    <p class="muted">来源：NovixLink 客服 2026-12-01 的工单答复（双 ISP 和交付标准）；NovixLink 官网知识库「双 ISP 家宽 IP 产品介绍」和各商品页，2026-12-06 看到的版本；原生 / 广播、静态 / 独享按通常的用法解释。</p>
+    <p class="muted">来源：NovixLink 客服 2026-12-01 的工单答复（双 ISP 和交付标准）；NovixLink 官网知识库「双 ISP 家宽 IP 产品介绍」和各商品页，2026-12-06 看到的版本；IPinfo 官方名词表和社区说明，2026-12-23 看到的版本；原生 / 广播、静态 / 独享按通常的用法解释。</p>
   </section>
 </main>
 
