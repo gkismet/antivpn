@@ -24,6 +24,10 @@ var holders = document.querySelectorAll('[data-stock]');
 // can't be reached, the daily data simply stays.
 var LIVE_API = 'https://stockping.meowvps.com/v1/products?merchant=novix';
 var LIVE_EVERY = 30000;
+// 2026-12-23：北京时间 13:05–14:30（最常补货的时段）前台改 10 秒一次，其他时间 30 秒。
+var PEAK_EVERY = 10000, lastLivePoll = 0;
+function inPeak() { var b = new Date(Date.now() + 8 * 3600000), m = b.getUTCHours() * 60 + b.getUTCMinutes(); return m >= 785 && m < 870; }
+function liveTick() { if (document.visibilityState === 'hidden' || inPeak() || Date.now() - lastLivePoll >= LIVE_EVERY - 1000) { pollLive(); } }
 var stockData = null, liveAt = null, liveFail = false;
 // 2026-12-12：六六云美西 9929 优化线路（同一个公开监测接口，line p187）是否有货；查不到就不显示六六云提示。
 var c666 = false;
@@ -134,7 +138,7 @@ function renderStock() {
     var html = '';
     if (liveAt) {
       html += '<p class="stock-live"><span class="dot"></span>实时库存 · ' + hhmm(liveAt) + ':' + ('0' + liveAt.getSeconds()).slice(-2) +
-        ' 检查，每 30 秒自动刷新。数据来自第三方补货监测（每几秒查一次官网），下单时以官网为准。</p>';
+        ' 检查，' + (inPeak() ? '补货时段每 10 秒' : '每 30 秒') + '自动刷新。数据来自第三方补货监测（每几秒查一次官网），下单时以官网为准。</p>';
     } else if (liveFail) {
       html += '<p class="muted">实时数据暂时读不到，下面是 ' + esc(data.updated) + ' 人工核对的库存。</p>';
     }
@@ -205,7 +209,7 @@ function applyLive(products) {
   return n;
 }
 // 2026-12-23：很多人开着库存页等补货。NTT、GTT 从全售罄变成有货时，把标签页标题改成「🟢 有货了」，放在后台也看得到。
-// 后台时只在 NTT、GTT 都售罄时查，最多 2 分钟一次（前台照旧 30 秒）。
+// 后台时只在 NTT、GTT 都售罄时查，最多 2 分钟一次（前台 30 秒，补货时段 10 秒）。
 var baseTitle = document.title, homeWasOut = null, lastHiddenPoll = 0;
 // 有货响铃：浏览器要求先点一下才能出声，所以做成访客自己打开的开关（不记住，每次打开页面重新点）。
 var soundOn = false, actx = null;
@@ -252,6 +256,7 @@ function pollLive() {
     if (!homeOut() || Date.now() - lastHiddenPoll < 120000) { return; }
     lastHiddenPoll = Date.now();
   }
+  lastLivePoll = Date.now();
   fetch(LIVE_API, { cache: 'no-store' })
     .then(function (r) { if (!r.ok) { throw new Error(r.status); } return r.json(); })
     .then(function (j) {
@@ -269,7 +274,7 @@ if (holders.length || enNow.length) {
       renderStock();
       pollLive();
       poll666();
-      setInterval(pollLive, LIVE_EVERY);
+      setInterval(liveTick, PEAK_EVERY);
       setInterval(poll666, LIVE_EVERY * 4);
       document.addEventListener('visibilitychange', function () { if (document.visibilityState === 'visible') { pollLive(); } });
     })
