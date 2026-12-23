@@ -56,8 +56,29 @@ function changeText(iso, stock) {
   var held = (stock !== 'out' && h >= 1) ? '，已连续有货 ' + h + ' 小时' : '';
   return (Math.abs(now - d) < 86400000 * 7) ? day + hhmm(d) + (stock === 'out' ? ' 卖完' : ' 上架') + held : '';
 }
+// 2026-12-23：英文价格页（Google 搜 novixlink 时出现的页面）顶部的英文「现在哪些有货」，只按实时数据。
+var enNow = document.querySelectorAll('[data-stock-en]');
+var EN_LINES = { ntt: 'NTT (LAX-CUPN), residential, China-optimized', gtt: 'GTT (LAX-CUPG), residential, China-optimized', cg: 'CG (LAX-BGP), residential',
+  idc: 'IDC two-way (LAX-CUII), datacenter', ddos: 'LAX-IDC, datacenter', fra: 'Frankfurt (FRA-IDC), datacenter', cox: 'Cox Las Vegas, home broadband', bf: 'Beanfield Toronto, home broadband' };
+function renderEn() {
+  if (!enNow.length || !stockData) { return; }
+  if (!liveAt) { enNow.forEach(function (el) { el.innerHTML = ''; }); return; }
+  var t = ('0' + liveAt.getUTCHours()).slice(-2) + ':' + ('0' + liveAt.getUTCMinutes()).slice(-2) + ' UTC';
+  var inn = [], out = [];
+  stockData.lines.forEach(function (l) {
+    if (!EN_LINES[l.id]) { return; }
+    var p = l.plans.filter(function (x) { return x.stock !== 'out'; })[0];
+    if (p) { inn.push('<li><strong>' + EN_LINES[l.id] + '</strong>: in stock, from ' + esc(p.price) + ' CAD/month. <a href="go.html?f=web_en_' + esc(l.id) + (p.pid ? '&amp;pid=' + esc(p.pid) : '') + '" rel="sponsored noopener" target="_blank">Buy (affiliate link) →</a></li>'); }
+    else { out.push(EN_LINES[l.id].split(',')[0]); }
+  });
+  var html = '<div class="note ' + (inn.length ? 'instock' : 'warn') + '"><p><strong>Live stock right now (' + t + ')</strong>, from a public third-party monitor of the NovixLink store; refreshes every 30 seconds. The store has the final word.</p>' +
+    (inn.length ? '<ul>' + inn.join('') + '</ul>' : '<p>Every line is sold out right now.</p>') +
+    (out.length ? '<p class="muted">Sold out: ' + out.join(', ') + '. On weekdays NTT and GTT usually restock around 05:10 UTC (13:10 Beijing); see <a href="#stock">restock pattern</a>.</p>' : '') + '</div>';
+  enNow.forEach(function (el) { el.innerHTML = html; });
+}
 function renderStock() {
   var data = stockData;
+  renderEn();
   var byId = function (id) { return data.lines.filter(function (l) { return l.id === id; })[0]; };
   var lineOut = function (l) { return !l || l.plans.every(function (p) { return p.stock === 'out'; }); };
   var bfLine = byId('bf'), bfIn = bfLine && !lineOut(bfLine);
@@ -239,7 +260,7 @@ function pollLive() {
     })
     .catch(function () { if (!liveAt) { liveFail = true; renderStock(); } });
 }
-if (holders.length) {
+if (holders.length || enNow.length) {
   fetch('stock.json', { cache: 'no-cache' })
     .then(function (r) { return r.json(); })
     .then(function (data) {
