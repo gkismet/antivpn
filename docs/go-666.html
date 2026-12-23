@@ -20,10 +20,10 @@
 </main>
 <script>
 (function () {
-  // 六六云推广参数：任意页面加 ?aff=6059 都算。p= 选落地页：187 = 美西 9929 优化线路（默认），191 = NTT 新 IP，shop = 全部商品。
+  // 六六云推广参数：任意页面加 ?aff=6059 都算。p= 选落地页：187 = 美西 9929 优化线路（默认），191 = NTT 新 IP，shop = 全部商品；2026-12-23 起其他商品编号（2 到 3 位数字）也能直达。
   var PAGES = { '187': 'https://www.666clouds.com/shop/187?aff=6059', '191': 'https://www.666clouds.com/shop/191?aff=6059', 'shop': 'https://www.666clouds.com/shop?aff=6059' };
-  var pm = /[?&]p=(187|191|shop)(?:&|$)/.exec(location.search);
-  var AFF = PAGES[pm ? pm[1] : '187'];
+  var pm = /[?&]p=([0-9]{2,3}|shop)(?:&|$)/.exec(location.search);
+  var AFF = pm ? (PAGES[pm[1]] || 'https://www.666clouds.com/shop/' + pm[1] + '?aff=6059') : PAGES['187'];
   document.getElementById('go').href = AFF;
   var GA_ID = 'G-6YG5RJMF2M';
   var m = /[?&]f=([A-Za-z0-9_-]{1,40})(?:&|$)/.exec(location.search);

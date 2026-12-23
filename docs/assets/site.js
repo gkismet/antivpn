@@ -121,7 +121,7 @@ function renderStock() {
     el.innerHTML = (p666 && lineOut(byId('ntt')) && lineOut(byId('gtt'))) ?
       '<div class="note"><p><strong>NTT、GTT 都售罄了，等不到补货？</strong>另一家商家六六云的「美西原生 IP 双 ISP · 9929 优化线路」有货：' + esc(p666.name) + '，' + esc(p666.price) + '（' + hhmm(p666At) + ' 查到，数据来自同一个第三方监测）。支付宝付款，48 小时内不满意可退。</p>' +
       '<p class="muted">官网没写它是住宅 IP；我没买过，也没测过。建议先月付试用。</p>' +
-      '<div class="btn-row"><a class="btn btn-ghost" href="666clouds.html">先看介绍和区别 →</a>' +
+      '<div class="btn-row"><a class="btn btn-ghost" href="vps-stock.html">6 家现在谁有货 →</a><a class="btn btn-ghost" href="666clouds.html">六六云介绍和区别 →</a>' +
       '<a class="btn btn-ghost" href="go-666.html?f=web_stock_666&amp;p=187" rel="sponsored noopener" target="_blank">去六六云官网（推广链接）→</a></div></div>' : '';
   });
   // 2026-12-15：页面主讲的线路售罄时，先列出 NovixLink 现在有货的美国住宅 IP 线路，按钮直达有货的最低档。只按当前数据。
@@ -324,7 +324,7 @@ document.querySelectorAll('a.video-facade[data-yt]').forEach(function (a) {
 // 2026-12-14：NTT / GTT（有大陆优化、平时常几分钟卖完）有货时，在页面顶部显示一条提示；售罄或查不到就什么都不显示。
 // Claude Code / AI 工具类页面和六六云页面不显示（这些页面不放 NovixLink 推广入口）。
 (function () {
-  if (/claude-code|codex|antigravity|grok|gpt-6|666|cheap-residential|404|go\.html|-en\.html/.test(location.pathname)) { return; }
+  if (/claude-code|codex|antigravity|grok|gpt-6|666|cheap-residential|vps-stock|404|go\.html|-en\.html/.test(location.pathname)) { return; }
   var main = document.querySelector('main');
   if (!main || !window.fetch || document.querySelector('[data-stock-now]')) { return; }  // 页面开头已有实时答案块的不重复
   fetch(LIVE_API, { cache: 'no-store' })
