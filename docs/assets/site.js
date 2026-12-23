@@ -100,8 +100,12 @@ function renderStock() {
     var rest = others.length ? '<p>' + (got.length ? '另外有货：' : '现在就能买的：') + others.map(function (l) {
       return '<a href="' + (here.indexOf(l.id) > -1 ? '#line-' + esc(l.id) : l.id === 'bf' ? 'novixlink-beanfield.html' : 'novixlink-stock.html#stock') + '">' + short(l) + '</a>（' + (l.china ? '有大陆优化' : '没有大陆优化') + (l.id === 'bf' ? '，基本不能退款' + (XMAS ? '；<a href="novixlink-beanfield.html#xmas">季付 5 折到 12-31</a>' : '') : '') + '）';
     }).join('、') + '。</p>' : '';
+    var bell = function (label) {
+      return window.AudioContext || window.webkitAudioContext ? '<button type="button" class="btn btn-ghost" data-sound-toggle style="cursor:pointer;font:inherit;font-weight:700">' + (soundOn ? '🔊 有货响铃：已开启（点这里关闭）' : label) + '</button>' : '';
+    };
     if (got.length) {
-      el.innerHTML = '<div class="note instock"><p><strong>🟢 ' + at + '有货：' + got.map(short).join('、') + '</strong>，住宅 IP，有大陆优化。快的时候几分钟就卖完，下单后马上付款。</p><div class="btn-row">' + got.map(buy).join('') + '</div>' + rest + '<p class="muted">按钮是推广链接，价格是加元，你的价格不变。</p></div>';
+      el.innerHTML = '<div class="note instock"><p><strong>🟢 ' + at + '有货：' + got.map(short).join('、') + '</strong>，住宅 IP，有大陆优化。快的时候几分钟就卖完，下单后马上付款。</p><div class="btn-row">' + got.map(buy).join('') + '</div>' + rest + '<p class="muted">按钮是推广链接，价格是加元，你的价格不变。</p><div class="btn-row">' + bell('🔈 下次补货时响铃（点一下先试听）') + '</div>' +
+        (soundOn ? '<p class="muted">已开启，刚才那一下就是试听，没听到就检查电脑音量和标签页有没有静音。现在有货所以先不响；等 NTT、GTT 都卖完、再上架时会连着响，最多 1 分钟，点一下页面就停。别关这个页面。</p>' : '') + '</div>';
       return;
     }
     var last = 0;
@@ -112,7 +116,7 @@ function renderStock() {
       : '多数日子的首批在北京时间 <strong>13:10 到 13:21</strong> 上架，' + (bm < 780 ? '今天到点再来看。' : '今天没买到，可以明天这个时间再来。');
     el.innerHTML = '<div class="note warn"><p><strong>' + at + ' NTT、GTT 都售罄。</strong>' + tip + '（<a href="novixlink-restock.html#pattern">补货记录</a>）</p>' + rest +
       '<div class="btn-row"><a class="btn btn-primary" href="https://t.me/novixlink_restock" rel="noopener" target="_blank">🔔 上架时提醒我（Telegram）</a>' +
-      (window.AudioContext || window.webkitAudioContext ? '<button type="button" class="btn btn-ghost" data-sound-toggle style="cursor:pointer;font:inherit;font-weight:700">' + (soundOn ? '🔊 有货响铃：已开启（点这里关闭）' : '🔈 开着本页，有货时响铃') + '</button>' : '') +
+      bell('🔈 开着本页，有货时响铃') +
       '<a class="btn btn-ghost" href="go.html?f=web_' + src + '_prereg" rel="sponsored noopener" target="_blank">先注册账号（推广链接）→</a></div>' +
       (soundOn ? '<p class="muted">已开启，刚才那一下就是试听，听不清就把音量调大。NTT 或 GTT 一上架会连着响，最多 1 分钟，点一下页面就停；标签页标题也会变成「🟢 有货了」。别关这个页面；页面在后台时最多 2 分钟查一次。</p>' : '') + '</div>';
   });
@@ -281,7 +285,7 @@ function markTitle() {
 }
 function pollLive() {
   if (document.visibilityState === 'hidden') {
-    if (!homeOut() || Date.now() - lastHiddenPoll < 120000) { return; }
+    if (!(homeOut() || soundOn) || Date.now() - lastHiddenPoll < 120000) { return; }
     lastHiddenPoll = Date.now();
   }
   lastLivePoll = Date.now();
