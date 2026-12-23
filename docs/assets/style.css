@@ -134,6 +134,11 @@ details[open] summary { margin-bottom: 8px; }
 
 @media (max-width: 600px) {
   .hero { padding: 36px 0 20px; }
+  main { overflow-wrap: break-word; }
+  /* 2-3 column tables fit the phone; wider ones keep the sideways scroll */
+  table:not(:has(tr > :nth-child(4))) { min-width: 0; }
+  th, td { padding: 10px 8px; }
+  table:not(:has(tr > :nth-child(3))) td code { overflow-wrap: anywhere; }
   .nav a { padding: 6px 8px; font-size: 14px; }
   [data-stock] th, [data-stock] td { padding: 10px 8px; }
   [data-stock] th { white-space: nowrap; }
