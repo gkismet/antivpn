@@ -40,6 +40,7 @@
       <a href="review.html">测评</a>
       <a href="guide.html">部署教程</a>
       <a href="faq.html" aria-current="page">常见问题</a>
+      <a href="my-vps.html">我的 VPS</a>
       <a href="https://github.com/gkismet/antivpn" rel="noopener">GitHub</a>
     </nav>
   </div>
@@ -57,7 +58,7 @@
       <summary>买了 VPS 自己装不上，能帮忙装吗？</summary>
       <p>可以。通过本站链接买的 NovixLink VPS，在 Telegram 私信 <a href="https://t.me/tala_alicia" rel="noopener" target="_blank">@tala_alicia</a>，先发订单截图核对，再私信发服务器 IP 和 root 密码，我帮你装好，免费。装好后请马上用 <code>passwd</code> 改密码。这是推广者个人帮忙，不是 NovixLink 官方客服，详细说明见 <a href="guide.html#help">部署教程：搭不好找我帮你装</a>。</p>
     </details>
-    <details open>
+    <details open id="connect">
       <summary>部署成功，但客户端连不上</summary>
       <ol>
         <li>在服务器运行 <code>systemctl status antivpn</code>，确认显示 <code>active (running)</code>。不是的话运行 <code>journalctl -u antivpn -n 30</code> 看报错。</li>
@@ -71,7 +72,7 @@
       <summary>安卓手机怎么导入节点？</summary>
       <p>安卓用 <a href="https://github.com/2dust/v2rayNG/releases" rel="noopener">v2rayNG</a>，从官方发布页下载 2.x 版本。打开后点右上角 ＋：「扫描二维码」只能导入第 1 条链接；想三条都导入，把链接复制到手机上再点「从剪贴板导入」。点一下要用的那条，再点右下角的圆形按钮，第一次会弹出系统的 VPN 请求，点确定。2026-12-05 在一台 Pixel 6a 上实测，三条链接都能连上。带截图的步骤见 <a href="android-v2rayng.html">安卓手机 v2rayNG 导入教程</a>。</p>
     </details>
-    <details>
+    <details id="evening">
       <summary>平时正常，晚高峰变慢或时断时续</summary>
       <ol>
         <li>换用脚本给出的第 2 条链接（Hysteria2 + 端口跳跃）。有些运营商会在高峰期对单个 UDP 端口限速，端口跳跃就是针对这种情况。</li>
@@ -99,7 +100,7 @@
       <summary>BBR 开启失败</summary>
       <p>一般是 VPS 使用 OpenVZ / LXC 等容器虚拟化，不允许修改内核参数。不影响节点使用，只是长距离传输少了加速。KVM 架构的 VPS 都可以开启。</p>
     </details>
-    <details>
+    <details id="cn-blocked">
       <summary>海外能连，国内突然全都连不上</summary>
       <p>可能是 IP 在中国大陆不可达。确认方法、能不能免费换 IP、换完后节点怎么改，见 <a href="vps-ip-blocked.html">VPS 的 IP 被墙了怎么办？</a></p>
     </details>

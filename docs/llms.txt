@@ -43,7 +43,7 @@
 - [伪家宽是什么意思？怎么查自己买的是真家宽还是伪家宽（2026-12）](https://lab.gkismet.com/antivpn/fake-residential-ip.html)
 - [IP 纯净度检测：一键查我的 IP，再看类型、风险分、黑名单怎么读（2026）](https://lab.gkismet.com/antivpn/ip-check.html)
 - [静态住宅代理（ISP 代理）和住宅 IP VPS 有什么区别？VPS 后面要不要再接一层住宅出口](https://lab.gkismet.com/antivpn/isp-proxy-vs-vps.html)
-- [我的 VPS：记到期日、续费提醒加进手机日历（免注册）](https://lab.gkismet.com/antivpn/my-vps.html): 小工具，资料只存在浏览器里
+- [我的 VPS：到期提醒、连不上和报错怎么办（免注册）](https://lab.gkismet.com/antivpn/my-vps.html): 小工具，资料只存在浏览器里
 - [大陆优化 VPS 哪家现在有货？6 家 24 款实时库存（9929 / CN2 / CMIN2，2026-12）](https://lab.gkismet.com/antivpn/vps-stock.html): 多商家实时库存
 - [便宜的住宅 IP VPS 推荐：4 家官网核对，约 ¥30/月起，哪家真写了「住宅 IP」（2026-12）](https://lab.gkismet.com/antivpn/cheap-residential-ip-vps.html)
 - [VPS 怎么测速、看回程线路？一条命令测三网延迟和丢包（附 NTT 实测）](https://lab.gkismet.com/antivpn/vps-speed-test.html)

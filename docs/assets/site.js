@@ -14,6 +14,29 @@ document.querySelectorAll('pre').forEach(function (pre) {
   pre.appendChild(btn);
 });
 
+// 从别的页跳到折叠的问答（faq.html#evening）时，自动展开那一条
+function openHash() { var d = location.hash.length > 1 && document.getElementById(location.hash.slice(1)); if (d && d.tagName === 'DETAILS') { d.open = true; d.scrollIntoView(); } }
+openHash(); window.addEventListener('hashchange', openHash);
+
+// 记过到期日的人（「我的 VPS」，只存在本机），7 天内到期时在每一页顶部提醒一行。只读本机数据，不上传。
+(function () {
+  if (EN || document.getElementById('mv-page')) { return; }
+  var main = document.querySelector('main'), best = null, n = new Date(), now = Date.UTC(n.getFullYear(), n.getMonth(), n.getDate());
+  try {
+    JSON.parse(localStorage.getItem('antivpn_my_vps') || '[]').forEach(function (x) {
+      var m = /^(\d{4})-(\d\d)-(\d\d)$/.exec(x && x.due || ''); if (!m) { return; }
+      var d = Math.round((Date.UTC(+m[1], m[2] - 1, +m[3]) - now) / 86400000);
+      if (d <= 7 && d >= -3 && (!best || d < best.d)) { best = { d: d, t: (x.host || 'VPS') + (x.name ? ' · ' + x.name : '') }; }
+    });
+  } catch (e) { return; }
+  if (!best || !main) { return; }
+  var p = document.createElement('p'), a = document.createElement('a');
+  p.className = 'note warn'; p.style.marginTop = '16px';
+  p.textContent = '⏰ 你的 ' + best.t + (best.d < 0 ? ' 已过期 ' + -best.d + ' 天。' : best.d === 0 ? ' 今天到期。' : ' 还剩 ' + best.d + ' 天到期。');
+  a.href = 'my-vps.html'; a.textContent = '去看看 →'; p.appendChild(a);
+  main.insertBefore(p, main.firstChild);
+})();
+
 // Stock tables: <div data-stock="cg,ntt,gtt"></div>
 var STOCK_LABEL = { ok: '有货', low: '库存极少', out: '售罄' };
 function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }

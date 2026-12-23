@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>我的 VPS：记到期日、算还剩几天、加续费提醒到手机日历（免注册）</title>
-<meta name="description" content="买了 VPS 怕忘记续费？填上商家和到期日，页面显示还剩几天，一键把到期前 3 天和前 1 天的提醒加进手机日历。免注册，资料只存在你自己的浏览器里，不上传。">
+<title>我的 VPS：到期提醒、连不上和报错怎么办（免注册）</title>
+<meta name="description" content="买完 VPS 收藏这一页：看还剩几天到期、把续费提醒加进手机日历；连不上、晚上变慢、Claude 和 ChatGPT 报错、IP 评分变差，各点哪里处理。免注册，资料只存在你自己的浏览器里，不上传。">
 <link rel="canonical" href="https://lab.gkismet.com/antivpn/my-vps.html">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-<meta property="og:title" content="我的 VPS：记到期日、算还剩几天、加续费提醒到手机日历（免注册）">
-<meta property="og:description" content="买了 VPS 怕忘记续费？填上商家和到期日，页面显示还剩几天，一键把到期前 3 天和前 1 天的提醒加进手机日历。免注册，资料只存在你自己的浏览器里，不上传。">
+<meta property="og:title" content="我的 VPS：到期提醒、连不上和报错怎么办（免注册）">
+<meta property="og:description" content="买完 VPS 收藏这一页：看还剩几天到期、把续费提醒加进手机日历；连不上、晚上变慢、Claude 和 ChatGPT 报错、IP 评分变差，各点哪里处理。免注册，资料只存在你自己的浏览器里，不上传。">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://lab.gkismet.com/antivpn/my-vps.html">
 <meta property="og:image" content="https://lab.gkismet.com/antivpn/assets/og-guide.jpg">
@@ -17,6 +17,7 @@
 <link rel="stylesheet" href="assets/style.css">
 <style>
 [hidden] { display: none !important; }
+#mv-list { margin-top: 20px; }
 .mv-card { margin-bottom: 16px; }
 .mv-card p { margin: 0 0 8px; overflow-wrap: anywhere; }
 .mv-card h3 { overflow-wrap: anywhere; }
@@ -46,6 +47,7 @@
       <a href="review.html">测评</a>
       <a href="guide.html">部署教程</a>
       <a href="faq.html">常见问题</a>
+      <a href="my-vps.html" aria-current="page">我的 VPS</a>
       <a href="https://github.com/gkismet/antivpn" rel="noopener">GitHub</a>
     </nav>
   </div>
@@ -53,14 +55,60 @@
 
 <main class="wrap" id="mv-page">
   <section class="hero">
-    <h1>我的 VPS：哪天到期，还剩几天</h1>
-    <p class="lead">填一次，以后打开就能看到。还能把续费提醒加进手机日历。<strong>免注册，资料只存在你这台设备的浏览器里，不上传。</strong></p>
+    <h1>我的 VPS</h1>
+    <p class="lead">买完以后，收藏这一页就够了：看哪天到期，出问题时知道点哪里。<strong>免注册，资料只存在你这台设备的浏览器里，不上传。</strong></p>
+    <div class="btn-row"><a class="btn btn-ghost" href="#add">＋ 记一台</a><a class="btn btn-ghost" href="#fix">出问题了</a><a class="btn btn-ghost" href="#ip-monthly">查 IP</a></div>
     <div id="mv-list"><noscript>这一页需要开启 JavaScript。</noscript></div>
     <p class="note" id="mv-msg" role="status"></p>
     <div class="btn-row" id="mv-tools" hidden><button type="button" class="btn btn-ghost" id="mv-export">导出</button><label class="btn btn-ghost mv-file">导入<input type="file" id="mv-import" accept=".json,application/json"></label></div>
   </section>
 
-  <section>
+  <section id="fix">
+    <h2>出问题了，点这里</h2>
+    <div class="grid">
+      <div class="card">
+        <h3>连不上</h3>
+        <p>先换另外两条链接试一次，再看电脑或手机的时间准不准。</p>
+        <p><a href="faq.html#connect" data-mv-fix="connect">5 步排查 →</a><br><a href="faq.html#cn-blocked" data-mv-fix="connect">国外能连、国内全都连不上 →</a></p>
+      </div>
+      <div class="card">
+        <h3>晚上变慢、断断续续</h3>
+        <p>换第 2 条链接；还是慢，再换第 3 条对比。</p>
+        <p><a href="faq.html#evening" data-mv-fix="slow">变慢怎么办 →</a><br><a href="vps-speed-test.html" data-mv-fix="slow">测一下线路 →</a></p>
+      </div>
+      <div class="card">
+        <h3>Claude、ChatGPT 报错</h3>
+        <p>先确认出口 IP 是不是你这台机器，再看报错写的是什么。</p>
+        <p><a href="ai-access-denied.html#steps" data-mv-fix="ai">按步骤排查 →</a><br><a href="chatgpt-verify-loop.html" data-mv-fix="ai">一直弹真人验证 →</a></p>
+      </div>
+      <div class="card">
+        <h3>Google 说地区不支持</h3>
+        <p>IP 在美国也可能被 Google 判错地区，可以找商家客服处理。</p>
+        <p><a href="ai-access-denied.html#google-region" data-mv-fix="gemini">怎么处理 →</a></p>
+      </div>
+      <div class="card">
+        <h3>IP 评分变差</h3>
+        <p>网站都能正常用，就不用处理。很多网站同时难用，再往下查。</p>
+        <p><a href="ip-score-drop.html#quick" data-mv-fix="ip">先对号入座 →</a></p>
+      </div>
+      <div class="card">
+        <h3>想退款或换 IP</h3>
+        <p>NovixLink 退款有时间和流量限制，刚买的话先看条件。</p>
+        <p><a href="novixlink-refund.html" data-mv-fix="refund">退款规则 →</a></p>
+      </div>
+    </div>
+    <p class="note" id="help">还是不行？<strong>通过本站链接买的 NovixLink VPS，装不上可以找我免费帮装</strong>：Telegram 私信 <a href="https://t.me/tala_alicia" rel="noopener" target="_blank" data-mv-fix="help">@tala_alicia</a>，先发订单截图（<a href="guide.html#help">说明</a>）。机器开不了机、退款、换 IP，要找商家的官方工单。</p>
+  </section>
+
+  <section id="ip-monthly">
+    <h2>每月查一次 IP</h2>
+    <p>住宅 IP 的评分会自己变。每月看一眼，出问题时就知道是刚变的，还是一直这样。</p>
+    <p id="mv-ip" class="muted" aria-live="polite"></p>
+    <div class="btn-row"><a class="btn btn-primary" href="ip-check.html#my-ip" data-mv-fix="ipcheck">去查我的 IP</a><button type="button" class="btn btn-ghost" id="mv-ip-done">今天查过了</button><button type="button" class="btn btn-ghost" id="mv-ip-cal">每月提醒我（加到日历）</button></div>
+    <p class="muted">查的是你此刻上网用的出口，先连上自己的节点再查。</p>
+  </section>
+
+  <section id="add">
     <h2>添加一台</h2>
     <form id="mv-form" class="card" autocomplete="off">
       <label>商家<select name="host"><option>NovixLink</option><option>六六云</option><option>ZoroCloud</option><option>丽萨主机</option><option>VMISS</option><option>ZgoVPS</option><option>其他</option></select></label>
@@ -89,7 +137,7 @@
     <h2>相关页面</h2>
     <ul>
       <li><a href="novixlink-refund.html">NovixLink 退款和续费规则</a></li>
-      <li><a href="ip-check.html">查一下你的 IP 现在评分怎么样</a></li>
+      <li><a href="tun-mode.html">v2rayN TUN 模式怎么设置</a></li>
       <li><a href="vps-stock.html">6 家大陆优化 VPS 现在谁有货</a></li>
     </ul>
   </section>
@@ -102,7 +150,7 @@
     <p>© 2026 AntiVPN · <a href="https://github.com/gkismet/antivpn" rel="noopener">GitHub</a></p>
   </div>
 </footer>
-<script src="assets/site.js?v=1223j"></script>
-<script src="assets/my-vps.js?v=1223"></script>
+<script src="assets/site.js?v=1223k"></script>
+<script src="assets/my-vps.js?v=1223b"></script>
 </body>
 </html>

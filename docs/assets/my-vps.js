@@ -71,7 +71,7 @@
     items.sort(function (a, b) { return a.due < b.due ? -1 : a.due > b.due ? 1 : 0; });
     document.getElementById('mv-tools').hidden = false;
     document.getElementById('mv-export').hidden = !items.length;
-    if (!items.length) { box.appendChild(el('p', 'muted', '还没有记录。在下面填一台，下次打开就能看到还剩几天。')); return; }
+    if (!items.length) { box.appendChild(el('p', 'muted', '还没有记录。先记一台，下次打开就能看到还剩几天。')); return; }
     items.forEach(function (it) {
       var n = left(it), c = el('div', 'card mv-card');
       c.appendChild(el('h3', '', title(it)));
@@ -119,6 +119,27 @@
       items = items.filter(function (x) { return ids.indexOf(x.id) < 0; }).concat(a); say('已导入 ' + a.length + ' 台。'); save(); render(); ev('myvps_import');
     }).catch(function () { say('读不出来，请选从这里导出的 .json 文件。'); }).then(function () { input.value = ''; });
   });
+  // 每月查 IP：只记上次查的日期，同样只存在本机
+  var IPKEY = 'antivpn_ip_checked', ipBox = document.getElementById('mv-ip');
+  function ipRender() {
+    var d = null; try { d = parse(localStorage.getItem(IPKEY)); } catch (e) {}
+    var n = d ? Math.round((today() - d) / 86400000) : -1;
+    ipBox.textContent = n < 0 ? '还没有记录。查完点一下「今天查过了」，下次就知道隔了多久。' : '上次查：' + fmt(d) + (n === 0 ? '（今天）。' : '（' + n + ' 天前）。') + (n >= 30 ? '满一个月了，可以再查一次。' : '');
+  }
+  document.getElementById('mv-ip-done').addEventListener('click', function () {
+    var ok = true; try { localStorage.setItem(IPKEY, fmt(today())); } catch (e) { ok = false; }
+    if (ok) { ipRender(); } else { ipBox.textContent = '这个浏览器不让保存（可能是无痕模式），请换普通窗口。'; } ev('myvps_ip_done');
+  });
+  document.getElementById('mv-ip-cal').addEventListener('click', function () {
+    var d = today(); d.setUTCDate(d.getUTCDate() + 1); if (d.getUTCDate() > 28) { d = new Date(Date.UTC(d.getUTCFullYear(), d.getUTCMonth() + 1, 1)); } // 29 到 31 号不是每个月都有
+    var s = fmt(d).replace(/-/g, ''), L = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//AntiVPN//My VPS//ZH', 'CALSCALE:GREGORIAN', 'BEGIN:VEVENT', 'UID:ip-monthly-' + newId() + '@lab.gkismet.com',
+      'DTSTAMP:' + new Date().toISOString().replace(/[-:]|\.\d+/g, ''), 'DTSTART:' + s + 'T100000', 'DTEND:' + s + 'T101000', 'RRULE:FREQ=MONTHLY;COUNT=12', 'SUMMARY:' + icsText('查一次 VPS 的 IP 评分'),
+      'DESCRIPTION:' + icsText('先连上自己的节点，再打开：https://lab.gkismet.com/antivpn/my-vps.html'), 'BEGIN:VALARM', 'ACTION:DISPLAY', 'DESCRIPTION:' + icsText('查 IP'), 'TRIGGER:PT0S', 'END:VALARM', 'END:VEVENT', 'END:VCALENDAR'];
+    download('ip-check-monthly.ics', 'text/calendar;charset=utf-8', L.map(fold).join('\r\n') + '\r\n');
+    ipBox.textContent = '已生成日历文件，打开它就能加入日历：从 ' + fmt(d) + ' 起每月提醒一次，共 12 次。没反应的话，换系统自带浏览器再试。'; ev('myvps_ip_calendar');
+  });
+  document.addEventListener('click', function (e) { var a = e.target.closest && e.target.closest('[data-mv-fix]'); if (a) { ev('myvps_fix', { topic: a.getAttribute('data-mv-fix') }); } });
+  ipRender();
   window.addEventListener('storage', function (e) { if (e.key === KEY) { load(); render(); } });
   load(); render(); toggleOther();
   if (items.length) { ev('myvps_return', { count: items.length }); }
