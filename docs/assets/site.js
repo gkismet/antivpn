@@ -354,10 +354,25 @@ if (GA_ID && location.hostname === 'lab.gkismet.com') {
   window.gtag = function () { window.dataLayer.push(arguments); };
   window.gtag('js', new Date());
   window.gtag('config', GA_ID);
+  // 站内的购买按钮（都写明是推广链接、都在新窗口打开）：点的时候直接换成官网地址，少绕一次跳转页；aff_go 由本页发。右键、中键复制或打开的仍走 go.html。编号要和 go.html、go-666.html 保持一致。
+  var AFF_TO = { novix: 'https://novixlink.com/aff.php?aff=580', zoro: 'https://my.zorocloud.com/aff.php?aff=3099', lisa: 'https://lisahost.com/aff.php?aff=17629' };
+  function direct(a) {
+    var m = /(?:^|\/)(go|go-666)\.html\?(.*)$/.exec(a.getAttribute('href') || ''); if (!m || a.target !== '_blank') { return; }
+    var q = {}; m[2].split('&').forEach(function (x) { var i = x.indexOf('='); if (i > 0) { q[x.slice(0, i)] = x.slice(i + 1); } });
+    var six = m[1] === 'go-666', to, old = a.getAttribute('href');
+    if (six) { to = 'https://www.666clouds.com/shop' + (q.p === 'shop' ? '' : '/' + (/^[0-9]{2,3}$/.test(q.p || '') ? q.p : '187')) + '?aff=6059'; }
+    else { to = q.m && !AFF_TO[q.m] ? '' : AFF_TO[q.m || 'novix'] + (/^[0-9]{1,3}$/.test(q.pid || '') ? '&pid=' + q.pid : ''); }
+    if (!to) { return; }
+    var p = { src: /^[A-Za-z0-9_-]{1,40}$/.test(q.f || '') ? q.f : 'none', transport_type: 'beacon' }; if (six) { p.merchant = '666clouds'; }
+    window.gtag('event', 'aff_go', p);
+    a.href = to; setTimeout(function () { a.setAttribute('href', old); }, 0);
+  }
   // Count clicks on the affiliate link, including links rendered later by the stock table.
   document.addEventListener('click', function (e) {
     var a = e.target && e.target.closest ? e.target.closest('a[href*="novixlink.com/aff.php"], a[href*="go.html"]') : null;
     if (a) { window.gtag('event', 'aff_click', { link_text: (a.textContent || '').trim().slice(0, 60), page_path: location.pathname }); }
+    var go = e.target && e.target.closest ? e.target.closest('a[href*="go.html"], a[href*="go-666.html"]') : null;
+    if (go && !e.defaultPrevented) { direct(go); }
     var tg = e.target && e.target.closest ? e.target.closest('a[href*="t.me/novixlink_restock"]') : null;
     if (tg) { window.gtag('event', 'tg_click', { page_path: location.pathname }); }
   });
