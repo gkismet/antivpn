@@ -43,7 +43,9 @@
     var url = 'https://www.google-analytics.com/g/collect?' + Object.keys(q).filter(function (n) { return q[n] !== ''; }).map(function (n) { return n + '=' + encodeURIComponent(q[n]); }).join('&');
     if (!(navigator.sendBeacon && navigator.sendBeacon(url))) { new Image().src = url; }
   }
-  if (location.hostname === 'lab.gkismet.com') { try { track({ src: src, merchant: '666clouds' }); } catch (e) {} }
+  var skip = false; // 自己人的浏览器不计数，标记由 site.js 写
+  try { skip = localStorage.getItem('antivpn_notrack') === '1'; } catch (e) {}
+  if (!skip && location.hostname === 'lab.gkismet.com') { try { track({ src: src, merchant: '666clouds' }); } catch (e) {} }
   leave();
 })();
 </script>

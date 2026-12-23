@@ -354,6 +354,12 @@ if (holders.length || enNow.length) {
 var GA_ID = 'G-6YG5RJMF2M';
 // 2026-12-21：Telegram 网页预览会把链接里的 & 多转义成 &amp;，统计前先还原，来源标记才认得全。
 if (location.search.indexOf('&amp;') > -1 && history.replaceState) { history.replaceState(null, '', location.pathname + location.search.replace(/&amp;/g, '&') + location.hash); }
+// 2026-12-24：自己人不计数。用 ?utm_source=selftest 或 ?notrack=1 打开过一次的浏览器，以后都不发统计（记在本机，?notrack=0 恢复）；页面和跳转照常。go.html、go-666.html 也认这个标记。
+try {
+  if (/[?&](?:utm_source=selftest|notrack=1)(?:&|$)/.test(location.search)) { localStorage.setItem('antivpn_notrack', '1'); }
+  else if (/[?&]notrack=0(?:&|$)/.test(location.search)) { localStorage.removeItem('antivpn_notrack'); }
+  if (localStorage.getItem('antivpn_notrack') === '1') { window['ga-disable-' + GA_ID] = true; }
+} catch (e) {}
 if (GA_ID && location.hostname === 'lab.gkismet.com') {
   var gaScript = document.createElement('script');
   gaScript.async = true;
