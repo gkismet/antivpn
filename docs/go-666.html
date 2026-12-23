@@ -37,7 +37,7 @@
     var u = /(?:^|; )_ga=GA\d\.\d+\.(\d+\.\d+)/.exec(c), k = /(?:^|; )_ga_6YG5RJMF2M=GS\d\.\d+\.s?(\d+)/.exec(c);
     var cid = u ? u[1] : rnd() + '.' + now, sid = k && now - k[1] < 14400 ? k[1] : '';
     if (!u) { document.cookie = '_ga=GA1.1.' + cid + '; domain=gkismet.com; path=/; max-age=34560000; SameSite=Lax'; }
-    var q = { v: 2, tid: GA_ID, cid: cid, sid: sid || now, sct: 1, seg: 1, _p: rnd(), _s: 1, ul: (navigator.language || '').toLowerCase(), sr: screen.width + 'x' + screen.height, dl: location.href, dr: document.referrer, dt: document.title, en: 'aff_go' };
+    var q = { v: 2, tid: GA_ID, cid: cid, sid: sid || now, sct: 1, seg: 1, _p: rnd(), _s: 1, ul: (navigator.language || '').toLowerCase(), sr: screen.width + 'x' + screen.height, dl: location.href, dr: document.referrer, dt: document.title, en: 'aff_go', _et: 1 };
     if (!sid) { q._ss = 1; } if (!u) { q._fv = 1; }
     for (var n in params) { q['ep.' + n] = params[n]; }
     var url = 'https://www.google-analytics.com/g/collect?' + Object.keys(q).filter(function (n) { return q[n] !== ''; }).map(function (n) { return n + '=' + encodeURIComponent(q[n]); }).join('&');
