@@ -47,12 +47,25 @@ var holders = document.querySelectorAll('[data-stock]');
 // can't be reached, the daily data simply stays.
 var LIVE_API = 'https://stockping.meowvps.com/v1/products?merchant=novix';
 var LIVE_EVERY = 30000;
+// 2026-12-24：监测中断时接口照样返回中断前的旧库存。最后检查超过 3 分钟就再问一次监测状态（避免访客电脑时间不准误判），
+// 确实离线就标上 j.staleAt（最后一次查到的时间），页面不能再写「现在」。
+var LIVE_STATUS = 'https://stockping.meowvps.com/v1/status', STALE_MS = 180000;
+function checkStale(j) {
+  var last = 0;
+  (j.products || []).forEach(function (p) { var t = Date.parse(p.last_checked || ''); if (t > last) { last = t; } });
+  if (!last || Date.now() - last < STALE_MS) { return j; }
+  return fetch(LIVE_STATUS, { cache: 'no-store' }).then(function (r) { return r.json(); }).then(function (d) {
+    var m = (d.merchants || []).filter(function (x) { return x.id === 'novix'; })[0];
+    if (!m || !m.online) { j.staleAt = new Date(last); }
+    return j;
+  }, function () { j.staleAt = new Date(last); return j; });
+}
 // 实时库存：3 秒内的重复请求共用同一次结果（打开页面时表格和顶部提示都要用）。
 var liveReq = null, liveReqAt = 0;
 function getLive() {
   if (!liveReq || Date.now() - liveReqAt > 3000) {
     liveReqAt = Date.now();
-    liveReq = fetch(LIVE_API, { cache: 'no-store' }).then(function (r) { if (!r.ok) { throw new Error(r.status); } return r.json(); });
+    liveReq = fetch(LIVE_API, { cache: 'no-store' }).then(function (r) { if (!r.ok) { throw new Error(r.status); } return r.json(); }).then(checkStale);
   }
   return liveReq;
 }
@@ -60,7 +73,7 @@ function getLive() {
 var PEAK_EVERY = 10000, lastLivePoll = 0;
 function inPeak() { var b = new Date(Date.now() + 8 * 3600000), m = b.getUTCHours() * 60 + b.getUTCMinutes(); return m >= 785 && m < 870; }
 function liveTick() { if (document.visibilityState === 'hidden' || inPeak() || Date.now() - lastLivePoll >= LIVE_EVERY - 1000) { pollLive(); } }
-var stockData = null, liveAt = null, liveFail = false;
+var stockData = null, liveAt = null, liveFail = false, staleAt = null;
 // 2026-12-12：六六云美西 9929 优化线路（同一个公开监测接口，line p187）是否有货；查不到就不显示六六云提示。
 var c666 = false;
 // 2026-12-21：库存页的六六云提示用：9929 线路里有货的最低档 { name, price } 和查到的时间。
@@ -72,6 +85,7 @@ function poll666() {
   fetch('https://stockping.meowvps.com/v1/products?merchant=clouds666', { cache: 'no-store' })
     .then(function (r) { if (!r.ok) { throw new Error(r.status); } return r.json(); })
     .then(function (j) {
+      if ((j.products || []).every(function (x) { return Date.now() - Date.parse(x.last_checked || 0) > 600000; })) { p666 = null; c666 = false; if (stockData) { renderStock(); } return; }
       var inStock = (j.products || []).filter(function (x) { return x.line === 'p187' && x.in_stock && x.price && x.price.cycle === 'month'; })
         .sort(function (a, b) { return a.price.amount - b.price.amount; });
       var ok = (j.products || []).some(function (x) { return x.line === 'p187' && x.in_stock; });
@@ -84,6 +98,9 @@ function poll666() {
 }
 
 function hhmm(d) { return ('0' + d.getHours()).slice(-2) + ':' + ('0' + d.getMinutes()).slice(-2); }
+function staleText() { return (staleAt.toDateString() === new Date().toDateString() ? '' : (staleAt.getMonth() + 1) + '-' + staleAt.getDate() + ' ') + hhmm(staleAt); }
+// 不是实时数据时，写清楚是什么时候的库存。
+function asOf() { return staleAt ? staleText() + ' 最后查到时' : esc(stockData.updated) + ' 核对时'; }
 function changeText(iso, stock) {
   if (!iso) { return ''; }
   var d = new Date(iso), now = new Date();
@@ -98,7 +115,10 @@ var EN_LINES = { ntt: 'NTT (LAX-CUPN), residential, China-optimized', gtt: 'GTT 
   idc: 'IDC two-way (LAX-CUII), datacenter', ddos: 'LAX-IDC, datacenter', fra: 'Frankfurt (FRA-IDC), datacenter', cox: 'Cox Las Vegas, home broadband', bf: 'Beanfield Toronto, home broadband' };
 function renderEn() {
   if (!enNow.length || !stockData) { return; }
-  if (!liveAt) { enNow.forEach(function (el) { el.innerHTML = ''; }); return; }
+  if (!liveAt) {
+    var down = staleAt ? '<div class="note warn"><p><strong>Live stock is unavailable:</strong> the third-party monitor has not been able to check the store since ' + ('0' + staleAt.getUTCHours()).slice(-2) + ':' + ('0' + staleAt.getUTCMinutes()).slice(-2) + ' UTC. Please check the store directly. <a href="go.html?f=web_en_outage" rel="sponsored noopener" target="_blank">Open NovixLink (affiliate link) →</a></p></div>' : '';
+    enNow.forEach(function (el) { el.innerHTML = down; }); return;
+  }
   var t = ('0' + liveAt.getUTCHours()).slice(-2) + ':' + ('0' + liveAt.getUTCMinutes()).slice(-2) + ' UTC';
   var inn = [], out = [];
   stockData.lines.forEach(function (l) {
@@ -120,7 +140,7 @@ function renderStock() {
   var bfLine = byId('bf'), bfIn = bfLine && !lineOut(bfLine);
   // 2026-12-21：库存页开头直接回答「现在有没有货」（只按当前数据）。
   document.querySelectorAll('[data-stock-now]').forEach(function (el) {
-    var at = liveAt ? '现在（' + hhmm(liveAt) + '）' : esc(data.updated) + ' 核对时';
+    var at = liveAt ? '现在（' + hhmm(liveAt) + '）' : asOf();
     var here = [].map.call(holders, function (h) { return h.getAttribute('data-stock'); }).join(',').split(','), src = el.getAttribute('data-stock-now') || 'now';
     var short = function (l) { return esc(l.name.split(' · ')[0]); };
     var buy = function (l) {
@@ -135,6 +155,15 @@ function renderStock() {
     var bell = function (label) {
       return window.AudioContext || window.webkitAudioContext ? '<button type="button" class="btn btn-ghost" data-sound-toggle style="cursor:pointer;font:inherit;font-weight:700">' + (soundOn ? '🔊 有货响铃：已开启（点这里关闭）' : label) + '</button>' : '';
     };
+    if (staleAt) {
+      var pk = new Date(Date.now() + 8 * 3600000), pm = pk.getUTCHours() * 60 + pk.getUTCMinutes();
+      el.innerHTML = '<div class="note warn"><p><strong>⚠️ 库存监测从 ' + staleText() + ' 起中断，现在有没有货，这里查不到。</strong>中断前 NTT、GTT ' + (got.length ? '有货（' + got.map(short).join('、') + '），现在不一定还有' : '都售罄，之后有没有补货不知道') + '。' +
+        (pm >= 780 && pm < 870 ? '<strong>现在正是常补货的时段，别等这页，直接去官网刷新。</strong>' : '急着买就直接去官网看。') + '</p>' +
+        '<div class="btn-row"><a class="btn btn-primary" href="go.html?f=web_' + src + '_outage" rel="sponsored noopener" target="_blank">去官网看有没有货（推广链接）→</a>' +
+        '<a class="btn btn-ghost" href="https://t.me/novixlink_restock" rel="noopener" target="_blank">🔔 Telegram 补货提醒</a>' + (soundOn ? bell('') : '') + '</div>' + MAIL_TIP +
+        '<p class="muted">' + (soundOn ? '响铃要等监测恢复才有用，中断期间不会响。' : '') + 'Telegram 频道另外接了官方的补货邮件，中断时也会推送，可能慢一点。监测恢复后，这里会自动变回实时库存。</p></div>';
+      return;
+    }
     if (got.length) {
       el.innerHTML = '<div class="note instock"><p><strong>🟢 ' + at + '有货：' + got.map(short).join('、') + '</strong>，住宅 IP，有大陆优化。快的时候几分钟就卖完，下单后马上付款。</p><div class="btn-row">' + got.map(buy).join('') + '</div>' + rest + '<p class="muted">按钮是推广链接，价格是加元，你的价格不变。</p><div class="btn-row">' + bell('🔈 下次补货时响铃（点一下先试听）') + '</div>' +
         (soundOn ? '<p class="muted">已开启，刚才那一下就是试听，没听到就检查电脑音量和标签页有没有静音。现在有货所以先不响；等 NTT、GTT 都卖完、再上架时会连着响，最多 1 分钟，点一下页面就停。别关这个页面。</p>' : '') + '</div>';
@@ -167,7 +196,7 @@ function renderStock() {
       return '<li><strong>' + esc(l.id.toUpperCase()) + ' 线路有货</strong>：住宅 IP，' + (l.china ? '有中国大陆回程优化' : '没有中国大陆优化') + '，' + esc(p.price) + ' CAD/月起。' +
         '<a href="go.html?f=web_alt_' + esc(l.id) + (p.pid ? '&amp;pid=' + esc(p.pid) : '') + '" rel="sponsored noopener" target="_blank">去购买（推广链接）→</a></li>';
     });
-    return rows.length ? '<p><strong>不想等的话，NovixLink ' + (liveAt ? '现在' : esc(data.updated) + ' 核对时') + '有货的美国线路：</strong></p><ul>' + rows.join('') + '</ul>' : '';
+    return rows.length ? '<p><strong>不想等的话，NovixLink ' + (liveAt ? '现在' : asOf()) + '有货的美国线路：</strong></p><ul>' + rows.join('') + '</ul>' : '';
   };
   holders.forEach(function (holder) {
     var ids = holder.getAttribute('data-stock').split(',');
@@ -175,6 +204,8 @@ function renderStock() {
     if (liveAt) {
       html += '<p class="stock-live"><span class="dot"></span>实时库存 · ' + hhmm(liveAt) + ':' + ('0' + liveAt.getSeconds()).slice(-2) +
         ' 检查，' + (inPeak() ? '补货时段每 10 秒' : '每 30 秒') + '自动刷新。数据来自第三方补货监测（每几秒查一次官网），下单时以官网为准。</p>';
+    } else if (staleAt) {
+      html += '<p class="note warn"><strong>⚠️ 库存监测从 ' + staleText() + ' 起中断。</strong>下面是中断前的结果，可能已经变了，现在有没有货以官网为准。<a href="go.html?f=web_stock_outage" rel="sponsored noopener" target="_blank">去官网看（推广链接）→</a></p>';
     } else if (liveFail) {
       html += '<p class="muted">实时数据暂时读不到，下面是 ' + esc(data.updated) + ' 人工核对的库存。</p>';
     }
@@ -185,24 +216,24 @@ function renderStock() {
     var alt = altHtml(keep ? shown.slice(0, 1) : shown);
     // 单条线路的专页：主讲的第一条售罄、同表的另一条有货时，也给出替代（比如 Cox 售罄、Beanfield 有货）。
     if (!allOut && alt && keep && lineOut(shown[0])) {
-      html += '<div class="note warn"><p><strong>' + esc(shown[0].name.split(' · ')[0]) + (liveAt ? '现在' : ' ' + esc(data.updated) + ' 核对时') + '全部售罄。</strong></p>' + alt +
+      html += '<div class="note warn"><p><strong>' + esc(shown[0].name.split(' · ')[0]) + (liveAt ? '现在' : ' ' + asOf()) + '全部售罄。</strong></p>' + alt +
         (shown[0].id === 'cox' ? '<p class="muted">注意：这几条是住宅 IP，不是家宽 IP。一定要家宽的，只能等 Cox，或者看下面的加拿大 Beanfield。</p>' : '') + '</div>';
     }
     if (allOut) {
       var others = data.lines.filter(function (l) { return shown.indexOf(l) < 0 && l.plans.some(function (p) { return p.stock !== 'out'; }); });
-      html += '<div class="note warn"><p><strong>' + (liveAt ? '现在' : esc(data.updated) + ' 核对时') + '这里的套餐全部售罄。</strong>美国线路最近多在北京时间 13:10 到 13:21 上架，快的几分钟就卖完，慢的能撑一两个小时（<a href="novixlink-restock.html#pattern">每天的时间表</a>）。<strong>刚卖完的话，过几分钟再刷一次</strong>，常会零星再上架（<a href="novixlink-restock.html#second-chance">记录</a>）。</p>' + alt +
+      html += '<div class="note warn"><p><strong>' + (liveAt ? '现在' : asOf()) + '这里的套餐全部售罄。</strong>美国线路最近多在北京时间 13:10 到 13:21 上架，快的几分钟就卖完，慢的能撑一两个小时（<a href="novixlink-restock.html#pattern">每天的时间表</a>）。<strong>刚卖完的话，过几分钟再刷一次</strong>，常会零星再上架（<a href="novixlink-restock.html#second-chance">记录</a>）。</p>' + alt +
         '<p>' + (alt ? '愿意等这条线路的：' : '') + '首批常常几分钟就卖完，补货时才注册来不及。<strong>先注册好 NovixLink 账号、保持登录</strong>，上架时直接下单。</p>' +
         '<div class="btn-row"><a class="btn btn-primary" href="https://t.me/novixlink_restock" rel="noopener" target="_blank">🔔 订阅补货提醒（Telegram）</a>' +
         '<a class="btn btn-ghost" href="go.html?f=web_prereg" rel="sponsored noopener" target="_blank">先注册账号（推广链接）→</a>' +
         (c666 && !alt ? '<a class="btn btn-ghost" href="666clouds.html">同类有货：六六云 →</a>' : '') +
         (others.indexOf(bfLine) >= 0 ? '<a class="btn btn-ghost" href="novixlink-beanfield.html">加拿大 Beanfield 有货' + (XMAS ? '，季付 5 折' : '') + ' →</a>' : '') + '</div>' +
         (document.querySelector('[data-stock-now]') ? '' : MAIL_TIP) + '<p class="muted">Telegram 频道：首批上架和卖完后再次上架都会推送；非官方频道，点进去可能已经卖完。' +
-        (others.length ? ' 现在有货的其他线路：' + others.map(function (l) { return esc(l.name.split(' · ')[0]); }).join('、') + '（<a href="novixlink-stock.html#stock">全部库存</a>）。' : '') + '</p></div>';
+        (others.length ? (liveAt ? ' 现在' : ' ' + asOf()) + '有货的其他线路：' + others.map(function (l) { return esc(l.name.split(' · ')[0]); }).join('、') + '（<a href="novixlink-stock.html#stock">全部库存</a>）。' : '') + '</p></div>';
     }
     // 2026-12-15：有货的线路排在前面（同组内保持页面写的顺序）；线路多时先给一行汇总，点线路名跳到对应表格。
     var inLines = shown.filter(function (l) { return !lineOut(l); }), outLines = shown.filter(lineOut);
     if (shown.length > 4 && inLines.length) {
-      html += '<p class="note instock"><strong>' + (liveAt ? '现在' : esc(data.updated) + ' 核对时') + '有货：</strong>' + inLines.map(function (l) {
+      html += '<p class="note instock"><strong>' + (liveAt ? '现在' : asOf()) + '有货：</strong>' + inLines.map(function (l) {
         return '<a href="#line-' + esc(l.id) + '">' + esc(l.name.split(' · ')[0]) + '</a>（' + l.plans.filter(function (p) { return p.stock !== 'out'; }).length + ' 档' + (l.china ? '，有大陆优化' : '') + '）';
       }).join('、') + (outLines.length ? '。<span class="muted">其余 ' + outLines.length + ' 条线路售罄。</span>' : '。') + '</p>';
     }
@@ -326,7 +357,12 @@ function pollLive() {
   getLive()
     .then(function (j) {
       if (!j.products || applyLive(j.products) < 8) { throw new Error('no match'); }
-      liveAt = new Date(); liveFail = false; renderStock(); markTitle();
+      if (j.staleAt) {
+        liveAt = null; staleAt = j.staleAt;
+        if (homeWasOut === null) { homeWasOut = homeOut(); } // 恢复后发现有货，照样改标题、响铃
+        document.title = baseTitle; renderStock(); return;
+      }
+      liveAt = new Date(); staleAt = null; liveFail = false; renderStock(); markTitle();
     })
     .catch(function () { if (!liveAt) { liveFail = true; renderStock(); } });
 }
@@ -416,6 +452,7 @@ document.querySelectorAll('a.video-facade[data-yt]').forEach(function (a) {
   if (!main || !window.fetch || document.querySelector('[data-stock-now]')) { return; }  // 页面开头已有实时答案块的不重复
   getLive()
     .then(function (j) {
+      if (j.staleAt) { return; }  // 监测中断，不说「现在有货」
       var have = { nttispipvps: 0, 'us-lacup-isp': 0 }, pid = '';
       (j.products || []).forEach(function (p) { if (p.in_stock && have.hasOwnProperty(p.line)) { have[p.line]++; if (!pid) { pid = (/:([0-9]{1,3})$/.exec(p.id || '') || [])[1] || ''; } } });
       var parts = [];

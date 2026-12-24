@@ -1,9 +1,9 @@
 // 多商家实时库存（vps-stock.html、cheap-residential-ip-vps.html）：读公开监测接口，前台每分钟一次。
-// 监测中断时接口仍会返回旧数据，所以按 last_checked 判断：超过 30 分钟没检查，就显示「查不到」。
+// 监测中断时接口仍会返回旧数据，所以按 last_checked 判断：超过 10 分钟没检查，就显示「查不到」。
 (function () {
   var els = [].slice.call(document.querySelectorAll('.cmp-stock[data-pid]'));
   if (!els.length || !window.fetch) { return; }
-  var API = 'https://stockping.meowvps.com/v1/products?merchant=', EVERY = 60000, STALE = 30 * 60000;
+  var API = 'https://stockping.meowvps.com/v1/products?merchant=', EVERY = 60000, STALE = 10 * 60000;
   var NAME = { novix: 'NovixLink', clouds666: '六六云', zoro: 'ZoroCloud', zgovps: 'ZgoVPS', lisahost: '丽萨主机', vmiss: 'VMISS' };
   var root = document.getElementById('ms'), now = document.getElementById('ms-now'), live = document.getElementById('cmp-live');
   var state = {}, last = 0, ids = [];
