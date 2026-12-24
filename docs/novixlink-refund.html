@@ -18,15 +18,15 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="assets/style.css">
 <script type="application/ld+json">
-{"@context": "https://schema.org", "@type": "Article", "headline": "NovixLink 能退款吗？退款规则、手续费和续费要注意的事", "inLanguage": "zh-CN", "datePublished": "2026-12-10", "dateModified": "2026-12-13", "author": {"@type": "Organization", "name": "AntiVPN"}, "mainEntityOfPage": "https://lab.gkismet.com/antivpn/novixlink-refund.html", "image": "https://lab.gkismet.com/antivpn/assets/og-guide.jpg"}
+{"@context": "https://schema.org", "@type": "Article", "headline": "NovixLink 能退款吗？退款规则、手续费和续费要注意的事", "inLanguage": "zh-CN", "datePublished": "2026-12-10", "dateModified": "2026-12-24", "author": {"@type": "Organization", "name": "AntiVPN"}, "mainEntityOfPage": "https://lab.gkismet.com/antivpn/novixlink-refund.html", "image": "https://lab.gkismet.com/antivpn/assets/og-guide.jpg"}
 </script>
 <script type="application/ld+json">
 {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
 {"@type": "Question", "name": "NovixLink 买了不满意能退款吗？", "acceptedAnswer": {"@type": "Answer", "text": "机房 IP 和双 ISP 住宅 IP 的 VPS 可以：按官网 2026-12-10 的退款说明，付款后 24 小时内、累计流量不超过 10GB、没有违规使用和付款争议、IP 交付后没有新增阻断或黑名单，就能在控制面板自助申请。家宽 IP 线路（Cox、Beanfield）除经确认的初始交付问题外不退。"}},
 {"@type": "Question", "name": "NovixLink 退款扣手续费吗？", "acceptedAnswer": {"@type": "Answer", "text": "退到网站余额不扣费，每月最多两次；退回原支付方式扣退款金额的 5%，每月最多一次。加密货币、网站余额付款的订单只能退到网站余额。走工单人工处理收 1 加元（初始交付问题除外）。"}},
 {"@type": "Question", "name": "NovixLink 用支付宝付款会自动续费扣钱吗？", "acceptedAnswer": {"@type": "Answer", "text": "不会自动扣款。官网说明，系统一般在到期前 5 天出续费账单，只有支持自动扣款的信用卡会扣款；支付宝、加密货币只发账单和提醒，要在到期前自己付，否则到期当天暂停。"}},
-{"@type": "Question", "name": "NovixLink 续费、换 IP 能退款吗？", "acceptedAnswer": {"@type": "Answer", "text": "不能。官网列出的不退项目包括续费、升级降级、余额充值、IPv4 更换费、人工服务费、流量包、独立服务器等。"}}
-]}
+{"@type": "Question", "name": "NovixLink 续费、换 IP 能退款吗？", "acceptedAnswer": {"@type": "Answer", "text": "不能。官网列出的不退项目包括续费、升级降级、余额充值、IPv4 更换费、人工服务费、流量包、独立服务器等。"}},
+{"@type": "Question", "name": "不想用了，能把 VPS 转让给别人吗？", "acceptedAnswer": {"@type": "Answer", "text": "先发工单问官方允不允许过户，不要私下卖账号密码。官网的可接受使用政策写了转售、分租要书面授权，个人之间转让一台算不算，我没有查到明确说法。不转让的话，24 小时、10GB 以内可以退款；过了就在客户中心选「到期日终止」，用到期满。"}}]}
 </script>
 </head>
 <body>
@@ -121,8 +121,24 @@
   <section>
     <h2>续费：支付宝不会自动扣款</h2>
     <p>月付、季付、年付默认会续费，系统一般在到期前 5 天出账单。但<strong>只有支持自动扣款的信用卡会自动扣</strong>；用支付宝、加密货币付的，只会收到账单和提醒，要在到期前自己去付。</p>
-    <p>到期（美国东部时间）没付清，服务当天暂停，官方说一般保留约 48 小时给你补缴，但也有权直接删机。不想续了，在客户中心「取消管理」选<strong>「到期日终止」</strong>，用到周期结束；选「立即取消」会很快删除 VPS 和数据，而且不退钱。</p>
+    <p>到期（美国东部时间）没付清，服务当天暂停，官方说一般保留约 48 小时给你补缴，但也有权直接删机。不想续了，看下面的<a href="#quit">不想用了怎么办</a>。</p>
     <p>怕忘记？把到期日记到<a href="my-vps.html">我的 VPS</a>，能看到还剩几天，还能把提醒加进手机日历，免注册。</p>
+  </section>
+
+  <section id="quit">
+    <h2>不想用了怎么办</h2>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>你的情况</th><th>怎么办</th></tr></thead>
+        <tbody>
+          <tr><td>付款不到 24 小时，流量没超过 10GB</td><td>机房 IP 和住宅 IP 线路，去控制面板点「申请退款」，退到余额不扣费</td></tr>
+          <tr><td>过了 24 小时，或者是 Cox、Beanfield 家宽</td><td>一般退不了。在客户中心「取消管理」选<strong>「到期日终止」</strong>，用到周期结束，不再续费</td></tr>
+          <tr><td>想转给别人</td><td><strong>先发工单问官方允不允许过户</strong>，得到答复再谈</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p><strong>别选「立即取消」。</strong>它会很快删除 VPS 和数据，而且不退钱。</p>
+    <p><strong>别私下把账号密码卖给别人。</strong>账号里有你的邮箱和付款记录，对方拿去滥用，记在你的账号上。官网的可接受使用政策（4.5）写了转售、分租要书面授权；个人之间转让一台算不算，我没有查到明确说法，所以要先问。</p>
   </section>
 
   <section>
@@ -147,6 +163,8 @@
     <p>不会。支付宝只发续费账单和提醒，要到期前自己付；只有支持自动扣款的信用卡会自动扣。</p>
     <h3>IP 被某个平台判成机房、提示地区不支持，能退吗？</h3>
     <p>官网的交付标准只看 IPLense 快速模式里的 ASN、运营公司类型和 IP 属性，风险值、纯净度、平台结果不算。所以这种情况本身不算交付问题，但如果还在 24 小时、10GB 以内，可以走普通退款。</p>
+    <h3>不想用了，能把 VPS 转让给别人吗？</h3>
+    <p>先发工单问官方允不允许过户，不要私下卖账号密码。官网的可接受使用政策写了转售、分租要书面授权，个人之间转让一台算不算，我没有查到明确说法。不转让的话，24 小时、10GB 以内可以退款；过了就在客户中心选「到期日终止」，用到期满。</p>
     <h3>通过推广链接买的，退款规则一样吗？</h3>
     <p>一样。推广链接不改变价格和规则，作者会获得返佣；你退款的话这笔返佣也就没有了。</p>
   </section>
