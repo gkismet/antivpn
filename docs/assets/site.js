@@ -474,7 +474,14 @@ if (GA_ID && location.hostname === 'lab.gkismet.com') {
   window.dataLayer = window.dataLayer || [];
   window.gtag = function () { window.dataLayer.push(arguments); };
   window.gtag('js', new Date());
-  window.gtag('config', GA_ID);
+  // 2026-12-24：库存页有人用程序全天每两三分钟刷新一次，占了大半浏览量。同一浏览器一天打开超过 40 页后不再记浏览，点击照记。
+  var many = false;
+  try {
+    var day = new Date(Date.now() + 28800000).toISOString().slice(0, 10), pv = (localStorage.getItem('antivpn_pv') || '').split('|');
+    var cnt = (pv[0] === day ? Number(pv[1]) || 0 : 0) + 1;
+    localStorage.setItem('antivpn_pv', day + '|' + cnt); many = cnt > 40;
+  } catch (e) {}
+  window.gtag('config', GA_ID, many ? { send_page_view: false } : {});
   // 站内的购买按钮（都写明是推广链接、都在新窗口打开）：点的时候直接换成官网地址，少绕一次跳转页；aff_go 由本页发。右键、中键复制或打开的仍走 go.html。编号要和 go.html、go-666.html 保持一致。
   var AFF_TO = { novix: 'https://novixlink.com/aff.php?aff=580', zoro: 'https://my.zorocloud.com/aff.php?aff=3099', lisa: 'https://lisahost.com/aff.php?aff=17629' };
   function direct(a) {
