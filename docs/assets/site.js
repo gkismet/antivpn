@@ -197,7 +197,7 @@ function renderStock() {
         (pm >= 780 && pm < 870 ? '<strong>现在正是常补货的时段，别等这页，直接去官网刷新。</strong>' : '急着买就直接去官网看。') + '</p>') +
         '<div class="btn-row"><a class="btn btn-primary" href="go.html?f=web_' + src + '_outage" rel="sponsored noopener" target="_blank">去官网看有没有货（推广链接）→</a>' +
         '<a class="btn btn-ghost" href="https://t.me/novixlink_restock" rel="noopener" target="_blank">🔔 Telegram 补货提醒</a>' + (soundOn ? bell('') : '') + '</div>' + MAIL_TIP +
-        '<p class="muted">' + (soundOn ? '中断期间，只有站长看到 NTT、GTT 有货时才会响。' : '') + '中断期间 Telegram 频道只能靠官方补货邮件，会漏推，别只等它。监测恢复后，这里会自动变回实时库存。</p></div>';
+        '<p class="muted">' + (soundOn ? '中断期间，只有站长看到 NTT、GTT 有货时才会响。' : '') + '中断期间 Telegram 频道靠站长手动看官网来推，可能晚推或漏推，别只等它。监测恢复后，这里会自动变回实时库存。</p></div>';
       return;
     }
     if (got.length) {
