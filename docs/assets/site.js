@@ -330,7 +330,7 @@ function pollLive() {
     })
     .catch(function () { if (!liveAt) { liveFail = true; renderStock(); } });
 }
-if (holders.length || enNow.length) {
+if (holders.length || enNow.length || document.querySelector('[data-stock-now]')) {
   getLive().catch(function () {}); // 先发出去，和 stock.json 同时加载，不用一个等一个
   fetch('stock.json', { cache: 'no-cache' })
     .then(function (r) { return r.json(); })
