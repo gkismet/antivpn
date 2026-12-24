@@ -18,7 +18,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="assets/style.css">
 <script type="application/ld+json">
-{"@context": "https://schema.org", "@type": "Article", "headline": "Claude Code 用量用得太快？官方给的省用量办法", "inLanguage": "zh-CN", "datePublished": "2026-12-22", "dateModified": "2026-12-22", "author": {"@type": "Organization", "name": "AntiVPN"}, "mainEntityOfPage": "https://lab.gkismet.com/antivpn/claude-code-save-usage.html", "image": "https://lab.gkismet.com/antivpn/assets/og-guide.jpg"}
+{"@context": "https://schema.org", "@type": "Article", "headline": "Claude Code 用量用得太快？官方给的省用量办法", "inLanguage": "zh-CN", "datePublished": "2026-12-22", "dateModified": "2026-12-24", "author": {"@type": "Organization", "name": "AntiVPN"}, "mainEntityOfPage": "https://lab.gkismet.com/antivpn/claude-code-save-usage.html", "image": "https://lab.gkismet.com/antivpn/assets/og-guide.jpg"}
 </script>
 <script type="application/ld+json">
 {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Claude Code 用量用得太快怎么办？", "acceptedAnswer": {"@type": "Answer", "text": "先输入 /usage 看用量花在哪里（订阅用户能看到技能、子代理、插件、MCP 各占多少）。最有效的几条：换任务前 /clear，对话太长 /compact，简单活用 /model 换 Sonnet，/effort 调低思考强度，关掉不用的 MCP 服务器，CLAUDE.md 控制在 200 行以内。"}}, {"@type": "Question", "name": "/clear 会花用量吗？", "acceptedAnswer": {"@type": "Answer", "text": "不会。官方写明 /clear 不花用量；/compact 在对话很长时要花一些，因为它要先总结。"}}, {"@type": "Question", "name": "/usage 里的 Estimated cost 是我要付的钱吗？", "acceptedAnswer": {"@type": "Answer", "text": "不是。用 Pro、Max、Ultra 订阅时，官方说那个金额不是你的账单，只是按标价在本地估算的。订阅用户主要看下面的套餐用量分布。"}}, {"@type": "Question", "name": "不打字的时候也会花用量吗？", "acceptedAnswer": {"@type": "Answer", "text": "可能会。官方列了几种空闲时也会发请求的情况：会话回顾和空闲时自动压缩、每次回答后的提示建议、定时任务、后台命令的检查、别的会话发来的消息。不用的定时任务和后台任务可以在 /tasks 里结束。"}}, {"@type": "Question", "name": "换成 Sonnet 能省多少？", "acceptedAnswer": {"@type": "Answer", "text": "官方没给具体比例，只说 Sonnet 比 Opus 便宜，建议复杂的多步骤工作用 Opus，其他换 Sonnet；子代理做简单任务可以设成 haiku。"}}]}
@@ -45,6 +45,10 @@
     <h1>Claude Code 用量用得太快？</h1>
     <p class="lead"><strong>先看用量花在哪，再对症省</strong>。下面按官方文档整理，<strong>2026-12-22</strong> 读，以官方为准。已经撞到上限的，看 <a href="claude-code-errors.html#limit">session limit 是什么意思</a>。</p>
     <p class="note">本站不是 Anthropic 的官方网站。</p>
+    <p class="muted">🎬 完整 3 分半省用量视频精讲（不掉线的阿柴 @steadyshibalab）：先敲 /usage 查元凶、官方 10 招省用量（/clear 0 消耗、/effort 降思考、200 行 CLAUDE.md）与 5 种不打字偷跑 Token 暗坑（/tasks）：</p>
+    <div class="video">
+      <a class="video-facade" href="https://www.youtube.com/watch?v=F4WhY333bpw" data-yt="F4WhY333bpw" data-title="Claude Code 额度用太快老撞限额？不打字也在偷跑 Token！2026 官方 10 招省用量：/usage、/clear、/effort 降思考与 /tasks 防偷跑！" rel="noopener" target="_blank"><img src="assets/video-F4WhY333bpw.jpg" alt="视频封面：Claude Code 额度老撞限额？官方 10 招省爆！" width="960" height="540" loading="lazy"><span class="video-play" aria-hidden="true"></span><span class="video-hint">点击播放（视频在 YouTube 上）</span></a>
+    </div>
   </section>
 
   <section id="see">

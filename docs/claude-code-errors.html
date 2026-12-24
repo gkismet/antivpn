@@ -18,7 +18,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="assets/style.css">
 <script type="application/ld+json">
-{"@context": "https://schema.org", "@type": "Article", "headline": "Claude Code 报错怎么办？常见报错的意思和处理办法", "inLanguage": "zh-CN", "datePublished": "2026-12-21", "dateModified": "2026-12-22", "author": {"@type": "Organization", "name": "AntiVPN"}, "mainEntityOfPage": "https://lab.gkismet.com/antivpn/claude-code-errors.html", "image": "https://lab.gkismet.com/antivpn/assets/og-guide.jpg"}
+{"@context": "https://schema.org", "@type": "Article", "headline": "Claude Code 报错怎么办？常见报错的意思和处理办法", "inLanguage": "zh-CN", "datePublished": "2026-12-21", "dateModified": "2026-12-24", "author": {"@type": "Organization", "name": "AntiVPN"}, "mainEntityOfPage": "https://lab.gkismet.com/antivpn/claude-code-errors.html", "image": "https://lab.gkismet.com/antivpn/assets/og-guide.jpg"}
 </script>
 <script type="application/ld+json">
 {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "You've hit your session limit 是什么意思？要等多久？", "acceptedAnswer": {"@type": "Answer", "text": "订阅套餐这一段时间的用量用完了，等到提示里写的 resets 时间就恢复。session（会话）和 weekly（每周）上限所有模型共用，换模型没用；只有写着 Opus limit 或 Sonnet limit 时，用 /model 换到别的系列才能接着用。"}}, {"@type": "Question", "name": "529 Overloaded 是我的用量用完了吗？", "acceptedAnswer": {"@type": "Answer", "text": "不是。529 是服务端暂时满载，不算进你的用量。等几分钟再试，或者用 /model 换一个模型，也可以到 status.claude.com 看有没有公告。"}}, {"@type": "Question", "name": "明明有订阅，为什么提示 Credit balance is too low？", "acceptedAnswer": {"@type": "Answer", "text": "多半是电脑里设了 ANTHROPIC_API_KEY，请求走了那个 API key，没走订阅。用 /status 看 API key 那一行，把这个环境变量去掉，再重新打开 claude。"}}, {"@type": "Question", "name": "登录老是失败怎么办？", "acceptedAnswer": {"@type": "Answer", "text": "官方给的办法是重来一遍：先 /logout，关掉 Claude Code，再运行 claude 重新登录。浏览器没自动打开时，按 c 复制登录网址，自己粘贴到浏览器里。"}}, {"@type": "Question", "name": "安装完提示 command not found: claude 怎么办？", "acceptedAnswer": {"@type": "Answer", "text": "多半是安装目录没加进 PATH。macOS 和 Linux 装在 ~/.local/bin，Windows 装在 %USERPROFILE%\\.local\\bin。把这个目录加进 PATH，再开一个新终端。只装了 VS Code 插件的，终端里本来就没有 claude 命令，要另外装一次。"}}]}
@@ -49,6 +49,7 @@
     <div class="video">
       <a class="video-facade" href="https://www.youtube.com/watch?v=sDPFj6kym04" data-yt="sDPFj6kym04" data-title="Claude Code 报错怎么办？session limit / 529 / 401 / 余额不足 / 连不上 API / 找不到命令，8 大高频报错 3 分钟秒解！" rel="noopener" target="_blank"><img src="assets/video-sDPFj6kym04.jpg" alt="视频封面：Claude Code 报错？一图对照 3 分钟秒解！" width="960" height="540" loading="lazy"><span class="video-play" aria-hidden="true"></span><span class="video-hint">点击播放（视频在 YouTube 上）</span></a>
     </div>
+    <p class="muted">⚡ 45 秒速看短片：<a href="https://www.youtube.com/shorts/6ZNRj3SnwrE" rel="noopener" target="_blank">Claude Code 弹 529 / 401 / 余额不足别重装！3 招直接秒解（Shorts）</a></p>
   </section>
 
   <section id="table">
