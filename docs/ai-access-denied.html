@@ -120,7 +120,7 @@
 
   <section id="google-region">
     <h2>Gemini / Antigravity 提示「当前国家不支持」，但 IP 明明在美国</h2>
-    <p>这种情况和上面几种不一样：IP 在 ipinfo 这类第三方数据库里显示美国，Gemini 却提示当前国家或地区不支持。原因是 <strong>Google 用的是它自己的地区判断</strong>，它把这个 IP 归到了别的地区（常见的是中国大陆，圈子里叫「送中」）。第三方检测再干净也看不出这一项。Antigravity 用的是 Google 账号和 Gemini 模型，会一起受影响。</p>
+    <p>这种情况和上面几种不一样：IP 在 ipinfo 这类第三方数据库里显示美国，Gemini 却提示当前国家或地区不支持。原因是 <strong>Google 用的是它自己的地区判断</strong>，它把这个 IP 归到了别的地区（常见的是中国大陆，圈子里叫「送中」）。第三方检测再干净也看不出这一项。自己怎么查、怎么反馈，见<a href="google-ip-region.html">IP 被 Google 定位到中国怎么办</a>。Antigravity 用的是 Google 账号和 Gemini 模型，会一起受影响。</p>
     <p><strong>我自己遇到过一次。</strong>2026-10-27，我那台 NovixLink VPS 之前用 Gemini 一直正常，这天开始提示当前国家不支持。我发了工单，客服的答复是：</p>
     <ul>
       <li>VPS 本身可以正常访问 Google 服务，问题出在 Google 对这个 IP 的地区判断上。</li>

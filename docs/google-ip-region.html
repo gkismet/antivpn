@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VPS 的 IP 被 Google 定位到中国（送中）怎么办？1 分钟自查和反馈方法（2026-12）</title>
+<meta name="description" content="IP 明明在美国，Google 却当成中国。先用一行命令查 Google 把你的 IP 判成哪个国家，IPv4 和 IPv6 分开查；再看怎么向 Google 反馈、什么时候该找商家，以及哪些做法不建议。">
+<link rel="canonical" href="https://lab.gkismet.com/antivpn/google-ip-region.html">
+<meta property="og:title" content="VPS 的 IP 被 Google 定位到中国（送中）怎么办？">
+<meta property="og:description" content="一行命令查 Google 把你的 IP 判成哪国，再看怎么反馈、多久恢复。">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://lab.gkismet.com/antivpn/google-ip-region.html">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<meta property="og:image" content="https://lab.gkismet.com/antivpn/assets/og-guide.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:site_name" content="AntiVPN">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="assets/style.css">
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "Article", "headline": "VPS 的 IP 被 Google 定位到中国（送中）怎么办？", "inLanguage": "zh-CN", "datePublished": "2026-12-24", "dateModified": "2026-12-24", "author": {"@type": "Organization", "name": "AntiVPN"}, "mainEntityOfPage": "https://lab.gkismet.com/antivpn/google-ip-region.html", "image": "https://lab.gkismet.com/antivpn/assets/og-guide.jpg"}
+</script>
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "什么是「送中」？", "acceptedAnswer": {"@type": "Answer", "text": "圈子里的叫法，指 Google 把一个 IP 判断成在中国大陆，虽然机器实际在美国或别的地方。常见表现是搜索结果页底部写着中国，或者 Gemini 之类的服务提示当前地区不支持。"}}, {"@type": "Question", "name": "ipinfo 显示美国，为什么 Google 说是中国？", "acceptedAnswer": {"@type": "Answer", "text": "因为 Google 用的是它自己的判断，不看 ipinfo 这类第三方数据库。所以第三方检测再干净，也看不出有没有被 Google 定位错。"}}, {"@type": "Question", "name": "多久能恢复？", "acceptedAnswer": {"@type": "Answer", "text": "没有准确时间。Google 的反馈页写着更新 IP 可能要一个多月，而且不会单独回复你。NovixLink 客服对整段 IPv4 的说法是通常半个月到一个月，具体由 Google 决定。"}}, {"@type": "Question", "name": "换一个 IP 能解决吗？", "acceptedAnswer": {"@type": "Answer", "text": "不一定。误判可能是整段一起的，那样在同一段里换一个还是一样。先用命令查清楚，再问商家是不是整段的问题，别急着花钱换。"}}, {"@type": "Question", "name": "IP 改回美国，Gemini 就一定能用吗？", "acceptedAnswer": {"@type": "Answer", "text": "不一定。服务能不能用还要看你的账号和服务自己的地区规则，IP 只是其中一项。"}}]}
+</script>
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap">
+    <a class="logo" href="./">Anti<span>VPN</span></a>
+    <nav class="nav">
+      <a href="./">首页</a>
+      <a href="plans.html">选 VPS</a>
+      <a href="review.html">测评</a>
+      <a href="guide.html">部署教程</a>
+      <a href="faq.html">常见问题</a>
+      <a href="my-vps.html">我的 VPS</a>
+      <a href="https://github.com/gkismet/antivpn" rel="noopener">GitHub</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="hero">
+    <h1>VPS 的 IP 被 Google 定位到中国（送中）怎么办？</h1>
+    <p class="lead"><strong>先查，再反馈，别急着换 IP。</strong>在 VPS 上跑一行命令，就能看到 Google 把你的 IP 判成哪个国家。显示 CN，才是大家说的「送中」。单个 IP 可以自己向 Google 反馈，整段都错了要找商家。</p>
+    <p class="note">我自己遇到过一次：2026-10-27，我的 NovixLink VPS 之前用 Gemini 一直正常，那天开始提示当前国家不支持，客服查了说是 Google 把 IP 判成了中国。下面的反馈规则来自 Google 官方页面和客服答复，都写了日期。</p>
+    <div class="btn-row"><a class="btn btn-primary" href="#check">开始自查</a><a class="btn btn-ghost" href="#report">怎么反馈</a><a class="btn btn-ghost" href="#dont">不建议的做法</a></div>
+  </section>
+
+  <section id="check">
+    <h2>第一步：查 Google 把你的 IP 判成哪国</h2>
+    <p>登录 VPS，IPv4 和 IPv6 各查一次：</p>
+    <pre><code>curl -4 -s https://www.youtube.com/ | grep -oE '"INNERTUBE_CONTEXT_GL":"[A-Z]+"'
+curl -6 -s https://www.youtube.com/ | grep -oE '"INNERTUBE_CONTEXT_GL":"[A-Z]+"'</code></pre>
+    <p>YouTube 是 Google 的，首页源码里带着它给这次访问判断的国家。看引号里的两个字母：</p>
+    <div class="table-wrap">
+      <table style="min-width:0">
+        <thead><tr><th>输出</th><th>说明什么</th></tr></thead>
+        <tbody>
+          <tr><td><code>"US"</code></td><td>Google 认为在美国，IP 没被判错。还打不开某个服务，按<a href="ai-access-denied.html">报错原因</a>另外查</td></tr>
+          <tr><td><code>"CN"</code></td><td>被定位到中国了，看第二步</td></tr>
+          <tr><td>别的国家</td><td>也是判错了，处理办法一样</td></tr>
+          <tr><td>第二行没有输出</td><td>多半是这台 VPS 没有 IPv6，不用管</td></tr>
+          <tr><td>两行都没有输出</td><td>YouTube 返回了别的页面，或网络不通，过一会儿再试</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="note">这是网页源码里的字段，不是 Google 提供的查询接口，以后可能会变。我 2026-12-24 在美国 IP 上试，输出是 <code>"US"</code>；没有试过被判成中国的 IP。</p>
+    <h3>不会用命令，看搜索结果页最下面</h3>
+    <p>连上节点，用无痕窗口打开 Google 随便搜一个词，拉到页面最底下。Google 会写出它判断的位置，还会写依据。按 Google 帮助页的说明：</p>
+    <ul>
+      <li>写着来自<strong>你的互联网地址</strong>：是按 IP 判断的，这才是 IP 的问题。</li>
+      <li>写着来自<strong>你的设备</strong>：是手机或浏览器把定位给了 Google，和 IP 无关。</li>
+      <li>写着根据<strong>过往活动</strong>或<strong>住址、工作地点</strong>：是账号里的记录，也和 IP 无关。</li>
+    </ul>
+  </section>
+
+  <section id="report">
+    <h2>第二步：确认判错了，怎么处理</h2>
+    <h3>单个 IP：自己向 Google 反馈</h3>
+    <ol>
+      <li>打开 Google 官方的 <a href="https://support.google.com/websearch/contact/ip" rel="noopener" target="_blank">Report IP problems</a>，要先登录 Google 账号。</li>
+      <li>填出错的 IP，和这台机器<strong>实际所在</strong>的国家。</li>
+      <li>提交后等。Google 写明<strong>更新可能要一个多月</strong>，也不会单独回复你。</li>
+    </ol>
+    <h3>整段都错了：找商家</h3>
+    <p>同一段的其他用户也遇到，自己一个个反馈没用，发工单给商家。以 NovixLink 为例，客服的说法是：</p>
+    <ul>
+      <li>整段 <strong>IPv4</strong> 被误判，他们有自动程序持续处理，用户不用操作，通常半个月到一个月恢复，具体由 Google 决定（2026-10-27 工单）。</li>
+      <li><strong>IPv6 不在自动处理范围内</strong>，要自己提交（2026-12-22 官方 Telegram 群）。</li>
+      <li>急着用的可以发工单，请他们评估装「Google 分流」，只让 Google 的流量走他们的美国出口。这要提供 root 登录方式，介意的就等恢复。</li>
+    </ul>
+    <p>别的商家规则不同，直接问：「这段 IP 是不是整段被 Google 判错了，你们会不会处理？」</p>
+    <h3>只有 IPv6 判错</h3>
+    <p>VPS 同时有两种地址时，访问 Google 可能会优先走 IPv6。所以第一行是 US、第二行是 CN，照样会出问题。除了提交反馈，也可以先让节点只用 IPv4 出口，等 IPv6 改回来再打开。</p>
+  </section>
+
+  <section id="dont">
+    <h2>不建议的做法</h2>
+    <ul>
+      <li><strong>用插件伪造浏览器位置，或在 Google 账号里填一个假的美国地址。</strong>网上不少教程这么写。你交的是假资料，以后核对付款或身份时可能出问题。</li>
+      <li><strong>马上花钱换 IP。</strong>误判可能是整段一起的，换到同一段还是一样。换 IP 的次数也有限，见<a href="vps-ip-blocked.html#change">换 IP 的规则</a>。</li>
+      <li><strong>只看 ipinfo 或纯净度分数。</strong>它们是第三方数据库，和 Google 的判断是两回事。</li>
+    </ul>
+    <p>另外，IP 改对了，也不等于每个 Google 服务都能用。Gemini 这类服务还看账号和它自己开放的地区，请以官方规则为准。</p>
+  </section>
+
+  <section id="buy">
+    <h2>还没买 VPS，怎么避开</h2>
+    <ul>
+      <li><strong>没有哪家能保证不被判错。</strong>地区是 Google 判断的，商家只能反馈。</li>
+      <li><strong>先月付。</strong>到手当天就跑一遍上面的命令，不合适下个月就不续。别指望因为这个退款，NovixLink 的条件见<a href="novixlink-refund.html">退款规则</a>。</li>
+      <li><strong>先问清楚整段被判错时管不管。</strong>买之前就能问客服。</li>
+    </ul>
+    <div class="btn-row">
+      <a class="btn btn-primary" href="novixlink-stock.html">看 NovixLink 现在哪些有货</a>
+      <a class="btn btn-ghost" href="go.html?f=web_google_region" rel="sponsored noopener" target="_blank">去 NovixLink 官网（推广链接）→</a>
+    </div>
+    <p class="muted">我自己用的是 NovixLink 的 NTT 线路，上面说的误判就发生在它身上。通过推广链接购买，我会获得返佣，你的价格不变。</p>
+  </section>
+
+  <section id="faq">
+    <h2>常见问题</h2>
+    <h3>什么是「送中」？</h3>
+    <p>圈子里的叫法，指 Google 把一个 IP 判断成在中国大陆，虽然机器实际在美国或别的地方。常见表现是搜索结果页底部写着中国，或者 Gemini 之类的服务提示当前地区不支持。</p>
+    <h3>ipinfo 显示美国，为什么 Google 说是中国？</h3>
+    <p>因为 Google 用的是它自己的判断，不看 ipinfo 这类第三方数据库。所以第三方检测再干净，也看不出有没有被 Google 定位错。</p>
+    <h3>多久能恢复？</h3>
+    <p>没有准确时间。Google 的反馈页写着更新 IP 可能要一个多月，而且不会单独回复你。NovixLink 客服对整段 IPv4 的说法是通常半个月到一个月，具体由 Google 决定。</p>
+    <h3>换一个 IP 能解决吗？</h3>
+    <p>不一定。误判可能是整段一起的，那样在同一段里换一个还是一样。先用命令查清楚，再问商家是不是整段的问题，别急着花钱换。</p>
+    <h3>IP 改回美国，Gemini 就一定能用吗？</h3>
+    <p>不一定。服务能不能用还要看你的账号和服务自己的地区规则，IP 只是其中一项。</p>
+  </section>
+
+  <section>
+    <h2>相关页面</h2>
+    <ul>
+      <li><a href="ai-access-denied.html">Access Denied、地区不支持怎么查</a></li>
+      <li><a href="ip-check.html">IP 纯净度怎么查</a></li>
+      <li><a href="ip-score-drop.html">IP 用久了评分变差怎么办？</a></li>
+      <li><a href="vps-ip-blocked.html">VPS 的 IP 被墙了怎么办？</a></li>
+    </ul>
+    <p class="muted">来源：Google 搜索帮助「Report IP problems」和「Understand &amp; manage your location when you search on Google」，2026-12-24 查看；NovixLink 客服 2026-10-27 的工单答复和 2026-12-22 在官方 Telegram 群的说明。</p>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <p class="disclosure">📢 推广说明：本站的 NovixLink、六六云链接为推广链接，通过它们购买作者会获得一定返佣，你的价格不变。本文的价格和规则是作者在所注日期看到的官网状态，以官网为准。</p>
+    <p class="disclosure">⚖️ 本项目仅用于学习、开发测试与合法的跨境办公用途，请遵守当地法律法规。</p>
+    <p>© 2026 AntiVPN · <a href="https://github.com/gkismet/antivpn" rel="noopener">GitHub</a></p>
+  </div>
+</footer>
+<script src="assets/site.js"></script>
+</body>
+</html>
