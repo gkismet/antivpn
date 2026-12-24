@@ -18,7 +18,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="assets/style.css">
 <script type="application/ld+json">
-{"@context": "https://schema.org", "@type": "Article", "headline": "VPS 怎么测速、看回程线路", "inLanguage": "zh-CN", "datePublished": "2026-12-16", "dateModified": "2026-12-18", "author": {"@type": "Organization", "name": "AntiVPN"}, "mainEntityOfPage": "https://lab.gkismet.com/antivpn/vps-speed-test.html", "image": "https://lab.gkismet.com/antivpn/assets/og-guide.jpg"}
+{"@context": "https://schema.org", "@type": "Article", "headline": "VPS 怎么测速、看回程线路", "inLanguage": "zh-CN", "datePublished": "2026-12-16", "dateModified": "2026-12-24", "author": {"@type": "Organization", "name": "AntiVPN"}, "mainEntityOfPage": "https://lab.gkismet.com/antivpn/vps-speed-test.html", "image": "https://lab.gkismet.com/antivpn/assets/og-guide.jpg"}
 </script>
 <script type="application/ld+json">
 {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "VPS 测速用什么命令？", "acceptedAnswer": {"@type": "Answer", "text": "可以用本页的脚本：curl -fsSL https://lab.gkismet.com/antivpn/assets/vps-test.sh | bash。它测带宽、到国内三网的延迟和丢包、回程经过的骨干网，不安装软件，也不上传结果。大约跑 2 分钟，用 80MB 左右流量。"}}, {"@type": "Question", "name": "怎么看 VPS 是不是 9929 或 CN2 线路？", "acceptedAnswer": {"@type": "Answer", "text": "看回程经过的 IP 段：218.105、210.51 开头是联通 9929，59.43 开头是电信 CN2，202.97 是电信 163，219.158 是联通 4837。要从服务器往国内测，从自己电脑测到的是去程。"}}, {"@type": "Question", "name": "丢包多少算正常？", "acceptedAnswer": {"@type": "Answer", "text": "没有统一标准。我的看法是：白天和晚上都接近 0 最好，晚上长期超过 5% 就要留意，最后以自己用着顺不顺为准。只有一个测试地址丢包时先别下结论，可能是对方限制了 ping，换个地址再测。"}}, {"@type": "Question", "name": "晚上 VPS 变慢怎么办？", "acceptedAnswer": {"@type": "Answer", "text": "先在白天和晚上 9 点左右各测一次，对比延迟和丢包。只有晚上变差，多半是线路高峰拥堵；还在退款期内可以按商家规则申请退款，过了就考虑换成有回程优化的线路。"}}]}
@@ -43,7 +43,7 @@
 <main class="wrap">
   <section class="hero">
     <h1>VPS 到手怎么测速、看回程线路？</h1>
-    <p class="lead"><strong>先说结论：别只看下载速度。国内用起来快不快，主要看延迟、丢包和回程线路，而且要在晚上 9 点左右再测一次。</strong>下面这条命令会把这几项一次测完，大约 2 分钟。</p>
+    <p class="lead"><strong>别只看下载速度。国内用起来快不快，主要看延迟、丢包和回程线路，而且晚上 9 点左右要再测一次。</strong>下面这条命令一次测完这几项，大约 2 分钟。</p>
     <p class="note"><strong>说明：</strong>脚本是我写的，可以先打开看完再运行。我在推 NovixLink，页面里的 NovixLink 链接是推广链接，价格不变；脚本本身哪家的 VPS 都能用。</p>
     <div class="btn-row"><a class="btn btn-primary" href="#run">看命令</a><a class="btn btn-ghost" href="#result">看真实结果</a></div>
   </section>
@@ -61,30 +61,35 @@
   </section>
 
   <section id="result">
-    <h2>真实结果：一台 NovixLink NTT</h2>
-    <p>这是我自己的机器：NTT 线路 Pro 档，2 核 2GB，官网标 150Mbps，2026-10-22 开通。下面是 2026-12-16 上午 10:07、傍晚 19:12 和晚上 21:12 三次的结果。</p>
+    <h2>真实结果：一台 NovixLink NTT，3 天测了 10 次</h2>
+    <p>这是我自己的机器：NTT 线路 Pro 档，2 核 2GB，官网标 150Mbps，2026-10-22 开通。2026-12-16 到 12-18 上午、下午、晚上都测过，下表是 10 次里的最低到最高。</p>
     <div class="table-wrap">
       <table style="min-width:0">
-        <thead><tr><th>项目</th><th>10:07</th><th>19:12</th><th>21:12</th></tr></thead>
+        <thead><tr><th>到哪里</th><th>平均延迟</th><th>ping 丢包</th><th>回程看到</th></tr></thead>
         <tbody>
-          <tr><td>下载 / 上传</td><td>136 / 137 Mbps</td><td>134 / 129 Mbps</td><td>136 / 140 Mbps</td></tr>
-          <tr><td><strong>联通</strong><br><span class="muted">北京 / 上海 / 广州</span></td><td>149 / 146 / 182 ms<br><span class="muted">丢包 0 / 0 / 7%</span></td><td>149 / 146 / 182 ms<br><span class="muted">丢包 0 / 0 / 21%</span></td><td>149 / 146 / 182 ms<br><span class="muted">丢包 0 / 0 / 13%</span></td></tr>
-          <tr><td><strong>移动</strong><br><span class="muted">北京 / 上海 / 广州</span></td><td>178 / 157 / 180 ms<br><span class="muted">丢包 1 / 0 / 0%</span></td><td>179 / 155 / 180 ms<br><span class="muted">丢包 0 / 0 / 0%</span></td><td>179 / 160 / 180 ms<br><span class="muted">丢包 3 / 3 / 4%</span></td></tr>
-          <tr><td><strong>电信</strong><br><span class="muted">北京 / 上海 / 广州</span></td><td>217 / 152 / 267 ms<br><span class="muted">丢包 5 / 9 / 3%</span></td><td>179 / 174 / 166 ms<br><span class="muted">丢包 9 / 12 / 12%</span></td><td>180 / 174 / 166 ms<br><span class="muted">丢包 11 / 11 / 15%</span></td></tr>
+          <tr><td><strong>北京联通</strong></td><td>149–150 ms</td><td>0–1%</td><td>9929</td></tr>
+          <tr><td><strong>上海联通</strong></td><td>138–147 ms</td><td>0–2%</td><td>9929</td></tr>
+          <tr><td><strong>广州联通</strong></td><td>179–183 ms</td><td><strong>6–32%</strong></td><td>9929</td></tr>
+          <tr><td><strong>北京移动</strong></td><td>178–187 ms</td><td>0–3%</td><td>移动国际</td></tr>
+          <tr><td><strong>上海移动</strong></td><td>155–163 ms</td><td>0–3%</td><td>移动国际</td></tr>
+          <tr><td><strong>广州移动</strong></td><td>178–184 ms</td><td>0–4%</td><td>移动国际</td></tr>
+          <tr><td><strong>北京电信</strong></td><td>179–219 ms</td><td>5–15%</td><td>9929</td></tr>
+          <tr><td><strong>上海电信</strong></td><td>152–192 ms</td><td>4–18%</td><td>多数 9929，2 次只看到 163</td></tr>
+          <tr><td><strong>广州电信</strong></td><td>163–267 ms</td><td>2–20%</td><td>9929</td></tr>
         </tbody>
       </table>
     </div>
     <ul>
-      <li><strong>移动比较稳</strong>：白天和傍晚丢包都在 1% 以内，晚上 9 点是 3% 到 4%，走的是移动自己的国际线路。</li>
-      <li><strong>联通分地方</strong>：北京和上海延迟最低、没有丢包；<strong>广州傍晚丢了 21%，晚上 9 点 13%</strong>。三个城市的回程都看到了 9929。</li>
-      <li><strong>电信的 ping 丢包偏高，但实际能用</strong>：傍晚和晚上三个城市丢包 9% 到 15%，延迟都在 180ms 以内。我自己就是电信宽带，主要用 Claude、Codex、Antigravity 和看网页，<strong>晚上也顺</strong>。官网只写了联通和移动有优化，打游戏、视频通话这类怕丢包的用途我没试过，建议先买最低档试。</li>
+      <li><strong>移动最稳</strong>：三个城市丢包都没超过 4%，走移动自己的国际线路。</li>
+      <li><strong>联通要看地方</strong>：北京、上海延迟最低，基本不丢包；广州每次都丢，最高到 32%，白天也一样。</li>
+      <li><strong>电信丢包偏高，但我用着顺</strong>：我自己就是电信宽带，主要用 Claude、Codex、Antigravity 和看网页，晚上也顺。官网只写了联通和移动有优化；打游戏、视频通话这类怕丢包的用途我没试过，建议先买最低档试。</li>
     </ul>
-    <p class="muted">只有一台机器、一天三次测试，不代表每台都这样。电信和广州联通每次只测一个地址，丢包也可能是对方限制了 ping。连测 3 天的结果见下面。</p>
+    <p class="muted">只有一台机器，不代表每台都这样。电信和广州联通每次只测一个地址，丢包也可能是对方限制了 ping。回程一列来自其中 9 次有完整记录的测试。</p>
   </section>
 
   <section id="multi">
-    <h2>连测 3 天、10 次：丢包表</h2>
-    <p>同一台机器，12-16 到 12-18 每天测 3 到 4 次，上午、下午、晚上都有（北京时间）。每格是北京 / 上海 / 广州的 ping 丢包，最后一列是下载 / 上传 Mbps。</p>
+    <h2>10 次的明细：丢包和带宽</h2>
+    <p>时间是北京时间。每格是北京 / 上海 / 广州的 ping 丢包，最后一列是下载 / 上传 Mbps。</p>
     <div class="table-wrap">
       <table style="min-width:0">
         <thead><tr><th>时间</th><th>联通</th><th>移动</th><th>电信</th><th>带宽</th></tr></thead>
@@ -103,8 +108,8 @@
       </table>
     </div>
     <ul>
-      <li><strong>带宽基本稳定</strong>：下载 124 到 136、上传 124 到 140 Mbps，多数晚上没有掉；12-18 21:08 下载只有 90（上传 124 正常），只这一次，没有复测；12-18 15:08 那次例外，下载 130、上传只有 23 Mbps。这次只持续了约 8 秒：前 3 秒的下载正常，当时机器上的其他流量只有约 1 Mbps，45 分钟后实际使用跑到 120 Mbps 以上，复测 7 次都在 130 左右。原因没法确定，可能是同一台宿主机上别的用户或 Cloudflare 测速节点的瞬时波动。</li>
-      <li><strong>广州联通丢包最重，白天也重</strong>：10 次在 6% 到 32% 之间。北京、上海联通基本不丢。</li>
+      <li><strong>带宽基本稳定</strong>：10 次里有 8 次，下载和上传都在 124 到 140 Mbps。</li>
+      <li><strong>有两次偏低</strong>：12-18 15:08 上传只有 23 Mbps，约 1 个半小时后复测 7 次都在 130 左右；当晚 21:08 下载 90 Mbps，没有复测。原因都没法确定。</li>
     </ul>
     <p class="muted">这部分由脚本从每次的测试结果自动汇总，原始结果没有改过。</p>
   </section>
@@ -138,7 +143,7 @@
     <ol>
       <li><strong>到手当天就测。</strong>NovixLink 是付款后 24 小时内、流量不超过 10GB 可以申请退款（<a href="novixlink-refund.html">详细规则</a>），别家的期限不一样，先看清楚。</li>
       <li><strong>当天晚上 9 点左右再测一次。</strong>这时用的人最多，普通线路容易在这个点变慢。</li>
-      <li><strong>只看你自己的运营商。</strong>家里是移动宽带，就看移动那三行，别被联通的好成绩带偏。</li>
+      <li><strong>只看你自己的运营商。</strong>家里是移动宽带，就看移动那三行，不用管联通的成绩。</li>
       <li><strong>线路没问题、软件里还是慢，</strong>再去查客户端和节点设置，看<a href="faq.html">常见问题</a>。</li>
     </ol>
     <p>这个脚本不查 IP 类型和风险分，那一项看<a href="ip-check.html">IP 纯净度怎么检测</a>。完全连不上的，看<a href="vps-ip-blocked.html">VPS 连不上怎么判断</a>。</p>
