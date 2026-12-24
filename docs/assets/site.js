@@ -230,8 +230,18 @@ function renderStock() {
         '<p class="muted">' + (soundOn ? '中断期间，只有站长看到 NTT、GTT 有货时才会响。' : '') + '中断期间 Telegram 频道靠站长手动看官网来推，可能晚推或漏推，别只等它。监测恢复后，这里会自动变回实时库存。</p></div>';
       return;
     }
+    // 2026-12-24：有货时，说明 Lite 是不是已经卖完，并给出其他有货档位的直达链接。
+    var tiers = function (l) {
+      var inn = l.plans.filter(function (x) { return x.stock !== 'out'; }), tier = function (p) { return esc(p.name.split(' ')[1] || ''); };
+      var gone = l.plans[0].stock === 'out', more = inn.slice(1);
+      if (!gone && !more.length) { return ''; }
+      return '<p><strong>' + esc(l.id.toUpperCase()) + (gone ? '：' : ' ') + '</strong>' + (gone ? tier(l.plans[0]) + ' 已卖完，' + tier(inn[0]) + ' 还在' + (more.length ? '。' : '。急着用就买这档，不急可以等 ' + tier(l.plans[0]) + ' 再上架。') : '') +
+        (more.length ? '也有货：' + more.map(function (p) {
+          return '<a href="go.html?f=web_' + src + '_' + esc(l.id) + '_more' + (p.pid ? '&amp;pid=' + esc(p.pid) : '') + '" rel="sponsored noopener" target="_blank">' + tier(p) + ' ' + esc(p.price) + '</a>';
+        }).join('、') + '。' : '') + '</p>';
+    };
     if (got.length) {
-      el.innerHTML = '<div class="note instock"><p><strong>🟢 ' + at + '有货：' + got.map(short).join('、') + '</strong>，住宅 IP，有大陆优化。快的时候几分钟就卖完，下单后马上付款。</p><div class="btn-row">' + got.map(buy).join('') + '</div>' + rest + '<p class="muted">按钮是推广链接，价格是加元，你的价格不变。</p><div class="btn-row">' + bell('🔈 下次补货时响铃（点一下先试听）') + '</div>' +
+      el.innerHTML = '<div class="note instock"><p><strong>🟢 ' + at + '有货：' + got.map(short).join('、') + '</strong>，住宅 IP，有大陆优化。快的时候几分钟就卖完，下单后马上付款。</p><div class="btn-row">' + got.map(buy).join('') + '</div>' + got.map(tiers).join('') + rest + '<p class="muted">按钮和档位都是推广链接，价格是加元，你的价格不变。</p><div class="btn-row">' + bell('🔈 下次补货时响铃（点一下先试听）') + '</div>' +
         (soundOn ? '<p class="muted">已开启，刚才那一下就是试听，没听到就检查电脑音量和标签页有没有静音。现在有货所以先不响；等 NTT、GTT 都卖完、再上架时会连着响，最多 1 分钟，点一下页面就停。别关这个页面。</p>' : '') + '</div>';
       return;
     }
