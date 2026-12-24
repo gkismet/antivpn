@@ -21,7 +21,7 @@
 {"@context": "https://schema.org", "@type": "Article", "headline": "VPS 的 IP 被 Google 定位到中国（送中）怎么办？", "inLanguage": "zh-CN", "datePublished": "2026-12-24", "dateModified": "2026-12-24", "author": {"@type": "Organization", "name": "AntiVPN"}, "mainEntityOfPage": "https://lab.gkismet.com/antivpn/google-ip-region.html", "image": "https://lab.gkismet.com/antivpn/assets/og-guide.jpg"}
 </script>
 <script type="application/ld+json">
-{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "什么是「送中」？", "acceptedAnswer": {"@type": "Answer", "text": "圈子里的叫法，指 Google 把一个 IP 判断成在中国大陆，虽然机器实际在美国或别的地方。常见表现是搜索结果页底部写着中国，或者 Gemini 之类的服务提示当前地区不支持。"}}, {"@type": "Question", "name": "ipinfo 显示美国，为什么 Google 说是中国？", "acceptedAnswer": {"@type": "Answer", "text": "因为 Google 用的是它自己的判断，不看 ipinfo 这类第三方数据库。所以第三方检测再干净，也看不出有没有被 Google 定位错。"}}, {"@type": "Question", "name": "多久能恢复？", "acceptedAnswer": {"@type": "Answer", "text": "没有准确时间。Google 的反馈页写着更新 IP 可能要一个多月，而且不会单独回复你。NovixLink 客服对整段 IPv4 的说法是通常半个月到一个月，具体由 Google 决定。"}}, {"@type": "Question", "name": "换一个 IP 能解决吗？", "acceptedAnswer": {"@type": "Answer", "text": "不一定。误判可能是整段一起的，那样在同一段里换一个还是一样。先用命令查清楚，再问商家是不是整段的问题，别急着花钱换。"}}, {"@type": "Question", "name": "IP 改回美国，Gemini 就一定能用吗？", "acceptedAnswer": {"@type": "Answer", "text": "不一定。服务能不能用还要看你的账号和服务自己的地区规则，IP 只是其中一项。"}}]}
+{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "什么是「送中」？", "acceptedAnswer": {"@type": "Answer", "text": "圈子里的叫法，指 Google 把一个 IP 判断成在中国大陆，虽然机器实际在美国或别的地方。常见表现是搜索结果页底部写着中国，或者 Gemini 之类的服务提示当前地区不支持。"}}, {"@type": "Question", "name": "ipinfo 显示美国，为什么 Google 说是中国？", "acceptedAnswer": {"@type": "Answer", "text": "因为 Google 用的是它自己的判断，不看 ipinfo 这类第三方数据库。所以第三方检测再干净，也看不出有没有被 Google 定位错。"}}, {"@type": "Question", "name": "多久能恢复？", "acceptedAnswer": {"@type": "Answer", "text": "没有准确时间。Google 的反馈页写着更新 IP 可能要一个多月，而且不会单独回复你。NovixLink 客服对整段 IPv4 的说法是通常半个月到一个月，具体由 Google 决定。"}}, {"@type": "Question", "name": "换一个 IP 能解决吗？", "acceptedAnswer": {"@type": "Answer", "text": "不一定。误判可能是整段一起的，那样在同一段里换一个还是一样。先用命令查清楚，再问商家是不是整段的问题，别急着花钱换。"}}, {"@type": "Question", "name": "Facebook、Instagram 把 IP 认错地区，也能反馈吗？", "acceptedAnswer": {"@type": "Answer", "text": "Meta 系应用（Facebook、Instagram、Threads、WhatsApp）没有对外的地区纠正渠道，和 Google 不一样。NovixLink 客服 2026-12-24 在官方 Telegram 群说，这种情况他们也修不了；业务需要长期不被认到别的地区的，他们的建议是用动态 IP，而他们卖的是独享静态 IP。所以主要用 Meta 的话，下单前先想清楚。"}}, {"@type": "Question", "name": "IP 改回美国，Gemini 就一定能用吗？", "acceptedAnswer": {"@type": "Answer", "text": "不一定。服务能不能用还要看你的账号和服务自己的地区规则，IP 只是其中一项。"}}]}
 </script>
 </head>
 <body>
@@ -131,6 +131,8 @@ curl -6 -s https://www.youtube.com/ | grep -oE '"INNERTUBE_CONTEXT_GL":"[A-Z]+"'
     <p>没有准确时间。Google 的反馈页写着更新 IP 可能要一个多月，而且不会单独回复你。NovixLink 客服对整段 IPv4 的说法是通常半个月到一个月，具体由 Google 决定。</p>
     <h3>换一个 IP 能解决吗？</h3>
     <p>不一定。误判可能是整段一起的，那样在同一段里换一个还是一样。先用命令查清楚，再问商家是不是整段的问题，别急着花钱换。</p>
+    <h3 id="meta">Facebook、Instagram 把 IP 认错地区，也能反馈吗？</h3>
+    <p>Meta 系应用（Facebook、Instagram、Threads、WhatsApp）没有对外的地区纠正渠道，和 Google 不一样。NovixLink 客服 2026-12-24 在官方 Telegram 群说，这种情况他们也修不了；业务需要长期不被认到别的地区的，他们的建议是用动态 IP，而他们卖的是独享静态 IP。所以主要用 Meta 的话，下单前先想清楚。</p>
     <h3>IP 改回美国，Gemini 就一定能用吗？</h3>
     <p>不一定。服务能不能用还要看你的账号和服务自己的地区规则，IP 只是其中一项。</p>
   </section>
@@ -143,7 +145,7 @@ curl -6 -s https://www.youtube.com/ | grep -oE '"INNERTUBE_CONTEXT_GL":"[A-Z]+"'
       <li><a href="ip-score-drop.html">IP 用久了评分变差怎么办？</a></li>
       <li><a href="vps-ip-blocked.html">VPS 的 IP 被墙了怎么办？</a></li>
     </ul>
-    <p class="muted">来源：Google 搜索帮助「Report IP problems」和「Understand &amp; manage your location when you search on Google」，2026-12-24 查看；NovixLink 客服 2026-10-27 的工单答复和 2026-12-22 在官方 Telegram 群的说明。</p>
+    <p class="muted">来源：Google 搜索帮助「Report IP problems」和「Understand &amp; manage your location when you search on Google」，2026-12-24 查看；NovixLink 客服 2026-10-27 的工单答复和 2026-12-22、12-24 在官方 Telegram 群的说明。</p>
   </section>
 </main>
 
