@@ -18,7 +18,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="assets/style.css">
 <script type="application/ld+json">
-{"@context": "https://schema.org", "@type": "Article", "headline": "伪家宽是什么意思？怎么查", "inLanguage": "zh-CN", "datePublished": "2026-12-15", "dateModified": "2026-12-15", "author": {"@type": "Organization", "name": "AntiVPN"}, "mainEntityOfPage": "https://lab.gkismet.com/antivpn/fake-residential-ip.html", "image": "https://lab.gkismet.com/antivpn/assets/og-guide.jpg"}
+{"@context": "https://schema.org", "@type": "Article", "headline": "伪家宽是什么意思？怎么查", "inLanguage": "zh-CN", "datePublished": "2026-12-15", "dateModified": "2026-12-24", "author": {"@type": "Organization", "name": "AntiVPN"}, "mainEntityOfPage": "https://lab.gkismet.com/antivpn/fake-residential-ip.html", "image": "https://lab.gkismet.com/antivpn/assets/og-guide.jpg"}
 </script>
 <script type="application/ld+json">
 {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "伪家宽是什么意思？", "acceptedAnswer": {"@type": "Answer", "text": "网友的习惯叫法，没有统一标准。一般指 IP 在一些数据库里标着 ISP 或住宅，但它所属的运营商并不向家庭卖宽带，比如骨干网运营商。它和住宅 IP 的范围有重叠：按商家的分类可以叫住宅 IP，按更严的看法不算真家宽。"}}, {"@type": "Question", "name": "怎么查是真家宽还是伪家宽？", "acceptedAnswer": {"@type": "Answer", "text": "先查 ASN，看运营商是不是向当地家庭卖宽带，这一步最关键；再对照两家以上数据库的使用类型；然后看注册信息里的 IP 段归谁；最后看反向解析的主机名。查询结果只能说明归属，证明不了机器真的放在居民家里。"}}, {"@type": "Question", "name": "NovixLink 是伪家宽吗？", "acceptedAnswer": {"@type": "Answer", "text": "看线路。我用的 NTT 线路 IP 归 AS2914 NTT America，它是骨干网运营商，按论坛的说法属于伪家宽，官网把它归为住宅 IP，没有叫它家宽 IP。官网归为家宽 IP 的是 Cox 和 Beanfield 两条线路，月付 $24.99 CAD 起。"}}, {"@type": "Question", "name": "伪家宽能用 ChatGPT、Claude 吗？", "acceptedAnswer": {"@type": "Answer", "text": "我那台 NTT 线路的机器，2026-11-27 检测 ChatGPT 为解锁，2026-12-07 用浏览器打开 Claude 能正常对话。这是一台机器、一个账号的结果，不代表别的 IP 也一样。平台还会看账号和使用行为，并且各有支持地区条款，IP 只是其中一个因素。"}}, {"@type": "Question", "name": "伪家宽和机房 IP 是一回事吗？", "acceptedAnswer": {"@type": "Answer", "text": "不完全是。典型的机房 IP，ASN 和运营公司都标成 Hosting。伪家宽至少有一部分数据库会标成 ISP 或住宅，所以不同网站的结果常常互相矛盾。"}}]}
@@ -45,11 +45,6 @@
     <h1>伪家宽是什么意思？怎么查</h1>
     <p class="lead"><strong>伪家宽，一般指查询结果标着「ISP」或「住宅」，但运营商并不向家庭卖宽带的 IP。</strong>想分辨，先查 IP 归哪家运营商（ASN），再看这家公司卖不卖家庭宽带。只看某个检测网站给的「家宽」标签不够。</p>
     <p class="note">先说明我的立场：我推广 NovixLink，自己用的是它的 NTT 住宅 IP 线路。按论坛上的说法，<strong>这条线路就属于伪家宽</strong>，下面会用它当例子。</p>
-    <p class="muted">🎬 完整 3 分钟视频实测（不掉线的阿柴 @steadyshibalab）：自曝 ¥40 NTT 伪家宽 + 4 步验真 + 真假家宽 3 倍价差账本：</p>
-    <div class="video">
-      <a class="video-facade" href="https://www.youtube.com/watch?v=_mcQM81Enos" data-yt="_mcQM81Enos" data-title="什么是「伪家宽」？自曝我用的 40 元住宅机就是伪家宽！4 步验真 + 跑 Claude/ChatGPT 要不要花 3 倍买真家宽？" rel="noopener" target="_blank"><img src="assets/video-_mcQM81Enos.jpg" alt="视频封面：真家宽 vs 伪家宽，¥40 NTT 实测够用吗？4 步免费验真法" width="960" height="540" loading="lazy"><span class="video-play" aria-hidden="true"></span><span class="video-hint">点击播放（视频在 YouTube 上）</span></a>
-    </div>
-    <p class="muted">⏱ 47 秒竖屏快看版：<a href="https://www.youtube.com/shorts/GMA4nKgHl7U" rel="noopener" target="_blank">买住宅 VPS 踩到「伪家宽」被坑了？自曝我用的 40 元 NTT 就是伪家宽！</a></p>
   </section>
 
   <section>
@@ -66,6 +61,15 @@
       </table>
     </div>
     <p>商家说的「住宅 IP」范围更宽。NovixLink 官网知识库的分法是：ISP 类型 ASN 下的 IP 叫住宅 IP，其中运营商本身做家庭零售宽带的才叫家宽 IP。所以一个 IP 可以在商家那里叫「住宅 IP」，同时被论坛网友叫「伪家宽」。这些词的完整解释见<a href="ip-terms.html">双 ISP、住宅 IP、家宽 IP 的区别</a>。</p>
+  </section>
+
+  <section>
+    <h2>看视频版</h2>
+    <p class="muted">🎬 完整 3 分钟视频实测（不掉线的阿柴 @steadyshibalab）：自曝 ¥40 NTT 伪家宽 + 4 步验真 + 真假家宽 3 倍价差账本：</p>
+    <div class="video">
+      <a class="video-facade" href="https://www.youtube.com/watch?v=_mcQM81Enos" data-yt="_mcQM81Enos" data-title="什么是「伪家宽」？自曝我用的 40 元住宅机就是伪家宽！4 步验真 + 跑 Claude/ChatGPT 要不要花 3 倍买真家宽？" rel="noopener" target="_blank"><img src="assets/video-_mcQM81Enos.jpg" alt="视频封面：真家宽 vs 伪家宽，¥40 NTT 实测够用吗？4 步免费验真法" width="960" height="540" loading="lazy"><span class="video-play" aria-hidden="true"></span><span class="video-hint">点击播放（视频在 YouTube 上）</span></a>
+    </div>
+    <p class="muted">⏱ 47 秒竖屏快看版：<a href="https://www.youtube.com/shorts/GMA4nKgHl7U" rel="noopener" target="_blank">买住宅 VPS 踩到「伪家宽」被坑了？自曝我用的 40 元 NTT 就是伪家宽！</a></p>
   </section>
 
   <section id="check">

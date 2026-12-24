@@ -18,7 +18,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="assets/style.css">
 <script type="application/ld+json">
-{"@context": "https://schema.org", "@type": "Article", "headline": "静态住宅代理（ISP 代理）和住宅 IP VPS 有什么区别？", "inLanguage": "zh-CN", "datePublished": "2026-12-06", "dateModified": "2026-12-12", "author": {"@type": "Organization", "name": "AntiVPN"}, "mainEntityOfPage": "https://lab.gkismet.com/antivpn/isp-proxy-vs-vps.html", "image": "https://lab.gkismet.com/antivpn/assets/og-guide.jpg"}
+{"@context": "https://schema.org", "@type": "Article", "headline": "静态住宅代理（ISP 代理）和住宅 IP VPS 有什么区别？", "inLanguage": "zh-CN", "datePublished": "2026-12-06", "dateModified": "2026-12-24", "author": {"@type": "Organization", "name": "AntiVPN"}, "mainEntityOfPage": "https://lab.gkismet.com/antivpn/isp-proxy-vs-vps.html", "image": "https://lab.gkismet.com/antivpn/assets/og-guide.jpg"}
 </script>
 <script type="application/ld+json">
 {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "静态住宅代理和住宅 IP VPS 有什么区别？", "acceptedAnswer": {"@type": "Answer", "text": "IP 是同一类：都是属于运营商（ISP）的固定 IP，机器放在机房里。区别在卖给你的东西不一样。静态住宅代理只给一个 HTTP 或 SOCKS5 的地址、端口和账号密码，通常要先连自己的 VPS 再转过去；住宅 IP VPS 是一整台服务器，这个 IP 直接绑在机器上，不用再接一层。"}}, {"@type": "Question", "name": "已经有一台 VPS，还要再接 ISP 代理吗？", "acceptedAnswer": {"@type": "Answer", "text": "先查现有 VPS 的 IP。如果已经是注册地和使用地一致的原生 IP，风险分低、没上黑名单，可以先不加。如果是广播 IP 或者评分差，再考虑接一个 ISP 代理当出口，或者换一台自带住宅 IP 的 VPS。接了代理会多一段路，延迟和出故障的环节都会增加。"}}, {"@type": "Question", "name": "ISP 代理和住宅 IP VPS 是真的家庭宽带吗？", "acceptedAnswer": {"@type": "Answer", "text": "都不是。真正的家庭宽带 IP 是流量从一户人家的宽带出去，资源少，一般按流量收费。几美元一个月的 ISP 代理和住宅 IP VPS，都是机房里的服务器配了运营商名下的固定 IP，多数数据库会把它标成住宅或 ISP，也有数据库标成机房。买之前弄清楚买的是什么，拿到手自己查一遍。"}}, {"@type": "Question", "name": "VPS 加 ISP 代理和住宅 IP VPS 哪个便宜？", "acceptedAnswer": {"@type": "Answer", "text": "看你有没有 VPS。按公开实测里 2026-12-03 的价格，一个 ISP 代理每月 3 到 4.9 美元，加一台每月 8 美元的 VPS 是 11 到 13 美元。NovixLink 的住宅 IP VPS，2026-12-06 在官网看到的月付是 CG 线路 5.99 加元、NTT 和 GTT 线路 7.99 加元（官网标注约 5.59 美元）。已经有 VPS 的话只加代理更省，从零开始的话一台住宅 IP VPS 更省。"}}]}
@@ -44,12 +44,7 @@
   <section class="hero">
     <h1>静态住宅代理（ISP 代理）和住宅 IP VPS 有什么区别？</h1>
     <p class="lead">想给 ChatGPT、Claude 这类 AI 工具配一个住宅出口 IP，常见有两种做法：<strong>在普通 VPS 后面接一个 ISP 静态住宅代理</strong>，或者<strong>直接买一台自带住宅 IP 的 VPS</strong>。一句话：两种做法拿到的是同一类 IP，区别在要买几样东西、中间多不多一段路、IP 是不是只有你在用。更新于 <strong>2026-12-06</strong>。</p>
-    <p class="note">先说清楚数据从哪来：我自己用的是一台住宅 IP VPS（NovixLink NTT 线路），这部分是我的实测。<strong>ISP 代理我没有买过</strong>，下面关于 ISP 代理的价格和检测结果，引自 YouTube 作者「早起的大熊猫」2026-12-03 发布的<a href="https://www.youtube.com/watch?v=zTm-JaHVKes" rel="noopener nofollow" target="_blank">公开实测</a>（他自己花钱买了 2 家），不是我测的。</p>
-    <p class="muted">🎬 完整 2 分 40 秒实测对比视频（不掉线的阿柴 @steadyshibalab）：</p>
-    <div class="video">
-      <a class="video-facade" href="https://www.youtube.com/watch?v=VNlQ9v4WvpE" data-yt="VNlQ9v4WvpE" data-title="两段拼接 vs 一体化双 ISP 主机：3 个月账单省 ¥240 实测对比" rel="noopener" target="_blank"><img src="assets/video-VNlQ9v4WvpE.jpg" alt="视频封面：两段拼接 vs 一体化双 ISP 主机：3 个月账单省 ¥240 实测对比" width="960" height="540" loading="lazy"><span class="video-play" aria-hidden="true"></span><span class="video-hint">点击播放（视频在 YouTube 上）</span></a>
-    </div>
-    <p class="muted">⏱ 没时间看长版？<a href="https://www.youtube.com/shorts/30Ydt_MtncM" rel="noopener" target="_blank">46 秒竖屏快看版：两段拼接 vs 一体化双 ISP，3 个月账单直省 ¥240</a></p>
+    <p class="note">我自己用的是一台住宅 IP VPS（NovixLink NTT 线路），这部分是我的实测。<strong>ISP 代理我没有买过</strong>，下面关于 ISP 代理的价格和检测结果，引自 YouTube 作者「早起的大熊猫」2026-12-03 发布的<a href="https://www.youtube.com/watch?v=zTm-JaHVKes" rel="noopener nofollow" target="_blank">公开实测</a>（他自己花钱买了 2 家），不是我测的。</p>
   </section>
 
   <section>
@@ -69,6 +64,15 @@
     </div>
     <p class="muted">ISP 代理的价格是那条公开实测里 2026-12-03 的两家报价；NovixLink 的价格是 2026-12-06 我在官网看到的 Lite 档月付（CG 线路 $5.99 CAD，NTT / GTT 线路 $7.99 CAD，官网标注约 $5.59 USD）。都以各自官网为准。</p>
     <p>也有 ISP 代理商自己做了中转，直接给订阅链接，不用另买 VPS。这种最省事，代价是线路快慢和流量经过谁的服务器都由商家决定。</p>
+  </section>
+
+  <section>
+    <h2>看视频版</h2>
+    <p class="muted">🎬 完整 2 分 40 秒实测对比视频（不掉线的阿柴 @steadyshibalab）：</p>
+    <div class="video">
+      <a class="video-facade" href="https://www.youtube.com/watch?v=VNlQ9v4WvpE" data-yt="VNlQ9v4WvpE" data-title="两段拼接 vs 一体化双 ISP 主机：3 个月账单省 ¥240 实测对比" rel="noopener" target="_blank"><img src="assets/video-VNlQ9v4WvpE.jpg" alt="视频封面：两段拼接 vs 一体化双 ISP 主机：3 个月账单省 ¥240 实测对比" width="960" height="540" loading="lazy"><span class="video-play" aria-hidden="true"></span><span class="video-hint">点击播放（视频在 YouTube 上）</span></a>
+    </div>
+    <p class="muted">⏱ 没时间看长版？<a href="https://www.youtube.com/shorts/30Ydt_MtncM" rel="noopener" target="_blank">46 秒竖屏快看版：两段拼接 vs 一体化双 ISP，3 个月账单直省 ¥240</a></p>
   </section>
 
   <section>

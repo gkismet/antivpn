@@ -19,7 +19,7 @@
 <link rel="preconnect" href="https://stockping.meowvps.com" crossorigin>
 <link rel="stylesheet" href="assets/style.css">
 <script type="application/ld+json">
-{"@context": "https://schema.org", "@type": "Article", "headline": "Claude 用住宅 IP VPS 行不行？一个月的使用记录和 3 步自测", "inLanguage": "zh-CN", "datePublished": "2026-12-07", "dateModified": "2026-12-07", "author": {"@type": "Organization", "name": "AntiVPN"}, "mainEntityOfPage": "https://lab.gkismet.com/antivpn/claude-residential-ip.html", "image": "https://lab.gkismet.com/antivpn/assets/og-guide.jpg"}
+{"@context": "https://schema.org", "@type": "Article", "headline": "Claude 用住宅 IP VPS 行不行？一个月的使用记录和 3 步自测", "inLanguage": "zh-CN", "datePublished": "2026-12-07", "dateModified": "2026-12-24", "author": {"@type": "Organization", "name": "AntiVPN"}, "mainEntityOfPage": "https://lab.gkismet.com/antivpn/claude-residential-ip.html", "image": "https://lab.gkismet.com/antivpn/assets/og-guide.jpg"}
 </script>
 <script type="application/ld+json">
 {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "住宅 IP VPS 能用 Claude 吗？", "acceptedAnswer": {"@type": "Answer", "text": "我自己这台可以：付费订阅账号从 2026-11-07 起一直走这台美国住宅 IP VPS 的节点，到 2026-12-07 约一个月，期间没遇到地区提示，也没被拦。这是一个账号、一台机器的记录，不同 IP、不同账号结果可能不一样，我没有办法替平台保证。"}}, {"@type": "Question", "name": "怎么测一台 VPS 的 IP 能不能访问 Claude？", "acceptedAnswer": {"@type": "Answer", "text": "分三步。在服务器上用 curl 访问 claude.ai 登录页，看有没有被跳到地区不可用的页面；再用 curl 访问 api.anthropic.com 的接口地址，返回 401 或 405 说明接口到得了，返回 403 说明这个 IP 被拒；最后在浏览器里走这台机器的线路打开 claude.ai 发一句话。前两步只是参考，以第三步为准。"}}, {"@type": "Question", "name": "curl 访问 claude.ai 返回 403，是不是这个 IP 不能用？", "acceptedAnswer": {"@type": "Answer", "text": "不一定。claude.ai 的防火墙经常直接拦脚本请求，不管 IP 好坏都可能回 403。我这台机器 curl 返回的就是 403，但浏览器里用了一个月都正常。要看的是最终网址有没有变成地区不可用的页面，以及浏览器里实际能不能对话。"}}, {"@type": "Question", "name": "用 Claude 一定要住宅 IP 吗？", "acceptedAnswer": {"@type": "Answer", "text": "不一定。平台看的不只是 IP 类型，还有 IP 所在地区、有多少人共用、账号和付款信息、浏览器环境等。我只用过这一台住宅 IP 机器，没有拿机房 IP 做过对比，所以说不了哪种一定行、哪种一定不行。"}}]}
@@ -46,12 +46,6 @@
     <h1>Claude 用住宅 IP VPS 行不行？</h1>
     <p class="lead">一句话：<strong>我自己这台可以。</strong>我的 Claude 付费账号从 2026-11-07 起一直走一台美国住宅 IP VPS 的节点，到 2026-12-07 约一个月，期间没遇到地区提示，也没被拦。下面是这台机器的情况、我补做的 3 步检查，以及你怎么在自己的机器上照着测。更新于 <strong>2026-12-07</strong>。</p>
     <p class="note">这是<strong>一个账号、一台机器</strong>的记录，不是对任何商家或线路的保证。不同 IP、不同账号结果可能不一样；平台有自己的支持地区条款，IP 只是它判断的依据之一。</p>
-    <p class="muted">🎬 完整 3 分钟实测与 3 步自测演示视频（不掉线的阿柴 @steadyshibalab）：</p>
-    <div class="video">
-      <a class="video-facade" href="https://www.youtube.com/watch?v=81rej2pMMKQ" data-yt="81rej2pMMKQ" data-title="Claude / ChatGPT 提示 Access Denied 或地区不支持？3 步命令行自测 + Gemini 送中急救指南" rel="noopener" target="_blank"><img src="assets/video-81rej2pMMKQ.jpg" alt="视频封面：Claude 地区报错 3 步自测 + 付费账号 30 天记录 + Gemini 送中急救" width="960" height="540" loading="lazy"><span class="video-play" aria-hidden="true"></span><span class="video-hint">点击播放（视频在 YouTube 上）</span></a>
-    </div>
-    <p class="muted">⏱ 46 秒竖屏快看版：<a href="https://www.youtube.com/shorts/XXD3lGhLGJI" rel="noopener" target="_blank">Claude 弹 Access Denied 或 Gemini 送中？2 条命令 + 免费分流秒排查</a></p>
-    <p class="muted">🎬 更多实测视频：<a href="https://www.youtube.com/playlist?list=PLOseHnSLwIsk" rel="noopener" target="_blank">AI 稳定环境实测｜Claude · Cursor · ChatGPT</a> · <a href="https://www.youtube.com/watch?v=36U1BwnN2nA" rel="noopener" target="_blank">新买住宅主机开机 4 步验真清单</a></p>
   </section>
 
   <section>
@@ -68,6 +62,16 @@
         </tbody>
       </table>
     </div>
+  </section>
+
+  <section>
+    <h2>看视频版</h2>
+    <p class="muted">🎬 完整 3 分钟实测与 3 步自测演示视频（不掉线的阿柴 @steadyshibalab）：</p>
+    <div class="video">
+      <a class="video-facade" href="https://www.youtube.com/watch?v=81rej2pMMKQ" data-yt="81rej2pMMKQ" data-title="Claude / ChatGPT 提示 Access Denied 或地区不支持？3 步命令行自测 + Gemini 送中急救指南" rel="noopener" target="_blank"><img src="assets/video-81rej2pMMKQ.jpg" alt="视频封面：Claude 地区报错 3 步自测 + 付费账号 30 天记录 + Gemini 送中急救" width="960" height="540" loading="lazy"><span class="video-play" aria-hidden="true"></span><span class="video-hint">点击播放（视频在 YouTube 上）</span></a>
+    </div>
+    <p class="muted">⏱ 46 秒竖屏快看版：<a href="https://www.youtube.com/shorts/XXD3lGhLGJI" rel="noopener" target="_blank">Claude 弹 Access Denied 或 Gemini 送中？2 条命令 + 免费分流秒排查</a></p>
+    <p class="muted">🎬 更多实测视频：<a href="https://www.youtube.com/playlist?list=PLOseHnSLwIsk" rel="noopener" target="_blank">AI 稳定环境实测｜Claude · Cursor · ChatGPT</a> · <a href="https://www.youtube.com/watch?v=36U1BwnN2nA" rel="noopener" target="_blank">新买住宅主机开机 4 步验真清单</a></p>
   </section>
 
   <section id="steps">

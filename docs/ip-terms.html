@@ -18,7 +18,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="assets/style.css">
 <script type="application/ld+json">
-{"@context": "https://schema.org", "@type": "Article", "headline": "双 ISP 是什么意思？住宅 IP、家宽 IP、原生 IP、广播 IP、机房 IP 的区别", "inLanguage": "zh-CN", "datePublished": "2026-12-06", "dateModified": "2026-12-23", "author": {"@type": "Organization", "name": "AntiVPN"}, "mainEntityOfPage": "https://lab.gkismet.com/antivpn/ip-terms.html", "image": "https://lab.gkismet.com/antivpn/assets/og-guide.jpg"}
+{"@context": "https://schema.org", "@type": "Article", "headline": "双 ISP 是什么意思？住宅 IP、家宽 IP、原生 IP、广播 IP、机房 IP 的区别", "inLanguage": "zh-CN", "datePublished": "2026-12-06", "dateModified": "2026-12-24", "author": {"@type": "Organization", "name": "AntiVPN"}, "mainEntityOfPage": "https://lab.gkismet.com/antivpn/ip-terms.html", "image": "https://lab.gkismet.com/antivpn/assets/og-guide.jpg"}
 </script>
 <script type="application/ld+json">
 {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "双 ISP 是什么意思？", "acceptedAnswer": {"@type": "Answer", "text": "不是指两条线路。按 NovixLink 客服 2026-12-01 向我的说明，双 ISP 指的是在 IP 查询结果里，ASN 名称和运营公司这两项的类型标签都是 ISP。不同商家用这个词的含义可能不完全一样，买之前看对方的书面标准。"}}, {"@type": "Question", "name": "双 ISP 就是住宅 IP 吗？", "acceptedAnswer": {"@type": "Answer", "text": "不一定。双 ISP 说的是查询结果里的两个标签，不说明机器放在哪里，也不说明是不是家庭宽带。有商家在商品页直接写明，它的双 ISP IP 托管在机房，不是住宅 IP。不过有的数据库就是按标签认住宅的，比如 IPinfo 只要有一个标签是 ISP 就算住宅。所以买之前看商家有没有书面写住宅，买到后多查几个网站。"}}, {"@type": "Question", "name": "住宅 IP 和家宽 IP 有什么区别？", "acceptedAnswer": {"@type": "Answer", "text": "按 NovixLink 官网知识库的说法：ISP 类型 ASN 下的 IP 是住宅 IP；如果这家 ISP 本身就是面向家庭零售宽带的运营商，就是家宽 IP。家宽 IP 是住宅 IP 里更窄的一类，价格也更高。"}}, {"@type": "Question", "name": "原生 IP 和广播 IP 有什么区别？", "acceptedAnswer": {"@type": "Answer", "text": "看的是 IP 的注册地和实际使用地是不是同一个国家。一致的叫原生 IP，不一致的通常叫广播 IP。它和住宅还是机房是两回事：机房 IP 可以是原生的，也可以是广播的。"}}, {"@type": "Question", "name": "原生 IP 和住宅 IP 是一回事吗？", "acceptedAnswer": {"@type": "Answer", "text": "不是。原生看的是注册地和使用地是否一致，住宅看的是 IP 属于哪类运营商。一个 IP 可以是原生的机房 IP，也可以是原生的住宅 IP。"}}, {"@type": "Question", "name": "怎么查自己的 IP 属于哪一类？", "acceptedAnswer": {"@type": "Answer", "text": "用 IP 查询网站或检测脚本看三项：ASN 和运营公司的类型（ISP 还是 Hosting）、使用类型（住宅、家宽还是机房）、注册地和使用地是否一致。不同数据库的判定会不一样，我自己的一台住宅 IP VPS 在 5 个数据库里有 4 个判为家宽、1 个判为机房。"}}]}
@@ -44,12 +44,6 @@
   <section class="hero">
     <h1>双 ISP 是什么意思？</h1>
     <p class="lead"><strong>不是两条线路。</strong>「双 ISP」说的是 IP 查询结果里有两个标签都是 ISP：一个是 ASN（这个 IP 归哪家运营商），一个是运营公司的类型。这是 2026-12-01 NovixLink 客服向我解释的。商品名里常和它连在一起的还有住宅 IP、家宽 IP、原生 IP、广播 IP、静态 IP，这一页把它们一次讲清：每个词看的是什么，怎么自己查，买的时候该看哪一个。</p>
-    <p class="muted">🎬 完整 3 分钟 6 大 IP 名词拆解视频（双 ISP / 原生 / 住宅 / 家宽 / 广播，不掉线的阿柴 @steadyshibalab）：</p>
-    <div class="video">
-      <a class="video-facade" href="https://www.youtube.com/watch?v=LdmDcLAumjs" data-yt="LdmDcLAumjs" data-title="双 ISP 是什么意思？住宅 IP、家宽 IP、原生 IP、广播 IP、机房 IP 一次讲透，买 VPS 不再被话术忽悠！" rel="noopener" target="_blank"><img src="assets/video-LdmDcLAumjs.jpg" alt="视频封面：双 ISP 绝不是双线路，6 大 IP 话术 3 分钟拆透" width="960" height="540" loading="lazy"><span class="video-play" aria-hidden="true"></span><span class="video-hint">点击播放（视频在 YouTube 上）</span></a>
-    </div>
-    <p class="muted">⏱ 44 秒竖屏速查版：<a href="https://www.youtube.com/shorts/WX6Je0vDHfM" rel="noopener" target="_blank">买 VPS 别被「双 ISP」忽悠了！45 秒拆穿 6 个 IP 名词话术</a></p>
-    <p class="muted">🎬 延伸实测：<a href="https://www.youtube.com/watch?v=oml1wZl4xQ4" rel="noopener" target="_blank">NovixLink vs 丽萨主机 vs 六六云硬核横评</a> · <a href="https://www.youtube.com/watch?v=36U1BwnN2nA" rel="noopener" target="_blank">新机开机 4 步验真清单</a> · <a href="https://www.youtube.com/playlist?list=PLKyU_YUj3Vzc" rel="noopener" target="_blank">IP 纯净度体检全集 →</a></p>
     <p class="note">这些都是行业里的习惯叫法，没有统一标准，不同商家的用法可能不完全一样。下面的解释以 NovixLink 官网和客服的说法为主，其余是通常的用法，我会分别注明。</p>
   </section>
 
@@ -69,6 +63,16 @@
       </table>
     </div>
     <p>关键是这几组词回答的是<strong>不同的问题</strong>，可以叠在一起。比如「美国双 ISP 原生住宅 IP」这个商品名，是把三件事写在了一起：标签是双 ISP，注册地和使用地一致，类型是住宅。</p>
+  </section>
+
+  <section>
+    <h2>看视频版</h2>
+    <p class="muted">🎬 完整 3 分钟 6 大 IP 名词拆解视频（双 ISP / 原生 / 住宅 / 家宽 / 广播，不掉线的阿柴 @steadyshibalab）：</p>
+    <div class="video">
+      <a class="video-facade" href="https://www.youtube.com/watch?v=LdmDcLAumjs" data-yt="LdmDcLAumjs" data-title="双 ISP 是什么意思？住宅 IP、家宽 IP、原生 IP、广播 IP、机房 IP 一次讲透，买 VPS 不再被话术忽悠！" rel="noopener" target="_blank"><img src="assets/video-LdmDcLAumjs.jpg" alt="视频封面：双 ISP 绝不是双线路，6 大 IP 话术 3 分钟拆透" width="960" height="540" loading="lazy"><span class="video-play" aria-hidden="true"></span><span class="video-hint">点击播放（视频在 YouTube 上）</span></a>
+    </div>
+    <p class="muted">⏱ 44 秒竖屏速查版：<a href="https://www.youtube.com/shorts/WX6Je0vDHfM" rel="noopener" target="_blank">买 VPS 别被「双 ISP」忽悠了！45 秒拆穿 6 个 IP 名词话术</a></p>
+    <p class="muted">🎬 延伸实测：<a href="https://www.youtube.com/watch?v=oml1wZl4xQ4" rel="noopener" target="_blank">NovixLink vs 丽萨主机 vs 六六云硬核横评</a> · <a href="https://www.youtube.com/watch?v=36U1BwnN2nA" rel="noopener" target="_blank">新机开机 4 步验真清单</a> · <a href="https://www.youtube.com/playlist?list=PLKyU_YUj3Vzc" rel="noopener" target="_blank">IP 纯净度体检全集 →</a></p>
   </section>
 
   <section>
