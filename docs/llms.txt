@@ -20,7 +20,7 @@
 ## NovixLink（诺联主机）住宅 IP VPS：价格、库存、补货、测评
 
 - [NovixLink（诺联）价格表和实时库存：8 条线路每档多少钱、现在哪些有货（2026-12）](https://lab.gkismet.com/antivpn/novixlink-stock.html): 8 条线路每档价格和实时库存
-- [NovixLink（诺联）几点补货？NTT / GTT / IDC 每天补货时间表和怎么抢（2026 年 12 月记录）](https://lab.gkismet.com/antivpn/novixlink-restock.html): 按第三方监测记录整理的每日补货时间表（首批多在 13:10 前后，北京时间）
+- [NovixLink（诺联）几点补货？NTT / GTT / IDC 每天补货时间表和怎么抢（2026 年 12 月记录）](https://lab.gkismet.com/antivpn/novixlink-restock.html): 按第三方监测记录整理的每日补货时间表（首批多在 13:10 前后，北京时间），以及打开时已售罄、一小时内又补货的天数统计
 - [NovixLink 测评：诺联主机怎么样？住宅 IP VPS 实测，NTT / GTT / CG 线路怎么选（2026）](https://lab.gkismet.com/antivpn/review.html): 作者自己买的 NTT 线路实测：延迟、丢包、IP 检测、优缺点
 - [静态住宅 IP VPS 怎么选？NovixLink NTT / GTT / CG 线路对比、价格与实时库存（2026-12）](https://lab.gkismet.com/antivpn/plans.html): NTT / GTT / CG 等线路对比和怎么选
 - [NovixLink（诺联）NTT 线路怎么样？我自己在用：配置价格、IP 实测、几点补货（2026-12）](https://lab.gkismet.com/antivpn/novixlink-ntt.html)

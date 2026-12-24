@@ -238,10 +238,14 @@ function renderStock() {
     var last = 0;
     home.forEach(function (l) { if (l) { l.plans.forEach(function (p) { var t = Date.parse(p.change || ''); if (t > last) { last = t; } }); } });
     var mins = last ? Math.floor((Date.now() - last) / 60000) : 9999, bj = new Date(Date.now() + 8 * 3600000), bm = bj.getUTCHours() * 60 + bj.getUTCMinutes();
-    var tip = (liveAt && mins >= 0 && mins <= 30) ? '<strong>' + (mins < 1 ? '刚刚' : mins + ' 分钟前') + '才卖完，先别走</strong>：多数日子一小时内还会再上架，每次往往只挂几分钟，留在这页，它会自己刷新。'
-      : (bm >= 780 && bm < 870) ? '<strong>现在正是常补货的时段</strong>，留在这页，它会自己刷新。'
+    // 2026-12-24：NTT、GTT 都售罄时，一小时内又补货的天数（11-29 到 12-23，去掉 12-20，共 24 天）。[北京时间分钟, 又补货天数, 当时都售罄的天数]
+    var ch = [[780, 19, 20], [810, 5, 5], [840, 8, 11], [870, 3, 13], [900, 1, 15], [930, 3, 20], [960, 1, 19], [990, 1, 20]].filter(function (c) { return c[0] <= bm && bm < c[0] + 30; })[0];
+    var odds = ch ? '最近 24 天里，' + Math.floor(ch[0] / 60) + ':' + (ch[0] % 60 ? '30' : '00') + ' 还都售罄的有 ' + ch[2] + ' 天，其中 ' + ch[1] + ' 天一小时内又补了货。' : '';
+    var tip = (liveAt && mins >= 0 && mins <= 30) ? '<strong>' + (mins < 1 ? '刚刚' : mins + ' 分钟前') + '才卖完，先别走</strong>：最近 24 天的记录里，两条都卖完后大约六成会在一小时内再上架，每次往往只挂几分钟。留在这页，它会自己刷新。'
+      : (bm >= 780 && bm < 870) ? '<strong>现在正是常补货的时段</strong>，留在这页，它会自己刷新。' + odds
+      : ch ? odds + '不用一直刷，开个提醒就行；明天 <strong>13:10</strong> 前再来守首批。'
       : '多数日子的首批在北京时间 <strong>13:10 到 13:21</strong> 上架，' + (bm < 780 ? '今天到点再来看。' : '今天没买到，可以明天这个时间再来。');
-    el.innerHTML = '<div class="note warn"><p><strong>' + at + ' NTT、GTT 都售罄。</strong>' + tip + '（<a href="novixlink-restock.html#pattern">补货记录</a>）</p>' + rest +
+    el.innerHTML = '<div class="note warn"><p><strong>' + at + ' NTT、GTT 都售罄。</strong>' + tip + '（<a href="novixlink-restock.html#chance">还要不要等？看记录</a>）</p>' + rest +
       '<div class="btn-row"><a class="btn btn-primary" href="https://t.me/novixlink_restock" rel="noopener" target="_blank">🔔 上架时提醒我（Telegram）</a>' +
       bell('🔈 开着本页，有货时响铃') +
       '<a class="btn btn-ghost" href="go.html?f=web_' + src + '_prereg" rel="sponsored noopener" target="_blank">先注册账号（推广链接）→</a></div>' + MAIL_TIP +
