@@ -22,7 +22,8 @@
 {"@type":"HowToStep","name":"购买 VPS","text":"购买一台 Debian 12 或 Ubuntu 22.04+ 的 VPS。"},
 {"@type":"HowToStep","name":"SSH 登录","text":"用 root 账号 SSH 登录 VPS。"},
 {"@type":"HowToStep","name":"运行一键脚本","text":"粘贴一行安装命令，等待约 30 秒。"},
-{"@type":"HowToStep","name":"导入客户端","text":"复制 vless:// 链接或扫码导入 v2rayN / v2rayNG / Shadowrocket。"}]}
+{"@type":"HowToStep","name":"导入客户端","text":"复制脚本打印的链接，或扫码导入 v2rayN / v2rayNG / Shadowrocket。"},
+{"@type":"HowToStep","name":"24 小时内测一遍","text":"查 IP 类型，打开要用的网站，晚上 9 点左右测一次线路。NovixLink 的机房和住宅 IP 线路，付款后 24 小时内、流量不超过 10GB 可以自助退款。"}]}
 </script>
 </head>
 <body>
@@ -122,8 +123,19 @@
   </section>
 
   <section>
-    <h2 id="after">第 5 步：装好了，收藏「我的 VPS」</h2>
-    <p>到期没续费，机器会被暂停甚至删掉，节点也就没了。把到期日填到<a href="my-vps.html">我的 VPS</a>，能看到还剩几天，还能把提醒加进手机日历。以后连不上、变慢、AI 网站报错，也从那一页找解决办法。免注册，资料只存在你的浏览器里。</p>
+    <h2 id="test">第 5 步：24 小时内测一遍，不合适还能退</h2>
+    <p>NovixLink 的机房 IP 和住宅 IP 线路，<strong>付款后 24 小时内、流量不超过 10GB</strong> 可以自助退款。Cox、Beanfield 家宽基本不退，别家看各自的规则。所以装好就测，别放几天再用：</p>
+    <ol>
+      <li><strong>查 IP 类型。</strong>开着节点查一次，把结果截图存下来。用什么网站、怎么读，见 <a href="ip-check.html">IP 纯净度怎么查</a>。</li>
+      <li><strong>打开你要用的网站。</strong>ChatGPT、Claude、Gemini 都实际用几分钟。报错的话，按错误提示查 <a href="ai-access-denied.html">Access Denied 怎么办</a>。</li>
+      <li><strong>晚上 9 点左右测一次线路。</strong>用<a href="vps-speed-test.html#run">这条测速命令</a>，一次约用 80MB 流量，看你自己运营商的延迟和丢包。</li>
+    </ol>
+    <p class="muted">不满意就在 24 小时内去控制面板申请：退到网站余额不扣费，退回原支付方式扣 5%。提交后机器立刻删除，要留的东西先存好。完整规则见 <a href="novixlink-refund.html">NovixLink 能退款吗</a>。</p>
+  </section>
+
+  <section>
+    <h2 id="after">第 6 步：把到期日记进「我的 VPS」</h2>
+    <p>到期没续费，机器会被暂停甚至删掉，节点也就没了。支付宝付的不会自动续费，要自己去付。把到期日填到<a href="my-vps.html">我的 VPS</a>，能看到还剩几天，还能把提醒加进手机日历。以后连不上、变慢、AI 网站报错，也从那一页找解决办法。免注册，资料只存在你的浏览器里。</p>
     <div class="btn-row"><a class="btn btn-primary" href="my-vps.html#add">记下到期日 →</a></div>
   </section>
 

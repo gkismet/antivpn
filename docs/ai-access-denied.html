@@ -19,7 +19,7 @@
 <link rel="preconnect" href="https://stockping.meowvps.com" crossorigin>
 <link rel="stylesheet" href="assets/style.css">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"Article","headline":"ChatGPT / Claude / Gemini / Antigravity 提示 Access Denied、不支持你所在的地区怎么办？","inLanguage":"zh-CN","datePublished":"2026-11-30","dateModified":"2026-12-15","author":{"@type":"Organization","name":"AntiVPN"},"mainEntityOfPage":"https://lab.gkismet.com/antivpn/ai-access-denied.html","image":"https://lab.gkismet.com/antivpn/assets/og-guide.jpg"}
+{"@context":"https://schema.org","@type":"Article","headline":"ChatGPT / Claude / Gemini / Antigravity 提示 Access Denied、不支持你所在的地区怎么办？","inLanguage":"zh-CN","datePublished":"2026-11-30","dateModified": "2026-12-24","author":{"@type":"Organization","name":"AntiVPN"},"mainEntityOfPage":"https://lab.gkismet.com/antivpn/ai-access-denied.html","image":"https://lab.gkismet.com/antivpn/assets/og-guide.jpg"}
 </script>
 <script type="application/ld+json">
 {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Error 1020 Access denied 是什么意思？", "acceptedAnswer": {"@type": "Answer", "text": "你的请求命中了网站在 Cloudflare 上设置的安全规则，被直接拦下。规则由网站设定，IP 只是可能的原因之一。可以先换浏览器、清 Cookie、检查 IP，再把报错截图发给网站客服。"}}, {"@type": "Question", "name": "Error 1015 要换 IP 吗？", "acceptedAnswer": {"@type": "Answer", "text": "一般不用。1015 是请求太频繁被临时限流，等一段时间再试。不要反复刷新，Cloudflare 官方说明写了，反复访问可能会延长限制。"}}, {"@type": "Question", "name": "怎么判断是不是 IP 的问题？", "acceptedAnswer": {"@type": "Answer", "text": "人在平台支持的地区的话，用手机流量打开同一个网站对比。手机流量正常、原来的网络不正常，多半是原来那个出口 IP 的问题；两边都不行，更可能是账号、地区或平台自身的问题。"}}]}
@@ -44,7 +44,7 @@
 <main class="wrap">
   <section class="hero">
     <h1>ChatGPT / Claude / Gemini 提示 Access Denied 怎么办？</h1>
-    <p class="lead">打开 ChatGPT、Claude、Gemini，或者用 Antigravity、Cursor 写代码时，看到"Access denied""不支持你所在的地区"，常见原因是<strong>你的出口 IP</strong>，但不是每种都要换 IP。<strong>先看页面上的错误码：是 1015 的话，等一段时间再试就行，不用花钱。</strong>更新于 <strong>2026-12-15</strong>。</p>
+    <p class="lead"><strong>先看页面上的错误码。</strong>1015 是请求太频繁，等一段时间再试，不用换 IP；1020 是命中了网站的安全规则，先排查浏览器和 IP；只写「不支持你所在的地区」的，是平台按 IP 判断了地区。ChatGPT、Claude、Gemini、Antigravity、Cursor 都可能遇到。更新于 2026-12-24。</p>
     <div class="btn-row">
       <a class="btn btn-primary" href="#codes">查错误码</a>
       <a class="btn btn-ghost" href="#steps">直接看排查步骤</a>
@@ -67,7 +67,7 @@
         </tbody>
       </table>
     </div>
-    <p class="note">⚖️ 先确认你所在地区在该服务的支持范围内，并遵守它的使用条款。本文讨论的是"人在支持地区、却因为 IP 被误判"这类问题。</p>
+    <p class="note">⚖️ 先确认你所在地区在该服务的支持范围内，并遵守它的使用条款。本文讨论的是「人在支持地区、却因为 IP 被误判」这类问题。</p>
   </section>
 
   <section id="codes">
@@ -104,19 +104,18 @@
 
   <section id="steps">
     <h2>排查步骤</h2>
-    <p class="muted">🎬 完整 3 分钟报错排查 + 两条 curl 命令演示视频（不掉线的阿柴 @steadyshibalab）：</p>
-    <div class="video">
-      <a class="video-facade" href="https://www.youtube.com/watch?v=81rej2pMMKQ" data-yt="81rej2pMMKQ" data-title="Claude / ChatGPT 提示 Access Denied 或地区不支持？3 步命令行自测 + Gemini 送中急救指南" rel="noopener" target="_blank"><img src="assets/video-81rej2pMMKQ.jpg" alt="视频封面：Claude / ChatGPT Access Denied 3 步自测与 Gemini 送中急救指南" width="960" height="540" loading="lazy"><span class="video-play" aria-hidden="true"></span><span class="video-hint">点击播放（视频在 YouTube 上）</span></a>
-    </div>
-    <p class="muted">⏱ 46 秒竖屏快看版：<a href="https://www.youtube.com/shorts/XXD3lGhLGJI" rel="noopener" target="_blank">2 条命令测 Claude + 免费 Google 分流救 Gemini</a> · 反复弹出真人验证见 <a href="https://www.youtube.com/watch?v=6m0oJpE4vEs" rel="noopener" target="_blank">Ep06 6 步排查视频</a></p>
     <ol>
       <li><strong>先确认出口 IP。</strong>打开 <code>ipinfo.io</code>，看 IP、国家和 <code>org</code>（运营商）。如果 org 是某某 Hosting、Cloud、Datacenter，就是机房 IP。</li>
-      <li><strong>查 IP 风险。</strong>在 <code>scamalytics.com</code> 输入 IP 看风险分（越低越好）；如果你有自己的服务器，可以运行开源的 <a href="https://github.com/xykt/IPQuality" rel="noopener">IPQuality</a> 脚本，一次看完 5 个数据库的 IP 类型、风险分、黑名单和 ChatGPT 解锁情况。每一项怎么读见 <a href="ip-check.html">IP 纯净度怎么检测</a>。</li>
+      <li><strong>查 IP 风险。</strong>在 <code>scamalytics.com</code> 输入 IP 看风险分（越低越好）；如果你有自己的服务器，可以运行开源的 <a href="https://github.com/xykt/IPQuality" rel="noopener">IPQuality</a> 脚本，一次看完 5 个数据库的 IP 类型、风险分、黑名单和 ChatGPT 能不能用。每一项怎么读见 <a href="ip-check.html">IP 纯净度怎么检测</a>。</li>
       <li><strong>检查泄露。</strong>在 <code>browserleaks.com</code> 看 WebRTC 和 DNS 显示的 IP 是否和第 1 步一致，不一致就是有流量绕开了你设置的线路。</li>
       <li><strong>统一时区和语言。</strong>系统时区、浏览器语言尽量与 IP 所在地一致。</li>
       <li><strong>清掉旧状态再试。</strong>退出登录、清除该网站的 Cookie，或者用无痕窗口重新打开。</li>
       <li><strong>以上都正常仍被拦</strong>：人在平台支持的地区的话，先用手机流量打开同一个网站对比。手机流量正常，多半是原来那个 IP 的问题，这时再考虑换 IP；手机流量也不行，就把截图和 Ray ID 发给平台客服。</li>
     </ol>
+    <p>想看着做，下面是 3 分钟的视频，里面有两条自测命令的演示。也有 <a href="https://www.youtube.com/shorts/XXD3lGhLGJI" rel="noopener" target="_blank">46 秒的竖屏版</a>。真人验证反复弹出的，看<a href="chatgpt-verify-loop.html">另一页</a>。</p>
+    <div class="video">
+      <a class="video-facade" href="https://www.youtube.com/watch?v=81rej2pMMKQ" data-yt="81rej2pMMKQ" data-title="Claude / ChatGPT 提示 Access Denied 或地区不支持？3 步命令行自测 + Gemini 送中急救指南" rel="noopener" target="_blank"><img src="assets/video-81rej2pMMKQ.jpg" alt="视频封面：Claude / ChatGPT Access Denied 3 步自测与 Gemini 送中急救指南" width="960" height="540" loading="lazy"><span class="video-play" aria-hidden="true"></span><span class="video-hint">点击播放（视频在 YouTube 上）</span></a>
+    </div>
   </section>
 
   <section id="google-region">
@@ -139,13 +138,13 @@
       <li><strong>要不要让客服登录服务器，自己决定。</strong>如果同意，我的建议是给临时 SSH 公钥而不是 root 密码，装完就把公钥删掉。</li>
     </ol>
     <p class="muted">这是住宅 IP 也会遇到的问题，和 IP 类型无关。买之前可以先问商家遇到这种情况怎么处理。</p>
-    <p class="muted">🎬 这一节的精准空降视频版（02:08 开始）：<a href="https://www.youtube.com/watch?v=81rej2pMMKQ&amp;t=128s" rel="noopener" target="_blank">Gemini / Antigravity 提示当前国家不支持？免费 Google 分流急救与 SSH 安全建议</a> · 满 2 个月回访实录：<a href="https://www.youtube.com/watch?v=l5WKIGqHl-c" rel="noopener" target="_blank">单机稳跑 Claude + Codex + Gemini 61 天复盘（含 10-27 救回经过）</a> / <a href="https://www.youtube.com/shorts/x2sgJxYhSKw" rel="noopener" target="_blank">54 秒竖屏快看</a>（不掉线的阿柴 @steadyshibalab）</p>
+    <p class="muted">这一节的视频版：<a href="https://www.youtube.com/watch?v=81rej2pMMKQ&amp;t=128s" rel="noopener" target="_blank">Google 分流和临时 SSH 公钥怎么给</a>（从 02:08 开始）。</p>
   </section>
 
   <section>
     <h2>确认是 IP 的问题：换成只有你自己用的 IP</h2>
-    <p>如果你每天都要用 ChatGPT、Claude、Gemini，或者 Antigravity、Cursor 写代码，与其反复换节点，不如有一个<strong>独享的住宅 IP</strong>：IP 只有你一个人在用，不会被同一个节点上的其他人连累。平台怎么判断由它自己决定，住宅 IP 也不保证一定不被拦。</p>
-    <p>我自己用的是 NovixLink 的美国住宅 IP VPS。用 IPQuality 实测：5 个数据库里 4 个判定为家宽，风险分全部偏低，423 个黑名单 0 命中，ChatGPT 原生解锁（详见 <a href="review.html">测评</a>，单台机器的结果，不同 IP 会有差异）。起价 $5.99 CAD/月，用开源脚本约 30 秒就能部署好自己的节点。</p>
+    <p>公共节点的 IP 很多人一起用，别人刷接口，你也会被拦。<strong>独享的住宅 IP</strong> 只有你一个人用，少了这层影响。不过平台怎么判断由它自己决定，换了住宅 IP 也可能被拦。</p>
+    <p>我自己用的是 NovixLink 的美国住宅 IP VPS。用 IPQuality 实测：5 个数据库里 4 个判定为家宽，风险分全部偏低，423 个黑名单 0 命中（详见 <a href="review.html">测评</a>，单台机器的结果，不同 IP 会有差异）。起价 $5.99 CAD/月，用开源脚本约 30 秒就能部署好自己的节点。</p>
     <div data-stock="cg,ntt,gtt">
       <p class="muted">正在加载库存…</p>
     </div>
