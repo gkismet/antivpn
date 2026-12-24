@@ -7,6 +7,13 @@
   var NAME = { novix: 'NovixLink', clouds666: '六六云', zoro: 'ZoroCloud', zgovps: 'ZgoVPS', lisahost: '丽萨主机', vmiss: 'VMISS' };
   var root = document.getElementById('ms'), now = document.getElementById('ms-now'), live = document.getElementById('cmp-live');
   var state = {}, last = 0, ids = [];
+  // 2026-12-24：NovixLink 监测中断时，用站长在官网看到的结果（manual.json，2 小时内的才用）
+  var MAN = { ntt: [34, 35, 36, 37], gtt: [19, 25, 26, 27], idc: [59, 60, 61, 62], ddos: [51, 52, 53, 54], cg: [20, 6, 7, 21] }, man = null, manAt = 0;
+  function seen(id, ts) {
+    var pid = Number(id.split(':')[1]), k = Object.keys(MAN).filter(function (x) { return MAN[x].indexOf(pid) > -1; })[0], l = k && man && man.lines && man.lines[k], at = l ? Date.parse(l.at || '') : NaN;
+    if (!(at > ts) || at > Date.now() + 300000 || Date.now() - at > 7200000) { return null; }
+    return { at: at, on: (l.in || []).some(function (x) { return Number(x.pid) === pid; }) };
+  }
   els.forEach(function (el) { var m = el.getAttribute('data-pid').split(':')[0]; if (ids.indexOf(m) < 0) { ids.push(m); } });
   function two(n) { return (n < 10 ? '0' : '') + n; }
   function bj(ts, day) { var d = new Date(ts + 8 * 3600000), t = two(d.getUTCHours()) + ':' + two(d.getUTCMinutes()); return day ? two(d.getUTCMonth() + 1) + '-' + two(d.getUTCDate()) + ' ' + t : t; }
@@ -19,6 +26,8 @@
       if (s.fail) { set(el, ' unk', '查不到（接口没响应）'); return; }
       var p = s.map[id], ts = p ? Date.parse(p.last_checked) : 0;
       if (!p) { set(el, ' unk', '监测里没有这款了，去官网看'); return; }
+      var w = m === 'novix' && ts && Date.now() - ts > STALE ? seen(id, ts) : null;
+      if (w) { manAt = Math.max(manAt, w.at); set(el, w.on ? '' : ' out', '站长 ' + bj(w.at) + ' 看到' + (w.on ? '有货' : '售罄')); return; }
       if (!ts || Date.now() - ts > STALE) { set(el, ' unk', '查不到（监测 ' + (ts ? bj(ts, true) + ' 起' : '') + '中断）'); return; }
       set(el, p.in_stock ? '' : ' out', p.in_stock ? '现在有货' : '现在售罄');
       var cell = el.closest('tr').querySelector('[data-price]'), t = p.price && p.price.text;
@@ -29,6 +38,7 @@
     var ok = els.filter(function (el) { return el.className === 'cmp-stock'; });
     var bad = ids.filter(function (m) { return els.some(function (el) { return el.getAttribute('data-pid').split(':')[0] === m && / unk/.test(el.className); }); });
     var badText = bad.length ? bad.map(function (m) { return NAME[m] || m; }).join('、') + ' 有套餐暂时查不到库存。' : '';
+    if (manAt) { badText = 'NovixLink 的自动监测中断，它的库存是站长 ' + bj(manAt) + ' 在官网看到的，不是实时。' + badText; }
     if (live) { live.textContent = '库存是 ' + bj(Date.now()) + ' 刚查的（公开监测接口），下单时以官网为准。' + badText; }
     if (!now) { return; }
     now.textContent = '';
@@ -52,13 +62,13 @@
     now.appendChild(document.createTextNode(' 每分钟自动更新，下单时以官网为准。'));
   }
   function poll() {
-    last = Date.now();
-    Promise.all(ids.map(function (m) {
+    last = Date.now(); manAt = 0;
+    fetch('manual.json?t=' + Math.floor(last / 10000), { cache: 'no-store' }).then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; }).then(function (j) { man = j; return Promise.all(ids.map(function (m) {
       return fetch(API + m, { cache: 'no-store' }).then(function (r) { if (!r.ok) { throw new Error(r.status); } return r.json(); })
         .then(function (j) { var map = {}; (j.products || []).forEach(function (p) { map[p.id] = p; }); state[m] = { map: map }; })
         .catch(function () { state[m] = { fail: true }; })
         .then(function () { apply(m); });
-    })).then(summary);
+    })); }).then(summary);
   }
   poll();
   setInterval(function () { if (document.visibilityState !== 'hidden' && Date.now() - last >= EVERY - 1000) { poll(); } }, 10000);

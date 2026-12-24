@@ -176,6 +176,12 @@ function renderEn() {
   if (!enNow.length || !stockData) { return; }
   if (!liveAt) {
     var down = staleAt ? '<div class="note warn"><p><strong>Live stock is unavailable:</strong> the third-party monitor has not been able to check the store since ' + ('0' + staleAt.getUTCHours()).slice(-2) + ':' + ('0' + staleAt.getUTCMinutes()).slice(-2) + ' UTC. Please check the store directly. <a href="go.html?f=web_en_outage" rel="sponsored noopener" target="_blank">Open NovixLink (affiliate link) →</a></p></div>' : '';
+    var enHm = function (l) { return new Date(l.at).toISOString().slice(11, 16) + ' UTC'; }, seenIn = staleAt ? manualLines().filter(function (l) { return l.have.length; }) : [];
+    if (seenIn.length) {
+      down = '<div class="note instock"><p><strong>Seen in stock on the NovixLink store</strong> by the site owner. This is a manual check, not live: the automatic monitor is down. It may have sold out since.</p><ul>' + seenIn.map(function (l) {
+        return '<li><strong>' + EN_LINES[l.id] + '</strong> (' + enHm(l) + '): ' + l.have.map(function (p) { return '<a href="go.html?f=web_en_man_' + l.id + '&amp;pid=' + p.pid + '" rel="sponsored noopener" target="_blank">' + p.t + '</a>'; }).join(', ') + '</li>';
+      }).join('') + '</ul><p class="muted">These are affiliate links; your price does not change.</p></div>';
+    }
     enNow.forEach(function (el) { el.innerHTML = down; }); return;
   }
   var t = ('0' + liveAt.getUTCHours()).slice(-2) + ':' + ('0' + liveAt.getUTCMinutes()).slice(-2) + ' UTC';
@@ -516,7 +522,19 @@ document.querySelectorAll('a.video-facade[data-yt]').forEach(function (a) {
   if (!main || !window.fetch || document.querySelector('[data-stock-now]')) { return; }  // 页面开头已有实时答案块的不重复
   getLive()
     .then(function (j) {
-      if (j.staleAt) { return; }  // 监测中断，不说「现在有货」
+      if (j.staleAt) {  // 监测中断：只用站长 15 分钟内在官网看到的结果，没有就不提示
+        if (!staleAt) { staleAt = j.staleAt; }
+        return fetch('manual.json?t=' + Math.floor(Date.now() / 10000), { cache: 'no-store' }).then(function (r) { if (!r.ok) { throw new Error(r.status); } return r.json(); }).then(function (m) {
+          manual = m;
+          var got = manualLines().filter(function (l) { return (l.id === 'ntt' || l.id === 'gtt') && l.have.length && Date.now() - l.at < 900000; });
+          if (!got.length) { return; }
+          var mb = document.createElement('p');
+          mb.className = 'note instock';
+          mb.innerHTML = '👀 <strong>北京时间 ' + got[0].hm + '，站长在官网看到有大陆优化的 ' + got.map(function (l) { return l.name + ' ' + l.have.length + ' 档'; }).join('、') + ' 有货。</strong>不是实时，可能已经卖完，需要的可以现在去看：' +
+            '<a href="go.html?f=web_instock_bar_man&amp;pid=' + got[0].have[0].pid + '" rel="sponsored noopener" target="_blank">打开下单页（推广链接）→</a>';
+          main.insertBefore(mb, main.firstChild);
+        });
+      }
       var have = { nttispipvps: 0, 'us-lacup-isp': 0 }, pid = '';
       (j.products || []).forEach(function (p) { if (p.in_stock && have.hasOwnProperty(p.line)) { have[p.line]++; if (!pid) { pid = (/:([0-9]{1,3})$/.exec(p.id || '') || [])[1] || ''; } } });
       var parts = [];
