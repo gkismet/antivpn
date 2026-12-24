@@ -16,7 +16,15 @@
 <meta property="og:image:height" content="630">
 <meta property="og:site_name" content="AntiVPN">
 <meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://stockping.meowvps.com" crossorigin>
 <link rel="stylesheet" href="assets/style.css">
+<style>
+.ms-table { min-width: 0; }
+.cmp-stock { font-size: 13px; font-weight: 700; color: var(--ok); }
+.cmp-stock.out { color: var(--bad); }
+.cmp-stock.unk { color: var(--muted); }
+@media (max-width: 600px) { .ms-table th, .ms-table td { padding: 10px 8px; } .ms-table .price { white-space: normal; min-width: 74px; } }
+</style>
 <script type="application/ld+json">
 {"@context": "https://schema.org", "@type": "Article", "headline": "双 ISP 是什么意思？住宅 IP、家宽 IP、原生 IP、广播 IP、机房 IP 的区别", "inLanguage": "zh-CN", "datePublished": "2026-12-06", "dateModified": "2026-12-24", "author": {"@type": "Organization", "name": "AntiVPN"}, "mainEntityOfPage": "https://lab.gkismet.com/antivpn/ip-terms.html", "image": "https://lab.gkismet.com/antivpn/assets/og-guide.jpg"}
 </script>
@@ -45,6 +53,7 @@
     <h1>双 ISP 是什么意思？</h1>
     <p class="lead"><strong>不是两条线路。</strong>「双 ISP」说的是 IP 查询结果里有两个标签都是 ISP：一个是 ASN（这个 IP 归哪家运营商），一个是运营公司的类型。这是 2026-12-01 NovixLink 客服向我解释的。商品名里常和它连在一起的还有住宅 IP、家宽 IP、原生 IP、广播 IP、静态 IP，这一页把它们一次讲清：每个词看的是什么，怎么自己查，买的时候该看哪一个。</p>
     <p class="note">这些都是行业里的习惯叫法，没有统一标准，不同商家的用法可能不完全一样。下面的解释以 NovixLink 官网和客服的说法为主，其余是通常的用法，我会分别注明。</p>
+    <div class="btn-row"><a class="btn btn-primary" href="#stock">双 ISP 现在哪款有货</a></div>
   </section>
 
   <section>
@@ -169,6 +178,27 @@
     <p class="muted">上面是推广链接，通过它购买价格不变，我会获得返佣。我自己的机器搭在 NovixLink 的 NTT 住宅 IP 线路上。</p>
   </section>
 
+  <section id="stock">
+    <h2>写着「双 ISP」的美国 VPS，现在哪款有货</h2>
+    <p class="muted" id="cmp-live">库存正在查询，查不到时显示的是 2026-12-24 晚上的结果。</p>
+    <div class="table-wrap">
+      <table class="ms-table">
+        <thead><tr><th>套餐</th><th>价格</th><th>官网怎么写 / 库存</th></tr></thead>
+        <tbody>
+          <tr><td><strong>六六云 · 美西 9929 优化</strong><br><span class="muted stock-spec">1 核 / 1GB / 15GB，200Mbps，1TB/月</span></td><td class="price"><span data-price="¥55/月">¥55/月</span></td><td>写「原生 IP 双 ISP」，没写住宅；回国走 9929<br><span class="cmp-stock" data-pid="clouds666:187-88">12-24 晚上 有货</span><br><a class="stock-go" href="go-666.html?f=web_terms_666_9929&amp;p=187" rel="sponsored noopener" target="_blank">看这款（推广链接）→</a></td></tr>
+          <tr><td><strong>六六云 · 美西 NTT（新 IP）</strong><br><span class="muted stock-spec">1 核 / 1GB / 15GB，1Gbps，1TB/月</span></td><td class="price"><span data-price="¥50/月">¥50/月</span></td><td>写「原生 IP 双 ISP」，没写住宅；没写有回国优化<br><span class="cmp-stock" data-pid="clouds666:191-96">12-24 晚上 有货</span><br><a class="stock-go" href="go-666.html?f=web_terms_666_ntt&amp;p=191" rel="sponsored noopener" target="_blank">看这款（推广链接）→</a></td></tr>
+          <tr><td><strong>NovixLink · NTT Lite</strong><br><span class="muted stock-spec">1 核 / 768MB / 10GB，100Mbps，500GB/月</span></td><td class="price"><span data-price="C$7.99 CAD/月">C$7.99 CAD/月</span></td><td><strong>写明住宅 IP</strong>、双 ISP；回程 9929 / CMIN2<br><span class="cmp-stock out" data-pid="novix:34">12-24 晚上 售罄</span><br><a class="stock-go" href="go.html?f=web_terms_ntt&amp;pid=34" rel="sponsored noopener" target="_blank">看这款（推广链接）→</a></td></tr>
+          <tr><td><strong>NovixLink · GTT Lite</strong><br><span class="muted stock-spec">1 核 / 768MB / 10GB，100Mbps，500GB/月</span></td><td class="price"><span data-price="C$7.99 CAD/月">C$7.99 CAD/月</span></td><td><strong>写明住宅 IP</strong>、双 ISP；回程 9929 / CMIN2<br><span class="cmp-stock out" data-pid="novix:19">12-24 晚上 售罄</span><br><a class="stock-go" href="go.html?f=web_terms_gtt&amp;pid=19" rel="sponsored noopener" target="_blank">看这款（推广链接）→</a></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <ul>
+      <li><strong>要官网写明住宅 IP：</strong>选 NovixLink，C$7.99 约合 ¥40。经常售罄，多数日子北京时间 13:10 到 13:21 补第一批，见<a href="novixlink-restock.html">补货时间表</a>。</li>
+      <li><strong>不想等、又要从大陆直连：</strong>六六云 9929 入门档从 11-28 到 12-24 的监测里没有售罄记录。它只写双 ISP，没写住宅，在意这一点就先看<a href="666clouds.html">六六云线路对比</a>。</li>
+    </ul>
+    <p class="muted">我只买过 NovixLink 的 NTT，六六云没买过、没测过。表里都是推广链接，价格不变，我会获得返佣。没有推广关系的商家也有双 ISP 套餐，更多选择见 <a href="vps-stock.html">6 家实时库存</a>。</p>
+  </section>
+
   <section id="faq">
     <h2>常见问题</h2>
     <h3>双 ISP 是什么意思？</h3>
@@ -210,5 +240,6 @@
   </div>
 </footer>
 <script src="assets/site.js"></script>
+<script src="assets/multi-stock.js"></script>
 </body>
 </html>
