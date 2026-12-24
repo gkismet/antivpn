@@ -118,13 +118,36 @@ function manualLines() {
     return { id: x[0], name: x[1], at: at, hm: ('0' + b.getUTCHours()).slice(-2) + ':' + ('0' + b.getUTCMinutes()).slice(-2), have: (l.in || []).filter(function (p) { return /^(Lite|Basic|Pro|Ultra)$/.test(p.t) && /^[0-9]{1,3}$/.test(p.pid); }) };
   }).filter(Boolean);
 }
+// 每条线路：主按钮是有货的最低档，其他档位也能直接点；价格取自价格表。
+var MAN_DESC = { ntt: '住宅 IP，有大陆优化', gtt: '住宅 IP，有大陆优化', idc: '机房 IP，有大陆优化', ddos: '机房 IP，有大陆优化', cg: '住宅 IP，没有大陆优化' };
 function manualHtml(src) {
   var all = manualLines(), got = all.filter(function (l) { return l.have.length; }), out = all.filter(function (l) { return !l.have.length && (l.id === 'ntt' || l.id === 'gtt'); });
-  return got.map(function (l) {
-    var m = Math.max(0, Math.floor((Date.now() - l.at) / 60000));
-    return '<p><strong>👀 北京时间 ' + l.hm + '，站长在官网看到 ' + l.name + ' 有货：' + l.have.map(function (p) { return p.t; }).join('、') + '。</strong>' + (m < 1 ? '刚刚看的' : m + ' 分钟前看的') + '，可能已经卖完，以官网为准。</p>' +
-      '<div class="btn-row"><a class="btn btn-primary" href="go.html?f=web_' + src + '_man_' + l.id + '&amp;pid=' + l.have[0].pid + '" rel="sponsored noopener" target="_blank">去看 ' + l.name + ' ' + l.have[0].t + '（推广链接）→</a></div>';
-  }).join('') + (out.length ? '<p>👀 站长在官网看过：' + out.map(function (l) { return l.name + '（北京时间 ' + l.hm + '）售罄'; }).join('，') + '。</p>' : '');
+  var price = function (id, t) {
+    var l = stockData.lines.filter(function (x) { return x.id === id; })[0], p = l && l.plans.filter(function (x) { return x.name.split(' ')[1] === t; })[0];
+    return p ? ' ' + esc(p.price) : '';
+  };
+  var url = function (l, p) { return 'href="go.html?f=web_' + src + '_man_' + l.id + '&amp;pid=' + p.pid + '" rel="sponsored noopener" target="_blank"'; };
+  var last = got.reduce(function (a, l) { return l.at > a.at ? l : a; }, got[0]), m = last ? Math.max(0, Math.floor((Date.now() - last.at) / 60000)) : 0;
+  return (got.length ? '<p><strong>👀 站长在官网看到有货：' + got.map(function (l) { return l.name; }).join('、') + '</strong>（北京时间 ' + last.hm + '，' + (m < 1 ? '刚刚' : m + ' 分钟前') + '）。不是实时，可能已经卖完，以官网为准。</p>' : '') + got.map(function (l) {
+    var more = l.have.slice(1);
+    return '<p><strong>' + l.name + '</strong> <span class="muted">' + MAN_DESC[l.id] + ' · ' + l.hm + ' 看到</span></p>' +
+      '<div class="btn-row"><a class="btn btn-primary" ' + url(l, l.have[0]) + '>买 ' + l.name + ' ' + l.have[0].t + price(l.id, l.have[0].t) + '/月 →</a></div>' +
+      (more.length ? '<p>也有货：' + more.map(function (p) { return '<a ' + url(l, p) + '>' + p.t + price(l.id, p.t) + '</a>'; }).join('、') + '</p>' : '');
+  }).join('') + (got.length ? '<p class="muted">按钮和价格都是推广链接，价格是加元，你的价格不变。</p>' : '') +
+    (out.length ? '<p>👀 站长在官网看过：' + out.map(function (l) { return l.name + '（北京时间 ' + l.hm + '）售罄'; }).join('，') + '。</p>' : '');
+}
+// 中断期间价格表也用站长看到的结果，免得顶上写有货、表里写售罄。只换看过的线路，其余原样。
+function manualView(data) {
+  var seen = {}; manualLines().forEach(function (l) { seen[l.id] = l; });
+  return { updated: data.updated, lines: data.lines.map(function (line) {
+    var l = seen[line.id]; if (!l) { return line; }
+    var c = Object.assign({}, line, { seen: l.hm });
+    c.plans = line.plans.map(function (p) {
+      var h = l.have.filter(function (x) { return x.t === p.name.split(' ')[1]; })[0];
+      return Object.assign({}, p, { stock: h ? 'low' : 'out', pid: h ? h.pid : '', change: '' });
+    });
+    return c;
+  }) };
 }
 function pollManual() {
   fetch('manual.json?t=' + Math.floor(Date.now() / 10000), { cache: 'no-store' }).then(function (r) { if (!r.ok) { throw new Error(r.status); } return r.json(); }).then(function (m) {
@@ -193,9 +216,10 @@ function renderStock() {
     };
     if (staleAt) {
       var pk = new Date(Date.now() + 8 * 3600000), pm = pk.getUTCHours() * 60 + pk.getUTCMinutes();
-      el.innerHTML = '<div class="note warn">' + manualHtml(src) + (manualFresh() ? '<p class="muted">自动监测暂停，这里改为人工查看官网，不是实时的。' + (pm >= 780 && pm < 870 ? '现在是常补货的时段，急着抢就直接去官网刷新。' : '') + '</p>' : '<p><strong>⚠️ 库存监测从 ' + staleText() + ' 起中断，自动查不到现在有没有货。</strong>中断前 NTT、GTT ' + (got.length ? '有货（' + got.map(short).join('、') + '），现在不一定还有' : '都售罄，之后有没有补货不知道') + '。' +
+      var man = manualHtml(src), hot = man.indexOf('btn-primary') > -1;
+      el.innerHTML = '<div class="note ' + (hot ? 'instock' : 'warn') + '">' + man + (manualFresh() ? '<p class="muted">自动监测暂停，这里改为人工查看官网，不是实时的。' + (pm >= 780 && pm < 870 ? '现在是常补货的时段，急着抢就直接去官网刷新。' : '') + '</p>' : hot ? '<p class="muted">自动监测暂停，上面是站长上次看官网的结果，已经过了一阵子，现在还有没有货以官网为准。</p>' : '<p><strong>⚠️ 库存监测从 ' + staleText() + ' 起中断，自动查不到现在有没有货。</strong>中断前 NTT、GTT ' + (got.length ? '有货（' + got.map(short).join('、') + '），现在不一定还有' : '都售罄，之后有没有补货不知道') + '。' +
         (pm >= 780 && pm < 870 ? '<strong>现在正是常补货的时段，别等这页，直接去官网刷新。</strong>' : '急着买就直接去官网看。') + '</p>') +
-        '<div class="btn-row"><a class="btn btn-primary" href="go.html?f=web_' + src + '_outage" rel="sponsored noopener" target="_blank">去官网看有没有货（推广链接）→</a>' +
+        '<div class="btn-row"><a class="btn ' + (hot ? 'btn-ghost' : 'btn-primary') + '" href="go.html?f=web_' + src + '_outage" rel="sponsored noopener" target="_blank">去官网看有没有货（推广链接）→</a>' +
         '<a class="btn btn-ghost" href="https://t.me/novixlink_restock" rel="noopener" target="_blank">🔔 Telegram 补货提醒</a>' + (soundOn ? bell('') : '') + '</div>' + MAIL_TIP +
         '<p class="muted">' + (soundOn ? '中断期间，只有站长看到 NTT、GTT 有货时才会响。' : '') + '中断期间 Telegram 频道靠站长手动看官网来推，可能晚推或漏推，别只等它。监测恢复后，这里会自动变回实时库存。</p></div>';
       return;
@@ -217,6 +241,10 @@ function renderStock() {
       '<a class="btn btn-ghost" href="go.html?f=web_' + src + '_prereg" rel="sponsored noopener" target="_blank">先注册账号（推广链接）→</a></div>' + MAIL_TIP +
       (soundOn ? '<p class="muted">已开启，刚才那一下就是试听，听不清就把音量调大。NTT 或 GTT 一上架会连着响，最多 1 分钟，点一下页面就停；标签页标题也会变成「🟢 有货了」。别关这个页面；页面在后台时最多 2 分钟查一次。</p>' : '') + '</div>';
   });
+  // 从这里往下（提示和价格表）：中断期间换成站长看到的结果
+  var viewed = staleAt && manualLines().length > 0;
+  if (viewed) { data = manualView(data); }
+  var asT = viewed ? '最近一次看到' : asOf();
   // 2026-12-21：库存页：NovixLink 有大陆优化的住宅 IP 线路（NTT、GTT）都售罄、六六云 9929 线路有货时才显示。
   document.querySelectorAll('[data-666-hint]').forEach(function (el) {
     el.innerHTML = (p666 && lineOut(byId('ntt')) && lineOut(byId('gtt'))) ?
@@ -232,7 +260,7 @@ function renderStock() {
       return '<li><strong>' + esc(l.id.toUpperCase()) + ' 线路有货</strong>：住宅 IP，' + (l.china ? '有中国大陆回程优化' : '没有中国大陆优化') + '，' + esc(p.price) + ' CAD/月起。' +
         '<a href="go.html?f=web_alt_' + esc(l.id) + (p.pid ? '&amp;pid=' + esc(p.pid) : '') + '" rel="sponsored noopener" target="_blank">去购买（推广链接）→</a></li>';
     });
-    return rows.length ? '<p><strong>不想等的话，NovixLink ' + (liveAt ? '现在' : asOf()) + '有货的美国线路：</strong></p><ul>' + rows.join('') + '</ul>' : '';
+    return rows.length ? '<p><strong>不想等的话，NovixLink ' + (liveAt ? '现在' : asT) + '有货的美国线路：</strong></p><ul>' + rows.join('') + '</ul>' : '';
   };
   holders.forEach(function (holder) {
     var ids = holder.getAttribute('data-stock').split(',');
@@ -241,7 +269,7 @@ function renderStock() {
       html += '<p class="stock-live"><span class="dot"></span>实时库存 · ' + hhmm(liveAt) + ':' + ('0' + liveAt.getSeconds()).slice(-2) +
         ' 检查，' + (inPeak() ? '补货时段每 10 秒' : '每 30 秒') + '自动刷新。数据来自第三方补货监测（每几秒查一次官网），下单时以官网为准。</p>';
     } else if (staleAt) {
-      html += '<p class="note warn"><strong>⚠️ 库存监测从 ' + staleText() + ' 起中断。</strong>下面是中断前的结果，可能已经变了，现在有没有货以官网为准。<a href="go.html?f=web_stock_outage" rel="sponsored noopener" target="_blank">去官网看（推广链接）→</a></p>';
+      html += '<p class="note warn"><strong>⚠️ 库存监测从 ' + staleText() + ' 起中断。</strong>' + (viewed ? '标了「站长看到」的线路是人工看的，其余是中断前的结果，都不是实时，' : '下面是中断前的结果，可能已经变了，现在有没有货') + '以官网为准。<a href="go.html?f=web_stock_outage" rel="sponsored noopener" target="_blank">去官网看（推广链接）→</a></p>';
     } else if (liveFail) {
       html += '<p class="muted">实时数据暂时读不到，下面是 ' + esc(data.updated) + ' 人工核对的库存。</p>';
     }
@@ -252,24 +280,24 @@ function renderStock() {
     var alt = altHtml(keep ? shown.slice(0, 1) : shown);
     // 单条线路的专页：主讲的第一条售罄、同表的另一条有货时，也给出替代（比如 Cox 售罄、Beanfield 有货）。
     if (!allOut && alt && keep && lineOut(shown[0])) {
-      html += '<div class="note warn"><p><strong>' + esc(shown[0].name.split(' · ')[0]) + (liveAt ? '现在' : ' ' + asOf()) + '全部售罄。</strong></p>' + alt +
+      html += '<div class="note warn"><p><strong>' + esc(shown[0].name.split(' · ')[0]) + (liveAt ? '现在' : ' ' + asT) + '全部售罄。</strong></p>' + alt +
         (shown[0].id === 'cox' ? '<p class="muted">注意：这几条是住宅 IP，不是家宽 IP。一定要家宽的，只能等 Cox，或者看下面的加拿大 Beanfield。</p>' : '') + '</div>';
     }
     if (allOut) {
       var others = data.lines.filter(function (l) { return shown.indexOf(l) < 0 && l.plans.some(function (p) { return p.stock !== 'out'; }); });
-      html += '<div class="note warn"><p><strong>' + (liveAt ? '现在' : asOf()) + '这里的套餐全部售罄。</strong>美国线路最近多在北京时间 13:10 到 13:21 上架，快的几分钟就卖完，慢的能撑一两个小时（<a href="novixlink-restock.html#pattern">每天的时间表</a>）。<strong>刚卖完的话，过几分钟再刷一次</strong>，常会零星再上架（<a href="novixlink-restock.html#second-chance">记录</a>）。</p>' + alt +
+      html += '<div class="note warn"><p><strong>' + (liveAt ? '现在' : asT) + '这里的套餐全部售罄。</strong>美国线路最近多在北京时间 13:10 到 13:21 上架，快的几分钟就卖完，慢的能撑一两个小时（<a href="novixlink-restock.html#pattern">每天的时间表</a>）。<strong>刚卖完的话，过几分钟再刷一次</strong>，常会零星再上架（<a href="novixlink-restock.html#second-chance">记录</a>）。</p>' + alt +
         '<p>' + (alt ? '愿意等这条线路的：' : '') + '首批常常几分钟就卖完，补货时才注册来不及。<strong>先注册好 NovixLink 账号、保持登录</strong>，上架时直接下单。</p>' +
         '<div class="btn-row"><a class="btn btn-primary" href="https://t.me/novixlink_restock" rel="noopener" target="_blank">🔔 订阅补货提醒（Telegram）</a>' +
         '<a class="btn btn-ghost" href="go.html?f=web_prereg" rel="sponsored noopener" target="_blank">先注册账号（推广链接）→</a>' +
         (c666 && !alt ? '<a class="btn btn-ghost" href="666clouds.html">同类有货：六六云 →</a>' : '') +
         (others.indexOf(bfLine) >= 0 ? '<a class="btn btn-ghost" href="novixlink-beanfield.html">加拿大 Beanfield 有货' + (XMAS ? '，季付 5 折' : '') + ' →</a>' : '') + '</div>' +
         (document.querySelector('[data-stock-now]') ? '' : MAIL_TIP) + '<p class="muted">Telegram 频道：首批上架和卖完后再次上架都会推送；非官方频道，点进去可能已经卖完。' +
-        (others.length ? (liveAt ? ' 现在' : ' ' + asOf()) + '有货的其他线路：' + others.map(function (l) { return esc(l.name.split(' · ')[0]); }).join('、') + '（<a href="novixlink-stock.html#stock">全部库存</a>）。' : '') + '</p></div>';
+        (others.length ? (liveAt ? ' 现在' : ' ' + asT) + '有货的其他线路：' + others.map(function (l) { return esc(l.name.split(' · ')[0]); }).join('、') + '（<a href="novixlink-stock.html#stock">全部库存</a>）。' : '') + '</p></div>';
     }
     // 2026-12-15：有货的线路排在前面（同组内保持页面写的顺序）；线路多时先给一行汇总，点线路名跳到对应表格。
     var inLines = shown.filter(function (l) { return !lineOut(l); }), outLines = shown.filter(lineOut);
     if (shown.length > 4 && inLines.length) {
-      html += '<p class="note instock"><strong>' + (liveAt ? '现在' : asOf()) + '有货：</strong>' + inLines.map(function (l) {
+      html += '<p class="note instock"><strong>' + (liveAt ? '现在' : asT) + '有货：</strong>' + inLines.map(function (l) {
         return '<a href="#line-' + esc(l.id) + '">' + esc(l.name.split(' · ')[0]) + '</a>（' + l.plans.filter(function (p) { return p.stock !== 'out'; }).length + ' 档' + (l.china ? '，有大陆优化' : '') + '）';
       }).join('、') + (outLines.length ? '。<span class="muted">其余 ' + outLines.length + ' 条线路售罄。</span>' : '。') + '</p>';
     }
@@ -278,7 +306,7 @@ function renderStock() {
       html += '<h3 id="line-' + esc(line.id) + '">' + esc(line.name) + (line.china ? '' : ' <span class="badge">无中国大陆优化</span>') + '</h3>';
       html += '<div class="table-wrap"><table><thead><tr><th>套餐和配置</th><th>月付 CAD</th><th>库存</th></tr></thead><tbody>';
       line.plans.forEach(function (p) {
-        var when = p.change ? '<br><span class="muted stock-when">' + esc(changeText(p.change, p.stock)).replace('，已连续', '<br>已连续') + '</span>' : '';
+        var when = p.change ? '<br><span class="muted stock-when">' + esc(changeText(p.change, p.stock)).replace('，已连续', '<br>已连续') + '</span>' : line.seen ? '<br><span class="muted stock-when">站长 ' + line.seen + ' 看到</span>' : '';
         html += '<tr><td><strong>' + esc(p.name) + '</strong><br><span class="muted stock-spec">' + esc(p.spec) + '</span></td>' +
           '<td class="price">' + esc(p.price) + ' <span class="muted">' + esc(p.cny) + '</span></td>' +
           '<td class="stock ' + esc(p.stock) + '">' + STOCK_LABEL[p.stock] + when + '<br>' +
