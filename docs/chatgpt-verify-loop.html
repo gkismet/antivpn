@@ -19,7 +19,7 @@
 <link rel="preconnect" href="https://stockping.meowvps.com" crossorigin>
 <link rel="stylesheet" href="assets/style.css">
 <script type="application/ld+json">
-{"@context": "https://schema.org", "@type": "Article", "headline": "ChatGPT 一直让验证你是真人、验证码转圈过不去怎么办？", "inLanguage": "zh-CN", "datePublished": "2026-12-07", "dateModified": "2026-12-07", "author": {"@type": "Organization", "name": "AntiVPN"}, "mainEntityOfPage": "https://lab.gkismet.com/antivpn/chatgpt-verify-loop.html", "image": "https://lab.gkismet.com/antivpn/assets/og-guide.jpg"}
+{"@context": "https://schema.org", "@type": "Article", "headline": "ChatGPT 一直让验证你是真人、验证码转圈过不去怎么办？", "inLanguage": "zh-CN", "datePublished": "2026-12-07", "dateModified": "2026-12-24", "author": {"@type": "Organization", "name": "AntiVPN"}, "mainEntityOfPage": "https://lab.gkismet.com/antivpn/chatgpt-verify-loop.html", "image": "https://lab.gkismet.com/antivpn/assets/og-guide.jpg"}
 </script>
 <script type="application/ld+json">
 {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "ChatGPT 为什么一直让我验证是真人？", "acceptedAnswer": {"@type": "Answer", "text": "这道验证是网站的防火墙做的，它根据出口 IP 的信誉、浏览器能不能正常运行验证脚本、请求前后是不是同一个出口来打分。分数不够就会再弹一次。常见原因是出口 IP 被很多人共用或者信誉差、浏览器插件拦了验证脚本、电脑时间不准、验证的域名和 ChatGPT 的域名走了两条不同的线路。"}}, {"@type": "Question", "name": "验证码一直转圈，换浏览器有用吗？", "acceptedAnswer": {"@type": "Answer", "text": "值得先试，成本最低。用无痕窗口或另一个没装插件的浏览器打开，如果能过，问题在原来浏览器的插件、Cookie 或设置上。如果换了浏览器还是过不去，再去查出口 IP 和分流规则。"}}, {"@type": "Question", "name": "是不是我的 ChatGPT 账号出问题了？", "acceptedAnswer": {"@type": "Answer", "text": "一般不是。这道验证出现在登录之前或者页面加载时，针对的是这次连接，不是账号。同一个账号换一个网络能正常打开，就说明账号没事。"}}, {"@type": "Question", "name": "换成住宅 IP 就不会再弹验证了吗？", "acceptedAnswer": {"@type": "Answer", "text": "不能这么保证。独享、信誉好的 IP 会让这道验证出现得少，但浏览器环境、分流设置不对一样会弹，平台的规则也会变。我只在自己一台机器上实测过 ChatGPT 和 Claude，没有办法替平台保证结果。"}}]}
@@ -44,16 +44,12 @@
 <main class="wrap">
   <section class="hero">
     <h1>ChatGPT 一直让验证你是真人、验证码转圈过不去怎么办？</h1>
-    <p class="lead">打开 ChatGPT，页面停在「请验证您是真人」「Verify you are human」，勾了又弹，或者一直转圈。一句话：这道验证针对的是<strong>这一次连接</strong>，不是你的账号；它看的是出口 IP、浏览器，以及两者前后是否对得上。下面按从简单到麻烦的顺序排查。更新于 <strong>2026-12-07</strong>。</p>
-    <p class="note">先说清楚：下面的步骤是按这道验证的工作方式和各工具的公开说明整理的排查顺序，不是每一种情况我都亲手复现过。我自己只在一台住宅 IP VPS 上用过 ChatGPT。</p>
+    <p class="lead">打开 ChatGPT，页面停在「请验证您是真人」「Verify you are human」，勾了又弹，或者一直转圈。<strong>先开一个无痕窗口再试，能过就是浏览器插件或 Cookie 的问题，不用换 IP。</strong>这道验证针对的是这一次连接，不是你的账号。过不去的话，按下面 6 步从简单到麻烦查。更新于 <strong>2026-12-24</strong>。</p>
+    <p class="note">步骤是按这道验证的工作方式和公开说明整理的，不是每种情况我都碰到过。</p>
     <div class="btn-row">
-      <a class="btn btn-ghost" href="#steps">直接看排查步骤</a>
+      <a class="btn btn-primary" href="#steps">看 6 步排查</a>
+      <a class="btn btn-ghost" href="ip-check.html#my-ip">查我现在的 IP</a>
     </div>
-    <p class="muted">🎬 完整 3 分钟 6 步排查演示视频（不掉线的阿柴 @steadyshibalab）：</p>
-    <div class="video">
-      <a class="video-facade" href="https://www.youtube.com/watch?v=6m0oJpE4vEs" data-yt="6m0oJpE4vEs" data-title="ChatGPT 一直让验证你是真人、转圈过不去？6 步从浏览器查到出口 IP，别急着花钱换号！" rel="noopener" target="_blank"><img src="assets/video-6m0oJpE4vEs.jpg" alt="视频封面：ChatGPT 勾了又弹先别换 IP，6 步解决真人验证死循环" width="960" height="540" loading="lazy"><span class="video-play" aria-hidden="true"></span><span class="video-hint">点击播放（视频在 YouTube 上）</span></a>
-    </div>
-    <p class="muted">🎬 48 秒竖屏速查版：<a href="https://www.youtube.com/shorts/lH9sFfx0lhU" rel="noopener" target="_blank">ChatGPT 真人验证一直转圈？6 步秒排查 #Shorts</a> · <a href="https://www.youtube.com/watch?v=81rej2pMMKQ" rel="noopener" target="_blank">Claude / ChatGPT Access Denied + Gemini 送中急救</a> · <a href="https://www.youtube.com/playlist?list=PLOseHnSLwIsk" rel="noopener" target="_blank">AI 稳定环境实测全集 →</a></p>
   </section>
 
   <section>
@@ -80,10 +76,14 @@
       <li><strong>看电脑时间。</strong>系统设置里把时间改成自动同步。时间不准是最容易漏掉的一条。</li>
       <li><strong>看验证和网站是不是走同一条线路。</strong>如果你用的是按规则分流的模式，验证用的域名 <code>challenges.cloudflare.com</code> 可能被分去直连，而 ChatGPT 的域名走节点，两边 IP 不一样就过不去。先临时切到「全局」模式试一次；能过的话，再把这个域名加进走节点的规则里。</li>
       <li><strong>关掉节点自动切换。</strong>负载均衡、自动选最快这一类功能会让出口 IP 在验证中途变掉。排查的时候固定用一个节点。</li>
-      <li><strong>查检测到的 IP 是不是你以为的那个。</strong>打开 <a href="https://browserleaks.com/ip" rel="noopener nofollow" target="_blank">browserleaks.com</a>，看页面显示的 IP、WebRTC 和 DNS 是否一致。浏览器里另外装了代理插件、系统里同时开着两个代理工具，都会造成不一致。</li>
-      <li><strong>查出口 IP 本身。</strong>在 <a href="https://ipinfo.io" rel="noopener nofollow" target="_blank">ipinfo.io</a> 看 <code>org</code> 是不是机房，在 <a href="https://scamalytics.com" rel="noopener nofollow" target="_blank">scamalytics.com</a> 看风险分。每一项怎么读见 <a href="ip-check.html">IP 纯净度怎么检测</a>。</li>
+      <li><strong>查检测到的 IP 是不是你以为的那个。</strong>打开<a href="ip-check.html#my-ip">本站的 IP 检查</a>，看显示的 IP 对不对、「浏览器泄露」那一栏是不是一致；DNS 要到 <a href="https://browserleaks.com/dns" rel="noopener nofollow" target="_blank">browserleaks.com</a> 看。浏览器里另外装了代理插件、系统里同时开着两个代理工具，都会造成不一致。</li>
+      <li><strong>查出口 IP 本身。</strong>同一个检查结果里，看是不是机房、有没有被标成代理，再点下面的 Scamalytics 核对风险分。每一项怎么读见 <a href="ip-check.html#read">结果怎么读</a>。</li>
     </ol>
     <p>前 5 步都正常、第 6 步查出来是机房 IP 或风险分偏高，原因基本就在 IP 上。</p>
+    <p>想看着做，下面是 3 分钟的演示，也有 <a href="https://www.youtube.com/shorts/lH9sFfx0lhU" rel="noopener" target="_blank">48 秒的竖屏版</a>。</p>
+    <div class="video">
+      <a class="video-facade" href="https://www.youtube.com/watch?v=6m0oJpE4vEs" data-yt="6m0oJpE4vEs" data-title="ChatGPT 一直让验证你是真人、转圈过不去？6 步从浏览器查到出口 IP，别急着花钱换号！" rel="noopener" target="_blank"><img src="assets/video-6m0oJpE4vEs.jpg" alt="视频封面：ChatGPT 勾了又弹先别换 IP，6 步解决真人验证死循环" width="960" height="540" loading="lazy"><span class="video-play" aria-hidden="true"></span><span class="video-hint">点击播放（视频在 YouTube 上）</span></a>
+    </div>
   </section>
 
   <section>

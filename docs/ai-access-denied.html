@@ -48,6 +48,7 @@
     <div class="btn-row">
       <a class="btn btn-primary" href="#codes">查错误码</a>
       <a class="btn btn-ghost" href="#steps">直接看排查步骤</a>
+      <a class="btn btn-ghost" href="ip-check.html#my-ip">查我现在的 IP</a>
     </div>
   </section>
 
@@ -98,17 +99,16 @@
       <li><strong>用的是机房（数据中心）IP。</strong>大多数 VPS 和公共节点都是机房 IP。AI 平台对机房 IP 的风控普遍更严，同样的操作，换成住宅 IP 有时就正常了，但不保证。两种 IP 的区别见 <a href="idc-vs-residential.html">机房 IP 还是住宅 IP</a>。</li>
       <li><strong>共享 IP 被别人用坏了。</strong>公共节点上一个 IP 同时有几十上百人在用，只要有人刷接口、批量注册，整个 IP 都可能被拉黑，你也跟着受影响。</li>
       <li><strong>IP 归属地被数据库判错。</strong>有些 IP 在不同数据库里登记的国家不一样，平台查到的可能不是你以为的地区。</li>
-      <li><strong>浏览器环境和 IP 对不上。</strong>例如 IP 在美国，系统时区、浏览器语言却是另一个地区；或者浏览器走了一条线路，DNS 或 WebRTC 却从本地出去了。这类不一致会提高风险分。</li>
+      <li><strong>有流量没走同一条线路。</strong>网页走了节点，DNS 或 WebRTC 却从本地出去了，平台会看到两个地址，更容易要求验证。</li>
     </ol>
   </section>
 
   <section id="steps">
     <h2>排查步骤</h2>
     <ol>
-      <li><strong>先确认出口 IP。</strong>打开 <code>ipinfo.io</code>，看 IP、国家和 <code>org</code>（运营商）。如果 org 是某某 Hosting、Cloud、Datacenter，就是机房 IP。</li>
-      <li><strong>查 IP 风险。</strong>在 <code>scamalytics.com</code> 输入 IP 看风险分（越低越好）；如果你有自己的服务器，可以运行开源的 <a href="https://github.com/xykt/IPQuality" rel="noopener">IPQuality</a> 脚本，一次看完 5 个数据库的 IP 类型、风险分、黑名单和 ChatGPT 能不能用。每一项怎么读见 <a href="ip-check.html">IP 纯净度怎么检测</a>。</li>
-      <li><strong>检查泄露。</strong>在 <code>browserleaks.com</code> 看 WebRTC 和 DNS 显示的 IP 是否和第 1 步一致，不一致就是有流量绕开了你设置的线路。</li>
-      <li><strong>统一时区和语言。</strong>系统时区、浏览器语言尽量与 IP 所在地一致。</li>
+      <li><strong>先查出口 IP。</strong>打开<a href="ip-check.html#my-ip">本站的 IP 检查</a>，点一下就能看到 IP 在哪个国家、是不是机房、有没有被标成 VPN 或代理。显示的 IP 不是你以为的那个，先检查节点有没有连上。</li>
+      <li><strong>看有没有泄露。</strong>同一个结果里看「浏览器泄露」那一栏，不一致就是有流量绕开了你设置的线路。DNS 要到 <code>browserleaks.com</code> 看。</li>
+      <li><strong>想查得更细。</strong>自己有服务器的，可以运行开源的 <a href="https://github.com/xykt/IPQuality" rel="noopener">IPQuality</a> 脚本，一次看完 5 个数据库的 IP 类型、风险分、黑名单和 ChatGPT 能不能用。每一项怎么读见 <a href="ip-check.html#read">结果怎么读</a>。</li>
       <li><strong>清掉旧状态再试。</strong>退出登录、清除该网站的 Cookie，或者用无痕窗口重新打开。</li>
       <li><strong>以上都正常仍被拦</strong>：人在平台支持的地区的话，先用手机流量打开同一个网站对比。手机流量正常，多半是原来那个 IP 的问题，这时再考虑换 IP；手机流量也不行，就把截图和 Ray ID 发给平台客服。</li>
     </ol>

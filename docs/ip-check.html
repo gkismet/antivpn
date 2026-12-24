@@ -127,7 +127,7 @@
     <p class="muted">运行任何来自网上的脚本之前，先看一眼它的内容和来源。</p>
 
     <h3>3. 浏览器里查泄露：IP 干净也可能栽在这里</h3>
-    <p>在 <code>browserleaks.com</code> 看 WebRTC 和 DNS 显示的 IP 是不是和第 1 步一致。不一致说明有流量没走你设置的线路，平台看到的就是两个对不上的地址。另外系统时区、浏览器语言最好和 IP 所在地一致。这部分的完整排查在 <a href="ai-access-denied.html#steps">Access Denied 排查步骤</a>。</p>
+    <p>WebRTC 用<a href="#my-ip">上面的检查</a>就能看；DNS 到 <code>browserleaks.com</code> 看，显示的 IP 要和第 1 步一致。不一致说明有流量没走你设置的线路，平台看到的就是两个对不上的地址。这部分的完整排查在 <a href="ai-access-denied.html#steps">Access Denied 排查步骤</a>。</p>
   </section>
 
   <section id="read">
