@@ -98,7 +98,12 @@ function poll666() {
 }
 
 function hhmm(d) { return ('0' + d.getHours()).slice(-2) + ':' + ('0' + d.getMinutes()).slice(-2); }
-function staleText() { return (staleAt.toDateString() === new Date().toDateString() ? '' : (staleAt.getMonth() + 1) + '-' + staleAt.getDate() + ' ') + hhmm(staleAt); }
+function staleText() { // 一律写北京时间，不跟访客电脑的时区走
+  var b = new Date(staleAt.getTime() + 28800000), n = new Date(Date.now() + 28800000);
+  return '北京时间 ' + (b.toISOString().slice(0, 10) === n.toISOString().slice(0, 10) ? '' : (b.getUTCMonth() + 1) + '-' + b.getUTCDate() + ' ') + ('0' + b.getUTCHours()).slice(-2) + ':' + ('0' + b.getUTCMinutes()).slice(-2);
+}
+// NTT、GTT 都在 15 分钟内看过官网，就不用再写「查不到」
+function manualFresh() { return manualLines().filter(function (l) { return (l.id === 'ntt' || l.id === 'gtt') && Date.now() - l.at < 900000; }).length === 2; }
 // 不是实时数据时，写清楚是什么时候的库存。
 function asOf() { return staleAt ? staleText() + ' 最后查到时' : esc(stockData.updated) + ' 核对时'; }
 // 2026-12-24：监测中断时，用站长在官网亲眼看到的结果（manual.json，站长点一次才更新一次）。只认中断以后、2 小时内的。
@@ -188,8 +193,8 @@ function renderStock() {
     };
     if (staleAt) {
       var pk = new Date(Date.now() + 8 * 3600000), pm = pk.getUTCHours() * 60 + pk.getUTCMinutes();
-      el.innerHTML = '<div class="note warn">' + manualHtml(src) + '<p><strong>⚠️ 库存监测从 ' + staleText() + ' 起中断，自动查不到现在有没有货。</strong>中断前 NTT、GTT ' + (got.length ? '有货（' + got.map(short).join('、') + '），现在不一定还有' : '都售罄，之后有没有补货不知道') + '。' +
-        (pm >= 780 && pm < 870 ? '<strong>现在正是常补货的时段，别等这页，直接去官网刷新。</strong>' : '急着买就直接去官网看。') + '</p>' +
+      el.innerHTML = '<div class="note warn">' + manualHtml(src) + (manualFresh() ? '<p class="muted">自动监测暂停，这里改为人工查看官网，不是实时的。' + (pm >= 780 && pm < 870 ? '现在是常补货的时段，急着抢就直接去官网刷新。' : '') + '</p>' : '<p><strong>⚠️ 库存监测从 ' + staleText() + ' 起中断，自动查不到现在有没有货。</strong>中断前 NTT、GTT ' + (got.length ? '有货（' + got.map(short).join('、') + '），现在不一定还有' : '都售罄，之后有没有补货不知道') + '。' +
+        (pm >= 780 && pm < 870 ? '<strong>现在正是常补货的时段，别等这页，直接去官网刷新。</strong>' : '急着买就直接去官网看。') + '</p>') +
         '<div class="btn-row"><a class="btn btn-primary" href="go.html?f=web_' + src + '_outage" rel="sponsored noopener" target="_blank">去官网看有没有货（推广链接）→</a>' +
         '<a class="btn btn-ghost" href="https://t.me/novixlink_restock" rel="noopener" target="_blank">🔔 Telegram 补货提醒</a>' + (soundOn ? bell('') : '') + '</div>' + MAIL_TIP +
         '<p class="muted">' + (soundOn ? '中断期间，只有站长看到 NTT、GTT 有货时才会响。' : '') + '中断期间 Telegram 频道只能靠官方补货邮件，会漏推，别只等它。监测恢复后，这里会自动变回实时库存。</p></div>';
