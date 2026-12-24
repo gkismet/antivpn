@@ -16,6 +16,7 @@
 <meta property="og:image:height" content="630">
 <meta property="og:site_name" content="AntiVPN">
 <meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://stockping.meowvps.com" crossorigin>
 <link rel="stylesheet" href="assets/style.css">
 <script type="application/ld+json">
 {"@context": "https://schema.org", "@type": "Article", "headline": "DMIT、V.PS、VMISS 几点补货？11 家 VPS 的补货时间统计", "inLanguage": "zh-CN", "datePublished": "2026-12-24", "dateModified": "2026-12-24", "author": {"@type": "Organization", "name": "AntiVPN"}, "mainEntityOfPage": "https://lab.gkismet.com/antivpn/vps-restock-times.html", "image": "https://lab.gkismet.com/antivpn/assets/og-guide.jpg"}
@@ -45,7 +46,31 @@
     <h1>DMIT、V.PS、VMISS 几点补货？11 家 VPS 的补货时间统计</h1>
     <p class="lead"><strong>有 6 家的补货时间比较集中：V.PS 上午 10 点，GreenCloud 和 ResiUX 上午 9 到 11 点，NovixLink 下午 1 点 10 分，六六云和 FlawlessNode 半夜 0 点。DMIT、VMISS、ZgoVPS、ByteVirt 没有固定时间。</strong>都是北京时间，从 2026-11-28 到 12-24 的公开监测记录里数出来的。</p>
     <p class="note">这是补货时间统计，不是推荐榜。11 家里我只买过 NovixLink，其他都没买过、没测过。NovixLink 和六六云的链接是推广链接，另外 9 家和我没有推广关系，也没放链接。</p>
-    <div class="btn-row"><a class="btn btn-primary" href="#table">看时间表</a><a class="btn btn-ghost" href="#dmit">DMIT</a><a class="btn btn-ghost" href="#random">没规律的怎么抢</a><a class="btn btn-ghost" href="vps-stock.html">现在谁有货</a></div>
+    <div class="btn-row"><a class="btn btn-primary" href="#table">看时间表</a><a class="btn btn-ghost" href="#dmit">DMIT</a><a class="btn btn-ghost" href="#random">没规律的怎么抢</a><a class="btn btn-ghost" href="#now">现在谁有货</a></div>
+  </section>
+
+  <section id="now">
+    <h2>现在有没有货</h2>
+    <p id="rt-note" class="muted" aria-live="polite">正在查公开监测接口…</p>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>商家</th><th>有货的套餐</th><th>常补货的时间</th></tr></thead>
+        <tbody>
+          <tr><td><strong>DMIT</strong></td><td data-m="dmit">查询中…</td><td>没有固定时间</td></tr>
+          <tr><td><strong>V.PS</strong></td><td data-m="vps">查询中…</td><td>10:00</td></tr>
+          <tr><td><strong>VMISS</strong></td><td data-m="vmiss">查询中…</td><td>没有固定时间</td></tr>
+          <tr><td><strong>ZgoVPS</strong></td><td data-m="zgovps">查询中…</td><td>没有固定时间</td></tr>
+          <tr><td><strong>GreenCloud</strong></td><td data-m="greencloud">查询中…</td><td>9:00 到 11:00</td></tr>
+          <tr><td><strong>NovixLink</strong></td><td data-m="novix">查询中…</td><td>13:10</td></tr>
+          <tr><td><strong>六六云</strong></td><td data-m="clouds666">查询中…</td><td>0 点前后</td></tr>
+          <tr><td><strong>ResiUX</strong></td><td data-m="resiux">查询中…</td><td>9:00 到 11:15</td></tr>
+          <tr><td><strong>FlawlessNode</strong></td><td data-m="flawless">查询中…</td><td>0 点前后</td></tr>
+          <tr><td><strong>ByteVirt</strong></td><td data-m="bytevirt">查询中…</td><td>没有固定时间</td></tr>
+          <tr><td><strong>AetherCloud</strong></td><td data-m="aethercloud">查询中…</td><td>近期不固定</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="muted">这里数的是全部套餐，包括贵的和其他地区的，有货不等于你要的那款有货。大陆优化的入门款看<a href="vps-stock.html">逐款库存</a>。</p>
   </section>
 
   <section id="table">
@@ -153,5 +178,38 @@
   </div>
 </footer>
 <script src="assets/site.js"></script>
+<script>
+// 各家有货数：/v1/merchants 一次返回全部商家，前台每分钟查一次；超过 10 分钟没检查的显示查不到。
+(function () {
+  var els = [].slice.call(document.querySelectorAll('[data-m]')), note = document.getElementById('rt-note'), last = 0, low = '';
+  var API = 'https://stockping.meowvps.com/v1/';
+  function bj(ts) { return new Date(ts + 8 * 3600000).toISOString().slice(11, 16); }
+  function get(u) { return fetch(API + u, { cache: 'no-store' }).then(function (r) { if (!r.ok) { throw new Error(r.status); } return r.json(); }); }
+  function poll() {
+    last = Date.now();
+    Promise.all([get('merchants'), get('products?merchant=dmit').catch(function () { return {}; })]).then(function (a) {
+      var map = {}, bad = 0;
+      a[0].merchants.forEach(function (m) { map[m.id] = m; });
+      var d = (a[1].products || []).filter(function (p) { return p.in_stock && p.price && p.price.cycle === 'month' && p.price.amount; }).sort(function (x, y) { return x.price.amount - y.price.amount; })[0];
+      low = d ? '，月付最低 ' + d.price.text : '';
+      els.forEach(function (el) {
+        var id = el.getAttribute('data-m'), m = map[id], ts = m ? Date.parse(m.last_checked) : 0;
+        if (!ts || Date.now() - ts > 600000) { bad++; el.textContent = '查不到（监测中断）'; return; }
+        el.textContent = '';
+        var b = document.createElement(m.in_stock ? 'strong' : 'span');
+        b.textContent = m.in_stock ? m.in_stock + ' 款' : '全部售罄';
+        el.appendChild(b);
+        el.appendChild(document.createTextNode((m.in_stock ? ' / 共 ' : '（共 ') + m.products + ' 款' + (m.in_stock ? (id === 'dmit' ? low : '') : '）')));
+      });
+      note.textContent = '北京时间 ' + bj(Date.now()) + ' 查的，每分钟自动更新，下单时以官网为准。' + (bad ? '有 ' + bad + ' 家暂时查不到。' : '');
+    }).catch(function () {
+      els.forEach(function (el) { el.textContent = '查不到'; });
+      note.textContent = '监测接口暂时没响应，请直接去官网看库存。';
+    });
+  }
+  poll();
+  setInterval(function () { if (document.visibilityState !== 'hidden' && Date.now() - last >= 59000) { poll(); } }, 10000);
+})();
+</script>
 </body>
 </html>
