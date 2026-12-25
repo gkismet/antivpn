@@ -37,6 +37,8 @@ openHash(); window.addEventListener('hashchange', openHash);
   main.insertBefore(p, main.firstChild);
 })();
 
+// 手机导航是一行左右滑动的：把当前页那一项滑到看得见的位置。
+(function () { var n = document.querySelector('.nav'), c = n && n.querySelector('[aria-current]'); if (c && n.scrollWidth > n.clientWidth) { n.scrollLeft = c.offsetLeft - n.offsetLeft - 40; } })();
 // Stock tables: <div data-stock="cg,ntt,gtt"></div>
 var STOCK_LABEL = { ok: '有货', low: '库存极少', out: '售罄' };
 function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
@@ -198,6 +200,23 @@ function renderEn() {
     (out.length ? '<p class="muted">Sold out: ' + out.join(', ') + '. On weekdays NTT and GTT usually restock around 05:10 UTC (13:10 Beijing); see <a href="' + (document.getElementById('stock') ? '#stock' : 'novixlink-prices-en.html#stock') + '">restock pattern</a>.</p>' : '') + '</div>';
   enNow.forEach(function (el) { el.innerHTML = html; });
 }
+// 2026-12-25：手机上线路多的库存表（库存页、选购页等），每条线路收成一行，点开看各档。
+// 有大陆优化又有货的自动展开，抢货时不用多点一下；访客自己点过的，刷新库存后保持他选的状态。
+var foldOpen = {}, narrow = window.matchMedia ? window.matchMedia('(max-width: 600px)') : { matches: false };
+(function () { var m = /^#line-([a-z]+)$/.exec(location.hash); if (m) { foldOpen[m[1]] = true; } })();
+document.addEventListener('click', function (e) {
+  var t = e.target && e.target.closest ? e.target : null; if (!t) { return; }
+  var s = t.closest('.line-fold > summary'), a = t.closest('a[href^="#line-"]');
+  if (s) { foldOpen[s.parentNode.id.slice(5)] = !s.parentNode.open; }
+  if (a) { var d = document.getElementById(a.getAttribute('href').slice(1)); if (d && d.tagName === 'DETAILS') { d.open = true; foldOpen[d.id.slice(5)] = true; } }
+});
+function foldHead(line, out) {
+  var inn = line.plans.filter(function (p) { return p.stock !== 'out'; }), num = function (p) { return parseFloat(p.price.replace(/[^0-9.]/g, '')); };
+  var low = (inn.length ? inn : line.plans).slice().sort(function (a, b) { return num(a) - num(b); })[0];
+  var id = esc(line.id), open = foldOpen.hasOwnProperty(line.id) ? foldOpen[line.id] : !out && !!line.china;
+  return '<details class="line-fold" id="line-' + id + '"' + (open ? ' open' : '') + '><summary><span class="fold-name">' + esc(line.name) + '</span>' +
+    '<span class="stock ' + (out ? 'out">售罄' : 'ok">' + inn.length + ' 档有货') + '</span><span class="fold-info">' + esc(low.price) + '/月起 · ' + (line.china ? '有大陆优化' : '无大陆优化') + '</span></summary>';
+}
 function renderStock() {
   var data = stockData;
   renderEn();
@@ -330,8 +349,10 @@ function renderStock() {
       }).join('、') + (outLines.length ? '。<span class="muted">其余 ' + outLines.length + ' 条线路售罄。</span>' : '。') + '</p>';
     }
     // 单条线路的专页加 data-stock-keep，按页面写的顺序，不重排。
+    var fold = narrow.matches && shown.length > 4;
+    if (fold) { html += '<p class="muted">点线路名，看每一档的配置、价格和库存。</p>'; }
     (holder.hasAttribute('data-stock-keep') ? shown : inLines.concat(outLines)).forEach(function (line) {
-      html += '<h3 id="line-' + esc(line.id) + '">' + esc(line.name) + (line.china ? '' : ' <span class="badge">无中国大陆优化</span>') + '</h3>';
+      html += fold ? foldHead(line, lineOut(line)) : '<h3 id="line-' + esc(line.id) + '">' + esc(line.name) + (line.china ? '' : ' <span class="badge">无中国大陆优化</span>') + '</h3>';
       html += '<div class="table-wrap"><table><thead><tr><th>套餐和配置</th><th>月付 CAD</th><th>库存</th></tr></thead><tbody>';
       line.plans.forEach(function (p) {
         var when = p.change ? '<br><span class="muted stock-when">' + esc(changeText(p.change, p.stock)).replace('，已连续', '<br>已连续') + '</span>' : line.seen ? '<br><span class="muted stock-when">站长 ' + line.seen + ' 看到</span>' : '';
@@ -342,7 +363,7 @@ function renderStock() {
           (p.stock === 'out' ? '<a class="stock-go" href="go.html?f=web_stock_' + esc(line.id) + '" rel="sponsored noopener" target="_blank">预订补货 →</a>' :
             '<a class="stock-go buy" href="go.html?f=web_buy_' + esc(line.id) + (p.pid ? '&amp;pid=' + esc(p.pid) : '') + '" rel="sponsored noopener" target="_blank">去购买 →</a>') + '</td></tr>';
       });
-      html += '</tbody></table></div>';
+      html += '</tbody></table></div>' + (fold ? '</details>' : '');
     });
     // 有售罄套餐时只在最后提示一次，不再每条线路重复。
     if (!allOut && shown.some(function (l) { return l.plans.some(function (p) { return p.stock === 'out'; }); })) {

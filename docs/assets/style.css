@@ -91,7 +91,7 @@ tr:last-child td { border-bottom: 0; }
 .stock-spec { font-size: 13px; }
 .stock-go { display: inline-block; margin-top: 4px; font-size: 14px; }
 .stock-go.buy { padding: 4px 12px; border-radius: 8px; background: #15803d; color: #fff; font-weight: 700; text-decoration: none; }
-main [id], [data-stock] h3, #stock { scroll-margin-top: 130px; }
+main [id], [data-stock] h3, #stock { scroll-margin-top: 80px; }
 .stock-live { font-size: 13px; color: var(--muted); margin: 0 0 4px; }
 .stock-live .dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: var(--ok); margin-right: 6px; vertical-align: 1px; animation: livepulse 2s ease-in-out infinite; }
 @keyframes livepulse { 50% { opacity: .35; } }
@@ -128,9 +128,31 @@ details { background: var(--surface); border: 1px solid var(--border); border-ra
 summary { cursor: pointer; font-weight: 700; }
 details[open] summary { margin-bottom: 8px; }
 
+/* 手机库存表：一条线路收成一行，点开看各档 */
+.line-fold { padding: 0; overflow: hidden; }
+.line-fold > summary { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 8px; padding: 10px 14px; list-style: none; position: relative; padding-right: 36px; }
+.line-fold > summary::-webkit-details-marker { display: none; }
+.line-fold > summary::after { content: ''; position: absolute; right: 16px; top: 50%; width: 8px; height: 8px; margin-top: -7px; border: solid var(--muted); border-width: 0 2px 2px 0; transform: rotate(45deg); }
+.line-fold[open] > summary { margin-bottom: 0; }
+.line-fold[open] > summary::after { transform: rotate(-135deg); margin-top: -2px; }
+.line-fold .fold-name { flex: 1 0 100%; }
+.line-fold .fold-info { font-size: 14px; font-weight: 400; color: var(--muted); }
+.line-fold .table-wrap { border: 0; border-top: 1px solid var(--border); border-radius: 0; }
+
 /* footer */
 .site-footer { border-top: 1px solid var(--border); margin-top: 40px; padding: 28px 0 40px; font-size: 14px; color: var(--muted); }
 .site-footer a { color: var(--muted); }
+
+main > section.first { padding-top: 28px; }
+
+/* 手机和窄窗口：导航压成一行，左右滑动；首页由左边的站名代替 */
+@media (max-width: 760px) {
+  .site-header .wrap { flex-wrap: nowrap; min-height: 52px; padding-right: 0; }
+  .nav { flex: 1; min-width: 0; flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; padding-right: 24px; -webkit-mask-image: linear-gradient(90deg, #000 calc(100% - 28px), transparent); mask-image: linear-gradient(90deg, #000 calc(100% - 28px), transparent); }
+  .nav::-webkit-scrollbar { display: none; }
+  .nav a { flex: none; white-space: nowrap; }
+  .nav a[href="./"], .nav a[href="/antivpn/"] { display: none; }
+}
 
 @media (max-width: 600px) {
   .hero { padding: 36px 0 20px; }
@@ -139,7 +161,7 @@ details[open] summary { margin-bottom: 8px; }
   table:not(:has(tr > :nth-child(4))) { min-width: 0; }
   th, td { padding: 10px 8px; }
   table:not(:has(tr > :nth-child(3))) td code { overflow-wrap: anywhere; }
-  .nav a { padding: 6px 8px; font-size: 14px; }
+  .nav a { padding: 10px 8px; font-size: 14px; }
   [data-stock] th, [data-stock] td { padding: 10px 8px; }
   [data-stock] th { white-space: nowrap; }
   [data-stock] .price .muted { display: block; font-size: 13px; font-weight: 400; }
