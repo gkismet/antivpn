@@ -79,7 +79,7 @@ The author runs this on a NovixLink VPS with a residential ISP IP. Services such
 
 **[NovixLink (affiliate link)](https://lab.gkismet.com/antivpn/go.html?f=gh_readme_en)**
 
-| Line | IP type | China route optimization | Monthly price from | Stock on 2026-12-21, 10:11 UTC+8 |
+| Line | IP type | China route optimization | Monthly price from | Stock on 2026-12-25, 10:11 UTC+8 |
 | :--- | :--- | :--- | :--- | :--- |
 | CG (LAX-BGP) | US residential | No | $5.99 CAD | Sold out |
 | NTT (LAX-CUPN) | US residential | Return route | $7.99 CAD | Sold out |
@@ -87,7 +87,7 @@ The author runs this on a NovixLink VPS with a residential ISP IP. Services such
 
 Things to know before buying:
 
-- **The China-optimized lines are sold out most of the time.** According to a public stock monitor, over the 21 days from 2026-11-29 to 2026-12-19, the first batch on the US lines was listed between 13:10 and 13:21 Beijing time (UTC+8) on 18 days. It can sell out in as little as one minute, and small re-listings often follow ([timetable and data source, in Chinese](https://lab.gkismet.com/antivpn/novixlink-restock.html#pattern)). This is a record, not a schedule. If you want a plan, [create an account](https://lab.gkismet.com/antivpn/go.html?f=gh_en_prereg) (affiliate link) in advance and stay logged in; the "notify me on restock" button also requires login. The CG line has no China route optimization, so a direct connection from mainland China can be slow at peak hours.
+- **The China-optimized lines are sold out most of the time.** According to a public stock monitor, over the 25 days from 2026-11-29 to 2026-12-23, the first batch on the US lines was listed between 13:10 and 13:21 Beijing time (UTC+8) on 21 days (the monitor was down for most of 12-20). It can sell out in as little as one minute, and small re-listings often follow ([timetable and data source, in Chinese](https://lab.gkismet.com/antivpn/novixlink-restock.html#pattern)). This is a record, not a schedule. If you want a plan, [create an account](https://lab.gkismet.com/antivpn/go.html?f=gh_en_prereg) (affiliate link) in advance and stay logged in; the "notify me on restock" button also requires login. The CG line has no China route optimization, so a direct connection from mainland China can be slow at peak hours.
 - **What NovixLink guarantees about the IP is narrow.** Their delivery standard is the first-delivery result in IPLense quick mode: the ASN and the operating company are both typed "ISP", and the IP is marked residential. Results from other IP checkers, risk scores, whether a given platform works, and speed are not covered.
 - **There are no coupon codes.** Support confirmed this on 2026-12-01.
 - Prices and stock are what the official site showed on the date above. Check the site for the current state.

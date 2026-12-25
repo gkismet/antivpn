@@ -26,7 +26,7 @@
 {"@type":"Question","name":"Gemini 或 Antigravity 提示当前国家不支持，但 IP 在美国，怎么回事？","acceptedAnswer":{"@type":"Answer","text":"多半是 Google 自己把这个 IP 判到了别的地区，和第三方 IP 数据库显示什么无关，清 Cookie、换浏览器解决不了。我在 2026-10-27 遇到过一次，NovixLink 客服的答复是整段 IP 有自动拉回在处理，通常半个月到一个月恢复，也可以按官网教程自己提交；我选了让客服免费安装 Google 分流，装完马上就恢复正常了。先确认是不是只有 Google 系的服务出问题，再发工单问商家。"}},
 {"@type":"Question","name":"需要购买域名和证书吗？","acceptedAnswer":{"@type":"Answer","text":"不需要。Reality 协议借用公开网站的 TLS 握手；Hysteria2 用脚本自动生成的自签证书，证书指纹已经写在链接里。"}},
 {"@type":"Question","name":"平时正常，晚高峰变慢或时断时续怎么办？","acceptedAnswer":{"@type":"Answer","text":"换用脚本给出的第 2 条链接（Hysteria2 加端口跳跃）；还是慢就换第 3 条 VLESS 对比。三条都慢，问题多半在线路本身，换协议解决不了。"}},
-{"@type":"Question","name":"v2rayN 开了 TUN 模式后网速很慢或断流怎么办？","acceptedAnswer":{"@type":"Answer","text":"在 v2rayN 的 参数设置 → Tun 模式 → 路由排除地址 里加上 你的服务器IP/32，保存后重新开启 TUN 模式。"}},
+{"@type":"Question","name":"v2rayN 开了 TUN 模式后网速很慢或断流怎么办？","acceptedAnswer":{"@type":"Answer","text":"先在 v2rayN 的 设置 → 参数设置 → Tun 模式设置 → 路由排除地址 里加上 你的服务器IP/32，保存后重新开启 TUN 模式。"}},
 {"@type":"Question","name":"节点只有一条 vless 链接，怎么用上 Hysteria2？","acceptedAnswer":{"@type":"Answer","text":"在服务器输入 vpn，选 2 无损升级现有节点。原来的端口和 vless 链接保持不变，另外多出两条 hysteria2 链接。"}},
 {"@type": "Question", "name": "NovixLink 买了不满意能退吗？到期会自动扣款吗？", "acceptedAnswer": {"@type": "Answer", "text": "机房 IP 和住宅 IP 线路，付款后 24 小时内、流量不超过 10GB 可以自助退款：退到网站余额不扣费，退回原支付方式扣 5%。Cox、Beanfield 家宽基本不退。用支付宝付的不会自动续费，要在到期前自己去付；支持自动扣款的信用卡会自动扣。"}}]}
 </script>
@@ -91,7 +91,7 @@
     </details>
     <details>
       <summary>开了 TUN 模式后网速很慢或断流</summary>
-      <p>在 v2rayN 的「参数设置 → Tun 模式 → 路由排除地址」里加上 <code>你的服务器IP/32</code>，保存后重新开启 TUN 模式。不加的话，发往服务器的流量会再进一次虚拟网卡。完整设置见 <a href="tun-mode.html">v2rayN TUN 模式怎么设置</a>。</p>
+      <p>先在 v2rayN 的「设置 → 参数设置 → Tun 模式设置 → 路由排除地址」里加上 <code>你的服务器IP/32</code>，保存后重新开启 TUN 模式。不加的话，发往服务器的流量会再进一次虚拟网卡。完整设置见 <a href="tun-mode.html">v2rayN TUN 模式怎么设置</a>。</p>
     </details>
     <details>
       <summary>我的节点只有一条 vless:// 链接，怎么用上 Hysteria2</summary>

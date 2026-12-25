@@ -99,7 +99,7 @@
       <table>
         <thead><tr><th>平台</th><th>客户端</th><th>怎么导入</th></tr></thead>
         <tbody>
-          <tr><td>Windows / macOS</td><td><a href="https://github.com/2dust/v2rayN/releases" rel="noopener">v2rayN</a></td><td>需要 7.20 或更新的版本。复制链接，在主界面按 Ctrl+V；底部勾选「启用 Tun 模式」</td></tr>
+          <tr><td>Windows / macOS</td><td><a href="https://github.com/2dust/v2rayN/releases" rel="noopener">v2rayN</a></td><td>需要 7.20 或更新的版本。复制链接，在主界面按 Ctrl+V；打开底部的「启用 Tun」开关</td></tr>
           <tr><td>Android</td><td><a href="https://github.com/2dust/v2rayNG/releases" rel="noopener">v2rayNG</a></td><td>右上角 + → 扫描二维码，右下角开启连接。<a href="android-v2rayng.html">安卓图文步骤</a></td></tr>
           <tr><td>iOS</td><td>Shadowrocket（小火箭）</td><td>需海外 Apple ID 购买；打开后扫描终端二维码</td></tr>
         </tbody>
@@ -107,7 +107,7 @@
     </div>
     <h3>为什么要开 TUN 模式？</h3>
     <p>普通「系统代理」只对浏览器生效。开启 TUN 模式后，终端命令、Git、Python、Cursor / Antigravity 等 IDE 都会走代理，开发时不用逐个配置。</p>
-    <p class="note">在 v2rayN 里开 TUN 模式后，要到「参数设置 → Tun 模式 → 路由排除地址」里加上 <code>你的服务器IP/32</code>。不加的话，发往服务器的流量会再进一次虚拟网卡，表现为网速很慢或断流。</p>
+    <p class="note">在 v2rayN 里开 TUN 模式后，建议到「设置 → 参数设置 → Tun 模式设置 → 路由排除地址」里加上 <code>你的服务器IP/32</code>。不加的话，发往服务器的流量会再进一次虚拟网卡，网速慢或断流时先检查这一项。</p>
     <p class="muted">详细步骤、怎么确认终端真的走了节点、不开 TUN 的替代办法，见 <a href="tun-mode.html">v2rayN TUN 模式怎么设置</a>。</p>
   </section>
 

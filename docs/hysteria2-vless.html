@@ -18,7 +18,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="assets/style.css">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"Article","headline":"VLESS 和 Hysteria2 哪个好？区别和什么时候用哪个","inLanguage":"zh-CN","datePublished":"2026-12-02","dateModified": "2026-12-23","author":{"@type":"Organization","name":"AntiVPN"},"mainEntityOfPage":"https://lab.gkismet.com/antivpn/hysteria2-vless.html","image":"https://lab.gkismet.com/antivpn/assets/og-guide.jpg"}
+{"@context":"https://schema.org","@type":"Article","headline":"VLESS 和 Hysteria2 哪个好？区别和什么时候用哪个","inLanguage":"zh-CN","datePublished":"2026-12-02","dateModified": "2026-12-25","author":{"@type":"Organization","name":"AntiVPN"},"mainEntityOfPage":"https://lab.gkismet.com/antivpn/hysteria2-vless.html","image":"https://lab.gkismet.com/antivpn/assets/og-guide.jpg"}
 </script>
 <script type="application/ld+json">
 {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "VLESS 和 Hysteria2 哪个好？", "acceptedAnswer": {"@type": "Answer", "text": "没有哪个一直更好。网络通 UDP，先用 Hysteria2，建立连接更快；网络不通 UDP，或者客户端不支持 Hysteria2，用 VLESS + Reality。两个可以装在同一台服务器上，换着用。"}}, {"@type": "Question", "name": "晚上变慢，该换哪个？", "acceptedAnswer": {"@type": "Answer", "text": "先换成 Hysteria2 加端口跳跃。还是慢，再换 VLESS 对比几分钟。三条都慢，多半是线路本身的问题，换协议没用。"}}, {"@type": "Question", "name": "换协议能解决 ChatGPT、Claude 打不开吗？", "acceptedAnswer": {"@type": "Answer", "text": "一般不能。同一台服务器上的协议共用一个出口 IP，平台看到的都一样。先看 IP 类型和浏览器环境。"}}, {"@type": "Question", "name": "两个协议能同时开着吗？", "acceptedAnswer": {"@type": "Answer", "text": "服务器上可以同时运行，本站脚本就是这样装的。客户端里一次选一条用，随时可以切换。"}}]}
@@ -135,7 +135,7 @@ printf '%s\n' "$HY2_URL" "$HY2_HOP_URL" "$VLESS_URL" | base64 -w0 &gt; sub.txt</
       </div>
       <div class="card">
         <h3>TUN 模式的路由排除</h3>
-        <p class="muted">开了「启用 Tun 模式」后，到「参数设置 → Tun 模式 → 路由排除地址」里加上 <code>你的服务器IP/32</code>。不加的话，发往服务器的流量会再进一次虚拟网卡，表现为网速很慢或断流。很多“开了 TUN 反而变慢”就是这个原因。</p>
+        <p class="muted">打开「启用 Tun」后，建议到「设置 → 参数设置 → Tun 模式设置 → 路由排除地址」里加上 <code>你的服务器IP/32</code>。不加的话，发往服务器的流量会再进一次虚拟网卡，网速慢或断流时先检查这一项。</p>
       </div>
     </div>
   </section>

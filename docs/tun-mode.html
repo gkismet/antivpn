@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>v2rayN TUN 模式怎么设置？让终端、Cursor 和命令行工具也走节点</title>
-<meta name="description" content="浏览器能用，终端里的 git、npm、pip 和 Cursor 却连不上，多半是只开了系统代理。这篇讲 v2rayN 的 TUN 模式怎么开、必须加的路由排除地址、怎么确认终端真的走了节点，以及不想开 TUN 时的替代办法。">
+<meta name="description" content="浏览器能用，终端里的 git、npm、pip 和 Cursor 却连不上，多半是只开了系统代理。这篇讲 v2rayN 的 TUN 模式怎么开、路由排除地址怎么填、怎么确认终端真的走了节点，以及不想开 TUN 时的替代办法。">
 <link rel="canonical" href="https://lab.gkismet.com/antivpn/tun-mode.html">
 <meta property="og:title" content="v2rayN TUN 模式怎么设置？让终端和 IDE 也走节点">
-<meta property="og:description" content="TUN 模式怎么开、必须加的路由排除地址、怎么确认终端真的走了节点，以及不开 TUN 的替代办法。">
+<meta property="og:description" content="TUN 模式怎么开、路由排除地址怎么填、怎么确认终端真的走了节点，以及不开 TUN 的替代办法。">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://lab.gkismet.com/antivpn/tun-mode.html">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
@@ -18,7 +18,10 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="assets/style.css">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"Article","headline":"v2rayN TUN 模式怎么设置？让终端、Cursor 和命令行工具也走节点","inLanguage":"zh-CN","datePublished":"2026-12-03","dateModified":"2026-12-08","author":{"@type":"Organization","name":"AntiVPN"},"mainEntityOfPage":"https://lab.gkismet.com/antivpn/tun-mode.html","image":"https://lab.gkismet.com/antivpn/assets/og-guide.jpg"}
+{"@context":"https://schema.org","@type":"Article","headline":"v2rayN TUN 模式怎么设置？让终端、Cursor 和命令行工具也走节点","inLanguage":"zh-CN","datePublished":"2026-12-03","dateModified":"2026-12-25","author":{"@type":"Organization","name":"AntiVPN"},"mainEntityOfPage":"https://lab.gkismet.com/antivpn/tun-mode.html","image":"https://lab.gkismet.com/antivpn/assets/og-guide.jpg"}
+</script>
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "v2rayN 的 TUN 模式和系统代理要一起开吗？", "acceptedAnswer": {"@type": "Answer", "text": "不用。TUN 模式已经接管整台电脑的流量，浏览器也包括在内。只用浏览器时，开系统代理就够了。"}}, {"@type": "Question", "name": "为什么一打开 TUN，v2rayN 就自己重启了？", "acceptedAnswer": {"@type": "Answer", "text": "Windows 上建虚拟网卡需要管理员权限。v2rayN 发现自己不是管理员身份时，会请求权限并以管理员身份重新启动，在弹窗里允许即可。重启后开关还是关着的话，再点一次。macOS 和 Linux 会改为要求输入系统密码。"}}, {"@type": "Question", "name": "路由排除地址要填几个？怎么写？", "acceptedAnswer": {"@type": "Answer", "text": "有几台服务器就填几个，每个写成 IP/32，用英文逗号分隔。域名不能填在这里，要填服务器的 IP。"}}, {"@type": "Question", "name": "不加路由排除地址，一定会断网吗？", "acceptedAnswer": {"@type": "Answer", "text": "不一定。v2rayN 7.25.6 自带保护，会让 sing-box 和 Xray 自己的流量直连出去。加上排除地址后，发往服务器的流量连虚拟网卡都不用经过。开了 TUN 后变慢或断流时，先检查这一项。"}}, {"@type": "Question", "name": "“旧版 TUN 保护”要不要关？", "acceptedAnswer": {"@type": "Answer", "text": "默认是打开的，没有问题就不用动。按 v2rayN 的说明，打开时用 sing-box 的 TUN，关闭时用 Xray 的 TUN。"}}]}
 </script>
 </head>
 <body>
@@ -53,7 +56,7 @@
           <tr><td>浏览器</td><td>生效</td><td>生效</td></tr>
           <tr><td>终端里的命令行工具</td><td>大多不生效，要另外设置</td><td>生效</td></tr>
           <tr><td>IDE 和桌面程序</td><td>看程序本身，有的不认</td><td>生效</td></tr>
-          <tr><td>要注意的</td><td>没有额外设置</td><td>要加路由排除地址，见下面</td></tr>
+          <tr><td>要注意的</td><td>没有额外设置</td><td>建议加路由排除地址，见下面</td></tr>
         </tbody>
       </table>
     </div>
@@ -61,7 +64,7 @@
     <div class="video">
       <a class="video-facade" href="https://www.youtube.com/watch?v=l5WKIGqHl-c" data-yt="l5WKIGqHl-c" data-title="一台独享住宅 VPS 稳跑 Claude + Codex + Gemini 整整 2 个月没封号！真实后台截图、v2rayN TUN 配置与唯一 1 次 Gemini 排雷复盘" rel="noopener" target="_blank"><img src="assets/video-l5WKIGqHl-c.jpg" alt="视频封面：v2rayN 开 TUN 固定单节点稳跑 Claude + Codex + Gemini 61 天复盘" width="960" height="540" loading="lazy"><span class="video-play" aria-hidden="true"></span><span class="video-hint">点击播放（视频在 YouTube 上）</span></a>
     </div>
-    <p class="muted">🎬 61 天单机实测复盘（不掉线的阿柴 @steadyshibalab）：为什么「1 台独享住宅 VPS + v2rayN 开 TUN 固定单节点」就能同时稳养 Claude + Codex + Gemini？<a href="https://www.youtube.com/watch?v=l5WKIGqHl-c" rel="noopener" target="_blank">完整 3 分钟视频</a> · <a href="https://www.youtube.com/shorts/x2sgJxYhSKw" rel="noopener" target="_blank">54 秒竖屏快看</a></p>
+    <p class="muted">🎬 61 天单机实测复盘（不掉线的阿柴 @steadyshibalab）：「1 台独享住宅 VPS + v2rayN 开 TUN 固定单节点」同时使用 Claude + Codex + Gemini 的 61 天记录。<a href="https://www.youtube.com/watch?v=l5WKIGqHl-c" rel="noopener" target="_blank">完整 3 分钟视频</a> · <a href="https://www.youtube.com/shorts/x2sgJxYhSKw" rel="noopener" target="_blank">54 秒竖屏快看</a></p>
   </section>
 
   <section>
@@ -73,20 +76,20 @@
       </div>
       <div class="card">
         <h3>2. 先加路由排除地址</h3>
-        <p class="muted">打开「参数设置 → Tun 模式 → 路由排除地址」，填上 <code>你的服务器IP/32</code>，保存。比如服务器 IP 是 <code>203.0.113.8</code>，就填 <code>203.0.113.8/32</code>。</p>
+        <p class="muted">打开「设置 → 参数设置 → Tun 模式设置 → 路由排除地址」，填上 <code>你的服务器IP/32</code>，保存。比如服务器 IP 是 <code>203.0.113.8</code>，就填 <code>203.0.113.8/32</code>；有几台就用英文逗号隔开。</p>
       </div>
       <div class="card">
         <h3>3. 打开 TUN 模式</h3>
-        <p class="muted">在主界面底部勾选「启用 Tun 模式」。如果开关点不动或提示权限不足，退出后用管理员身份重新打开 v2rayN 再试。</p>
+        <p class="muted">打开主界面底部的「启用 Tun」开关。Windows 上 v2rayN 会请求管理员权限并重新启动，允许后看开关有没有打开，没开就再点一次；macOS 会要求输入系统密码。</p>
       </div>
     </div>
     <p class="muted">不同版本的界面文字可能略有出入，找名字相近的选项即可。换了服务器之后，记得把排除地址改成新 IP。</p>
   </section>
 
   <section>
-    <h2>为什么一定要加路由排除地址</h2>
-    <p>TUN 模式会接管整台电脑的流量，其中也包括 v2rayN 自己发往你服务器的那一部分。不排除的话，这部分流量会再进一次虚拟网卡，绕成一个圈。</p>
-    <p>表现是：开了 TUN 之后网速很慢，或者连一会儿就断。很多“开了 TUN 反而变慢”就是这个原因，和线路、协议都没有关系。</p>
+    <h2>为什么建议加路由排除地址</h2>
+    <p>TUN 模式会接管整台电脑的流量，其中也包括 v2rayN 自己发往你服务器的那一部分。不排除的话，这部分流量会再进一次虚拟网卡。新版 v2rayN 能认出自己的内核，让这部分流量直连出去，但多走了一道；认不出来时就可能绕成一个圈。</p>
+    <p>开了 TUN 之后网速变慢，或者连一会儿就断，关掉 TUN 又正常，可以先检查这一项。关掉 TUN 也一样慢，就不是这个原因。</p>
     <p class="note">加上 <code>你的服务器IP/32</code> 之后，发往服务器的流量直接走真实网卡，其他流量照常进虚拟网卡。改完要把 TUN 模式关掉再重新打开一次。</p>
   </section>
 
@@ -121,6 +124,7 @@
     <pre><code>$env:HTTPS_PROXY="http://127.0.0.1:10808"; $env:HTTP_PROXY="http://127.0.0.1:10808"</code></pre>
     <p class="muted">macOS / Linux：</p>
     <pre><code>export https_proxy=http://127.0.0.1:10808 http_proxy=http://127.0.0.1:10808</code></pre>
+    <p>不想手打的话，右键点 v2rayN 的托盘图标，选「复制终端代理命令至剪贴板」。Windows 上复制出来的是 <code>set</code> 开头的命令，要在 CMD 里粘贴；PowerShell 里不起作用，请用上面那行。</p>
     <p class="muted">端口以 v2rayN 底部状态栏显示的本地端口为准，常见的默认值是 <code>10808</code>。这个设置只对当前终端窗口有效，关掉窗口就没了；也不是所有程序都认这两个变量。</p>
   </section>
 
@@ -131,6 +135,21 @@
       <li><strong>三条都慢，问题多半在线路。</strong>没有中国大陆优化的线路从大陆直连，晚高峰偏慢是线路决定的，改客户端设置解决不了，见 <a href="plans.html">选 VPS</a>。</li>
       <li><strong>平台提示 Access Denied 这类问题</strong>和 TUN 模式无关，要看 IP 类型和浏览器环境，见 <a href="ai-access-denied.html">Access Denied 怎么办</a>。</li>
     </ul>
+  </section>
+
+  <section id="faq">
+    <h2>常见问题</h2>
+    <h3>v2rayN 的 TUN 模式和系统代理要一起开吗？</h3>
+    <p>不用。TUN 模式已经接管整台电脑的流量，浏览器也包括在内。只用浏览器时，开系统代理就够了。</p>
+    <h3>为什么一打开 TUN，v2rayN 就自己重启了？</h3>
+    <p>Windows 上建虚拟网卡需要管理员权限。v2rayN 发现自己不是管理员身份时，会请求权限并以管理员身份重新启动，在弹窗里允许即可。重启后开关还是关着的话，再点一次。macOS 和 Linux 会改为要求输入系统密码。</p>
+    <h3>路由排除地址要填几个？怎么写？</h3>
+    <p>有几台服务器就填几个，每个写成 <code>IP/32</code>，用英文逗号分隔。域名不能填在这里，要填服务器的 IP。</p>
+    <h3>不加路由排除地址，一定会断网吗？</h3>
+    <p>不一定。v2rayN 7.25.6 自带保护，会让 sing-box 和 Xray 自己的流量直连出去。加上排除地址后，发往服务器的流量连虚拟网卡都不用经过。开了 TUN 后变慢或断流时，先检查这一项。</p>
+    <h3>“旧版 TUN 保护”要不要关？</h3>
+    <p>默认是打开的，没有问题就不用动。按 v2rayN 的说明，打开时用 sing-box 的 TUN，关闭时用 Xray 的 TUN。</p>
+    <p class="muted">界面文字和默认行为按 v2rayN 正式版 7.25.6 的源码核对（2026-12-25），8.0 系列当天还是预发布版。</p>
   </section>
 
   <section>
