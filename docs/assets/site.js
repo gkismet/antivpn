@@ -545,7 +545,7 @@ document.querySelectorAll('a.video-facade[data-yt]').forEach(function (a) {
 // 2026-12-14：NTT / GTT（有大陆优化、平时常几分钟卖完）有货时，在页面顶部显示一条提示；售罄或查不到就什么都不显示。
 // Claude Code / AI 工具类页面和六六云页面不显示（这些页面不放 NovixLink 推广入口）。
 (function () {
-  if (/claude-code|codex|antigravity|grok|gpt-6|gemini-error|666|cheap-residential|vps-stock|my-vps|404|go\.html|-en\.html/.test(location.pathname)) { return; }
+  if (/claude-code|codex|antigravity|grok|gpt-6|gemini-error|666|cheap-residential|vps-stock|my-vps|first-24h|404|go\.html|-en\.html/.test(location.pathname)) { return; }
   // NTT、GTT 有货的档位和价格，写成「NTT：Lite $7.99、Pro $22.99」，每档直达下单页。
   function barParts(products) {
     return [['NTT', 'nttispipvps'], ['GTT', 'us-lacup-isp']].map(function (l) {
@@ -600,4 +600,29 @@ document.querySelectorAll('a.video-facade[data-yt]').forEach(function (a) {
       }, LIVE_EVERY);
     })
     .catch(function () {});
+})();
+
+// 2026-12-25：点过 NovixLink 购买按钮（在新窗口打开）、过一会儿又回到本站的人，在底部提示一次「24 小时验货清单」。只记在本机，12 小时内最多提示一次。
+(function () {
+  if (EN || /first-24h/.test(location.pathname)) { return; }
+  var KEY = 'antivpn_c24_tip', left = 0;
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('a[href]'), h = a ? a.getAttribute('href') : '';
+    if (/^go\.html\?/.test(h) && !/[?&]m=/.test(h) || /^https:\/\/novixlink\.com\/aff\.php/.test(h)) { left = Date.now(); }
+  }, true);
+  document.addEventListener('visibilitychange', function () {
+    if (document.hidden || !left || Date.now() - left < 60000) { return; }
+    left = 0;
+    try { if (Date.now() - (+localStorage.getItem(KEY) || 0) < 43200000) { return; } localStorage.setItem(KEY, Date.now()); } catch (e) { return; }
+    var d = document.createElement('div'), a = document.createElement('a'), b = document.createElement('button');
+    d.setAttribute('role', 'status');
+    d.style.cssText = 'position:fixed;left:12px;right:12px;bottom:12px;z-index:50;max-width:560px;margin:0 auto;display:flex;align-items:center;gap:12px;padding:12px 16px;background:var(--surface);color:var(--text);border:1px solid var(--border);border-radius:12px;box-shadow:0 8px 30px rgba(15,23,42,.25)';
+    var s = document.createElement('span'); s.style.flex = '1';
+    s.appendChild(document.createTextNode('买到了？付款后 24 小时内先验货，不合适还来得及处理。'));
+    a.href = 'vps-first-24h.html'; a.textContent = '打开清单 →'; s.appendChild(a);
+    b.type = 'button'; b.textContent = '×'; b.setAttribute('aria-label', '关闭');
+    b.style.cssText = 'min-width:44px;min-height:44px;font-size:22px;background:none;border:0;color:var(--muted);cursor:pointer';
+    b.addEventListener('click', function () { d.remove(); });
+    d.appendChild(s); d.appendChild(b); document.body.appendChild(d);
+  });
 })();

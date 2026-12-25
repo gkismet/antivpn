@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VPS 买到后先查什么？24 小时验货清单（趁还能退款）</title>
+<meta name="description" content="刚买的 VPS，趁还能退款逐项查：能不能登录、国内连不连得上、IP 类型对不对、有没有被 Google 认成中国、常用网站和晚高峰怎么样。边查边勾，页面会告诉你该留下、发工单还是退款。免注册。">
+<link rel="canonical" href="https://lab.gkismet.com/antivpn/vps-first-24h.html">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<meta property="og:title" content="VPS 买到后先查什么？24 小时验货清单（趁还能退款）">
+<meta property="og:description" content="刚买的 VPS，趁还能退款逐项查：能不能登录、国内连不连得上、IP 类型对不对、有没有被 Google 认成中国、常用网站和晚高峰怎么样。边查边勾，页面会告诉你该留下、发工单还是退款。免注册。">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://lab.gkismet.com/antivpn/vps-first-24h.html">
+<meta property="og:image" content="https://lab.gkismet.com/antivpn/assets/og-guide.jpg">
+<meta property="og:site_name" content="AntiVPN">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="assets/style.css">
+<style>
+[hidden] { display: none !important; }
+#c24-form { display: grid; gap: 14px; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }
+#c24-form label { display: block; font-size: 14px; color: var(--muted); }
+#c24-form input, #c24-form select { display: block; width: 100%; min-height: 44px; margin-top: 4px; padding: 8px 12px; font: inherit; color: var(--text); background: var(--bg); border: 1px solid var(--border); border-radius: 10px; }
+#c24-form .btn-row { grid-column: 1 / -1; }
+#c24 .btn { font: inherit; font-weight: 700; padding: 9px 14px; cursor: pointer; }
+#c24-left { font-size: 24px; font-weight: 800; line-height: 1.3; margin: 16px 0 4px; }
+#c24-left.ok { color: var(--ok); } #c24-left.warn { color: var(--warn); } #c24-left.bad { color: var(--bad); }
+#c24-steps { display: grid; gap: 16px; counter-reset: c24; }
+.c24-step { min-width: 0; }
+.c24-step h3::before { counter-increment: c24; content: counter(c24) ". "; }
+.c24-pick { display: flex; flex-wrap: wrap; gap: 10px; }
+.c24-pick label { display: flex; align-items: center; gap: 8px; min-height: 44px; padding: 8px 16px; border: 1px solid var(--border); border-radius: 10px; cursor: pointer; font-weight: 700; }
+.c24-pick input { width: 18px; height: 18px; margin: 0; }
+.c24-pick label:focus-within { outline: 2px solid var(--brand); outline-offset: 2px; }
+.c24-pick label:has(input[value="ok"]:checked) { border-color: var(--ok); color: var(--ok); }
+.c24-pick label:has(input[value="bad"]:checked) { border-color: var(--bad); color: var(--bad); }
+</style>
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "NovixLink 的 24 小时从什么时候开始算？", "acceptedAnswer": {"@type": "Answer", "text": "从订单付款开始算，不是从你第一次登录服务器开始算。同时累计流量不能超过 10GB，以官网系统记录为准。这是 2026-12-10 读官网退款说明看到的，以官网当前条款为准。"}}, {"@type": "Question", "name": "网站打不开、IP 评分高，能算商家的问题全额退吗？", "acceptedAnswer": {"@type": "Answer", "text": "一般不算。NovixLink 的交付标准只看 IP 类型，评分、测速和多数平台能不能用都不在里面；商品页明确承诺的访问条件，首次交付时做不到的例外，可以发工单。不算交付问题的，机房 IP 和 NTT、GTT、CG 仍可以在 24 小时内、10GB 以内按普通规则退款，退到余额不扣费。"}}, {"@type": "Question", "name": "我填的内容会上传吗？", "acceptedAnswer": {"@type": "Answer", "text": "不会，只存在你这台设备的浏览器里。网站统计只记有人开始用了清单、有人加了日历，不记你填了什么、结果是什么。"}}]}
+</script>
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap">
+    <a class="logo" href="./">Anti<span>VPN</span></a>
+    <nav class="nav">
+      <a href="./">首页</a>
+      <a href="plans.html">选 VPS</a>
+      <a href="review.html">测评</a>
+      <a href="guide.html">部署教程</a>
+      <a href="faq.html">常见问题</a>
+      <a href="my-vps.html">我的 VPS</a>
+      <a href="https://github.com/gkismet/antivpn" rel="noopener">GitHub</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap" id="c24">
+  <section class="hero">
+    <h1>VPS 买到后，24 小时内先查这 6 样</h1>
+    <p class="lead">NovixLink 的机房和住宅 IP 套餐，<strong>付款后 24 小时内、流量不超过 10GB 才能退款</strong>。趁还能退，按顺序查一遍，最后告诉你该留下、发工单还是退款。免注册，填的内容只存在你的浏览器里。</p>
+  </section>
+
+  <section>
+    <h2>先填两项</h2>
+    <form id="c24-form" class="card" autocomplete="off">
+      <label>买的是哪种<select id="c24-line"><option value="isp">NovixLink：NTT / GTT / CG 住宅 IP</option><option value="idc">NovixLink：机房 IP（IDC）</option><option value="fam">NovixLink：Cox / Beanfield 家宽</option><option value="other">别的商家</option></select></label>
+      <label>付款时间（你手机或电脑上的时间）<input type="datetime-local" id="c24-paid"></label>
+      <div class="btn-row"><button type="button" class="btn btn-primary" id="c24-now">刚刚付的款</button><button type="button" class="btn btn-ghost" id="c24-cal" hidden>把提醒加到手机日历</button></div>
+    </form>
+    <p id="c24-left" role="status"></p>
+    <p id="c24-left-tip" class="muted"></p>
+    <p class="note" id="c24-msg" role="status" hidden></p>
+    <noscript><p class="note warn">没有开启 JavaScript，倒计时和结论不会显示，但下面 6 项照样可以逐个查。</p></noscript>
+  </section>
+
+  <section>
+    <h2>逐项查</h2>
+    <p><strong>没查完之前少跑流量：</strong>别下大文件、别长时间测速，也别把节点分给别人用。</p>
+    <div id="c24-steps">
+      <div class="card c24-step" data-step="login">
+        <h3>服务器能登录吗</h3>
+        <p>用商家给的 IP、端口和 root 密码登录一次。连不上先核对端口，有的套餐不是 22。</p>
+        <div class="c24-pick" role="radiogroup" aria-label="能否登录"><label><input type="radio" name="c24-login" value="ok"><span>能登录</span></label><label><input type="radio" name="c24-login" value="bad"><span>登不上</span></label></div>
+      </div>
+      <div class="card c24-step" data-step="cn">
+        <h3>国内能直接连上吗</h3>
+        <p>关掉所有代理，用国内的宽带或手机流量再登录一次。只有挂着代理才连得上，就是国内连不上。<a href="vps-ip-blocked.html#check">怎么判断 →</a></p>
+        <div class="c24-pick" role="radiogroup" aria-label="国内能否连上"><label><input type="radio" name="c24-cn" value="ok"><span>能连上</span></label><label><input type="radio" name="c24-cn" value="bad"><span>国内连不上</span></label></div>
+      </div>
+      <div class="card c24-step" data-step="type">
+        <h3>IP 类型对吗</h3>
+        <p>打开 <a href="https://iplense.cc/zh/" rel="nofollow noopener" target="_blank">IPLense</a>，用快速模式查服务器的 IP。<span id="c24-type-tip">住宅 IP 要看到：ASN 名称和运营公司都是「ISP」，IP 属性是「住宅」或「家宽」。</span></p><p><strong>点「下载 PNG」把结果存下来</strong>，发工单时用得上。</p>
+        <div class="c24-pick" role="radiogroup" aria-label="IP 类型"><label><input type="radio" name="c24-type" value="ok"><span>对得上</span></label><label><input type="radio" name="c24-type" value="bad"><span>对不上</span></label></div>
+      </div>
+      <div class="card c24-step" data-step="google">
+        <h3>Google 认成哪个国家</h3>
+        <p>在服务器上运行这一行，看引号里的两个字母，和服务器所在国家一致就对（美国是 US）：</p><pre><code>curl -4 -s https://www.youtube.com/ | grep -oE '"INNERTUBE_CONTEXT_GL":"[A-Z]+"'</code></pre><p class="muted">没有输出就过一会儿再试。<a href="google-ip-region.html#check">不会用命令，看这里 →</a></p>
+        <div class="c24-pick" role="radiogroup" aria-label="Google 判断的国家"><label><input type="radio" name="c24-google" value="ok"><span>国家对</span></label><label><input type="radio" name="c24-google" value="bad"><span>国家不对</span></label></div>
+      </div>
+      <div class="card c24-step" data-step="apps">
+        <h3>你要用的网站都能开吗</h3>
+        <p>先<a href="guide.html">装好节点</a>连上，把你买它要用的网站逐个打开，登录后真的用一下，别只看首页。报错先<a href="ai-access-denied.html#steps">按步骤排查</a>，不一定是 IP 的问题。</p>
+        <div class="c24-pick" role="radiogroup" aria-label="常用网站"><label><input type="radio" name="c24-apps" value="ok"><span>都能用</span></label><label><input type="radio" name="c24-apps" value="bad"><span>有打不开的</span></label></div>
+      </div>
+      <div class="card c24-step" data-step="night">
+        <h3>晚上 9 点左右卡不卡</h3>
+        <p>这项白天测不出来。晚上 9 点左右照平时的用法用半小时；觉得慢，先换另一条链接再比。想看数字，运行<a href="vps-speed-test.html#run">测速命令</a>，约用 80MB 流量。</p>
+        <div class="c24-pick" role="radiogroup" aria-label="晚高峰速度"><label><input type="radio" name="c24-night" value="ok"><span>能接受</span></label><label><input type="radio" name="c24-night" value="bad"><span>卡得受不了</span></label></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="result">
+    <h2>该留还是该退</h2>
+    <label class="c24-over"><input type="checkbox" id="c24-over"> 流量已经超过 10GB（在商家后台看）</label>
+    <div id="c24-out" class="note" aria-live="polite"><p>上面 6 项选完，这里会给出建议。</p></div>
+    <div class="btn-row"><button type="button" class="btn btn-ghost" id="c24-reset">清空，查下一台</button></div>
+  </section>
+
+  <section>
+    <h2>三种处理办法差在哪</h2>
+    <div class="table-wrap"><table>
+      <thead><tr><th>碰到什么</th><th>怎么办</th><th>扣不扣钱</th></tr></thead>
+      <tbody>
+        <tr><td>因商家故障完全用不了、住宅 IP 类型对不上</td><td><strong>发工单</strong>，核实后选修复或全额退款</td><td>不扣，也不占每月退款次数</td></tr>
+        <tr><td>分到的 IP 国内连不上</td><td>控制面板<strong>免费换一次 IP</strong>，或发工单</td><td>不扣</td></tr>
+        <tr><td>东西没问题，但速度或网站不合你用</td><td>控制面板<strong>「申请退款」</strong></td><td>退到余额不扣；退回支付宝等扣 5%</td></tr>
+      </tbody>
+    </table></div>
+    <p><strong>属于前两种的，先别点自助退款。</strong>自助退款一提交，机器立刻终止、数据删除，不能恢复。</p>
+    <p class="muted">Cox、Beanfield 家宽线路只有前两种能处理，不合用不能退。规则是我 2026-12-10 读官网退款说明整理的，我自己没有申请过退款，以官网<a href="https://novixlink.com/terms-of-services" rel="nofollow noopener" target="_blank">服务条款</a>为准。更多细节见 <a href="novixlink-refund.html">NovixLink 退款规则</a>。</p>
+  </section>
+
+  <section>
+    <h2>常见问题</h2>
+    <h3>NovixLink 的 24 小时从什么时候开始算？</h3>
+    <p>从订单付款开始算，不是从你第一次登录服务器开始算。同时累计流量不能超过 10GB，以官网系统记录为准。这是 2026-12-10 读官网退款说明看到的，以官网当前条款为准。</p>
+    <h3>网站打不开、IP 评分高，能算商家的问题全额退吗？</h3>
+    <p>一般不算。NovixLink 的交付标准只看 IP 类型，评分、测速和多数平台能不能用都不在里面；商品页明确承诺的访问条件，首次交付时做不到的例外，可以发工单。不算交付问题的，机房 IP 和 NTT、GTT、CG 仍可以在 24 小时内、10GB 以内按普通规则退款，退到余额不扣费。</p>
+    <h3>我填的内容会上传吗？</h3>
+    <p>不会，只存在你这台设备的浏览器里。网站统计只记有人开始用了清单、有人加了日历，不记你填了什么、结果是什么。</p>
+  </section>
+
+  <section>
+    <h2>查完以后</h2>
+    <ul>
+      <li><a href="my-vps.html#add">把到期日记进「我的 VPS」</a>，快到期时手机会提醒</li>
+      <li><a href="guide.html">部署教程：一行命令装好节点</a></li>
+      <li><a href="ip-check.html">IP 纯净度检测结果怎么读</a></li>
+    </ul>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <p class="disclosure">本页没有推广链接。站内其他页面有 NovixLink 推广链接，会单独标明；你因为这份清单退款，我会少一笔佣金，照样建议你查。</p>
+    <p class="disclosure">⚖️ 本项目仅用于学习、开发测试与合法的跨境办公用途，请遵守当地法律法规。</p>
+    <p>© 2026 AntiVPN · <a href="https://github.com/gkismet/antivpn" rel="noopener">GitHub</a></p>
+  </div>
+</footer>
+<script src="assets/site.js?v=1225c"></script>
+<script src="assets/first-24h.js?v=1225a"></script>
+</body>
+</html>
