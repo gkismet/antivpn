@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Codex 一直 Reconnecting 1/5、stream disconnected 怎么办？按顺序查（2026-12）</title>
+<meta name="description" content="Codex 反复显示 Reconnecting 1/5 到 5/5，最后报 stream disconnected before completion：先跑 codex doctor --network-only，再查代理有没有接管、系统代理开关和 .env。按官方文档和开源代码 2026-12-25 整理。">
+<link rel="canonical" href="https://lab.gkismet.com/antivpn/codex-reconnecting.html">
+<meta property="og:title" content="Codex 一直 Reconnecting 怎么办？">
+<meta property="og:description" content="先用一条命令看哪里不通，再按顺序查代理、系统代理开关和长连接。">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://lab.gkismet.com/antivpn/codex-reconnecting.html">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<meta property="og:image" content="https://lab.gkismet.com/antivpn/assets/og-guide.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:site_name" content="AntiVPN">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="assets/style.css">
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "Article", "headline": "Codex 一直 Reconnecting、stream disconnected 怎么办？", "inLanguage": "zh-CN", "datePublished": "2026-12-25", "dateModified": "2026-12-25", "author": {"@type": "Organization", "name": "AntiVPN"}, "mainEntityOfPage": "https://lab.gkismet.com/antivpn/codex-reconnecting.html", "image": "https://lab.gkismet.com/antivpn/assets/og-guide.jpg"}
+</script>
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Codex 显示 Reconnecting 1/5 是什么意思？", "acceptedAnswer": {"@type": "Answer", "text": "它和服务器之间的数据流断了，正在自动重连。流中断默认最多重试 5 次，所以显示 1/5 到 5/5。5 次都不行，才会报 stream disconnected before completion。"}}, {"@type": "Question", "name": "浏览器能打开 ChatGPT，为什么 Codex 一直重连？", "acceptedAnswer": {"@type": "Answer", "text": "常见原因是代理软件只接管了浏览器，Codex 没走代理。Codex 里“使用系统代理”的开关 respect_system_proxy 是实验功能，默认关闭。可以打开这个开关，或者在 ~/.codex/.env 里写代理地址，或者用 TUN 模式。"}}, {"@type": "Question", "name": "重连是不是说明用量用完了？", "acceptedAnswer": {"@type": "Answer", "text": "不能这样判断。官方文档里没有找到“用量用完会显示 Reconnecting”的说法，GitHub 上有用户怀疑是限流，但没有得到确认。先按网络问题查，再到账号里看用量。"}}, {"@type": "Question", "name": "把重试次数改大有用吗？", "acceptedAnswer": {"@type": "Answer", "text": "通常治标不治本。网络不通时，多试几次只是等得更久。而且官方文档写明内置的 openai 服务商配置不能覆盖，直接改它的重试次数不会生效。"}}, {"@type": "Question", "name": "重装 Codex 能解决吗？", "acceptedAnswer": {"@type": "Answer", "text": "网络或代理的问题，重装没用。先升级到新版本，再跑 codex doctor --network-only，看是哪一项不通。"}}]}
+</script>
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap">
+    <a class="logo" href="./">Anti<span>VPN</span></a>
+    <nav class="nav">
+      <a href="./">首页</a>
+      <a href="plans.html">选 VPS</a>
+      <a href="review.html">测评</a>
+      <a href="guide.html">部署教程</a>
+      <a href="faq.html">常见问题</a>
+      <a href="my-vps.html">我的 VPS</a>
+      <a href="https://github.com/gkismet/antivpn" rel="noopener">GitHub</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="hero">
+    <h1>Codex 一直 Reconnecting 怎么办？</h1>
+    <p class="lead"><strong>先跑一条命令看是哪里不通：<code>codex doctor --network-only</code></strong>。Codex 反复显示 <code>Reconnecting... 1/5</code> 到 <code>5/5</code>，最后报 <code>stream disconnected before completion</code>，多半是它到服务器的连接中途断了。浏览器正常、只有 Codex 这样，先查代理有没有接管到它。</p>
+    <p class="note">本站不是 OpenAI 的官方网站。下面按官方文档和 Codex 开源代码整理，<strong>2026-12-25</strong> 读，没有在每种系统上逐条复现。OpenAI 有支持地区条款，能不能用以官方说明为准。</p>
+  </section>
+
+  <section id="table">
+    <h2>速查表</h2>
+    <ul>
+      <li>浏览器能用，Codex 一直重连<br>代理多半没接管到 Codex → <a href="#proxy">三种办法选一种</a></li>
+      <li>重连几次后提示 <code>Falling back from WebSockets to HTTPS</code>，然后能用<br>长连接（WebSocket）走不通，已经自动换了方式 → <a href="#ws">看这一节</a></li>
+      <li><code>Token exchange failed</code>，地址是 <code>auth.openai.com</code><br>登录那一步没连上 → 先修好网络，再重新登录</li>
+      <li>换手机热点就正常<br>原来的网络或代理有问题 → <a href="#proxy">查代理</a></li>
+      <li>昨天还好，什么都没改，突然不行<br>先看 <a href="https://status.openai.com/" rel="noopener nofollow" target="_blank">OpenAI 状态页</a> 有没有故障</li>
+    </ul>
+  </section>
+
+  <section id="meaning">
+    <h2>1/5 到 5/5 是什么意思</h2>
+    <p>Codex 回答时，服务器的内容是一段一段传过来的。中途断了，它会自动重连，默认最多 5 次。所以 1/5 是第一次重连，不是进度条。偶尔出现一次、接着能用，可以不管；每次都数到 5/5 才需要查。</p>
+    <p>Codex 的维护者在 GitHub 上回复这类反馈时说，看起来是基本的网络连接问题，用 VPN 和代理时经常见到，也可能只是网络不稳（见 <a href="https://github.com/openai/codex/issues/13245" rel="noopener nofollow" target="_blank">#13245</a>，2026-12-25 读时还没有关闭）。</p>
+  </section>
+
+  <section id="doctor">
+    <h2>第一步：看哪里不通</h2>
+    <ol>
+      <li>先升级到新版本。下面的诊断命令和代理开关，旧版本可能没有。<code>codex --version</code> 可以看版本。</li>
+      <li>在终端里运行：
+<pre><code>codex doctor --network-only</code></pre>
+      它只检查配置、网络环境、服务器能不能连上和 WebSocket，也会列出有没有设代理变量。</li>
+      <li>看哪一项没过。普通连接也不通，查代理；只有 WebSocket 不通，看<a href="#ws">长连接那一节</a>。</li>
+    </ol>
+    <p>只装了桌面版、终端里没有 <code>codex</code> 命令的，直接从下一步开始。要把诊断结果发给别人看，先把里面的个人信息和 IP 去掉。</p>
+  </section>
+
+  <section id="proxy">
+    <h2>第二步：让 Codex 走代理</h2>
+    <p>代理软件开着“系统代理”，浏览器会用，Codex 却不一定用。它的“使用系统代理”开关是实验功能，<strong>默认关闭</strong>。下面三种办法选一种就行，改完都要<strong>彻底退出 Codex 再打开</strong>。</p>
+    <h3>办法 A：打开 Codex 自己的开关（Windows、macOS）</h3>
+<pre><code>codex features enable respect_system_proxy</code></pre>
+    <p>终端里没有 <code>codex</code> 命令的，用办法 B 或 C。不想用了，把 <code>enable</code> 换成 <code>disable</code>。可以先试再改：运行 <code>codex doctor --network-only --enable respect_system_proxy</code>，原来不通的项这次通了，再正式打开。</p>
+    <h3>办法 B：写进 <code>~/.codex/.env</code></h3>
+    <p>Codex 启动时会读这个文件。Windows 上的位置是 <code>C:\Users\你的用户名\.codex\.env</code>，没有就新建一个，写：</p>
+<pre><code>HTTP_PROXY=http://127.0.0.1:端口
+HTTPS_PROXY=http://127.0.0.1:端口</code></pre>
+    <p>“端口”换成你代理软件里写的本地端口。代理软件关掉以后，Codex 会连不上，这时把这两行删掉。</p>
+    <h3>办法 C：用 TUN 模式</h3>
+    <p>TUN 模式接管整台电脑的流量，不用每个软件单独设。怎么开、为什么要先加路由排除地址，见 <a href="tun-mode.html">TUN 模式怎么设置</a>。</p>
+  </section>
+
+  <section id="ws">
+    <h2>第三步：只有长连接不通</h2>
+    <p>Codex 默认先用 WebSocket，这是一种一直不断开的连接。有些代理、公司网络和会检查加密流量的安全软件会把它切断。有用户贴的日志里，Codex 重连几次后会显示 <code>Falling back from WebSockets to HTTPS transport</code>，换成普通方式，接着就能用（<a href="https://github.com/openai/codex/issues/13041" rel="noopener nofollow" target="_blank">#13041</a>）。</p>
+    <ul>
+      <li>能用，只是每次开头要等：先试上面的办法 A，再换一个节点或换一种网络对比。</li>
+      <li>电脑装了会扫描 HTTPS 的安全软件：看它的拦截记录里有没有 Codex。确认是它拦的，把 Codex 加进信任名单，不用把整个软件关掉。</li>
+      <li>公司网络：问 IT 是否允许到 <code>chatgpt.com</code> 的 WebSocket 连接。</li>
+      <li>换手机热点再试一次。热点正常，问题就在原来的网络或代理上。</li>
+    </ul>
+  </section>
+
+  <section id="no">
+    <h2>先别做这几件事</h2>
+    <ul>
+      <li><strong>别急着重装。</strong>网络不通，重装还是不通。</li>
+      <li><strong>别只改重试次数。</strong>官方文档写明，内置的 <code>openai</code> 服务商配置不能覆盖，照网上的写法改它不会生效。</li>
+      <li><strong>别把登录文件发给别人。</strong><code>.codex</code> 文件夹里的 <code>auth.json</code> 存着登录信息。</li>
+    </ul>
+  </section>
+
+  <section id="still">
+    <h2>还是解决不了</h2>
+    <p>在 Codex 里输入 <code>/feedback</code> 提交反馈，会得到一个编号。再到 GitHub 上找同样的问题，附上版本号、系统、完整报错和这个编号。维护者在这类反馈里会问有没有用 VPN 或代理，也会要这个编号。</p>
+  </section>
+
+  <section id="faq">
+    <h2>常见问题</h2>
+    <h3>Codex 显示 Reconnecting 1/5 是什么意思？</h3>
+    <p>它和服务器之间的数据流断了，正在自动重连。流中断默认最多重试 5 次，所以显示 1/5 到 5/5。5 次都不行，才会报 stream disconnected before completion。</p>
+    <h3>浏览器能打开 ChatGPT，为什么 Codex 一直重连？</h3>
+    <p>常见原因是代理软件只接管了浏览器，Codex 没走代理。Codex 里“使用系统代理”的开关 respect_system_proxy 是实验功能，默认关闭。可以打开这个开关，或者在 ~/.codex/.env 里写代理地址，或者用 TUN 模式。</p>
+    <h3>重连是不是说明用量用完了？</h3>
+    <p>不能这样判断。官方文档里没有找到“用量用完会显示 Reconnecting”的说法，GitHub 上有用户怀疑是限流，但没有得到确认。先按网络问题查，再到账号里看用量。</p>
+    <h3>把重试次数改大有用吗？</h3>
+    <p>通常治标不治本。网络不通时，多试几次只是等得更久。而且官方文档写明内置的 openai 服务商配置不能覆盖，直接改它的重试次数不会生效。</p>
+    <h3>重装 Codex 能解决吗？</h3>
+    <p>网络或代理的问题，重装没用。先升级到新版本，再跑 codex doctor --network-only，看是哪一项不通。</p>
+  </section>
+
+  <section>
+    <h2>来源</h2>
+    <ul>
+      <li>官方文档（2026-12-25 读）：<a href="https://learn.chatgpt.com/docs/config-file/config-reference" rel="noopener nofollow" target="_blank">Config reference</a>、<a href="https://learn.chatgpt.com/docs/developer-commands?surface=cli" rel="noopener nofollow" target="_blank">CLI 命令</a></li>
+      <li>Codex 开源代码（2026-12-25 读 main 分支）：<a href="https://github.com/openai/codex/blob/main/codex-rs/features/src/lib.rs" rel="noopener nofollow" target="_blank">功能开关</a>、<a href="https://github.com/openai/codex/blob/main/codex-rs/cli/src/doctor.rs" rel="noopener nofollow" target="_blank">doctor 命令</a>、<a href="https://github.com/openai/codex/blob/main/codex-rs/arg0/src/lib.rs" rel="noopener nofollow" target="_blank">读取 .env</a>、<a href="https://github.com/openai/codex/blob/main/codex-rs/model-provider-info/src/lib.rs" rel="noopener nofollow" target="_blank">默认重试次数</a></li>
+      <li>GitHub 反馈：<a href="https://github.com/openai/codex/issues/13245" rel="noopener nofollow" target="_blank">#13245</a>、<a href="https://github.com/openai/codex/issues/13041" rel="noopener nofollow" target="_blank">#13041</a></li>
+    </ul>
+    <p class="muted">Codex 更新很快，开关名字和默认值以后可能会变。</p>
+  </section>
+
+  <section>
+    <h2>相关页面</h2>
+    <ul>
+      <li><a href="tun-mode.html">TUN 模式怎么设置</a></li>
+      <li><a href="codex-vs-claude-code.html">Codex 和 Claude Code 有什么区别</a></li>
+      <li><a href="claude-code-errors.html">Claude Code 报错怎么办</a></li>
+      <li><a href="ai-access-denied.html">网页版提示 Access Denied / Error 1020</a></li>
+    </ul>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <p class="disclosure">📢 推广说明：本站的 NovixLink、六六云链接为推广链接，通过它们购买作者会获得一定返佣，你的价格不变。本文的功能和价格信息按所注日期的官方文档整理，以官网为准。</p>
+    <p class="disclosure">⚖️ 本项目仅用于学习、开发测试与合法的跨境办公用途，请遵守当地法律法规。</p>
+    <p>© 2026 AntiVPN · <a href="https://github.com/gkismet/antivpn" rel="noopener">GitHub</a></p>
+  </div>
+</footer>
+<script src="assets/site.js"></script>
+</body>
+</html>
