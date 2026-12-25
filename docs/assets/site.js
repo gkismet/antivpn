@@ -107,7 +107,7 @@ function manualFresh() { return manualLines().filter(function (l) { return (l.id
 // 不是实时数据时，写清楚是什么时候的库存。
 function asOf() { return staleAt ? staleText() + ' 最后查到时' : esc(stockData.updated) + ' 核对时'; }
 // 2026-12-24：监测中断时，用站长在官网亲眼看到的结果（manual.json，站长点一次才更新一次）。只认中断以后、2 小时内的。
-var manual = null, manualRang = 0;
+var manual = null, manualRang = {};
 var MAN_LINES = [['ntt', 'NTT'], ['gtt', 'GTT'], ['idc', 'LAX-CUII'], ['ddos', 'LAX-IDC'], ['cg', 'CG']];
 function manualLines() {
   var now = Date.now();
@@ -153,11 +153,12 @@ function pollManual() {
   fetch('manual.json?t=' + Math.floor(Date.now() / 10000), { cache: 'no-store' }).then(function (r) { if (!r.ok) { throw new Error(r.status); } return r.json(); }).then(function (m) {
     manual = m; if (!staleAt) { return; }
     renderStock();
-    var fresh = manualLines().filter(function (l) { return (l.id === 'ntt' || l.id === 'gtt') && l.have.length && Date.now() - l.at < 600000; });
+    var fresh = manualLines().filter(function (l) { return watched(l.id) && l.have.length && Date.now() - l.at < 600000; });
     if (!fresh.length) { return; }
-    document.title = '🟢 站长看到 NTT/GTT 有货 · ' + baseTitle;
-    if (soundOn && !manualRang) { alarm(); }
-    manualRang = 1;
+    var ids = fresh.map(function (l) { return l.id; });
+    document.title = '🟢 站长看到 ' + watchNames(ids) + ' 有货 · ' + baseTitle;
+    if (soundOn && ids.some(function (id) { return !manualRang[id]; })) { alarm(ids); }
+    ids.forEach(function (id) { manualRang[id] = 1; });
   }).catch(function () {});
 }
 function changeText(iso, stock) {
@@ -233,8 +234,8 @@ function renderStock() {
       el.innerHTML = '<div class="note ' + (hot ? 'instock' : 'warn') + '">' + man + (manualFresh() ? '<p class="muted">自动监测暂停，这里改为人工查看官网，不是实时的。' + (pm >= 780 && pm < 870 ? '现在是常补货的时段，急着抢就直接去官网刷新。' : '') + '</p>' : hot ? '<p class="muted">自动监测暂停，上面是站长上次看官网的结果，已经过了一阵子，现在还有没有货以官网为准。</p>' : '<p><strong>⚠️ 库存监测从 ' + staleText() + ' 起中断，自动查不到现在有没有货。</strong>中断前 NTT、GTT ' + (got.length ? '有货（' + got.map(short).join('、') + '），现在不一定还有' : '都售罄，之后有没有补货不知道') + '。' +
         (pm >= 780 && pm < 870 ? '<strong>现在正是常补货的时段，别等这页，直接去官网刷新。</strong>' : '急着买就直接去官网看。') + '</p>') +
         '<div class="btn-row"><a class="btn ' + (hot ? 'btn-ghost' : 'btn-primary') + '" href="go.html?f=web_' + src + '_outage" rel="sponsored noopener" target="_blank">去官网看有没有货（推广链接）→</a>' +
-        '<a class="btn btn-ghost" href="https://t.me/novixlink_restock" rel="noopener" target="_blank">🔔 Telegram 补货提醒</a>' + (soundOn ? bell('') : '') + '</div>' + MAIL_TIP +
-        '<p class="muted">' + (soundOn ? '中断期间，只有站长看到 NTT、GTT 有货时才会响。' : '') + '中断期间 Telegram 频道靠站长手动看官网来推，可能晚推或漏推，别只等它。监测恢复后，这里会自动变回实时库存。</p></div>';
+        '<a class="btn btn-ghost" href="https://t.me/novixlink_restock" rel="noopener" target="_blank">🔔 Telegram 补货提醒</a>' + (soundOn ? bell('') : '') + '</div>' + (soundOn ? watchHtml() : '') + MAIL_TIP +
+        '<p class="muted">' + (soundOn ? '中断期间，只有站长在官网看到你选的线路有货时才会响（德国线路站长不看）。' : '') + '中断期间 Telegram 频道靠站长手动看官网来推，可能晚推或漏推，别只等它。监测恢复后，这里会自动变回实时库存。</p></div>';
       return;
     }
     // 2026-12-24：有货时，说明 Lite 是不是已经卖完，并给出其他有货档位的直达链接。
@@ -248,8 +249,8 @@ function renderStock() {
         }).join('、') + '。' : '') + '</p>';
     };
     if (got.length) {
-      el.innerHTML = '<div class="note instock"><p><strong>🟢 ' + at + '有货：' + got.map(short).join('、') + '</strong>，住宅 IP，有大陆优化。快的时候几分钟就卖完，下单后马上付款。</p><div class="btn-row">' + got.map(buy).join('') + '</div>' + got.map(tiers).join('') + rest + '<p class="muted">按钮和档位都是推广链接，价格是加元，你的价格不变。</p><div class="btn-row">' + bell('🔈 下次补货时响铃（点一下先试听）') + '</div>' +
-        (soundOn ? '<p class="muted">已开启，刚才那一下就是试听，没听到就检查电脑音量和标签页有没有静音。现在有货所以先不响；等 NTT、GTT 都卖完、再上架时会连着响，最多 1 分钟，点一下页面就停。别关这个页面。</p>' : '') + '</div>';
+      el.innerHTML = '<div class="note instock"><p><strong>🟢 ' + at + '有货：' + got.map(short).join('、') + '</strong>，住宅 IP，有大陆优化。快的时候几分钟就卖完，下单后马上付款。</p><div class="btn-row">' + got.map(buy).join('') + '</div>' + got.map(tiers).join('') + rest + '<p class="muted">按钮和档位都是推广链接，价格是加元，你的价格不变。</p><div class="btn-row">' + bell('🔈 下次补货时响铃（可选线路，点一下先试听）') + '</div>' +
+        (soundOn ? watchHtml() + '<p class="muted">已开启，刚才那一下就是试听，没听到就检查电脑音量和标签页有没有静音。现在已经有货的线路先不响，等它卖完、再上架时会连着响，最多 1 分钟，点一下页面就停。别关这个页面。</p>' : '') + '</div>';
       return;
     }
     var last = 0;
@@ -264,9 +265,9 @@ function renderStock() {
       : '多数日子的首批在北京时间 <strong>13:10 到 13:21</strong> 上架，' + (bm < 780 ? '今天到点再来看。' : '今天没买到，可以明天这个时间再来。');
     el.innerHTML = '<div class="note warn"><p><strong>' + at + ' NTT、GTT 都售罄。</strong>' + tip + '（<a href="novixlink-restock.html#chance">还要不要等？看记录</a>）</p>' + cgHtml + rest +
       '<div class="btn-row"><a class="btn btn-primary" href="https://t.me/novixlink_restock" rel="noopener" target="_blank">🔔 上架时提醒我（Telegram）</a>' +
-      bell('🔈 开着本页，有货时响铃') +
-      '<a class="btn btn-ghost" href="go.html?f=web_' + src + '_prereg" rel="sponsored noopener" target="_blank">先注册账号（推广链接）→</a></div>' + MAIL_TIP +
-      (soundOn ? '<p class="muted">已开启，刚才那一下就是试听，听不清就把音量调大。NTT 或 GTT 一上架会连着响，最多 1 分钟，点一下页面就停；标签页标题也会变成「🟢 有货了」。别关这个页面；页面在后台时最多 2 分钟查一次。</p>' : '') + '</div>';
+      bell('🔈 开着本页，有货时响铃（可选线路）') +
+      '<a class="btn btn-ghost" href="go.html?f=web_' + src + '_prereg" rel="sponsored noopener" target="_blank">先注册账号（推广链接）→</a></div>' + (soundOn ? watchHtml() : '') + MAIL_TIP +
+      (soundOn ? '<p class="muted">已开启，刚才那一下就是试听，听不清就把音量调大。选中的线路一上架会连着响，最多 1 分钟，点一下页面就停；标签页标题也会变成「🟢 有货了」。别关这个页面；页面在后台时最多 2 分钟查一次。</p>' : '') + '</div>';
   });
   // 从这里往下（提示和价格表）：中断期间换成站长看到的结果
   var viewed = staleAt && manualLines().length > 0;
@@ -366,11 +367,25 @@ function applyLive(products) {
   });
   return n;
 }
-// 2026-12-23：很多人开着库存页等补货。NTT、GTT 从全售罄变成有货时，把标签页标题改成「🟢 有货了」，放在后台也看得到。
-// 后台时只在 NTT、GTT 都售罄时查，最多 2 分钟一次（前台 30 秒，补货时段 10 秒）。
+// 2026-12-23：很多人开着库存页等补货。选中的线路（默认 NTT、GTT）从全售罄变成有货时，把标签页标题改成「🟢 有货了」，放在后台也看得到。
+// 后台时只在选中的线路有售罄、或开了响铃时查，最多 2 分钟一次（前台 30 秒，补货时段 10 秒）。
 // 2026-12-23：没有 Telegram 的人也有办法：官网「预订补货」发邮件，关掉网页也能收到。
 var MAIL_TIP = '<p>✉️ <strong>没有 Telegram？用官网的邮件提醒：</strong>登录 NovixLink，在售罄的套餐上点「预订补货」，通知方式选「每次补货都通知」。关掉网页也能收到，但不留货。<a href="novixlink-restock.html#email">怎么开 →</a></p>';
-var baseTitle = document.title, homeWasOut = null, lastHiddenPoll = 0;
+var baseTitle = document.title, wasOut = null, back = [], lastHiddenPoll = 0;
+// 2026-12-25：响铃和标题提醒可以选线路，选择记在访客自己的浏览器里，默认 NTT、GTT。Cox 每档只挂 7 到 83 秒，提醒来不及，不放进来。
+var WATCH = [['ntt', 'NTT'], ['gtt', 'GTT'], ['cg', 'CG'], ['idc', 'IDC 双程'], ['ddos', 'IDC 高防'], ['fra', '德国']], watch = ['ntt', 'gtt'];
+try {
+  var savedWatch = JSON.parse(localStorage.getItem('antivpn_watch') || '[]').filter(function (id) { return WATCH.some(function (w) { return w[0] === id; }); });
+  if (savedWatch.length) { watch = savedWatch; }
+} catch (e) {}
+function watched(id) { return watch.indexOf(id) > -1; }
+function watchNames(ids) { return WATCH.filter(function (w) { return ids.indexOf(w[0]) > -1; }).map(function (w) { return w[1]; }).join('、'); }
+function watchHtml() {
+  return '<p style="margin-bottom:8px"><strong>哪些线路上架时响？</strong>点一下选中或取消，至少留一条，下次打开还记得。</p><div class="btn-row" role="group" aria-label="选择响铃的线路">' + WATCH.map(function (w) {
+    var on = watched(w[0]);
+    return '<button type="button" class="btn ' + (on ? 'btn-primary' : 'btn-ghost') + '" data-watch="' + w[0] + '" aria-pressed="' + on + '" style="cursor:pointer;font:inherit;font-weight:600;padding:9px 16px;min-height:44px">' + (on ? '✓ ' : '') + w[1] + '</button>';
+  }).join('') + '</div><p class="muted">CG 没有大陆优化；两条 IDC 和德国是机房 IP。Cox 一上架，每档几秒到一分多钟就卖完，提醒来不及，所以没有列。</p>';
+}
 // 有货响铃：浏览器要求先点一下才能出声，所以做成访客自己打开的开关（不记住，每次打开页面重新点）。
 var soundOn = false, actx = null;
 // 2026-12-23：用户反馈三声不够明显，改成闹钟式：高低音交替一组约 1 秒，每 2.5 秒一组，最多响 1 分钟，点页面任意处或按键就停。
@@ -397,17 +412,29 @@ function ring(groups) {
   }
   ringTimer = setTimeout(stopRing, groups * 2500);
 }
-function alarm() {
+function alarm(ids) {
+  stopRing();
   ring(24);
   if (navigator.vibrate) { try { navigator.vibrate([400, 200, 400, 200, 400, 1000, 400, 200, 400, 200, 400]); } catch (e) {} }
   ringBar = document.createElement('button');
   ringBar.type = 'button';
-  ringBar.textContent = '🔔 NTT / GTT 有货了，点这里停止响铃';
+  ringBar.textContent = '🔔 ' + watchNames(ids) + ' 有货了，点这里停止响铃';
   ringBar.style.cssText = 'position:fixed;left:16px;right:16px;bottom:16px;z-index:50;margin:0 auto;max-width:480px;padding:16px;border:0;border-radius:12px;background:#15803d;color:#fff;font:inherit;font-weight:700;cursor:pointer;box-shadow:0 8px 24px rgba(0,0,0,.3)';
   document.body.appendChild(ringBar);
 }
 document.addEventListener('pointerdown', function () { if (ringBar) { setTimeout(stopRing, 0); } });
 document.addEventListener('keydown', function () { if (ringBar) { stopRing(); } });
+document.addEventListener('click', function (e) {
+  var b = e.target && e.target.closest ? e.target.closest('[data-watch]') : null;
+  if (!b) { return; }
+  var id = b.getAttribute('data-watch'), on = !watched(id);
+  if (!on && watch.length < 2) { return; }
+  watch = on ? watch.concat(id) : watch.filter(function (x) { return x !== id; });
+  try { localStorage.setItem('antivpn_watch', JSON.stringify(watch)); } catch (err) {}
+  if (on && window.gtag) { window.gtag('event', 'watch_' + id, { page_path: location.pathname }); }
+  renderStock(); if (!staleAt && liveAt) { markTitle(); }
+  var again = document.querySelector('[data-watch="' + id + '"]'); if (again) { again.focus({ preventScroll: true }); }
+});
 document.addEventListener('click', function (e) {
   var b = e.target && e.target.closest ? e.target.closest('[data-sound-toggle]') : null;
   if (!b) { return; }
@@ -422,26 +449,25 @@ document.addEventListener('click', function (e) {
   if (window.gtag) { window.gtag('event', soundOn ? 'sound_on' : 'sound_off', { page_path: location.pathname }); }
   renderStock();
 });
-function homeOut() {
-  if (!stockData) { return false; }
-  return stockData.lines.filter(function (l) { return l.id === 'ntt' || l.id === 'gtt'; })
-    .every(function (l) { return l.plans.every(function (p) { return p.stock === 'out'; }); });
+function outMap() {
+  var m = {}; stockData.lines.forEach(function (l) { m[l.id] = l.plans.every(function (p) { return p.stock === 'out'; }); }); return m;
 }
+function anyWatchedOut() { if (!stockData) { return false; } var m = outMap(); return watch.some(function (id) { return m[id]; }); }
+// 每条线路各自比较：选中的线路从全部售罄变成有货，就改标题、响铃。
 function markTitle() {
-  var out = homeOut();
-  if (homeWasOut === true && !out) {
-    document.title = '🟢 NTT/GTT 有货了 · ' + baseTitle;
-    if (soundOn) { alarm(); }
+  var now = outMap(), fresh = wasOut ? watch.filter(function (id) { return wasOut[id] === true && now[id] === false; }) : [];
+  back = back.filter(function (id) { return watched(id) && now[id] === false && fresh.indexOf(id) < 0; }).concat(fresh);
+  wasOut = now;
+  document.title = back.length ? '🟢 ' + watchNames(back) + ' 有货了 · ' + baseTitle : baseTitle;
+  if (!back.length && ringBar) { stopRing(); }
+  if (fresh.length) {
+    if (soundOn) { alarm(back); }
     if (window.gtag) { window.gtag('event', 'restock_seen', { page_path: location.pathname, hidden: document.visibilityState === 'hidden' ? 1 : 0 }); }
-  } else if (out) {
-    document.title = baseTitle;
-    if (ringBar) { stopRing(); }
   }
-  homeWasOut = out;
 }
 function pollLive() {
   if (document.visibilityState === 'hidden') {
-    if (!(homeOut() || soundOn) || Date.now() - lastHiddenPoll < 120000) { return; }
+    if (!(anyWatchedOut() || soundOn) || Date.now() - lastHiddenPoll < 120000) { return; }
     lastHiddenPoll = Date.now();
   }
   lastLivePoll = Date.now();
@@ -450,7 +476,7 @@ function pollLive() {
       if (!j.products || applyLive(j.products) < 8) { throw new Error('no match'); }
       if (j.staleAt) {
         liveAt = null; staleAt = j.staleAt;
-        if (homeWasOut === null) { homeWasOut = homeOut(); } // 恢复后发现有货，照样改标题、响铃
+        if (wasOut === null) { wasOut = outMap(); } back = []; // 恢复后发现有货，照样改标题、响铃
         document.title = baseTitle; renderStock(); pollManual(); return;
       }
       liveAt = new Date(); staleAt = null; liveFail = false; renderStock(); markTitle();

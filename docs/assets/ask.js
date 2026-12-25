@@ -5,7 +5,7 @@
   if (!box) { return; }
   var KEY = 'antivpn_ask', src = box.getAttribute('data-ask');
   var OPTS = [
-    ['grab', '抢不到货', '<a href="novixlink-stock.html#stock">打开实时库存页</a>，可以开声音提示，页面开着就会响。用 Telegram 的话，<a href="https://t.me/novixlink_restock" rel="noopener" target="_blank">@novixlink_restock</a> 会推送补货。想知道大概几点来看，见<a href="novixlink-restock.html#pattern">每天的补货时间</a>。'],
+    ['grab', '抢不到货', '<a href="novixlink-stock.html#stock">打开实时库存页</a>，可以选线路开响铃，页面开着就会响。用 Telegram 的话，<a href="https://t.me/novixlink_restock" rel="noopener" target="_blank">@novixlink_restock</a> 会推送补货。想知道大概几点来看，见<a href="novixlink-restock.html#pattern">每天的补货时间</a>。'],
     ['choose', '不知道选哪款', '先看<a href="plans.html">套餐怎么选</a>。分不清 IP 类型，看<a href="idc-vs-residential.html">机房 IP 还是住宅 IP</a>。'],
     ['setup', '买了不会装', '跟着<a href="guide.html">搭建教程</a>一步步来。从本站链接买的 NovixLink，装不上可以<a href="guide.html#help">找我免费帮装</a>。'],
     ['region', 'IP 被识别错', '先<a href="ip-check.html">查一下自己的 IP</a>。被 Google 认成别的国家，看<a href="google-ip-region.html">怎么查、怎么处理</a>。'],
