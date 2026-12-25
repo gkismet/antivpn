@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gemini 提示「出了点问题」怎么办？1060、1099、(13) 等错误代码对照（2026-12）</title>
+<meta name="description" content="先看有没有代码：1060 是地区不支持，(2) 到 (17) 和 1099、1185 这类代码是 Gemini 处理时出错，多半重试、开新对话就好。附 Google 官方的代码含义、排查顺序和故障查询页。">
+<link rel="canonical" href="https://lab.gkismet.com/antivpn/gemini-error-codes.html">
+<meta property="og:title" content="Gemini 提示「出了点问题」怎么办？">
+<meta property="og:description" content="1060、1099、(13) 分别是什么意思，按什么顺序排查。">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://lab.gkismet.com/antivpn/gemini-error-codes.html">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<meta property="og:image" content="https://lab.gkismet.com/antivpn/assets/og-guide.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:site_name" content="AntiVPN">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="assets/style.css">
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "Article", "headline": "Gemini 提示「出了点问题」怎么办？", "inLanguage": "zh-CN", "datePublished": "2026-12-25", "dateModified": "2026-12-25", "author": {"@type": "Organization", "name": "AntiVPN"}, "mainEntityOfPage": "https://lab.gkismet.com/antivpn/gemini-error-codes.html", "image": "https://lab.gkismet.com/antivpn/assets/og-guide.jpg"}
+</script>
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Gemini 错误代码 1099 是什么意思？", "acceptedAnswer": {"@type": "Answer", "text": "Google 帮助页把 1099 归在 1000 以上这一类，意思是 Gemini 处理你的提示词时遇到了意外问题，没有更细的解释。先重试、开新对话、去掉附件；还不行就看 Google 的状态页，等几分钟再试。"}}, {"@type": "Question", "name": "Gemini 错误代码 1060 是什么意思？", "acceptedAnswer": {"@type": "Answer", "text": "Google 的解释是：Gemini 可能没有在你所在的国家或地区推出。先到官方页面核对你那里支不支持。人在支持的地区还出现 1060，可能是网络出口的 IP 被 Google 认到了别的地区。"}}, {"@type": "Question", "name": "出现错误代码，要不要换 IP？", "acceptedAnswer": {"@type": "Answer", "text": "除了地区类提示，一般不用。(13)、1099 这类代码，Google 给的解释和步骤都没提到 IP。先重试、开新对话、看状态页。"}}, {"@type": "Question", "name": "状态页显示正常，Gemini 还是报错，怎么回事？", "acceptedAnswer": {"@type": "Answer", "text": "状态页不一定收录每个小问题，也可能是你这边的附件、浏览器或网络。换无痕窗口、开一个只有文字的新对话试一次，能用就说明问题在原来的对话、附件或浏览器里。"}}]}
+</script>
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap">
+    <a class="logo" href="./">Anti<span>VPN</span></a>
+    <nav class="nav">
+      <a href="./">首页</a>
+      <a href="plans.html">选 VPS</a>
+      <a href="review.html">测评</a>
+      <a href="guide.html">部署教程</a>
+      <a href="faq.html">常见问题</a>
+      <a href="my-vps.html">我的 VPS</a>
+      <a href="https://github.com/gkismet/antivpn" rel="noopener">GitHub</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="hero">
+    <h1>Gemini 提示「出了点问题」怎么办？</h1>
+    <p class="lead"><strong>先重试一次，再开一个新对话。</strong>多半是 Gemini 那边临时出错，不用急着换 IP。提示里带数字的，先对照下面的表：只有 1060 说的是地区问题。</p>
+    <p class="note">代码含义和大部分步骤来自 Google 的 <a href="https://support.google.com/gemini/answer/18647528?hl=zh-Hans" rel="noopener" target="_blank">Gemini 帮助页</a>，2026-12-25 查看。</p>
+    <div class="btn-row"><a class="btn btn-primary" href="#codes">对照错误代码</a><a class="btn btn-ghost" href="#steps">排查顺序</a><a class="btn btn-ghost" href="#region">提示地区不支持</a></div>
+  </section>
+
+  <section id="codes">
+    <h2>错误代码是什么意思</h2>
+    <div class="table-wrap">
+      <table style="min-width:0">
+        <thead><tr><th>代码</th><th>Google 的解释</th><th>先做什么</th></tr></thead>
+        <tbody>
+          <tr><td><strong>1060</strong></td><td>Gemini 可能没有在你所在的国家或地区推出</td><td>核对<a href="#region">地区支持情况</a></td></tr>
+          <tr><td>(2)、(4)、(5)、(7)、(9)、(12)、(13)、(17)</td><td>处理提示词时遇到意外问题</td><td>按<a href="#steps">排查顺序</a>来</td></tr>
+          <tr><td>1099、1076、1185 等 1000 以上的</td><td>同上</td><td>同上</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>除了 1060，Google 没有逐个解释这些数字。网上有些文章给每个代码都写了具体原因，我在官方页面上没找到依据。</p>
+  </section>
+
+  <section id="messages">
+    <h2>没有代码，只有一句话</h2>
+    <div class="table-wrap">
+      <table style="min-width:0">
+        <thead><tr><th>提示</th><th>可能的原因</th><th>怎么办</th></tr></thead>
+        <tbody>
+          <tr><td>出了点问题。请稍后重试</td><td>临时出错，或用的人太多</td><td>重试，开新对话，等几分钟</td></tr>
+          <tr><td>短时间内请求过多</td><td>流量高峰，或到了临时用量限额</td><td>过几分钟再试</td></tr>
+          <tr><td>我无法满足此请求</td><td>要用的应用没关联，比如 Google Workspace</td><td>到「关联的应用」里检查</td></tr>
+          <tr><td>我无法生成图片</td><td>这次任务没做成</td><td>开新对话，重新输入</td></tr>
+          <tr><td>服务条款已更新。请重启应用</td><td>条款更新了</td><td>刷新网页，或重开 App</td></tr>
+          <tr><td>Gemini 目前不支持你所在的地区</td><td>地区没有开放</td><td>看<a href="#region">地区这一节</a></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section id="steps">
+    <h2>按这个顺序排查</h2>
+    <ol>
+      <li><strong>重新提交一次。</strong>临时的连接或服务器问题，通常马上就好。</li>
+      <li><strong>开一个新对话。</strong>不带之前的上下文，重新问。</li>
+      <li><strong>去掉附件。</strong>文件类型不支持或太大也会报错。用语音的，改成打字试一次。</li>
+      <li><strong>刷新网页，或者关掉 App 重开。</strong></li>
+      <li><strong>看是不是 Google 出了故障。</strong>打开 <a href="https://www.google.com/appsstatus/dashboard/products/npdyhgECDJ6tB66MxXyo/history" rel="noopener" target="_blank">Google 的 Gemini 状态页</a>，有没结束的事件，就只能等。</li>
+      <li><strong>检查网络。</strong>网络慢或时断时续，换一个网络再试。</li>
+      <li><strong>等 5 分钟。</strong>高峰期 Google 的建议就是这个。</li>
+    </ol>
+    <p>都试过还不行，在 Gemini 的设置里点「发送反馈」，把代码写进去。</p>
+  </section>
+
+  <section id="outage">
+    <h2>真的是 Google 故障的几次</h2>
+    <p>Google 状态页上，2026 年到 12-25 为止登记了 4 次 Gemini 事件：</p>
+    <div class="table-wrap">
+      <table style="min-width:0">
+        <thead><tr><th>开始日期（UTC）</th><th>持续</th></tr></thead>
+        <tbody>
+          <tr><td>9 月 11 日</td><td>7 小时 22 分</td></tr>
+          <tr><td>6 月 10 日（报的就是 1099 和 1076）</td><td>7 小时 10 分</td></tr>
+          <tr><td>5 月 4 日</td><td>4 天 2 小时</td></tr>
+          <tr><td>2 月 18 日</td><td>4 天 4 小时</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="muted">所以看到 1099、1076，先去状态页看一眼。状态页不一定收录每个小问题，显示「可用」也不代表你这边一定没事。</p>
+  </section>
+
+  <section id="region">
+    <h2>1060，或者提示不支持你所在的地区</h2>
+    <p><strong>先看官方名单。</strong>Google 帮助页里有 Gemini 网页版和手机 App 各自支持的国家和地区。你所在的地方不在名单里，那就是还没开放，重试没有用。</p>
+    <p><strong>人在支持的地区，却还是提示不支持：</strong>可能是 Google 把你网络出口的 IP 认到了别的国家。我自己遇到过一次，2026-10-27，美国的 VPS 突然被提示当前国家不支持，客服查了说是 IP 被 Google 判错了。怎么查、怎么向 Google 反馈，见 <a href="google-ip-region.html">IP 被 Google 定位错怎么办</a>。</p>
+    <p><strong>工作账号、学校账号，或没到规定年龄：</strong>部分功能本来就用不了，和网络无关。</p>
+  </section>
+
+  <section id="faq">
+    <h2>常见问题</h2>
+    <h3>Gemini 错误代码 1099 是什么意思？</h3>
+    <p>Google 帮助页把 1099 归在 1000 以上这一类，意思是 Gemini 处理你的提示词时遇到了意外问题，没有更细的解释。先重试、开新对话、去掉附件；还不行就看 Google 的状态页，等几分钟再试。</p>
+    <h3>Gemini 错误代码 1060 是什么意思？</h3>
+    <p>Google 的解释是：Gemini 可能没有在你所在的国家或地区推出。先到官方页面核对你那里支不支持。人在支持的地区还出现 1060，可能是网络出口的 IP 被 Google 认到了别的地区。</p>
+    <h3>出现错误代码，要不要换 IP？</h3>
+    <p>除了地区类提示，一般不用。(13)、1099 这类代码，Google 给的解释和步骤都没提到 IP。先重试、开新对话、看状态页。</p>
+    <h3>状态页显示正常，Gemini 还是报错，怎么回事？</h3>
+    <p>状态页不一定收录每个小问题，也可能是你这边的附件、浏览器或网络。换无痕窗口、开一个只有文字的新对话试一次，能用就说明问题在原来的对话、附件或浏览器里。</p>
+  </section>
+
+  <section>
+    <h2>相关页面</h2>
+    <ul>
+      <li><a href="google-ip-region.html">IP 被 Google 定位到中国（送中）怎么办？</a></li>
+      <li><a href="ai-access-denied.html">Claude、ChatGPT 提示 Access Denied 怎么办？</a></li>
+      <li><a href="chatgpt-verify-loop.html">ChatGPT 一直让验证你是真人怎么办？</a></li>
+      <li><a href="ip-check.html">查一下你现在的 IP 是什么类型</a></li>
+    </ul>
+    <p class="muted">来源：Google <a href="https://support.google.com/gemini/answer/18647528?hl=zh-Hans" rel="noopener" target="_blank">「排查 Gemini 应用中的错误代码」</a>；Google Workspace <a href="https://www.google.com/appsstatus/dashboard/products/npdyhgECDJ6tB66MxXyo/history" rel="noopener" target="_blank">Gemini 历史事件</a>，均为 2026-12-25 查看。</p>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <p class="disclosure">📢 推广说明：本站的 NovixLink、六六云链接为推广链接，通过它们购买作者会获得一定返佣，你的价格不变。本文的价格和规则是作者在所注日期看到的官网状态，以官网为准。</p>
+    <p class="disclosure">⚖️ 本项目仅用于学习、开发测试与合法的跨境办公用途，请遵守当地法律法规。</p>
+    <p>© 2026 AntiVPN · <a href="https://github.com/gkismet/antivpn" rel="noopener">GitHub</a></p>
+  </div>
+</footer>
+<script src="assets/site.js"></script>
+</body>
+</html>

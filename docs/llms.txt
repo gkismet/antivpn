@@ -49,6 +49,7 @@
 - [便宜的住宅 IP VPS 推荐：4 家官网核对，约 ¥30/月起，哪家真写了「住宅 IP」（2026-12）](https://lab.gkismet.com/antivpn/cheap-residential-ip-vps.html)
 - [VPS 怎么测速、看回程线路？一条命令测三网延迟和丢包（附 NTT 实测）](https://lab.gkismet.com/antivpn/vps-speed-test.html)
 - [VPS 的 IP 被 Google 定位到中国（送中）怎么办？1 分钟自查和反馈方法（2026-12）](https://lab.gkismet.com/antivpn/google-ip-region.html)
+- [Gemini 提示「出了点问题」怎么办？1060、1099、(13) 等错误代码对照（2026-12）](https://lab.gkismet.com/antivpn/gemini-error-codes.html)
 - [VPS 的 IP 被墙了怎么办？先确认是不是，再看能不能换 IP（2026-12）](https://lab.gkismet.com/antivpn/vps-ip-blocked.html)
 - [跨境电商店铺用住宅 IP VPS：亚马逊、TikTok Shop、Etsy 卖家怎么选 NovixLink 线路，哪些用法条款不允许（2026-12）](https://lab.gkismet.com/antivpn/cross-border-ecommerce.html)
 - [出海 App / 游戏开发者用住宅 IP VPS：登录 Play Console、AdMob、Firebase 更稳定，哪些用法条款不允许（2026-12）](https://lab.gkismet.com/antivpn/overseas-developer.html)
