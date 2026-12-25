@@ -538,7 +538,23 @@ document.querySelectorAll('a.video-facade[data-yt]').forEach(function (a) {
 // 2026-12-14：NTT / GTT（有大陆优化、平时常几分钟卖完）有货时，在页面顶部显示一条提示；售罄或查不到就什么都不显示。
 // Claude Code / AI 工具类页面和六六云页面不显示（这些页面不放 NovixLink 推广入口）。
 (function () {
-  if (/claude-code|codex|antigravity|grok|gpt-6|666|cheap-residential|vps-stock|my-vps|404|go\.html|-en\.html/.test(location.pathname)) { return; }
+  if (/claude-code|codex|antigravity|grok|gpt-6|gemini-error|666|cheap-residential|vps-stock|my-vps|404|go\.html|-en\.html/.test(location.pathname)) { return; }
+  // NTT、GTT 有货的档位和价格，写成「NTT：Lite $7.99、Pro $22.99」，每档直达下单页。
+  function barParts(products) {
+    return [['NTT', 'nttispipvps'], ['GTT', 'us-lacup-isp']].map(function (l) {
+      var on = (products || []).filter(function (p) { return p.in_stock && p.line === l[1]; }).sort(function (a, b) { return (a.price ? a.price.amount : 0) - (b.price ? b.price.amount : 0); });
+      return on.length ? l[0] + '：' + on.map(function (p) {
+        var pid = (/:([0-9]{1,3})$/.exec(p.id || '') || [])[1] || '', tier = (/\b(Lite|Basic|Pro|Ultra)\b/.exec(p.name || '') || [])[1] || '去看看';
+        return '<a href="go.html?f=web_instock_bar' + (pid ? '&amp;pid=' + pid : '') + '" rel="sponsored noopener" target="_blank">' + tier + (p.price && p.price.amount ? ' $' + esc(p.price.amount) : '') + '</a>';
+      }).join('、') : '';
+    }).filter(Boolean);
+  }
+  function drawBar(bar, parts) {
+    var hm = hhmm(new Date());
+    bar.className = parts.length ? 'note instock' : 'note warn';
+    bar.innerHTML = parts.length ? '🟢 <strong>' + hm + ' 有货</strong>（住宅 IP，有大陆优化，月付加元）。' + parts.join('；') + '。快的时候几分钟就卖完。<span class="muted">点档位去下单页，推广链接。</span>'
+      : '<strong>NTT、GTT 已经卖完</strong>（' + hm + ' 查到），可能会零星再上架：<a href="novixlink-stock.html">看实时库存 →</a>';
+  }
   var main = document.querySelector('main');
   if (!main || !window.fetch || document.querySelector('[data-stock-now]')) { return; }  // 页面开头已有实时答案块的不重复
   getLive()
@@ -556,11 +572,7 @@ document.querySelectorAll('a.video-facade[data-yt]').forEach(function (a) {
           main.insertBefore(mb, main.firstChild);
         });
       }
-      var have = { nttispipvps: 0, 'us-lacup-isp': 0 }, pid = '';
-      (j.products || []).forEach(function (p) { if (p.in_stock && have.hasOwnProperty(p.line)) { have[p.line]++; if (!pid) { pid = (/:([0-9]{1,3})$/.exec(p.id || '') || [])[1] || ''; } } });
-      var parts = [];
-      if (have.nttispipvps) { parts.push('NTT ' + have.nttispipvps + ' 档'); }
-      if (have['us-lacup-isp']) { parts.push('GTT ' + have['us-lacup-isp'] + ' 档'); }
+      var parts = barParts(j.products);
       if (!parts.length) {
         // 没有带大陆优化的货时，提示圣诞活动（Beanfield 自己的页面不重复提示）。
         if (XMAS && !/novixlink-beanfield|novixlink-coupon|vps-speed|hysteria|tun-mode|android/.test(location.pathname) && (j.products || []).some(function (p) { return p.line === 'beanfield-isp-vps' && p.in_stock; })) {
@@ -571,13 +583,14 @@ document.querySelectorAll('a.video-facade[data-yt]').forEach(function (a) {
         }
         return;
       }
-      var now = new Date();
-      var hm = ('0' + now.getHours()).slice(-2) + ':' + ('0' + now.getMinutes()).slice(-2);
       var bar = document.createElement('p');
-      bar.className = 'note instock';
-      bar.innerHTML = '🟢 <strong>刚查到（' + hm + '）：有大陆优化的 ' + parts.join('、') + ' 现在有货。</strong>补货后快的时候几分钟就卖完，需要的可以现在买：' +
-        '<a href="go.html?f=web_instock_bar' + (pid ? '&amp;pid=' + pid : '') + '" rel="sponsored noopener" target="_blank">打开下单页（推广链接）→</a>';
+      drawBar(bar, parts);
       main.insertBefore(bar, main.firstChild);
+      // 2026-12-25：页面开着时每 30 秒再查一次。卖完就改成「卖完」，不再写着有货；查不到或监测中断就先收起来。
+      setInterval(function () {
+        if (document.visibilityState === 'hidden') { return; }
+        getLive().then(function (n) { bar.hidden = !!n.staleAt; if (!n.staleAt) { drawBar(bar, barParts(n.products)); } }).catch(function () { bar.hidden = true; });
+      }, LIVE_EVERY);
     })
     .catch(function () {});
 })();
