@@ -45,6 +45,7 @@
     <h1>Codex 一直 Reconnecting 怎么办？</h1>
     <p class="lead"><strong>先跑一条命令看是哪里不通：<code>codex doctor --network-only</code></strong>。Codex 反复显示 <code>Reconnecting... 1/5</code> 到 <code>5/5</code>，最后报 <code>stream disconnected before completion</code>，多半是它到服务器的连接中途断了。浏览器正常、只有 Codex 这样，先查代理有没有接管到它。</p>
     <p class="note">本站不是 OpenAI 的官方网站。下面按官方文档和 Codex 开源代码整理，<strong>2026-12-25</strong> 读，没有在每种系统上逐条复现。OpenAI 有支持地区条款，能不能用以官方说明为准。</p>
+    <div class="btn-row"><a class="btn btn-primary" href="#tool">Windows 一键排查工具</a><a class="btn btn-ghost" href="#doctor">按步骤手动查</a></div>
   </section>
 
   <section id="table">
@@ -62,6 +63,22 @@
     <h2>1/5 到 5/5 是什么意思</h2>
     <p>Codex 回答时，服务器的内容是一段一段传过来的。中途断了，它会自动重连，默认最多 5 次。所以 1/5 是第一次重连，不是进度条。偶尔出现一次、接着能用，可以不管；每次都数到 5/5 才需要查。</p>
     <p>Codex 的维护者在 GitHub 上回复这类反馈时说，看起来是基本的网络连接问题，用 VPN 和代理时经常见到，也可能只是网络不稳（见 <a href="https://github.com/openai/codex/issues/13245" rel="noopener nofollow" target="_blank">#13245</a>，2026-12-25 读时还没有关闭）。</p>
+  </section>
+
+  <section id="tool">
+    <h2>懒得逐条敲命令？Windows 一键排查与修复工具</h2>
+    <p>如果你在 Windows 上用 v2rayN、Clash Verge、Mihomo、FlClash 等代理软件，可以直接下载这个本地脚本：<strong>默认先做只读体检</strong>，把代理状态、WebSocket 握手、出口地区和时钟偏差一次查完，再由你选择要不要自动修复。</p>
+    <div class="btn-row">
+      <a class="btn btn-primary" href="assets/codex-network-fix.zip" download>下载工具包（ZIP）</a>
+      <a class="btn btn-ghost" href="https://github.com/gkismet/antivpn/tree/main/tools/codex-network-fix" rel="noopener" target="_blank">先看源码与说明</a>
+    </div>
+    <ul>
+      <li><strong>不安装软件、不上传数据</strong>：纯文本 PowerShell + 批处理脚本，解压后双击 <code>双击运行_Codex网络排查与修复.bat</code>。</li>
+      <li><strong>自动定位常见根因</strong>：检查 TUN 与系统代理是否双开冲突、IPv6 泄漏、系统时钟偏差、安全软件拦截，并自动对比 <code>codex doctor --network-only</code> 与 <code>--enable respect_system_proxy</code> 的结果。</li>
+      <li><strong>输出脱敏诊断摘要</strong>：不含你的 IP 和本地用户名，可以直接复制去发帖或请别人看。</li>
+      <li><strong>修改前自动备份，可一键还原</strong>：按菜单可选开启 <code>respect_system_proxy</code>、弱网改走 HTTP/SSE（自动识别第三方中转站，不会误覆盖自定义配置）或写 <code>.env</code>；随时重开脚本输入 <code>R</code> 即可还原。</li>
+    </ul>
+    <p class="muted">仅适用于 Windows 10/11；修改任何配置后，都需要彻底退出 Codex 再重新打开。</p>
   </section>
 
   <section id="doctor">
