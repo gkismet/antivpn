@@ -34,7 +34,7 @@
 .mv-file:focus-within { outline: 2px solid var(--brand); outline-offset: 2px; }
 </style>
 <script type="application/ld+json">
-{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "NovixLink 用支付宝付款，会自动续费吗？", "acceptedAnswer": {"@type": "Answer", "text": "不会自动扣款，只发账单和提醒，要在到期前自己去付；只有支持自动扣款的信用卡会自动扣。系统一般在到期前 5 天出账单。到期没付清，服务当天暂停，官方说一般保留约 48 小时给你补缴，但也有权直接删机。"}}, {"@type": "Question", "name": "我填的资料会传到哪里？", "acceptedAnswer": {"@type": "Answer", "text": "不会上传，只存在你这台设备的浏览器里，我也看不到。网站统计只记有人点了哪个按钮，不记你填的内容。"}}, {"@type": "Question", "name": "换手机或清理浏览器后还在吗？", "acceptedAnswer": {"@type": "Answer", "text": "不在了。换设备前先点「导出」，再到新设备上点「导入」。已经加进手机日历的提醒不受影响。"}}]}
+{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "NovixLink 用支付宝付款，会自动续费吗？", "acceptedAnswer": {"@type": "Answer", "text": "不会自动扣款，只发账单和提醒，要在到期前自己去付；只有支持自动扣款的信用卡会自动扣。系统一般在到期前 5 天出账单。到期没付清，服务当天暂停，官方说一般保留约 48 小时给你补缴，但也有权直接删机。"}}, {"@type": "Question", "name": "NovixLink 月付能改成季付或年付吗？", "acceptedAnswer": {"@type": "Answer", "text": "可以，不用提工单。在官网右上角「我的产品」点开那台 VPS，点「续费」，选季付或年付再付款，新周期从当前到期日开始算，已经付过的天数不会浪费。改之前看一眼价格：官方 2026 年 9 月的公告说，保持原来的付款周期就按原价续费，主动改周期按当时的新价。续费一般不能退款。"}}, {"@type": "Question", "name": "我填的资料会传到哪里？", "acceptedAnswer": {"@type": "Answer", "text": "不会上传，只存在你这台设备的浏览器里，我也看不到。网站统计只记有人点了哪个按钮，不记你填的内容。"}}, {"@type": "Question", "name": "换手机或清理浏览器后还在吗？", "acceptedAnswer": {"@type": "Answer", "text": "不在了。换设备前先点「导出」，再到新设备上点「导入」。已经加进手机日历的提醒不受影响。"}}]}
 </script>
 </head>
 <body>
@@ -121,13 +121,31 @@
       <div class="btn-row"><button type="submit" class="btn btn-primary" id="mv-submit">保存到这台设备</button><button type="button" class="btn btn-ghost" id="mv-cancel" hidden>取消修改</button></div>
     </form>
     <p class="muted">到期日在商家后台的产品详情里看，一般写着「下次到期」或 Next Due Date。NovixLink 按美国东部时间算到期，建议至少提前一天付。</p>
-    <p class="muted">用顺手了，想续费时省一点？<a href="plans.html#billing">季付、年付要用多久才划算</a>。</p>
+    <p class="muted">用顺手了，想续费时省一点？看下面<a href="#cycle">月付怎么改成季付、年付</a>。</p>
+  </section>
+
+  <section id="cycle">
+    <h2>NovixLink 月付怎么改成季付、年付</h2>
+    <p>用了一两个月觉得合适，续费时可以直接换成更长的周期，<strong>季付约省 11%，年付约省 22%</strong>，不用重新买，也不用提工单：</p>
+    <ol>
+      <li>登录官网，点右上角「我的产品」，打开那台 VPS。</li>
+      <li>点「续费」，付款周期选季付或年付。</li>
+      <li>核对页面上的金额再付款。新周期<strong>从当前到期日开始算</strong>，提前付不会浪费剩下的天数。</li>
+    </ol>
+    <p>改之前先知道两件事：</p>
+    <ul>
+      <li><strong>不改周期，就按老价续。</strong>官方 9 月调价时说明：新价只用于新订单，以及主动改付款周期或配置的客户；保持原周期的老客户按原价续费。所以你买的时候要是比现在便宜，先算一下改周期还省不省。官方也写了，条款并不保证价格永远不变。</li>
+      <li><strong>续费不能退。</strong>先<a href="ip-check.html">查一次 IP</a>，想想晚高峰的速度，都满意再换长周期。拿不准就选季付，别直接付一年。</li>
+    </ul>
+    <p class="muted">来源：NovixLink 官网公告 <a href="https://novixlink.com/announcements/96/" rel="noopener" target="_blank">9 月的调价说明</a>、<a href="https://novixlink.com/announcements/102/" rel="noopener" target="_blank">年付活动里的老用户续费步骤</a>（那次活动 10-31 已结束），2026-12-26 查看。我自己没有改过周期，按钮的位置以官网为准。各周期要用多久才划算，见<a href="plans.html#billing">这张表</a>。</p>
   </section>
 
   <section>
     <h2>常见问题</h2>
     <h3>NovixLink 用支付宝付款，会自动续费吗？</h3>
     <p>不会自动扣款，只发账单和提醒，要在到期前自己去付；只有支持自动扣款的信用卡会自动扣。系统一般在到期前 5 天出账单。到期没付清，服务当天暂停，官方说一般保留约 48 小时给你补缴，但也有权直接删机。</p>
+    <h3>NovixLink 月付能改成季付或年付吗？</h3>
+    <p>可以，不用提工单。在官网右上角「我的产品」点开那台 VPS，点「续费」，选季付或年付再付款，新周期从当前到期日开始算，已经付过的天数不会浪费。改之前看一眼价格：官方 2026 年 9 月的公告说，保持原来的付款周期就按原价续费，主动改周期按当时的新价。续费一般不能退款。</p>
     <h3>我填的资料会传到哪里？</h3>
     <p>不会上传，只存在你这台设备的浏览器里，我也看不到。网站统计只记有人点了哪个按钮，不记你填的内容。</p>
     <h3>换手机或清理浏览器后还在吗？</h3>
