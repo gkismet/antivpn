@@ -32,6 +32,7 @@
 🔍 **NovixLink 怎么样？我的实测测评（IPQuality 检测结果）**：<https://lab.gkismet.com/antivpn/review.html>  
 🧪 **IP 纯净度怎么检测、结果怎么读**：<https://lab.gkismet.com/antivpn/ip-check.html>  
 ⏰ **NovixLink 每天几点补货、怎么抢（每天更新的时间表）**：<https://lab.gkismet.com/antivpn/novixlink-restock.html>  
+📈 **每天补货数据下载（CSV，7 条线路，可引用）**：<https://lab.gkismet.com/antivpn/novixlink-restock.html#data>  
 📡 **NTT 线路怎么样：配置价格、IP 实测、上架和卖完时间**：<https://lab.gkismet.com/antivpn/novixlink-ntt.html>  
 💰 **CG 线路怎么样：最便宜的住宅 IP 线路，配置价格、适合谁、库存记录**：<https://lab.gkismet.com/antivpn/novixlink-cg.html>  
 📶 **GTT 线路怎么样：和 NTT 差在哪、最近 8 天几点上架几点卖完**：<https://lab.gkismet.com/antivpn/novixlink-gtt.html>  

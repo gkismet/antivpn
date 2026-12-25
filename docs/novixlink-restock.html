@@ -21,6 +21,9 @@
 <script type="application/ld+json">
 {"@context": "https://schema.org", "@type": "Article", "headline": "NovixLink 几点补货？NTT / GTT / IDC 每天补货时间表和怎么抢", "inLanguage": "zh-CN", "datePublished": "2026-12-01", "dateModified": "2026-12-25", "author": {"@type": "Organization", "name": "AntiVPN"}, "mainEntityOfPage": "https://lab.gkismet.com/antivpn/novixlink-restock.html", "image": "https://lab.gkismet.com/antivpn/assets/og-guide.jpg"}
 </script>
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "Dataset", "name": "NovixLink 每天补货记录（7 条线路，北京时间）", "alternateName": "NovixLink VPS daily restock log", "description": "NovixLink 7 条 VPS 线路从 2026-11-29 起每天的首次上架时间、最后卖完时间、上架次数和补过货的套餐数，由公开库存监测的上下架记录汇总。监测中断的日子标为不完整。", "url": "https://lab.gkismet.com/antivpn/novixlink-restock.html#data", "inLanguage": ["zh-CN", "en"], "creator": {"@type": "Organization", "name": "AntiVPN", "url": "https://lab.gkismet.com/antivpn/"}, "isBasedOn": "https://stockping.meowvps.com/", "isAccessibleForFree": true, "temporalCoverage": "2026-11-29/2026-12-24", "dateModified": "2026-12-25", "variableMeasured": ["first restock time", "last sold-out time", "restock events", "plans restocked"], "distribution": [{"@type": "DataDownload", "encodingFormat": "text/csv", "contentUrl": "https://lab.gkismet.com/antivpn/data/novixlink-restock.csv"}]}
+</script>
 </head>
 <body>
 <header class="site-header">
@@ -108,6 +111,20 @@
         </tbody>
       </table>
     </div>
+    <h3 id="data">下载全部补货数据（CSV）</h3>
+    <p>上面只列了 3 条线路最近 14 天。<strong><a href="data/novixlink-restock.csv" download>完整数据在这里下载</a></strong>：7 条线路、2026-11-29 到 12-24，每天每条线路一行，Excel 能直接打开。</p>
+    <details>
+      <summary>每一列是什么意思</summary>
+      <ul>
+        <li><code>date</code>、<code>line</code>、<code>code</code>：日期（北京时间）、线路、官网的线路代号。</li>
+        <li><code>complete</code>：当天监测是否完整。<code>no</code> 是监测中断的日子（12-20、12-24），时间都留空，<strong>不等于没补货</strong>。</li>
+        <li><code>first_restock</code>：当天 0 点以后第一次上架。<code>first_restock_after_9am</code>：上午 9 点以后第一次上架，看下午那批用这一列。</li>
+        <li><code>last_soldout</code>：当天最后一次卖完的时间。</li>
+        <li><code>restock_events</code>：上架次数，同一个套餐补几次算几次。<code>plans_restocked</code>：补过货的套餐数。<code>plans_left_at_midnight</code>：当天补过货、到 24 点还没卖完的套餐数。</li>
+      </ul>
+      <p>加拿大 Beanfield 线路一直有货，没有补货记录，所以不在表里。</p>
+    </details>
+    <p class="muted">可以引用和转载这份统计，请注明出处并附上本页链接。原始上下架记录来自 <a href="https://stockping.meowvps.com/" rel="noopener nofollow" target="_blank">StockPing 公开监测接口</a>，由我按天汇总。「上架」也可能是别人退订或没付款放出来的，补货时间不是官方公布的。</p>
     <h3 id="chance">打开时已经售罄，还要不要等？</h3>
     <p>按上面同一份监测记录，我数了 24 天（11-29 到 12-23，去掉监测中断的 12-20）：打开网页时 NTT 和 GTT <strong>都售罄</strong>，接下来一小时内有没有哪一档又上架。</p>
     <div class="table-wrap">
