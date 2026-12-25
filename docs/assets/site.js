@@ -214,7 +214,14 @@ function renderStock() {
     };
     var home = [byId('ntt'), byId('gtt')], got = home.filter(function (l) { return !lineOut(l); });
     var others = data.lines.filter(function (l) { return home.indexOf(l) < 0 && !lineOut(l); });
-    var rest = others.length ? '<p>' + (got.length ? '另外有货：' : '现在就能买的：') + others.map(function (l) {
+    // 2026-12-25：NTT、GTT 都售罄、CG 有货时，直接给 CG 的购买按钮，并把「没有大陆优化」说在按钮前面。
+    var cg = byId('cg'), cgHtml = '';
+    if (!got.length && !staleAt && liveAt && cg && !lineOut(cg)) {
+      cgHtml = '<p><strong>不想等的话，CG 住宅 IP 现在有货。</strong>比 NTT 便宜，流量多一倍，但<strong>没有大陆优化</strong>：人在海外、或已有加速线路的适合；在国内直连、在意晚高峰速度的，还是等 NTT、GTT。<a href="novixlink-cg.html">CG 和 NTT 差在哪 →</a></p>' +
+        '<div class="btn-row">' + buy(cg) + '</div><p class="muted">按钮是推广链接，价格是加元，你的价格不变。</p>';
+      others = others.filter(function (l) { return l !== cg; });
+    }
+    var rest = others.length ? '<p>' + (got.length || cgHtml ? '另外有货：' : '现在就能买的：') + others.map(function (l) {
       return '<a href="' + (here.indexOf(l.id) > -1 ? '#line-' + esc(l.id) : l.id === 'bf' ? 'novixlink-beanfield.html' : 'novixlink-stock.html#stock') + '">' + short(l) + '</a>（' + (l.china ? '有大陆优化' : '没有大陆优化') + (l.id === 'bf' ? '，基本不能退款' + (XMAS ? '；<a href="novixlink-beanfield.html#xmas">季付 5 折到 12-31</a>' : '') : '') + '）';
     }).join('、') + '。</p>' : '';
     var bell = function (label) {
@@ -255,7 +262,7 @@ function renderStock() {
       : (bm >= 780 && bm < 870) ? '<strong>现在正是常补货的时段</strong>，留在这页，它会自己刷新。' + odds
       : ch ? odds + '不用一直刷，开个提醒就行；明天 <strong>13:10</strong> 前再来守首批。'
       : '多数日子的首批在北京时间 <strong>13:10 到 13:21</strong> 上架，' + (bm < 780 ? '今天到点再来看。' : '今天没买到，可以明天这个时间再来。');
-    el.innerHTML = '<div class="note warn"><p><strong>' + at + ' NTT、GTT 都售罄。</strong>' + tip + '（<a href="novixlink-restock.html#chance">还要不要等？看记录</a>）</p>' + rest +
+    el.innerHTML = '<div class="note warn"><p><strong>' + at + ' NTT、GTT 都售罄。</strong>' + tip + '（<a href="novixlink-restock.html#chance">还要不要等？看记录</a>）</p>' + cgHtml + rest +
       '<div class="btn-row"><a class="btn btn-primary" href="https://t.me/novixlink_restock" rel="noopener" target="_blank">🔔 上架时提醒我（Telegram）</a>' +
       bell('🔈 开着本页，有货时响铃') +
       '<a class="btn btn-ghost" href="go.html?f=web_' + src + '_prereg" rel="sponsored noopener" target="_blank">先注册账号（推广链接）→</a></div>' + MAIL_TIP +
