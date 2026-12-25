@@ -5,11 +5,11 @@
 )
 
 # ==============================================================================
-# Codex 本地网络排查与修复工具 (Windows 通用公开版 v1.0)
-# - 零 PowerShell 模块/cmdlet 依赖（纯 .NET ::new()，不受 PSModulePath 损坏或杀软拦截影响）
+# Codex 本地网络排查与修复工具 (Windows 通用公开版 v1.1)
+# - 零 PowerShell 模块/cmdlet 依赖（纯 .NET 写法，PSModulePath 损坏时也能跑）
 # - 默认先只读诊断，不上传任何数据，输出脱敏摘要（不含 IP 和本地用户名）
 # - 兼容 ChatGPT 账号登录 / OpenAI API Key / 第三方中转站（不会误覆盖中转配置）
-# - 修改前自动备份，支持一键还原（-Restore 或菜单输入 R）
+# - 修改前自动备份；原来没有这个文件也会记下来，还原时移走新建的文件（-Restore 或菜单输入 R）
 # ==============================================================================
 try { [Console]::OutputEncoding = [System.Text.Encoding]::UTF8 } catch {}
 try { [Console]::InputEncoding  = [System.Text.Encoding]::UTF8 } catch {}
@@ -128,53 +128,68 @@ function Find-LatestBackup([string]$dir, [string]$prefix) {
     return $best
 }
 
+# 修改前备份。原来没有这个文件时，留一个以 .absent 结尾的标记，还原时就知道该把新建的文件移走。
+function Backup-File([string]$path) {
+    $ts = [DateTime]::Now.ToString("yyyyMMdd_HHmmss_fff")
+    if ([System.IO.File]::Exists($path)) {
+        $bak = "$path.bak_$ts"
+        [System.IO.File]::Copy($path, $bak, $false)
+        [System.IO.File]::SetLastWriteTime($bak, [DateTime]::Now)
+    } else {
+        $bak = "$path.bak_$ts.absent"
+        [System.IO.File]::WriteAllText($bak, "")
+    }
+    return $bak
+}
+
+# 还原一个文件：先把当前内容另存一份，再还原。用过的备份改名留着，再还原一次会回到更早的一份。
+function Restore-One([string]$path, [string]$label, [bool]$isDryRun) {
+    $bak = Find-LatestBackup ([System.IO.Path]::GetDirectoryName($path)) ([System.IO.Path]::GetFileName($path))
+    if (-not $bak) { return $false }
+    $bakName = [System.IO.Path]::GetFileName($bak)
+    if ($isDryRun) {
+        Write-Info "[DryRun] 将用 $bakName 还原 $label"
+        return $false
+    }
+    try {
+        $ts = [DateTime]::Now.ToString("yyyyMMdd_HHmmss_fff")
+        if ([System.IO.File]::Exists($path)) {
+            [System.IO.File]::Copy($path, "$path.before_restore_$ts", $false)
+        }
+        if ($bak.EndsWith(".absent")) {
+            if ([System.IO.File]::Exists($path)) { [System.IO.File]::Delete($path) }
+            Write-Ok "$label 原来不存在，已移走本工具新建的文件（内容另存为 $label.before_restore_$ts）"
+        } else {
+            [System.IO.File]::Copy($bak, $path, $true)
+            Write-Ok "已还原 $label（还原前的内容另存为 $label.before_restore_$ts）"
+        }
+        [System.IO.File]::Move($bak, "$path.used_$ts")
+        return $true
+    } catch {
+        Write-Err "还原 $label 失败: $($_.Exception.Message)"
+        return $false
+    }
+}
+
 function Do-Restore([string]$codexDir, [string]$codexExe, [bool]$isDryRun) {
     Write-Section "一键还原备份配置"
-    $cfgPath = [System.IO.Path]::Combine($codexDir, "config.toml")
-    $envPath = [System.IO.Path]::Combine($codexDir, ".env")
-    $cfgBak  = Find-LatestBackup $codexDir "config.toml"
-    $envBak  = Find-LatestBackup $codexDir ".env"
+    $cfg = [System.IO.Path]::Combine($codexDir, "config.toml")
+    $envf = [System.IO.Path]::Combine($codexDir, ".env")
+    # 每次修改只动一个文件，所以只还原最近改过的那个
+    $cfgBak = Find-LatestBackup $codexDir "config.toml"
+    $envBak = Find-LatestBackup $codexDir ".env"
     $restoredAny = $false
-
-    if ($cfgBak) {
-        if ($isDryRun) {
-            Write-Info "[DryRun] 将用 $cfgBak 还原 $cfgPath"
-        } else {
-            [System.IO.File]::Copy($cfgBak, $cfgPath, $true)
-            Write-Ok "已将 config.toml 还原自: $([System.IO.Path]::GetFileName($cfgBak))"
-            $restoredAny = $true
-        }
+    if ($cfgBak -and ((-not $envBak) -or ([System.IO.File]::GetLastWriteTime($cfgBak) -ge [System.IO.File]::GetLastWriteTime($envBak)))) {
+        $restoredAny = Restore-One $cfg "config.toml" $isDryRun
+    } elseif ($envBak) {
+        $restoredAny = Restore-One $envf ".env" $isDryRun
     } else {
-        Write-Info "未在 $codexDir 找到 config.toml.bak_* 备份文件。"
+        Write-Info "没有找到本工具留下的备份，没有修改任何文件。"
     }
-
-    if ($envBak) {
-        if ($isDryRun) {
-            Write-Info "[DryRun] 将用 $envBak 还原 $envPath"
-        } else {
-            [System.IO.File]::Copy($envBak, $envPath, $true)
-            Write-Ok "已将 .env 还原自: $([System.IO.Path]::GetFileName($envBak))"
-            $restoredAny = $true
-        }
-    }
-
-    if ($codexExe) {
-        $fRes = Run-Exe $codexExe "features list" 10000
-        if (($fRes.Out + "`n" + $fRes.Err) -match 'respect_system_proxy.*\btrue\s*$') {
-            if ($isDryRun) {
-                Write-Info "[DryRun] 将询问是否关闭 respect_system_proxy"
-            } else {
-                $ans = Ask-Line "  检测到 respect_system_proxy 当前为 true，是否顺带还原关闭？(输入 Y 关闭，直接回车保持): "
-                if ($ans -match '^[Yy]') {
-                    [void](Run-Exe $codexExe "features disable respect_system_proxy" 10000)
-                    Write-Ok "已关闭 respect_system_proxy。"
-                    $restoredAny = $true
-                }
-            }
-        }
-    }
-
     if ($restoredAny) {
+        if ((Find-LatestBackup $codexDir "config.toml") -or (Find-LatestBackup $codexDir ".env")) {
+            Write-Info "已撤销最近一次修改。之前还有别的修改，想继续撤销就再还原一次。"
+        }
         Write-Ok "还原完成！请彻底退出并重新打开 Codex。"
     }
 }
@@ -187,7 +202,7 @@ $utf8NoBom   = [System.Text.UTF8Encoding]::new($false)
 $codexExe    = Find-CodexExe
 
 Out-Color "" ([ConsoleColor]::White)
-Out-Color "  Codex 本地网络排查与修复工具 (Windows 通用版 v1.0)" ([ConsoleColor]::White)
+Out-Color "  Codex 本地网络排查与修复工具 (Windows 通用版 v1.1)" ([ConsoleColor]::White)
 Out-Color "  不安装软件 / 不上传数据 / 修改前自动备份 / 支持一键还原" ([ConsoleColor]::DarkGray)
 if ($DryRun)       { Out-Color "  *** DryRun 只读演练模式：不会写入任何文件 ***" ([ConsoleColor]::Magenta) }
 if ($DiagnoseOnly) { Out-Color "  *** DiagnoseOnly 纯诊断模式：仅体检，不修改配置 ***" ([ConsoleColor]::Magenta) }
@@ -198,7 +213,6 @@ if ($Restore) {
 }
 
 $warnings = [System.Collections.Generic.List[string]]::new()
-$actions  = [System.Collections.Generic.List[string]]::new()
 
 # ============================================================
 # 1. 检测本地代理客户端、TUN 网卡、系统代理、安全软件
@@ -314,7 +328,7 @@ foreach ($v in $envVars) {
             $hasApiKeyEnv = $true
             $foundEnv.Add("OPENAI_API_KEY=<已设置>")
         } else {
-            $foundEnv.Add("$v=$val")
+            $foundEnv.Add("$v=" + ($val -replace '//[^/@]*@', '//<账号已隐藏>@'))
         }
     }
 }
@@ -325,8 +339,8 @@ if ($foundEnv.Count -gt 0) {
 }
 
 if ($avNames.Count -gt 0) {
-    Write-Warn ("检测到国产安全/网络防护进程: " + ([string]::Join(", ", $avNames)))
-    $warnings.Add("如频繁断连，请将代理客户端目录和 Codex 目录加入安全软件信任白名单，并关闭 HTTPS 流量扫描。")
+    Write-Warn ("检测到安全软件进程: " + ([string]::Join(", ", $avNames)))
+    $warnings.Add("如频繁断连，请将代理客户端目录和 Codex 目录加入安全软件信任白名单。")
 } else {
     Write-Ok "未检测到常见第三方安全拦截进程"
 }
@@ -425,7 +439,7 @@ if ($codexExe) {
             }
         }
         if ($ws2Ok -and (-not $ws1Ok)) {
-            Write-Ok "关键发现：开启 respect_system_proxy 后 WebSocket 立刻握手成功！建议优先采用方案 [1]。"
+            Write-Ok "关键发现：开启 respect_system_proxy 后 WebSocket 握手成功。建议优先采用方案 [1]。"
         }
     }
 } else {
@@ -448,9 +462,9 @@ $authDesc = switch ($authMode) {
 Write-Info "识别到的 Codex 登录/接口模式: $authDesc"
 
 # ============================================================
-# 3. 出口地区、IPv6 泄漏、系统时钟偏差与接口连通性实测
+# 3. 出口地区、IPv6、系统时钟偏差与接口连通性实测
 # ============================================================
-Write-Section "3. 出口地区、IPv6 泄漏、时钟与 Codex 接口实测"
+Write-Section "3. 出口地区、IPv6、时钟与 Codex 接口实测"
 
 $curlExe = Find-InPath "curl.exe"
 if (-not $curlExe) {
@@ -479,8 +493,8 @@ if ($curlExe) {
     if ($v4Loc -ne "未知") {
         Write-Ok "IPv4 出口: $v4Ip | 地区 loc=$v4Loc | 节点 colo=$v4Colo"
         if ($v4Loc -in @("CN", "HK", "MO", "RU")) {
-            Write-Err "出口地区为 $v4Loc（OpenAI 不支持地区）！请更换美/日/新等支持地区节点，或检查路由是否漏代理 chatgpt.com。"
-            $warnings.Add("出口地区 loc=$v4Loc 不受 OpenAI 支持，会导致持续拒绝或重连。")
+            Write-Warn "出口地区为 $v4Loc，不在 OpenAI 公布的支持地区内。这是服务条款问题，不是网络故障，本工具处理不了，以 OpenAI 官方支持地区列表为准。"
+            $warnings.Add("出口地区 loc=$v4Loc 不在 OpenAI 公布的支持地区内，服务可能直接拒绝，改本机配置没有用。")
         }
     } else {
         Write-Err ("IPv4 访问 chatgpt.com/cdn-cgi/trace 失败: " + ($c1.Err + " " + $c1.Out).Trim())
@@ -507,20 +521,20 @@ if ($curlExe) {
         }
         if ($v6Loc) {
             $ipv6Summary = "可达 (loc=$v6Loc)"
-            if ($v6Loc -in @("CN", "HK", "MO") -or ($v4Loc -ne "未知" -and $v6Loc -ne $v4Loc)) {
-                Write-Warn "检测到 IPv6 泄漏！IPv4 出口=$v4Loc，但 IPv6 出口=$v6Loc，Codex 优先走 IPv6 时会直接失败/重连！"
-                $warnings.Add("本机存在 IPv6 分流不一致/泄漏（IPv6 出口 $v6Loc），建议在代理软件关闭 IPv6 或屏蔽 AAAA 解析。")
+            if ($v4Loc -ne "未知" -and $v6Loc -ne $v4Loc) {
+                Write-Warn "IPv4 和 IPv6 的出口不一致（IPv4=$v4Loc，IPv6=$v6Loc），说明代理没有接管 IPv6，连接可能时好时坏。"
+                $warnings.Add("代理没有接管 IPv6，检查代理软件的 IPv6 设置。")
             } else {
                 Write-Ok "IPv6 出口正常且与 IPv4 一致 (loc=$v6Loc)"
             }
         } else {
             $ipv6Summary = "本机有公网IPv6但直连超时"
-            Write-Warn "本机分配了公网 IPv6 地址，但 IPv6 访问 chatgpt.com 失败/超时；若代理未接管 IPv6，建议在代理 DNS 设置开启「屏蔽 AAAA 查询」。"
-            $warnings.Add("本机有公网 IPv6 但访问 chatgpt.com 超时，如代理未接管 IPv6，建议在代理 DNS 设置开启「屏蔽 AAAA 查询」。")
+            Write-Warn "本机分配了公网 IPv6 地址，但 IPv6 访问 chatgpt.com 失败/超时。"
+            $warnings.Add("本机有公网 IPv6 但访问 chatgpt.com 超时，检查代理软件的 IPv6 设置。")
         }
     } else {
-        $ipv6Summary = "无公网IPv6（无泄漏风险）"
-        Write-Ok "无公网 IPv6 地址（不存在 IPv6 泄漏问题）"
+        $ipv6Summary = "无公网IPv6"
+        Write-Ok "无公网 IPv6 地址"
     }
 
     $c2 = Run-Exe $curlExe "-4 -sS -o NUL -m 15 ${proxyArg}-w `"code=%{http_code} dns=%{time_namelookup}s conn=%{time_connect}s tls=%{time_appconnect}s total=%{time_total}s`" https://chatgpt.com/backend-api/codex/responses" 18000
@@ -528,8 +542,8 @@ if ($curlExe) {
     if ($codexHttpSummary -match 'code=405') {
         Write-Ok "Codex 后端接口畅通 (预期 405): $codexHttpSummary"
     } elseif ($codexHttpSummary -match 'code=403') {
-        Write-Err "Codex 后端接口返回 403（当前节点 IP 可能被 Cloudflare 盾或 OpenAI 风控）: $codexHttpSummary"
-        $warnings.Add("Codex 后端返回 403，请尝试更换纯净度更高的节点 IP。")
+        Write-Warn "Codex 后端接口返回 403，服务器拒绝了这次请求: $codexHttpSummary"
+        $warnings.Add("Codex 后端返回 403，本工具判断不了原因。先看 OpenAI 状态页和账号里有没有提示。")
     } else {
         Write-Warn "Codex 后端接口返回异常: $codexHttpSummary"
     }
@@ -551,6 +565,9 @@ if ($curlExe) {
 Write-Section "4. 脱敏诊断摘要（不含 IP 和用户名，可复制求助）"
 $proxyModeStr = if ($hasTun -and $sysProxyEnabled) { "TUN+系统代理(冲突)" } elseif ($hasTun) { "TUN模式" } elseif ($sysProxyEnabled) { "仅系统代理" } else { "未开启" }
 $avStr = if ($avNames.Count -gt 0) { "有(" + ([string]::Join(",", $avNames)) + ")" } else { "无" }
+$ipPat = '\b(?!127\.0\.0\.1\b)\d{1,3}(\.\d{1,3}){3}\b'
+$codexHttpSummary = $codexHttpSummary -replace $ipPat, '<IP已隐藏>'
+$apiHttpSummary   = $apiHttpSummary -replace $ipPat, '<IP已隐藏>'
 Out-Color "  代理模式  : $proxyModeStr | 代理进程: $(if($proxyNames.Count -gt 0){[string]::Join(',',$proxyNames)}else{'无'})" ([ConsoleColor]::White)
 Out-Color "  Codex版本 : $codexVer | 认证模式: $authMode | respect_system_proxy=$respectEnabled" ([ConsoleColor]::White)
 Out-Color "  WebSocket : 原设置=$ws1Status | 开系统代理对照=$ws2Status" ([ConsoleColor]::White)
@@ -581,13 +598,13 @@ $guessPort = $null
 if ($sysProxyEnabled -and $sysProxyServer -match ':(\d+)') { $guessPort = $Matches[1] }
 elseif ($portSet.Count -gt 0) { foreach ($pt in $portSet) { $guessPort = "$pt"; break } }
 $opt3Available = (-not $hasTun) -and ($null -ne $guessPort)
-$hasAnyBackup  = ($null -ne (Find-LatestBackup $codexDir "config.toml")) -or ($null -ne (Find-LatestBackup $codexDir ".env")) -or $respectEnabled
+$hasAnyBackup  = ($null -ne (Find-LatestBackup $codexDir "config.toml")) -or ($null -ne (Find-LatestBackup $codexDir ".env"))
 
 if ($opt1Available -and $ws2Ok -and (-not $ws1Ok)) {
-    Out-Color "  >>> 强烈推荐选 [1]：已实测开启 respect_system_proxy 后 WebSocket 立刻恢复正常！" ([ConsoleColor]::Green)
+    Out-Color "  >>> 推荐选 [1]：已实测开启 respect_system_proxy 后 WebSocket 恢复正常。" ([ConsoleColor]::Green)
 } elseif ($opt2Available -and ($authMode -in @("chatgpt", "api_key"))) {
     if (-not $ws1Ok) {
-        Out-Color "  >>> 推荐选 [2]：WebSocket 握手失败，改走 HTTP/SSE 最稳妥。" ([ConsoleColor]::Yellow)
+        Out-Color "  >>> 推荐选 [2]：WebSocket 握手失败，可以改走 HTTP/SSE。" ([ConsoleColor]::Yellow)
     } else {
         Out-Color "  >>> 提示：当前握手正常；如在高丢包线路下仍频繁「重连 5 次」，可选 [2] 禁用 WebSocket 改走 HTTP/SSE。" ([ConsoleColor]::Gray)
     }
@@ -599,16 +616,16 @@ if ($opt1Available -and $ws2Ok -and (-not $ws1Ok)) {
 
 Out-Color "" ([ConsoleColor]::White)
 if ($opt1Available) {
-    Out-Color "  [1] 启用 Codex 官方开关 respect_system_proxy = true（推荐：无痛让 WebSocket 走 Windows 系统代理）" ([ConsoleColor]::White)
+    Out-Color "  [1] 启用 Codex 官方开关 respect_system_proxy = true（让 Codex 走 Windows 系统代理）" ([ConsoleColor]::White)
 }
 if ($opt2Available) {
-    Out-Color "  [2] 禁用 WebSocket 改走稳定 HTTP/SSE（抗高丢包/防中途断流，自动备份 config.toml）" ([ConsoleColor]::White)
+    Out-Color "  [2] 禁用 WebSocket，改走 HTTP/SSE（线路丢包高时可以试，自动备份 config.toml）" ([ConsoleColor]::White)
 }
 if ($opt3Available) {
-    Out-Color "  [3] 写入 ~/.codex/.env 显式指定本机代理端口 127.0.0.1:$guessPort（适合未开 TUN 的旧版 Codex）" ([ConsoleColor]::White)
+    Out-Color "  [3] 写入 ~/.codex/.env 显式指定本机代理端口 127.0.0.1:$guessPort（适合没开 TUN 时用，只改代理两行）" ([ConsoleColor]::White)
 }
 if ($hasAnyBackup) {
-    Out-Color "  [R] 一键还原之前的备份配置" ([ConsoleColor]::Cyan)
+    Out-Color "  [R] 撤销本工具最近一次修改" ([ConsoleColor]::Cyan)
 }
 Out-Color "  [0] 不做修改，直接退出" ([ConsoleColor]::Gray)
 Out-Color "" ([ConsoleColor]::White)
@@ -618,25 +635,27 @@ if ([string]::IsNullOrWhiteSpace($choice)) { $choice = "0" }
 $choice = $choice.Trim().ToUpperInvariant()
 
 if ($choice -eq "1" -and $opt1Available) {
-    [void](Run-Exe $codexExe "features enable respect_system_proxy" 10000)
-    Write-Ok "已启用 respect_system_proxy = true！"
-    Write-Info "正在复测 codex doctor --network-only ..."
-    $verify = Run-Exe $codexExe "doctor --network-only" 30000
-    if (($verify.Out + $verify.Err) -match '101 Switching Protocols') {
-        Write-Ok "复测通过：WebSocket 已成功拿到 HTTP 101 Switching Protocols！"
+    if (-not [System.IO.Directory]::Exists($codexDir)) { [void][System.IO.Directory]::CreateDirectory($codexDir) }
+    $bakPath = Backup-File $cfgPath
+    $en = Run-Exe $codexExe "features enable respect_system_proxy" 10000
+    if ($en.Code -ne 0) {
+        [System.IO.File]::Delete($bakPath)
+        Write-Err ("开关没有打开: " + ($en.Err + " " + $en.Out).Trim())
     } else {
-        Write-Warn "复测未看到 101，如后续仍重连可再次运行本工具选 [2] 改走 HTTP/SSE。"
+        Write-Ok "已启用 respect_system_proxy = true"
+        Write-Info "正在复测 codex doctor --network-only ..."
+        $verify = Run-Exe $codexExe "doctor --network-only" 30000
+        if (($verify.Out + $verify.Err) -match '101 Switching Protocols') {
+            Write-Ok "复测通过：WebSocket 已成功拿到 HTTP 101 Switching Protocols！"
+        } else {
+            Write-Warn "复测未看到 101，如后续仍重连可再次运行本工具选 [2] 改走 HTTP/SSE，或选 [R] 撤销。"
+        }
     }
-    $actions.Add("已启用官方开关 respect_system_proxy = true")
 }
 elseif ($choice -eq "2" -and $opt2Available) {
     if (-not [System.IO.Directory]::Exists($codexDir)) { [void][System.IO.Directory]::CreateDirectory($codexDir) }
-    $ts = [DateTime]::Now.ToString("yyyyMMdd_HHmmss")
-    $bakPath = "$cfgPath.bak_$ts"
-    if ([System.IO.File]::Exists($cfgPath)) {
-        [System.IO.File]::Copy($cfgPath, $bakPath, $true)
-        Write-Ok "已备份原 config.toml 到: $bakPath"
-    }
+    $bakPath = Backup-File $cfgPath
+    Write-Ok "已备份: $([System.IO.Path]::GetFileName($bakPath))"
 
     if ($authMode -eq "api_key") {
         $providerBlock = @"
@@ -688,21 +707,26 @@ base_url = "https://chatgpt.com/backend-api/codex"
     }
 
     [System.IO.File]::WriteAllText($cfgPath, $updated, $utf8NoBom)
-    Write-Ok "已更新 $cfgPath（已禁用 WebSocket，改走稳定 HTTP/SSE，模式: $authMode）"
-    Write-Info "注意：自定义 openai_http 属于弱网稳连权宜方案，未来 Codex 升级如需恢复官方默认，再运行本脚本选 [R] 即可一键还原。"
-    $actions.Add("已修改 config.toml 禁用 WebSocket（备份: $bakPath）")
+    Write-Ok "已更新 $cfgPath（已禁用 WebSocket，改走 HTTP/SSE，模式: $authMode）"
+    Write-Info "注意：自定义 openai_http 属于弱网稳连权宜方案，想恢复原样，再运行本脚本选 [R]。改完后以前的会话可能不在列表里显示，记录没有删，还原后再看。"
 }
 elseif ($choice -eq "3" -and $opt3Available) {
     if (-not [System.IO.Directory]::Exists($codexDir)) { [void][System.IO.Directory]::CreateDirectory($codexDir) }
-    if ([System.IO.File]::Exists($envPath)) {
-        $ts = [DateTime]::Now.ToString("yyyyMMdd_HHmmss")
-        [System.IO.File]::Copy($envPath, "$envPath.bak_$ts", $true)
-        Write-Ok "已备份原 .env"
+    $oldEnv = if ([System.IO.File]::Exists($envPath)) { [System.IO.File]::ReadAllText($envPath, [System.Text.Encoding]::UTF8) } else { "" }
+    $bakPath = Backup-File $envPath
+    Write-Ok "已备份: $([System.IO.Path]::GetFileName($bakPath))"
+    # 只替换 HTTP_PROXY 和 HTTPS_PROXY 两行，其他设置（比如密钥）原样保留
+    $envLines = [System.Collections.Generic.List[string]]::new()
+    if ($oldEnv.Length -gt 0) {
+        foreach ($ln in ($oldEnv.TrimEnd() -split "`r?`n")) {
+            if ($ln -notmatch '^\s*(export\s+)?HTTPS?_PROXY\s*=') { $envLines.Add($ln) }
+        }
     }
-    $envText = "HTTP_PROXY=http://127.0.0.1:$guessPort`r`nHTTPS_PROXY=http://127.0.0.1:$guessPort`r`nALL_PROXY=socks5h://127.0.0.1:$guessPort`r`n"
-    [System.IO.File]::WriteAllText($envPath, $envText, $utf8NoBom)
-    Write-Ok "已写入 $envPath（指向 127.0.0.1:$guessPort）"
-    $actions.Add("已写入 .codex\.env 指定代理端口 $guessPort")
+    $envLines.Add("HTTP_PROXY=http://127.0.0.1:$guessPort")
+    $envLines.Add("HTTPS_PROXY=http://127.0.0.1:$guessPort")
+    [System.IO.File]::WriteAllText($envPath, ([string]::Join("`r`n", $envLines) + "`r`n"), $utf8NoBom)
+    Write-Ok "已写入 $envPath（指向 127.0.0.1:$guessPort，其他设置没有动）"
+    Write-Info "代理软件关掉后 Codex 会连不上，到时选 [R] 撤销。"
 }
 elseif ($choice -eq "R" -and $hasAnyBackup) {
     Do-Restore $codexDir $codexExe $false
@@ -714,7 +738,7 @@ else {
 # ============================================================
 # 6. 通用代理优化建议
 # ============================================================
-Write-Section "6. 代理客户端通用最佳实践（建议核对）"
+Write-Section "6. 代理客户端检查建议"
 Out-Color "  1) 任何修改完成后，请彻底退出 Codex（确认任务管理器没有 codex.exe 残留）再重新打开。" ([ConsoleColor]::White)
 Out-Color "  2) 代理模式二选一：开「TUN 模式」时请关闭「系统代理」，避免双开冲突。" ([ConsoleColor]::White)
 Out-Color "  3) 路由优先选「绕过大陆 (Whitelist)」，不要用全局把国内软件/微信/杀软绕去海外抢隧道。" ([ConsoleColor]::White)
