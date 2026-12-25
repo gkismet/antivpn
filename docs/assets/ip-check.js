@@ -147,6 +147,8 @@
     if (window.gtag) { window.gtag('event', 'ip_check_run', { page_path: location.pathname }); }
     Promise.all([get('https://api.ipquery.io/?format=json'), get('https://ipwho.is/'), webrtc()]).then(function (d) {
       show(d[0], d[1] && d[1].success !== false ? d[1] : null, d[2]);
+      // 手机上结果在按钮下面看不到，查完滚过去
+      var first = out.firstChild; if (first && first.scrollIntoView && first.getBoundingClientRect().top > innerHeight * 0.5) { first.style.scrollMarginTop = ((document.querySelector('header') || {}).offsetHeight || 68) + 12 + 'px'; first.scrollIntoView({ block: 'start', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); }
     }).catch(function () { out.textContent = '显示结果时出错了，请刷新页面再试。'; })
       .then(function () { btn.disabled = false; btn.textContent = '再查一次'; });
   });
