@@ -18,7 +18,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="assets/style.css">
 <script type="application/ld+json">
-{"@context": "https://schema.org", "@type": "Article", "headline": "VPS 的 IP 被墙了怎么办？", "inLanguage": "zh-CN", "datePublished": "2026-12-15", "dateModified": "2026-12-24", "author": {"@type": "Organization", "name": "AntiVPN"}, "mainEntityOfPage": "https://lab.gkismet.com/antivpn/vps-ip-blocked.html", "image": "https://lab.gkismet.com/antivpn/assets/og-guide.jpg"}
+{"@context": "https://schema.org", "@type": "Article", "headline": "VPS 的 IP 被墙了怎么办？", "inLanguage": "zh-CN", "datePublished": "2026-12-15", "dateModified": "2026-12-26", "author": {"@type": "Organization", "name": "AntiVPN"}, "mainEntityOfPage": "https://lab.gkismet.com/antivpn/vps-ip-blocked.html", "image": "https://lab.gkismet.com/antivpn/assets/og-guide.jpg"}
 </script>
 <script type="application/ld+json">
 {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "怎么判断 IP 是不是被墙了？", "acceptedAnswer": {"@type": "Answer", "text": "测同一个 IP 的同一个 TCP 端口。海外测试点大多能连，大陆测试点全部失败，就基本可以判断是这个 IP 或端口在大陆不可达。海外也连不上，是服务器或防火墙的问题。不要只看 ping，有的服务器本来就不回应 ping。"}}, {"@type": "Question", "name": "NovixLink 的 IP 被墙了能免费换吗？", "acceptedAnswer": {"@type": "Answer", "text": "只有开通时分到的 IP 在中国大陆就不可达，才可以免费换一次，机房 IP 和住宅 IP 线路适用。用了一段时间后才连不上的，只能按客户门户显示的价格付费换。Cox、Beanfield 家宽线路不支持换 IP。以官网服务条款为准。"}}, {"@type": "Question", "name": "用了几天才被墙，能退款吗？", "acceptedAnswer": {"@type": "Answer", "text": "按官网规则不能。IP 交付后新增阻断的，不符合 24 小时退款条件，也不属于初始交付问题。"}}, {"@type": "Question", "name": "换了 IP 会不会再被墙？", "acceptedAnswer": {"@type": "Answer", "text": "有可能，没有人能保证。NovixLink 服务条款也写明，除开通时的情形外，不保证 IP 在中国大陆的可达性。"}}, {"@type": "Question", "name": "能连上节点，但 ChatGPT、Claude 打不开，是被墙了吗？", "acceptedAnswer": {"@type": "Answer", "text": "不是。能连上节点就说明 IP 可达。ChatGPT、Claude、Gemini、Antigravity 提示 Access Denied 或地区不支持，是平台那边的判断，要按另一套步骤排查。"}}]}
@@ -101,6 +101,7 @@
       </table>
     </div>
     <p>所以<strong>新机器一开通就要测</strong>，别放几天再用。过了 24 小时，就很难说明它是开通时就连不上的。退款的完整条件见 <a href="novixlink-refund.html">NovixLink 能退款吗</a>。</p>
+    <p><strong>工单多久有人回？</strong>NovixLink 客服 2026-12-25 在官方 Telegram 群说：人工在线时间是工作日 9:00 到 18:00（马来西亚时间，和北京时间一样），这段时间提交的工单 6 小时内处理，其他时间会慢一些。周末或晚上开通的机器，别等到快满 24 小时才提。</p>
     <h3>付费换之前要知道</h3>
     <ul>
       <li>入口在官网菜单「客户服务 → 自助更换 IP」，费用从网站余额扣，不退。没换成的会退回余额。</li>
