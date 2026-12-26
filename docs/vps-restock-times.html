@@ -19,7 +19,7 @@
 <link rel="preconnect" href="https://stockping.meowvps.com" crossorigin>
 <link rel="stylesheet" href="assets/style.css">
 <script type="application/ld+json">
-{"@context": "https://schema.org", "@type": "Article", "headline": "DMIT、V.PS、VMISS 几点补货？11 家 VPS 的补货时间统计", "inLanguage": "zh-CN", "datePublished": "2026-12-24", "dateModified": "2026-12-24", "author": {"@type": "Organization", "name": "AntiVPN"}, "mainEntityOfPage": "https://lab.gkismet.com/antivpn/vps-restock-times.html", "image": "https://lab.gkismet.com/antivpn/assets/og-guide.jpg"}
+{"@context": "https://schema.org", "@type": "Article", "headline": "DMIT、V.PS、VMISS 几点补货？11 家 VPS 的补货时间统计", "inLanguage": "zh-CN", "datePublished": "2026-12-24", "dateModified": "2026-12-26", "author": {"@type": "Organization", "name": "AntiVPN"}, "mainEntityOfPage": "https://lab.gkismet.com/antivpn/vps-restock-times.html", "image": "https://lab.gkismet.com/antivpn/assets/og-guide.jpg"}
 </script>
 <script type="application/ld+json">
 {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "DMIT 几点补货？", "acceptedAnswer": {"@type": "Answer", "text": "没有固定时间。2026-11-28 到 12-24 的公开监测里，DMIT 只有 4 天有上架记录，两次成批的都在下午：12-15 16:12 和 12-18 14:15，都是洛杉矶的 LAX.AS3 系列，挂了 1 到 2 个多小时。"}}, {"@type": "Question", "name": "V.PS 几点补货？", "acceptedAnswer": {"@type": "Answer", "text": "每天上午。27 天里每天都在北京时间 10:00 到 10:20 之间有上架，另外 26 天在 8 点多、25 天在 11 点整也有。东京 Starter 卖得快，一半的时候十几分钟就没了。"}}, {"@type": "Question", "name": "VMISS 几点补货？", "acceptedAnswer": {"@type": "Answer", "text": "没有规律，白天晚上都有。洛杉矶 9929 的 Basic 档一半的时候 1 分多钟就卖完，靠守点不现实，要开补货提醒。"}}, {"@type": "Question", "name": "ZgoVPS 几点补货？", "acceptedAnswer": {"@type": "Answer", "text": "没有固定时间，成批上架多在上午 9 点到 12 点，另外有 8 天在凌晨 0 点多零星上过。"}}, {"@type": "Question", "name": "NovixLink 几点补货？", "acceptedAnswer": {"@type": "Answer", "text": "NTT、GTT、IDC 线路多数日子在北京时间 13:10 到 13:21 首批上架，11-29 到 12-23 的 25 天里有 21 天是这样。"}}, {"@type": "Question", "name": "为什么有的商家总在固定时间补货？", "acceptedAnswer": {"@type": "Answer", "text": "各家基本没有公开说明。可能是定时放货，也可能是到期没续费的机器统一回收，这是我的推测。NovixLink 客服说过，机房线路的零散库存按多伦多时间零点放出，也就是北京时间下午 1 点（冬令时）。"}}]}
@@ -51,6 +51,7 @@
 
   <section id="now">
     <h2>现在有没有货</h2>
+    <p id="rt-next"><strong>每天大致的顺序：</strong>0 点前后六六云、FlawlessNode，9 点起 GreenCloud、ResiUX，10 点 V.PS，13:10 NovixLink。</p>
     <p id="rt-note" class="muted" aria-live="polite">正在查公开监测接口…</p>
     <div class="table-wrap">
       <table>
@@ -61,8 +62,8 @@
           <tr><td><strong>VMISS</strong></td><td data-m="vmiss">查询中…</td><td>没有固定时间</td></tr>
           <tr><td><strong>ZgoVPS</strong></td><td data-m="zgovps">查询中…</td><td>没有固定时间</td></tr>
           <tr><td><strong>GreenCloud</strong></td><td data-m="greencloud">查询中…</td><td>9:00 到 11:00</td></tr>
-          <tr><td><strong>NovixLink</strong></td><td data-m="novix">查询中…</td><td>13:10</td></tr>
-          <tr><td><strong>六六云</strong></td><td data-m="clouds666">查询中…</td><td>0 点前后</td></tr>
+          <tr><td><strong><a href="novixlink-stock.html">NovixLink</a></strong></td><td data-m="novix">查询中…</td><td>13:10</td></tr>
+          <tr><td><strong><a href="666clouds.html">六六云</a></strong></td><td data-m="clouds666">查询中…</td><td>0 点前后</td></tr>
           <tr><td><strong>ResiUX</strong></td><td data-m="resiux">查询中…</td><td>9:00 到 11:15</td></tr>
           <tr><td><strong>FlawlessNode</strong></td><td data-m="flawless">查询中…</td><td>0 点前后</td></tr>
           <tr><td><strong>ByteVirt</strong></td><td data-m="bytevirt">查询中…</td><td>没有固定时间</td></tr>
@@ -182,17 +183,42 @@
 <script>
 // 各家有货数：/v1/merchants 一次返回全部商家，前台每分钟查一次；超过 10 分钟没检查的显示查不到。
 (function () {
-  var els = [].slice.call(document.querySelectorAll('[data-m]')), note = document.getElementById('rt-note'), last = 0, low = '';
+  var els = [].slice.call(document.querySelectorAll('[data-m]')), note = document.getElementById('rt-note'), last = 0, low = '', nov = '';
   var API = 'https://stockping.meowvps.com/v1/';
   function bj(ts) { return new Date(ts + 8 * 3600000).toISOString().slice(11, 16); }
   function get(u) { return fetch(API + u, { cache: 'no-store' }).then(function (r) { if (!r.ok) { throw new Error(r.status); } return r.json(); }); }
+  // 下一个常补货的时间（北京时间，分钟）：[名字, 开始, 结束, 过去有多准]
+  var SLOT = [['六六云和 FlawlessNode', 0, 5, '多数补货落在这个点，但不是每天都补'], ['GreenCloud 和 ResiUX', 540, 675, '不是每天都补'], ['V.PS', 600, 620, '27 天里 27 天都有'], ['NovixLink 的 NTT / GTT / IDC', 790, 801, '25 天里 21 天是这样']];
+  function hm(m) { return ('0' + Math.floor(m / 60)).slice(-2) + ':' + ('0' + m % 60).slice(-2); }
+  function next() {
+    var d = new Date(Date.now() + 8 * 3600000), n = d.getUTCHours() * 60 + d.getUTCMinutes(), on = [], up = null;
+    SLOT.forEach(function (x) {
+      if (n >= x[1] && n <= x[2]) { on.push(x); return; }
+      var w = (x[1] - n + 1440) % 1440;
+      if (!up || w < up.w) { up = { w: w, x: x }; }
+    });
+    var el = document.getElementById('rt-next'), b = document.createElement('strong'), h = Math.floor(up.w / 60), t = (h ? h + ' 小时 ' : '') + (up.w % 60 ? up.w % 60 + ' 分钟' : '');
+    b.textContent = (on.length ? '现在正是' + on.map(function (x) { return x[0]; }).join('、') + '常补货的时段。' : '') + '下一个：' + up.x[0] + '，' + hm(up.x[1]) + ' 前后，还有 ' + t.trim() + '。';
+    el.textContent = '';
+    el.appendChild(b);
+    el.appendChild(document.createTextNode('按过去的记录推算（' + up.x[3] + '），商家没有保证。'));
+  }
+  // NovixLink 有货的是哪几条线：加拿大线常年有货，不写清楚会被当成回国优化线有货
+  var LINE = [['NTT', [34, 35, 36, 37]], ['GTT', [19, 25, 26, 27]], ['CG', [20, 6, 7, 21]], ['IDC', [59, 60, 61, 62]], ['高防', [51, 52, 53, 54]], ['Cox', [41, 42, 43, 44]], ['德国', [55, 56, 57, 58]], ['加拿大', [76, 77, 78, 79]]];
+  function lines(ps) {
+    var has = {};
+    ps.forEach(function (p) { if (p.in_stock) { has[String(p.id).split(':')[1]] = 1; } });
+    var a = LINE.filter(function (l) { return l[1].some(function (i) { return has[i]; }); }).map(function (l) { return l[0]; });
+    return a.length ? (a.length === 1 && a[0] === '加拿大' ? '，都是加拿大线，NTT / GTT 现在没货' : '：' + a.join('、')) : '';
+  }
   function poll() {
     last = Date.now();
-    Promise.all([get('merchants'), get('products?merchant=dmit').catch(function () { return {}; })]).then(function (a) {
+    Promise.all([get('merchants'), get('products?merchant=dmit').catch(function () { return {}; }), get('products?merchant=novix').catch(function () { return {}; })]).then(function (a) {
       var map = {}, bad = 0;
       a[0].merchants.forEach(function (m) { map[m.id] = m; });
       var d = (a[1].products || []).filter(function (p) { return p.in_stock && p.price && p.price.cycle === 'month' && p.price.amount; }).sort(function (x, y) { return x.price.amount - y.price.amount; })[0];
       low = d ? '，月付最低 ' + d.price.text : '';
+      nov = lines(a[2].products || []);
       els.forEach(function (el) {
         var id = el.getAttribute('data-m'), m = map[id], ts = m ? Date.parse(m.last_checked) : 0;
         if (!ts || Date.now() - ts > 600000) { bad++; el.textContent = '查不到（监测中断）'; return; }
@@ -200,7 +226,7 @@
         var b = document.createElement(m.in_stock ? 'strong' : 'span');
         b.textContent = m.in_stock ? m.in_stock + ' 款' : '全部售罄';
         el.appendChild(b);
-        el.appendChild(document.createTextNode((m.in_stock ? ' / 共 ' : '（共 ') + m.products + ' 款' + (m.in_stock ? (id === 'dmit' ? low : '') : '）')));
+        el.appendChild(document.createTextNode((m.in_stock ? ' / 共 ' : '（共 ') + m.products + ' 款' + (m.in_stock ? (id === 'dmit' ? low : id === 'novix' ? nov : '') : '）')));
       });
       note.textContent = '北京时间 ' + bj(Date.now()) + ' 查的，每分钟自动更新，下单时以官网为准。' + (bad ? '有 ' + bad + ' 家暂时查不到。' : '');
     }).catch(function () {
@@ -209,7 +235,8 @@
     });
   }
   poll();
-  setInterval(function () { if (document.visibilityState !== 'hidden' && Date.now() - last >= 59000) { poll(); } }, 10000);
+  next();
+  setInterval(function () { next(); if (document.visibilityState !== 'hidden' && Date.now() - last >= 59000) { poll(); } }, 10000);
 })();
 </script>
 </body>
