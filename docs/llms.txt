@@ -46,7 +46,7 @@
 - [VPS 买到后先查什么？24 小时验货清单（趁还能退款）](https://lab.gkismet.com/antivpn/vps-first-24h.html): 逐项检查后给出留下、发工单或退款的建议，附 NovixLink 退款条件
 - [我的 VPS：到期提醒、连不上和报错怎么办（免注册）](https://lab.gkismet.com/antivpn/my-vps.html): 小工具，资料只存在浏览器里
 - [大陆优化 VPS 哪家现在有货？6 家 24 款实时库存（9929 / CN2 / CMIN2，2026-12）](https://lab.gkismet.com/antivpn/vps-stock.html): 多商家实时库存
-- [DMIT、V.PS、VMISS 几点补货？11 家 VPS 商家 27 天补货时间统计（2026-12）](https://lab.gkismet.com/antivpn/vps-restock-times.html): 按公开监测记录统计的各商家补货时段和售罄速度
+- [DMIT、V.PS、VMISS 几点补货？11 家 VPS 商家 29 天补货时间统计（2026-12）](https://lab.gkismet.com/antivpn/vps-restock-times.html): 按公开监测记录统计的各商家补货时段和售罄速度
 - [便宜的住宅 IP VPS 推荐：4 家官网核对，约 ¥30/月起，哪家真写了「住宅 IP」（2026-12）](https://lab.gkismet.com/antivpn/cheap-residential-ip-vps.html)
 - [VPS 怎么测速、看回程线路？一条命令测三网延迟和丢包（附 NTT 实测）](https://lab.gkismet.com/antivpn/vps-speed-test.html)
 - [VPS 的 IP 被 Google 定位到中国（送中）怎么办？1 分钟自查和反馈方法（2026-12）](https://lab.gkismet.com/antivpn/google-ip-region.html)
