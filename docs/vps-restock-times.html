@@ -203,6 +203,14 @@
     var el = document.getElementById('rt-next'), b = document.createElement('strong'), h = Math.floor(up.w / 60), t = (h ? h + ' 小时 ' : '') + (up.w % 60 ? up.w % 60 + ' 分钟' : '');
     b.textContent = (on.length ? '现在正是' + on.map(function (x) { return x[0]; }).join('、') + '常补货的时段。' : '').replace(/([^\x00-\xff])([A-Z])/g, '$1 $2').replace(/([A-Za-z])([^\x00-\xff])/g, '$1 $2').replace(/ ([、。])/g, '$1').replace(/、 /g, '、') + '下一个：' + up.x[0] + '，' + hm(up.x[1]) + ' 前后，还有 ' + t.trim() + '。';
     el.textContent = '';
+    // 2026-12-26：首批之后再上架多在逢 0、逢 5 分（12-16 到 12-25，NTT、GTT、CG、IDC 共 169 次里 164 次），13:20 到 15:20 显示下一个点
+    if (n >= 800 && n < 920) {
+      var p = n % 5 ? n - n % 5 + 5 : n, a = document.createElement('strong');
+      a.textContent = 'NovixLink 今天还有机会：' + (n % 5 ? '下一个常上架的点是 ' + hm(p) + '。' : '现在 ' + hm(p) + ' 就是一个常上架的点。');
+      el.appendChild(a);
+      el.appendChild(document.createTextNode('首批卖完后的零星补货几乎都在逢 0、逢 5 分后的一分钟内（12-16 到 12-25，169 次里 164 次），不是每个点都有货，越晚机会越小。'));
+      el.appendChild(document.createElement('br'));
+    }
     el.appendChild(b);
     el.appendChild(document.createTextNode('按过去的记录推算（' + up.x[3] + '），商家没有保证。'));
   }
