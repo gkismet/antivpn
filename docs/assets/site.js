@@ -83,11 +83,18 @@ var p666 = null, p666At = null;
 // 2026-12-17：官网圣诞活动（仅 Beanfield，季付 5 折、年付 4 折），北京时间 12-31 24 点后自动不再显示。
 var XMAS = Date.now() < Date.parse('2026-12-31T16:00:00Z');
 document.querySelectorAll('[data-until]').forEach(function (el) { if (Date.now() >= Date.parse(el.getAttribute('data-until'))) { el.hidden = true; } });
-// 2026-12-27：六六云年付特价（美西 NTT，¥199/年，限量）。只在监测显示有货时出现，卖完自动消失；页面写 <div data-deal199="来源"></div>。
+// 2026-12-27：六六云年付特价（美西 NTT，¥199/年，限量）。只在监测显示有货时出现，卖完自动消失（六六云页改成写「没货了」）；页面写 <div data-deal199="来源"></div>。
 function renderDeal(p) {
   document.querySelectorAll('[data-deal199]').forEach(function (el) {
     var n = p && p.stock_qty > 0 ? '，还剩 ' + p.stock_qty + ' 台' : '';
-    el.innerHTML = !p || !p.in_stock || !p.price || p.price.amount !== 199 ? '' :
+    var on = p && p.in_stock && p.price && p.price.amount === 199;
+    if (!on && el.getAttribute('data-deal199') === '666') {
+      el.innerHTML = '<div class="note warn"><p><strong>¥199 年付特价现在没货了</strong>（' + hhmm(p666At) + ' 查到），下面是它当时的配置，留着对比。有人没付款时可能会放回来几台，这里每分钟左右查一次。</p>' +
+        '<p>现在想买同类线路：普通款 NTT（新 IP）¥50/月，1 核 / 1GB，每月 1TB。它也没写回国优化；在国内用，先看<a href="#ping">我家的实测</a>再挑。</p>' +
+        '<div class="btn-row"><a class="btn btn-primary" href="go-666.html?f=web_deal199_out&amp;p=191" rel="sponsored noopener" target="_blank">看普通款 NTT（推广链接）→</a><a class="btn btn-ghost" href="#lines">6 条线路怎么选</a></div></div>';
+      return;
+    }
+    el.innerHTML = !on ? '' :
       '<div class="note instock"><p><strong>🟢 六六云年付特价有货：美西 NTT，¥199/年，折合 ¥16.6/月</strong>（' + hhmm(p666At) + ' 查到' + n + '）。1 核 / 1GB / 15GB，1Gbps，每月 800GB；官网写续费同价、限量 166 台。</p>' +
       '<p><strong>买前看清：不能用 48 小时退款；官网没写住宅 IP，也没写回国优化。</strong>我没买过；12-27 傍晚在我家电信宽带 ping 它的测试地址，平均 184ms，丢包 15%。</p>' +
       '<div class="btn-row"><a class="btn btn-primary" href="go-666.html?f=web_deal199_' + esc(el.getAttribute('data-deal199')) + '&amp;p=225" rel="sponsored noopener" target="_blank">看 ¥199 年付（推广链接）→</a>' + (el.getAttribute('data-deal199') === '666' ? '' : '<a class="btn btn-ghost" href="666clouds.html#ping">六六云各线路实测延迟</a>') + '</div></div>';
