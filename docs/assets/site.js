@@ -258,7 +258,7 @@ function renderStock() {
       var p = l.plans.filter(function (x) { return x.stock !== 'out'; })[0];
       return '<a class="btn btn-primary" href="go.html?f=web_' + src + '_' + esc(l.id) + (p.pid ? '&amp;pid=' + esc(p.pid) : '') + '" rel="sponsored noopener" target="_blank">买 ' + esc(l.id.toUpperCase()) + ' ' + esc(p.name.split(' ')[1] || '') + '，' + esc(p.price) + '/月 →</a>';
     };
-    var home = [byId('ntt'), byId('gtt')], got = home.filter(function (l) { return !lineOut(l); });
+    var home = src === 'gttpage' ? [byId('gtt'), byId('ntt')] : [byId('ntt'), byId('gtt')], got = home.filter(function (l) { return !lineOut(l); });
     var others = data.lines.filter(function (l) { return home.indexOf(l) < 0 && !lineOut(l); });
     // 2026-12-25：NTT、GTT 都售罄、CG 有货时，直接给 CG 的购买按钮，并把「没有大陆优化」说在按钮前面。
     var cg = byId('cg'), cgHtml = '';
