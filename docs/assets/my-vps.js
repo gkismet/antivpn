@@ -66,6 +66,19 @@
     var a = document.createElement('a'), u = URL.createObjectURL(new Blob([text], { type: type }));
     a.href = u; a.download = name; document.body.appendChild(a); a.click(); a.remove(); setTimeout(function () { URL.revokeObjectURL(u); }, 10000);
   }
+  // 快到期的 NovixLink 月付机器：算改季付、年付能省多少。只收核对过价格的套餐，[月付, 季付, 年付]，单位 CAD，和 plans.html#billing 一致
+  var PLAN = [[/(NTT|CUPN).*Lite/i, 'NTT Lite', 7.99, 21.39, 74.59], [/(NTT|CUPN).*Basic/i, 'NTT Basic', 12.99, 34.69, 121.29], [/(CG|BGP).*Lite/i, 'CG Lite', 5.99, 15.99, 55.99], [/(CG|BGP).*Basic/i, 'CG Basic', 9.99, 26.69, 0]];
+  function cycleTip(it, n) {
+    if (it.host !== 'NovixLink' || it.cycle !== 1 || n < 0 || n > 10) { return null; }
+    var p = PLAN.filter(function (x) { return x[0].test(it.name); })[0], box = el('p', 'mv-tip'), a = el('a', '', '怎么改、改之前要知道什么');
+    var mine = /^\s*(?:CA?D?\s*)?\$?\s*(\d+(?:\.\d+)?)\s*(?:CAD|加元|加币)?\s*$/i.exec(it.price), pay = mine ? +mine[1] : it.price ? 0 : p && p[2], t = '用着满意的话，这次续费可以改成季付或年付，折合每月一般更便宜。';
+    if (p && pay) {
+      var one = function (label, months, sum) { var d = pay * months - sum; return !sum ? '' : label + '一次付 $' + sum + (d > 0.005 ? '，比按月付 ' + months + ' 个月少 $' + d.toFixed(2) : '，不比你现在的月付便宜') + '；'; };
+      t = '用着满意的话，可以算一下要不要改周期（' + p[1] + '，按月付 $' + pay + ' 算，加元）：' + (one('季付', 3, p[3]) + one('年付', 12, p[4])).replace(/；$/, '。') + '付完一般不能退，金额以官网续费页为准。';
+    }
+    box.appendChild(document.createTextNode(t)); a.href = '#cycle'; a.addEventListener('click', function () { ev('myvps_cycle'); }); box.appendChild(a);
+    return box;
+  }
   function render() {
     box.textContent = '';
     items.sort(function (a, b) { return a.due < b.due ? -1 : a.due > b.due ? 1 : 0; });
@@ -78,6 +91,7 @@
       c.appendChild(el('p', 'mv-days ' + (n < 0 ? 'bad' : n <= 5 ? 'warn' : 'ok'), n < 0 ? '已过期 ' + -n + ' 天' : n === 0 ? '今天到期' : '还剩 ' + n + ' 天'));
       c.appendChild(el('p', 'muted', '到期 ' + it.due + ' · ' + CYCLE[it.cycle] + (it.price ? ' · ' + it.price : '') + (it.note ? ' · ' + it.note : '')));
       if (it.host === 'NovixLink' && n <= 5) { c.appendChild(el('p', 'mv-tip', '用支付宝或加密货币付的不会自动扣款，要自己去付账单。到期没付当天就暂停，官方说一般保留约 48 小时。')); }
+      var tip = cycleTip(it, n); if (tip) { c.appendChild(tip); }
       var row = el('div', 'btn-row');
       if (SITE[it.host]) { var a = el('a', 'btn btn-ghost', '去官网后台续费'); a.href = SITE[it.host]; a.target = '_blank'; a.rel = 'nofollow noopener'; row.appendChild(a); }
       row.appendChild(btn('已续费', function () {
