@@ -45,8 +45,36 @@
     <h1>VPS 到手怎么测速、看回程线路？</h1>
     <p class="lead"><strong>别只看下载速度。国内用起来快不快，主要看延迟、丢包和回程线路，而且晚上 9 点左右要再测一次。</strong>下面这条命令一次测完这几项，大约 2 分钟。</p>
     <p class="note"><strong>说明：</strong>脚本是我写的，可以先打开看完再运行。我在推 NovixLink，页面里的 NovixLink 链接是推广链接，价格不变；脚本本身哪家的 VPS 都能用。</p>
-    <div class="btn-row"><a class="btn btn-primary" href="#run">看命令</a><a class="btn btn-ghost" href="#result">看真实结果</a></div>
+    <div class="btn-row"><a class="btn btn-primary" href="#run">看命令</a><a class="btn btn-ghost" href="#before">还没买，先测线路</a><a class="btn btn-ghost" href="#result">看真实结果</a></div>
     <p class="muted">🎬 46 秒短片版：<a href="https://youtu.be/fTIyHk459D8" rel="noopener" target="_blank">国内连美国 VPS 晚上卡不卡？我的机器 3 天测了 10 次</a></p>
+  </section>
+
+  <section id="before">
+    <h2>还没买？先在自己家测一遍商家的测试 IP</h2>
+    <p>很多商家会在商品页公布测试 IP，不花钱就能知道你家到那条线路快不快。3 步：</p>
+    <ol>
+      <li><strong>先关掉代理软件，TUN 模式也要关。</strong>不关的话测出来是假的：我开着 TUN 去 ping 洛杉矶，显示平均 2 毫秒；绕过代理直连，实际是 188 毫秒。从国内 ping 美国，结果只有几毫秒，就是代理没关干净。</li>
+      <li><strong>打开命令提示符，运行：</strong>
+        <pre><code>ping -n 60 192.220.114.2</code></pre>
+        Mac 把 <code>-n</code> 换成 <code>-c</code>。跑完看最后几行的「丢失」和「平均」。</li>
+      <li><strong>晚上 9 点左右再测一次。</strong>要在几条线路里挑，就在同一个时间挨个测，比大小才公平。</li>
+    </ol>
+    <h3>我家电信宽带测 NovixLink 五条线路</h3>
+    <div class="table-wrap">
+      <table style="min-width:0">
+        <thead><tr><th>线路</th><th>测试 IP</th><th>延迟</th><th>丢包</th></tr></thead>
+        <tbody>
+          <tr><td><a href="novixlink-idc.html">IDC 双程</a></td><td>38.133.154.2</td><td><strong>170ms</strong></td><td>3%</td></tr>
+          <tr><td>IDC 高防</td><td>45.158.23.2</td><td>186ms</td><td>5%</td></tr>
+          <tr><td><a href="novixlink-ntt.html">NTT 住宅</a></td><td>192.220.114.2</td><td>188ms</td><td>5%</td></tr>
+          <tr><td><a href="novixlink-gtt.html">GTT 住宅</a></td><td>216.36.86.2</td><td>190ms</td><td>3%</td></tr>
+          <tr><td><a href="novixlink-cg.html">CG 住宅</a></td><td>38.67.209.2</td><td>209ms</td><td>13%</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="muted">2026-12-27（周日）17:22 同时测，每条 60 个包，只代表我家这一次，不是晚高峰。测试 IP 是当天在官网各商品页看到的，可能会换，以商品页为准。</p>
+    <p>带大陆优化的四条差别不大，IDC 双程快一点；没有优化的 CG 最慢，丢包也最多。60 个包里差两三个不算差距，<strong>你家的宽带和城市不同，结果可能完全不一样，所以要自己测</strong>。</p>
+    <p>测试 IP 只能看线路快慢，看不出你会分到什么 IP，也测不出下载速度。买到手后再用下面的命令测一遍。</p>
   </section>
 
   <section id="run">
