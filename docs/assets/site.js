@@ -83,6 +83,16 @@ var p666 = null, p666At = null;
 // 2026-12-17：官网圣诞活动（仅 Beanfield，季付 5 折、年付 4 折），北京时间 12-31 24 点后自动不再显示。
 var XMAS = Date.now() < Date.parse('2026-12-31T16:00:00Z');
 document.querySelectorAll('[data-until]').forEach(function (el) { if (Date.now() >= Date.parse(el.getAttribute('data-until'))) { el.hidden = true; } });
+// 2026-12-27：六六云年付特价（美西 NTT，¥199/年，限量）。只在监测显示有货时出现，卖完自动消失；页面写 <div data-deal199="来源"></div>。
+function renderDeal(p) {
+  document.querySelectorAll('[data-deal199]').forEach(function (el) {
+    var n = p && p.stock_qty > 0 ? '，还剩 ' + p.stock_qty + ' 台' : '';
+    el.innerHTML = !p || !p.in_stock || !p.price || p.price.amount !== 199 ? '' :
+      '<div class="note instock"><p><strong>🟢 六六云年付特价有货：美西 NTT，¥199/年，折合 ¥16.6/月</strong>（' + hhmm(p666At) + ' 查到' + n + '）。1 核 / 1GB / 15GB，1Gbps，每月 800GB；官网写续费同价、限量 166 台。</p>' +
+      '<p><strong>买前看清：不能用 48 小时退款；官网没写住宅 IP，也没写回国优化。</strong>我没买过；12-27 傍晚在我家电信宽带 ping 它的测试地址，平均 184ms，丢包 15%。</p>' +
+      '<div class="btn-row"><a class="btn btn-primary" href="go-666.html?f=web_deal199_' + esc(el.getAttribute('data-deal199')) + '&amp;p=225" rel="sponsored noopener" target="_blank">看 ¥199 年付（推广链接）→</a>' + (el.getAttribute('data-deal199') === '666' ? '' : '<a class="btn btn-ghost" href="666clouds.html#ping">六六云各线路实测延迟</a>') + '</div></div>';
+  });
+}
 function poll666() {
   fetch('https://stockping.meowvps.com/v1/products?merchant=clouds666', { cache: 'no-store' })
     .then(function (r) { if (!r.ok) { throw new Error(r.status); } return r.json(); })
@@ -93,6 +103,7 @@ function poll666() {
       var ok = (j.products || []).some(function (x) { return x.line === 'p187' && x.in_stock; });
       p666 = inStock.length ? { name: inStock[0].name.replace(/^.*线路\s*/, ''), price: inStock[0].price.text } : null;
       p666At = new Date();
+      renderDeal((j.products || []).filter(function (x) { return x.id === 'clouds666:225-171'; })[0]);
       if (ok !== c666) { c666 = ok; }
       if (stockData) { renderStock(); }
     })
@@ -566,6 +577,9 @@ if (holders.length || enNow.length || document.querySelector('[data-stock-now]')
     .catch(function () {
       holders.forEach(function (h) { h.innerHTML = '<p class="muted">库存数据加载失败，请直接查看 <a href="go.html?f=web_fallback" rel="sponsored noopener">NovixLink 官网</a>（推广链接）。</p>'; });
     });
+} else if (document.querySelector('[data-deal199]')) { // 没有库存表的页面，只查六六云
+  poll666();
+  setInterval(poll666, LIVE_EVERY * 4);
 }
 
 // Visitor statistics (Google Analytics 4). Empty GA_ID = disabled.
