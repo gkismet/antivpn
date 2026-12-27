@@ -5,6 +5,8 @@
    site.js、style.css 全站用同一个网址，不再带 ?v=，换页不用重新下。哪次改动必须马上生效，就全站一起加同一个 ?v=。
    要停用：把这个文件换成 tools/sw_off.js 的内容再推送，访客下次打开就会自动清掉。测试：node tools/sw_test.cjs */
 var STORE = 'antivpn-1', ROOT = new URL('./', self.location).pathname, slowUntil = 0;
+// 导航预载（一边启动这个程序，一边先去下网页）只在认得 addRoutes 的 Chrome 系浏览器里开。2026-12-28 实测苹果的内核（WebKit 26.4）：开了它，只要先用过存的那份，后台那份新的就不会再存，会一直看到旧网页；跳转页还会请求两次。
+var PRE = /Chrome\//.test(self.navigator.userAgent) && 'InstallEvent' in self && 'addRoutes' in InstallEvent.prototype;
 
 // 这个网址归不归我们管；归的话，存在哪个名字下（不看 utm 这些参数，只认版本号 v）。
 function keyOf(u) {
@@ -36,7 +38,7 @@ self.addEventListener('install', function (e) {
 self.addEventListener('activate', function (e) {
   e.waitUntil(caches.keys().then(function (ks) {
     return Promise.all(ks.filter(function (k) { return /^antivpn-/.test(k) && k !== STORE; }).map(function (k) { return caches.delete(k); }));
-  }).then(function () { return self.registration.navigationPreload && self.registration.navigationPreload.enable(); }).catch(function () {}));
+  }).then(function () { var n = self.registration.navigationPreload; return n && (PRE ? n.enable() : n.disable()); }).catch(function () {}));
 });
 // 第一次打开时网页还不归这里管，由网页把自己用到的文件报过来存好（多半直接取浏览器刚下好的，不再走网络）。
 self.addEventListener('message', function (e) {
@@ -52,7 +54,7 @@ self.addEventListener('fetch', function (e) {
   var req = e.request, k = req.method === 'GET' ? keyOf(new URL(req.url)) : '', page = req.mode === 'navigate', saving;
   if (!k || (/\.html$/.test(k) && !page)) { return; }
   function again() { return fetch(req); }
-  var net = (page && e.preloadResponse ? e.preloadResponse.then(function (r) { return r || again(); }, again) : again())
+  var net = (page && PRE && e.preloadResponse ? e.preloadResponse.then(function (r) { return r || again(); }, again) : again())
     .then(function (res) { saving = save(k, res.clone()); return res; });
   e.waitUntil(net.then(function () { return saving; }).catch(function () {}));
   e.respondWith(caches.open(STORE).then(function (c) { return c.match(k); }).catch(function () {}).then(function (old) {

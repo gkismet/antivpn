@@ -643,11 +643,12 @@ if (GA_ID && location.hostname === 'lab.gkismet.com') {
   window.addEventListener('load', function () {
     setTimeout(function () {
       try {
-        var n = performance.getEntriesByType('navigation')[0], today = new Date(Date.now() + 28800000).toISOString().slice(0, 10);
-        var sw = n && n.workerStart > 0; // 来过的人，网页经过 sw.js（可能用的是存的那份），src 末尾加 _sw，和第一次打开分开看
-        if (!n || n.type !== 'navigate' || (!sw && n.transferSize === 0) || !n.domContentLoadedEventEnd || localStorage.getItem('antivpn_spd') === today) { return; }
+        var n = performance.getEntriesByType('navigation')[0], old = performance.timing || {}, today = new Date(Date.now() + 28800000).toISOString().slice(0, 10);
+        var sw = !!(navigator.serviceWorker && navigator.serviceWorker.controller); // 来过的人，网页经过 sw.js（可能用的是存的那份），src 末尾加 _sw，和第一次打开分开看
+        var end = n && (n.domContentLoadedEventEnd || old.domContentLoadedEventEnd - old.navigationStart); // 苹果的内核里前一个是 0（12-28 实测），改用老接口的，不然一次都记不到
+        if (!n || n.type !== 'navigate' || (!sw && n.transferSize === 0) || !(end > 0) || localStorage.getItem('antivpn_spd') === today) { return; }
         localStorage.setItem('antivpn_spd', today);
-        var s = n.domContentLoadedEventEnd / 1000, cn = /^Asia\/(Shanghai|Urumqi|Chongqing|Harbin)$/.test(Intl.DateTimeFormat().resolvedOptions().timeZone || '');
+        var s = end / 1000, cn = /^Asia\/(Shanghai|Urumqi|Chongqing|Harbin)$/.test(Intl.DateTimeFormat().resolvedOptions().timeZone || '');
         window.gtag('event', 'open_speed', { src: (cn ? 'cn_' : 'x_') + (s < 1 ? '0-1s' : s < 3 ? '1-3s' : s < 6 ? '3-6s' : s < 10 ? '6-10s' : '10s+') + (sw ? '_sw' : ''), page_path: location.pathname });
       } catch (e) {}
     }, 0);
