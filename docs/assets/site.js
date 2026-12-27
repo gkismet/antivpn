@@ -96,7 +96,7 @@ function renderDeal(p) {
     }
     el.innerHTML = !on ? '' :
       '<div class="note instock"><p><strong>🟢 六六云年付特价有货：美西 NTT，¥199/年，折合 ¥16.6/月</strong>（' + hhmm(p666At) + ' 查到' + n + '）。1 核 / 1GB / 15GB，1Gbps，每月 800GB；官网写续费同价、限量 166 台。</p>' +
-      '<p><strong>买前看清：不能用 48 小时退款；官网没写住宅 IP，也没写回国优化。</strong>我没买过；12-27 傍晚在我家电信宽带 ping 它的测试地址，平均 184ms，丢包 15%。</p>' +
+      '<p><strong>买前看清：不能用 48 小时退款；官网没写住宅 IP，也没写回国优化。</strong>我没买过；12-27 在我家电信宽带 ping 它的测试地址：傍晚 184ms、丢包 15%，晚上 9 点 204ms、没丢包。</p>' +
       '<div class="btn-row"><a class="btn btn-primary" href="go-666.html?f=web_deal199_' + esc(el.getAttribute('data-deal199')) + '&amp;p=225" rel="sponsored noopener" target="_blank">看 ¥199 年付（推广链接）→</a>' + (el.getAttribute('data-deal199') === '666' ? '' : '<a class="btn btn-ghost" href="666clouds.html#ping">六六云各线路实测延迟</a>') + '</div></div>';
   });
 }
@@ -359,7 +359,7 @@ function renderStock() {
   document.querySelectorAll('[data-666-hint]').forEach(function (el) {
     el.innerHTML = (p666 && lineOut(byId('ntt')) && lineOut(byId('gtt'))) ?
       '<div class="note"><p><strong>NTT、GTT 都售罄了，等不到补货？</strong>另一家商家六六云的「美西原生 IP 双 ISP · 9929 优化线路」有货：' + esc(p666.name) + '，' + esc(p666.price) + '（' + hhmm(p666At) + ' 查到，数据来自同一个第三方监测）。支付宝付款，48 小时内不满意可退。</p>' +
-      '<p class="muted">官网没写它是住宅 IP；我没买过，只在家 ping 过它公布的测试 IP（<a href="666clouds.html#ping">看结果</a>）。建议先月付试用。</p>' +
+      '<p class="muted">官网没写它是住宅 IP，我也没买过。12-27 我在家 ping 它公布的测试 IP：电信宽带，傍晚丢包 15%，晚上 9 点 23%；同一家的 CN2 GIA 两次都是 0%。9929 是联通的线路，联通宽带可能不一样（<a href="666clouds.html#ping">6 条线路的结果</a>）。建议先月付试用。</p>' +
       '<div class="btn-row"><a class="btn btn-ghost" href="vps-stock.html">6 家现在谁有货 →</a><a class="btn btn-ghost" href="666clouds.html">六六云介绍和区别 →</a>' +
       '<a class="btn btn-ghost" href="go-666.html?f=web_stock_666&amp;p=187" rel="sponsored noopener" target="_blank">去六六云官网（推广链接）→</a></div></div>' : '';
   });

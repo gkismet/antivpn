@@ -81,19 +81,19 @@
     <p>六六云每个商品页都公布了测试 IP（机房网关）。我没买过，但可以先测线路：</p>
     <div class="table-wrap">
       <table style="min-width:0">
-        <thead><tr><th>线路</th><th>测试 IP</th><th>延迟</th><th>丢包</th></tr></thead>
+        <thead><tr><th>线路和测试 IP</th><th>延迟<br>傍晚 / 晚上</th><th>丢包<br>18:22</th><th>丢包<br>21:02</th></tr></thead>
         <tbody>
-          <tr><td><strong>三网 CN2 GIA</strong></td><td>154.36.139.254</td><td>172ms</td><td><strong>0%</strong></td></tr>
-          <tr><td>NTT（新 IP）</td><td>216.167.52.254</td><td>195ms</td><td>5%</td></tr>
-          <tr><td>GTT</td><td>216.36.99.254</td><td>188ms</td><td>10%</td></tr>
-          <tr><td>9929 优化</td><td>38.79.115.254</td><td>230ms</td><td>15%</td></tr>
-          <tr><td>双向 4837 优化</td><td>154.64.233.254</td><td>166ms</td><td>15%</td></tr>
-          <tr><td>CU4837 / G 口</td><td>38.79.117.254</td><td>171ms</td><td>16%</td></tr>
+          <tr><td><strong>三网 CN2 GIA</strong><br>154.36.139.254</td><td>172 / 163ms</td><td><strong>0%</strong></td><td><strong>0%</strong></td></tr>
+          <tr><td>NTT（新 IP）<br>216.167.52.254</td><td>195 / 192ms</td><td>5%</td><td>0%</td></tr>
+          <tr><td>GTT<br>216.36.99.254</td><td>188 / 212ms</td><td>10%</td><td>0%</td></tr>
+          <tr><td>CU4837 / G 口<br>38.79.117.254</td><td>171 / 166ms</td><td>16%</td><td>0%</td></tr>
+          <tr><td>双向 4837 优化<br>154.64.233.254</td><td>166 / 231ms</td><td>15%</td><td>5%</td></tr>
+          <tr><td>9929 优化<br>38.79.115.254</td><td>230 / 229ms</td><td>15%</td><td>23%</td></tr>
         </tbody>
       </table>
     </div>
-    <p class="muted">2026-12-27（周日）18:22 同时测，每条 60 个包，绕过代理直连；家里路由器和国内地址同一时段丢包 0%。同时测的 NovixLink：NTT 199ms / 6%，IDC 双程 175ms / 10%。</p>
-    <p>我家是电信，<strong>CN2 GIA 是电信自己的优化线路，一个包都没丢</strong>。9929 和 4837 是联通的线路，在电信宽带上优势不明显；<strong>家里是联通的，结果很可能反过来</strong>。这只是一个家庭、一次的结果，下单前照<a href="vps-speed-test.html#before">这 3 步</a>自己测一遍。</p>
+    <p class="muted">2026-12-27（周日）18:22 和 21:02 各测一次，每次同时测，各 60 个包，绕过代理直连；两次家里路由器和国内地址的丢包都是 0%。同时测的 NovixLink：NTT 傍晚 199ms / 6%、晚上 189ms / 11%，IDC 双程傍晚 175ms / 10%、晚上 170ms / 16%。</p>
+    <p>我家是电信，<strong>CN2 GIA 是电信自己的优化线路，两次一个包都没丢</strong>。NTT、GTT、CU4837 傍晚丢了 5% 到 16%，晚上反而没丢，可见测一次不算数。<strong>9929 两次丢包都多</strong>；它和 4837 是联通的线路，<strong>家里是联通的，结果很可能反过来</strong>。这只是一个家庭、一天的结果，下单前照<a href="vps-speed-test.html#before">这 3 步</a>自己测一遍。</p>
   </section>
 
   <section>
@@ -151,7 +151,7 @@
         </tbody>
       </table>
     </div>
-    <p>想要 ISP 类型的 IP、又要回国优化，看 9929；只要回国优化、不在意 IP 类型，可以看双向 4837 和 CN2 GIA。实时库存见<a href="vps-stock.html">6 家大陆优化 VPS 的库存页</a>。</p>
+    <p>想要 ISP 类型的 IP、又要回国优化，看 9929；只要回国优化、不在意 IP 类型，可以看双向 4837 和 CN2 GIA。家里是电信宽带的，先看<a href="#ping">我家的实测</a>：CN2 GIA 两次都没丢包，9929 两次丢包都多。实时库存见<a href="vps-stock.html">6 家大陆优化 VPS 的库存页</a>。</p>
     <p class="muted">「去看」都是推广链接，价格不变。CN2 GIA 入门档经常售罄，这时可以看 2 核 2G（¥110/月），或者看下面几点补货。</p>
   </section>
 

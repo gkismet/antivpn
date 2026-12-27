@@ -59,21 +59,21 @@
         Mac 把 <code>-n</code> 换成 <code>-c</code>。跑完看最后几行的「丢失」和「平均」。</li>
       <li><strong>晚上 9 点左右再测一次。</strong>要在几条线路里挑，就在同一个时间挨个测，比大小才公平。</li>
     </ol>
-    <h3>我家电信宽带测 NovixLink 五条线路</h3>
+    <h3>我家电信宽带测 NovixLink 五条线路：傍晚和晚上 9 点</h3>
     <div class="table-wrap">
       <table style="min-width:0">
-        <thead><tr><th>线路</th><th>测试 IP</th><th>延迟</th><th>丢包</th></tr></thead>
+        <thead><tr><th>线路和测试 IP</th><th>延迟<br>傍晚 / 晚上</th><th>丢包<br>17:22</th><th>丢包<br>21:00</th></tr></thead>
         <tbody>
-          <tr><td><a href="novixlink-idc.html">IDC 双程</a></td><td>38.133.154.2</td><td><strong>170ms</strong></td><td>3%</td></tr>
-          <tr><td>IDC 高防</td><td>45.158.23.2</td><td>186ms</td><td>5%</td></tr>
-          <tr><td><a href="novixlink-ntt.html">NTT 住宅</a></td><td>192.220.114.2</td><td>188ms</td><td>5%</td></tr>
-          <tr><td><a href="novixlink-gtt.html">GTT 住宅</a></td><td>216.36.86.2</td><td>190ms</td><td>3%</td></tr>
-          <tr><td><a href="novixlink-cg.html">CG 住宅</a></td><td>38.67.209.2</td><td>209ms</td><td>13%</td></tr>
+          <tr><td><a href="novixlink-ntt.html">NTT 住宅</a><br>192.220.114.2</td><td>188 / 191ms</td><td>5%</td><td><strong>8%</strong></td></tr>
+          <tr><td><a href="novixlink-gtt.html">GTT 住宅</a><br>216.36.86.2</td><td>190 / 191ms</td><td>3%</td><td>10%</td></tr>
+          <tr><td><a href="novixlink-idc.html">IDC 双程</a><br>38.133.154.2</td><td><strong>170 / 170ms</strong></td><td>3%</td><td>15%</td></tr>
+          <tr><td>IDC 高防<br>45.158.23.2</td><td>186 / 186ms</td><td>5%</td><td>18%</td></tr>
+          <tr><td><a href="novixlink-cg.html">CG 住宅</a><br>38.67.209.2</td><td>209 / 211ms</td><td>13%</td><td>21%</td></tr>
         </tbody>
       </table>
     </div>
-    <p class="muted">2026-12-27（周日）17:22 同时测，每条 60 个包，只代表我家这一次，不是晚高峰。测试 IP 是当天在官网各商品页看到的，可能会换，以商品页为准。</p>
-    <p>带大陆优化的四条差别不大，IDC 双程快一点；没有优化的 CG 最慢，丢包也最多。60 个包里差两三个不算差距，<strong>你家的宽带和城市不同，结果可能完全不一样，所以要自己测</strong>。</p>
+    <p class="muted">2026-12-27（周日）17:22 和 21:00 各测一次，每次五条同时测，各 60 个包，绕过代理直连。晚上那次紧接着测了家里路由器和两个国内地址，丢包都是 0%，所以丢的都在出国那一段。只代表我家这一天。测试 IP 是当天在官网各商品页看到的，可能会换，以商品页为准。</p>
+    <p><strong>到了晚上，延迟几乎没变，丢包全都变多了。</strong>只看傍晚，IDC 双程最好；到了晚上，它从 3% 涨到 15%，NTT 丢得少一些。没有大陆优化的 CG 两次都最多。所以第 3 步别省，晚上一定要再测。60 个包里差两三个不算差距，<strong>你家的宽带和城市不同，结果可能完全不一样，要自己测</strong>。</p>
     <p>测试 IP 只能看线路快慢，看不出你会分到什么 IP，也测不出下载速度。买到手后再用下面的命令测一遍。</p>
   </section>
 
