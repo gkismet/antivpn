@@ -19,6 +19,8 @@ function save(k, res) {
   if (!res || res.type !== 'basic' || res.redirected || (res.status !== 200 && res.status !== 404)) { return Promise.resolve(); }
   return caches.open(STORE).then(function (c) { return res.status === 404 ? c.delete(k) : c.put(k, res); });
 }
+// 整个文件都到了才算到。丢包时常常是开头很快、后面卡好几秒（2026-12-28 实测脚本卡过 4 秒），只看开头会跟着一起卡住。
+function whole(res) { return res.clone().arrayBuffer().then(function () { return res; }); }
 // 愿意等新的多久（毫秒）：存的越旧越愿意等；刚发现网络慢，这一分钟内就不等了。网页超过 7 天、stock.json（里面有价格）超过 2 天，先等 10 秒，实在连不上才用旧的。
 function patience(k, old) {
   var days = (Date.now() - Date.parse(old.headers.get('date') || '2000-01-01')) / 864e5;
@@ -57,7 +59,7 @@ self.addEventListener('fetch', function (e) {
     if (!old) { return net; }
     return new Promise(function (ok) {
       var t = setTimeout(function () { slowUntil = Date.now() + 60000; ok(old); }, patience(k, old));
-      net.then(function (res) { clearTimeout(t); ok(res.status >= 500 ? old : res); }, function () { clearTimeout(t); ok(old); });
+      net.then(whole).then(function (res) { clearTimeout(t); ok(res.status >= 500 ? old : res); }, function () { clearTimeout(t); ok(old); });
     });
   }));
 });
