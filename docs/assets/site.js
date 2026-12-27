@@ -644,10 +644,11 @@ if (GA_ID && location.hostname === 'lab.gkismet.com') {
     setTimeout(function () {
       try {
         var n = performance.getEntriesByType('navigation')[0], today = new Date(Date.now() + 28800000).toISOString().slice(0, 10);
-        if (!n || n.type !== 'navigate' || n.transferSize === 0 || !n.domContentLoadedEventEnd || localStorage.getItem('antivpn_spd') === today) { return; }
+        var sw = n && n.workerStart > 0; // 来过的人，网页经过 sw.js（可能用的是存的那份），src 末尾加 _sw，和第一次打开分开看
+        if (!n || n.type !== 'navigate' || (!sw && n.transferSize === 0) || !n.domContentLoadedEventEnd || localStorage.getItem('antivpn_spd') === today) { return; }
         localStorage.setItem('antivpn_spd', today);
         var s = n.domContentLoadedEventEnd / 1000, cn = /^Asia\/(Shanghai|Urumqi|Chongqing|Harbin)$/.test(Intl.DateTimeFormat().resolvedOptions().timeZone || '');
-        window.gtag('event', 'open_speed', { src: (cn ? 'cn_' : 'x_') + (s < 1 ? '0-1s' : s < 3 ? '1-3s' : s < 6 ? '3-6s' : s < 10 ? '6-10s' : '10s+'), page_path: location.pathname });
+        window.gtag('event', 'open_speed', { src: (cn ? 'cn_' : 'x_') + (s < 1 ? '0-1s' : s < 3 ? '1-3s' : s < 6 ? '3-6s' : s < 10 ? '6-10s' : '10s+') + (sw ? '_sw' : ''), page_path: location.pathname });
       } catch (e) {}
     }, 0);
   });
@@ -673,6 +674,23 @@ if (GA_ID && location.hostname === 'lab.gkismet.com') {
     var tg = e.target && e.target.closest ? e.target.closest('a[href*="t.me/novixlink_restock"]') : null;
     if (tg) { window.gtag('event', 'tg_click', { page_path: location.pathname }); }
   });
+}
+
+// 2026-12-27：来过的人再打开要快。sw.js 把打开过的网页、样式和脚本存一份，网络 0.8 秒没回应就先用存的，库存照样实时查。
+// 等网页加载完、闲下来再注册，不和正文抢网络。第一次打开时网页还不归它管，把用到的文件报给它存好。
+if ('serviceWorker' in navigator && location.hostname === 'lab.gkismet.com') {
+  (function () {
+    var done = false;
+    function reg() {
+      if (done) { return; } done = true;
+      var sw = navigator.serviceWorker, first = !sw.controller;
+      sw.register('/antivpn/sw.js').then(function () { return first ? sw.ready : null; }).then(function (r) {
+        if (r && r.active) { r.active.postMessage({ keep: [location.href].concat(performance.getEntriesByType('resource').map(function (x) { return x.name; })) }); }
+      }).catch(function () {});
+    }
+    window.addEventListener('load', function () { setTimeout(reg, 2000); });
+    setTimeout(reg, 10000); // 有的网络下统计脚本一直加载不完，不能干等
+  })();
 }
 
 // Video embeds: show a local poster first, load the YouTube player only after a click.
