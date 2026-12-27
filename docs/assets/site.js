@@ -616,6 +616,18 @@ if (GA_ID && location.hostname === 'lab.gkismet.com') {
     localStorage.setItem('antivpn_pv', day + '|' + cnt); many = cnt > 40;
   } catch (e) {}
   window.gtag('config', GA_ID, many ? { send_page_view: false } : {});
+  // 2026-12-27：量真实访客打开网页要几秒（从点开到脚本跑完），看国内是不是普遍慢。每个浏览器每天只记第一次；src 写成「cn_3-6s」：cn = 电脑时区是中国，x = 其他。
+  window.addEventListener('load', function () {
+    setTimeout(function () {
+      try {
+        var n = performance.getEntriesByType('navigation')[0], today = new Date(Date.now() + 28800000).toISOString().slice(0, 10);
+        if (!n || n.type !== 'navigate' || n.transferSize === 0 || !n.domContentLoadedEventEnd || localStorage.getItem('antivpn_spd') === today) { return; }
+        localStorage.setItem('antivpn_spd', today);
+        var s = n.domContentLoadedEventEnd / 1000, cn = /^Asia\/(Shanghai|Urumqi|Chongqing|Harbin)$/.test(Intl.DateTimeFormat().resolvedOptions().timeZone || '');
+        window.gtag('event', 'open_speed', { src: (cn ? 'cn_' : 'x_') + (s < 1 ? '0-1s' : s < 3 ? '1-3s' : s < 6 ? '3-6s' : s < 10 ? '6-10s' : '10s+'), page_path: location.pathname });
+      } catch (e) {}
+    }, 0);
+  });
   // 站内的购买按钮（都写明是推广链接、都在新窗口打开）：点的时候直接换成官网地址，少绕一次跳转页；aff_go 由本页发。右键、中键复制或打开的仍走 go.html。编号要和 go.html、go-666.html 保持一致。
   var AFF_TO = { novix: 'https://novixlink.com/aff.php?aff=580', zoro: 'https://my.zorocloud.com/aff.php?aff=3099', lisa: 'https://lisahost.com/aff.php?aff=17629' };
   function direct(a) {
