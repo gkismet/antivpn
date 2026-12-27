@@ -9,7 +9,15 @@ document.querySelectorAll('pre').forEach(function (pre) {
   btn.addEventListener('click', function () {
     var text = pre.querySelector('code') ? pre.querySelector('code').innerText : pre.innerText;
     var done = function () { btn.textContent = COPIED; setTimeout(function () { btn.textContent = COPY; }, 1500); };
-    if (navigator.clipboard) { navigator.clipboard.writeText(text).then(done, function () {}); }
+    // 2026-12-28：有的 App 内置浏览器不让网页直接复制，点了没反应。换旧办法再试一次，还不行就把命令选中，长按就能复制。
+    var old = function () {
+      var r = document.createRange(), s = window.getSelection(), ok = false;
+      r.selectNodeContents(pre.querySelector('code') || pre); s.removeAllRanges(); s.addRange(r);
+      try { ok = document.execCommand('copy'); } catch (e) {}
+      if (ok) { s.removeAllRanges(); done(); return; }
+      btn.textContent = EN ? 'Selected' : '已选中，请长按复制'; setTimeout(function () { btn.textContent = COPY; }, 4000);
+    };
+    if (navigator.clipboard) { navigator.clipboard.writeText(text).then(done, old); } else { old(); }
   });
   pre.appendChild(btn);
 });
@@ -307,7 +315,7 @@ function renderStock() {
       el.innerHTML = '<div class="note ' + (hot ? 'instock' : 'warn') + '">' + man + (manualFresh() ? '<p class="muted">自动监测暂停，这里改为人工查看官网，不是实时的。' + (pm >= 780 && pm < 870 ? '现在是常补货的时段，急着抢就直接去官网刷新。' : '') + '</p>' : hot ? '<p class="muted">自动监测暂停，上面是站长上次看官网的结果，已经过了一阵子，现在还有没有货以官网为准。</p>' : '<p><strong>⚠️ 库存监测从 ' + staleText() + ' 起中断，自动查不到现在有没有货。</strong>中断前 ' + names + (got.length ? '有货' + (one ? '' : '（' + got.map(short).join('、') + '）') + '，现在不一定还有' : allOut1 + '，之后有没有补货不知道') + '。' +
         (pm >= 780 && pm < 870 ? '<strong>现在正是常补货的时段，别等这页，直接去官网刷新。</strong>' : '急着买就直接去官网看。') + '</p>') +
         '<div class="btn-row"><a class="btn ' + (hot ? 'btn-ghost' : 'btn-primary') + '" href="go.html?f=web_' + src + '_outage" rel="sponsored noopener" target="_blank">去官网看有没有货（推广链接）→</a>' +
-        '<a class="btn btn-ghost" href="https://t.me/novixlink_restock" rel="noopener" target="_blank">🔔 Telegram 补货提醒</a>' + (soundOn ? bell('') : '') + '</div>' + (soundOn ? watchHtml() : '') + MAIL_TIP +
+        '<a class="btn btn-ghost" href="https://t.me/novixlink_restock" rel="noopener" target="_blank">🔔 Telegram 补货提醒</a>' + (soundOn ? bell('') : '') + '</div>' + (soundOn ? phoneTip() + watchHtml() : '') + MAIL_TIP +
         '<p class="muted">' + (soundOn ? '中断期间，只有站长在官网看到你选的线路有货时才会响（德国线路站长不看）。' : '') + '中断期间 Telegram 频道靠站长手动看官网来推，可能晚推或漏推，别只等它。监测恢复后，这里会自动变回实时库存。</p></div>';
       return;
     }
@@ -323,7 +331,7 @@ function renderStock() {
     };
     if (got.length) {
       el.innerHTML = '<div class="note instock"><p><strong>🟢 ' + at + '有货：' + (one ? one[1] : got.map(short).join('、')) + '</strong>，' + (one ? one[2] : '住宅 IP，有大陆优化') + '。快的时候几分钟就卖完，下单后马上付款。</p><div class="btn-row">' + got.map(buy).join('') + '</div>' + got.map(tiers).join('') + rest + '<p class="muted">按钮和档位都是推广链接，价格是加元，你的价格不变。</p><div class="btn-row">' + bell('🔈 下次补货时响铃（可选线路，点一下先试听）') + '</div>' +
-        (soundOn ? watchHtml() + '<p class="muted">已开启，刚才那一下就是试听，没听到就检查电脑音量和标签页有没有静音。现在已经有货的线路先不响，等它卖完、再上架时会连着响，最多 1 分钟，点一下页面就停。别关这个页面。</p>' : '') + '</div>';
+        (soundOn ? phoneTip() + watchHtml() + '<p class="muted">已开启，刚才那一下就是试听，' + (phone ? '没听到就把音量调大，iPhone 再关掉静音。' : '没听到就检查电脑音量和标签页有没有静音。') + '现在已经有货的线路先不响，等它卖完、再上架时会连着响，最多 1 分钟，点一下页面就停。' + (phone ? '要走开的话，改用 Telegram 或邮件提醒。' : '别关这个页面，电脑别休眠。') + '</p>' : '') + '</div>';
       return;
     }
     var last = 0;
@@ -354,8 +362,8 @@ function renderStock() {
     el.innerHTML = '<div class="note warn"><p><strong>' + at + ' ' + names + allOut1 + '。</strong>' + tip + (one ? '' : '（<a href="novixlink-restock.html#chance">还要不要等？看记录</a>）') + '</p>' + cgHtml + rest +
       '<div class="btn-row"><a class="btn btn-primary" href="https://t.me/novixlink_restock" rel="noopener" target="_blank">🔔 上架时提醒我（Telegram）</a>' +
       bell('🔈 开着本页，有货时响铃（可选线路）') +
-      '<a class="btn btn-ghost" href="go.html?f=web_' + src + '_prereg" rel="sponsored noopener" target="_blank">先注册账号（推广链接）→</a></div>' + (soundOn ? watchHtml() : '') + MAIL_TIP +
-      (soundOn ? '<p class="muted">已开启，刚才那一下就是试听，听不清就把音量调大。选中的线路一上架会连着响，最多 1 分钟，点一下页面就停；标签页标题也会变成「🟢 有货了」。别关这个页面；页面在后台时最多 2 分钟查一次。</p>' : '') + '</div>';
+      '<a class="btn btn-ghost" href="go.html?f=web_' + src + '_prereg" rel="sponsored noopener" target="_blank">先注册账号（推广链接）→</a></div>' + (soundOn ? phoneTip() + watchHtml() : '') + MAIL_TIP +
+      (soundOn ? '<p class="muted">已开启，刚才那一下就是试听，' + (phone ? '没听到就把音量调大，iPhone 再关掉静音。' : '听不清就把音量调大。') + '选中的线路一上架会连着响，最多 1 分钟，点一下页面就停。' + (phone ? '要走开的话，改用 Telegram 或邮件提醒。' : '标签页标题也会变成「🟢 有货了」。别关这个页面，电脑别休眠；页面在后台时最多 2 分钟查一次。') + '</p>' : '') + '</div>';
   });
   // 从这里往下（提示和价格表）：中断期间换成站长看到的结果
   var viewed = staleAt && manualLines().length > 0;
@@ -479,17 +487,36 @@ function watchHtml() {
 }
 // 有货响铃：浏览器要求先点一下才能出声，所以做成访客自己打开的开关（不记住，每次打开页面重新点）。
 var soundOn = false, actx = null;
+// 2026-12-28：手机一锁屏或切到别的 App，网页就停了，响铃不会响。开着响铃时让屏幕保持常亮（只管手机和平板；切走后会自动失效，回来再申请）。
+// 浏览器没有这个功能，或者不让（比如电量太低），说明里就改成请人自己调自动锁屏。
+var phone = !!(window.matchMedia && window.matchMedia('(pointer: coarse)').matches), awake = null, awakeOn = false, asking = false;
+function keepAwake() {
+  if (!phone || !soundOn || awake || asking || !navigator.wakeLock || document.visibilityState === 'hidden') { return; }
+  asking = true;
+  navigator.wakeLock.request('screen').then(function (s) {
+    asking = false;
+    if (!soundOn) { s.release(); return; }
+    awake = s; s.addEventListener('release', function () { if (awake === s) { awake = null; } });
+    if (!awakeOn) { awakeOn = true; renderStock(); }
+  }, function () { asking = false; if (awakeOn) { awakeOn = false; renderStock(); } });
+}
+document.addEventListener('visibilitychange', keepAwake);
+function phoneTip() {
+  return !phone ? '' : '<p><strong>手机要亮着屏、停在这一页才会响。</strong>锁屏或切到别的 App，多半就不响了。' + (awakeOn ? '现在屏幕会保持常亮，比较费电，不等了就关掉响铃。' : '请先把自动锁屏关掉或调长。') + '</p>';
+}
+// 2026-12-28：iPhone 开静音时，网页默认出不了声；iOS 17 起可以改成照常出声。只在响的时候改，停了就改回去，免得一直占着别的 App 的音乐。别的浏览器没有这个开关，不受影响。
+function loud(on) { try { if (navigator.audioSession) { navigator.audioSession.type = on ? 'playback' : 'auto'; } } catch (e) {} }
 // 2026-12-23：用户反馈三声不够明显，改成闹钟式：高低音交替一组约 1 秒，每 2.5 秒一组，最多响 1 分钟，点页面任意处或按键就停。
 var ringOut = null, ringTimer = null, ringBar = null;
 function stopRing() {
-  if (ringOut) { ringOut.disconnect(); ringOut = null; }
+  if (ringOut) { ringOut.disconnect(); ringOut = null; loud(false); }
   if (ringTimer) { clearTimeout(ringTimer); ringTimer = null; }
   if (ringBar) { ringBar.remove(); ringBar = null; }
   if (navigator.vibrate) { try { navigator.vibrate(0); } catch (e) {} }
 }
 function ring(groups) {
   if (!actx) { return; }
-  stopRing();
+  stopRing(); loud(true);
   if (actx.resume) { actx.resume(); }
   var out = actx.createGain(), t = actx.currentTime + 0.05;
   out.gain.value = 0.6; out.connect(actx.destination); ringOut = out;
@@ -511,6 +538,7 @@ function alarm(ids) {
   ringBar.type = 'button';
   ringBar.textContent = '🔔 ' + watchNames(ids) + ' 有货了，点这里停止响铃';
   ringBar.style.cssText = 'position:fixed;left:16px;right:16px;bottom:16px;z-index:50;margin:0 auto;max-width:480px;padding:16px;border:0;border-radius:12px;background:#15803d;color:#fff;font:inherit;font-weight:700;cursor:pointer;box-shadow:0 8px 24px rgba(0,0,0,.3)';
+  ringBar.addEventListener('click', stopRing);
   document.body.appendChild(ringBar);
 }
 document.addEventListener('pointerdown', function () { if (ringBar) { setTimeout(stopRing, 0); } });
@@ -531,13 +559,15 @@ document.addEventListener('click', function (e) {
   if (!b) { return; }
   soundOn = !soundOn;
   if (soundOn) {
+    loud(true);
     actx = actx || new (window.AudioContext || window.webkitAudioContext)();
     if (actx.resume) { actx.resume(); }
-    ring(1);
+    ring(1); keepAwake();
   } else {
-    stopRing();
+    stopRing(); awakeOn = false;
+    if (awake) { awake.release(); awake = null; }
   }
-  if (window.gtag) { window.gtag('event', soundOn ? 'sound_on' : 'sound_off', { page_path: location.pathname }); }
+  if (window.gtag) { window.gtag('event', soundOn ? 'sound_on' : 'sound_off', { page_path: location.pathname, src: phone ? 'phone' : 'pc' }); }
   renderStock();
 });
 function outMap() {

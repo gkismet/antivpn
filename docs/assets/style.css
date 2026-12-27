@@ -167,6 +167,9 @@ main > section.first { padding-top: 28px; }
   th, td { padding: 10px 8px; }
   table:not(:has(tr > :nth-child(3))) td code { overflow-wrap: anywhere; }
   .nav a { padding: 10px 8px; font-size: 14px; }
+  /* 复制按钮单独占一行，不盖住命令的最后几个字，也好点 */
+  pre { padding-top: 52px; }
+  .copy-btn { font-size: 13px; padding: 8px 14px; }
   [data-stock] th, [data-stock] td { padding: 10px 8px; }
   [data-stock] th { white-space: nowrap; }
   [data-stock] .price .muted { display: block; font-size: 13px; font-weight: 400; }
