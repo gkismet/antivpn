@@ -258,11 +258,14 @@ function renderStock() {
       var p = l.plans.filter(function (x) { return x.stock !== 'out'; })[0];
       return '<a class="btn btn-primary" href="go.html?f=web_' + src + '_' + esc(l.id) + (p.pid ? '&amp;pid=' + esc(p.pid) : '') + '" rel="sponsored noopener" target="_blank">买 ' + esc(l.id.toUpperCase()) + ' ' + esc(p.name.split(' ')[1] || '') + '，' + esc(p.price) + '/月 →</a>';
     };
-    var home = src === 'gttpage' ? [byId('gtt'), byId('ntt')] : [byId('ntt'), byId('gtt')], got = home.filter(function (l) { return !lineOut(l); });
+    // 2026-12-27：单条线路的专页（CG、IDC 双程）只回答这一条，不套用 NTT、GTT 的统计数字。
+    var one = { cgpage: ['cg', 'CG', '住宅 IP，没有大陆优化。人在海外或已有加速线路的适合；在国内直连、在意晚高峰速度的，看 NTT、GTT'], idcpage: ['idc', 'IDC 双程', '机房 IP（不是住宅 IP），去程、回程都有大陆优化'] }[src];
+    var names = one ? one[1] + ' ' : 'NTT、GTT ', allOut1 = one ? '售罄' : '都售罄';
+    var home = one ? [byId(one[0])] : src === 'gttpage' ? [byId('gtt'), byId('ntt')] : [byId('ntt'), byId('gtt')], got = home.filter(function (l) { return !lineOut(l); });
     var others = data.lines.filter(function (l) { return home.indexOf(l) < 0 && !lineOut(l); });
     // 2026-12-25：NTT、GTT 都售罄、CG 有货时，直接给 CG 的购买按钮，并把「没有大陆优化」说在按钮前面。
     var cg = byId('cg'), cgHtml = '';
-    if (!got.length && !staleAt && liveAt && cg && !lineOut(cg)) {
+    if (!one && !got.length && !staleAt && liveAt && cg && !lineOut(cg)) {
       cgHtml = '<p><strong>不想等的话，CG 住宅 IP 现在有货。</strong>比 NTT 便宜，流量多一倍，但<strong>没有大陆优化</strong>：人在海外、或已有加速线路的适合；在国内直连、在意晚高峰速度的，还是等 NTT、GTT。<a href="novixlink-cg.html">CG 和 NTT 差在哪 →</a></p>' +
         '<div class="btn-row">' + buy(cg) + '</div><p class="muted">按钮是推广链接，价格是加元，你的价格不变。</p>';
       others = others.filter(function (l) { return l !== cg; });
@@ -276,7 +279,7 @@ function renderStock() {
     if (staleAt) {
       var pk = new Date(Date.now() + 8 * 3600000), pm = pk.getUTCHours() * 60 + pk.getUTCMinutes();
       var man = manualHtml(src), hot = man.indexOf('btn-primary') > -1;
-      el.innerHTML = '<div class="note ' + (hot ? 'instock' : 'warn') + '">' + man + (manualFresh() ? '<p class="muted">自动监测暂停，这里改为人工查看官网，不是实时的。' + (pm >= 780 && pm < 870 ? '现在是常补货的时段，急着抢就直接去官网刷新。' : '') + '</p>' : hot ? '<p class="muted">自动监测暂停，上面是站长上次看官网的结果，已经过了一阵子，现在还有没有货以官网为准。</p>' : '<p><strong>⚠️ 库存监测从 ' + staleText() + ' 起中断，自动查不到现在有没有货。</strong>中断前 NTT、GTT ' + (got.length ? '有货（' + got.map(short).join('、') + '），现在不一定还有' : '都售罄，之后有没有补货不知道') + '。' +
+      el.innerHTML = '<div class="note ' + (hot ? 'instock' : 'warn') + '">' + man + (manualFresh() ? '<p class="muted">自动监测暂停，这里改为人工查看官网，不是实时的。' + (pm >= 780 && pm < 870 ? '现在是常补货的时段，急着抢就直接去官网刷新。' : '') + '</p>' : hot ? '<p class="muted">自动监测暂停，上面是站长上次看官网的结果，已经过了一阵子，现在还有没有货以官网为准。</p>' : '<p><strong>⚠️ 库存监测从 ' + staleText() + ' 起中断，自动查不到现在有没有货。</strong>中断前 ' + names + (got.length ? '有货' + (one ? '' : '（' + got.map(short).join('、') + '）') + '，现在不一定还有' : allOut1 + '，之后有没有补货不知道') + '。' +
         (pm >= 780 && pm < 870 ? '<strong>现在正是常补货的时段，别等这页，直接去官网刷新。</strong>' : '急着买就直接去官网看。') + '</p>') +
         '<div class="btn-row"><a class="btn ' + (hot ? 'btn-ghost' : 'btn-primary') + '" href="go.html?f=web_' + src + '_outage" rel="sponsored noopener" target="_blank">去官网看有没有货（推广链接）→</a>' +
         '<a class="btn btn-ghost" href="https://t.me/novixlink_restock" rel="noopener" target="_blank">🔔 Telegram 补货提醒</a>' + (soundOn ? bell('') : '') + '</div>' + (soundOn ? watchHtml() : '') + MAIL_TIP +
@@ -294,7 +297,7 @@ function renderStock() {
         }).join('、') + '。' : '') + '</p>';
     };
     if (got.length) {
-      el.innerHTML = '<div class="note instock"><p><strong>🟢 ' + at + '有货：' + got.map(short).join('、') + '</strong>，住宅 IP，有大陆优化。快的时候几分钟就卖完，下单后马上付款。</p><div class="btn-row">' + got.map(buy).join('') + '</div>' + got.map(tiers).join('') + rest + '<p class="muted">按钮和档位都是推广链接，价格是加元，你的价格不变。</p><div class="btn-row">' + bell('🔈 下次补货时响铃（可选线路，点一下先试听）') + '</div>' +
+      el.innerHTML = '<div class="note instock"><p><strong>🟢 ' + at + '有货：' + (one ? one[1] : got.map(short).join('、')) + '</strong>，' + (one ? one[2] : '住宅 IP，有大陆优化') + '。快的时候几分钟就卖完，下单后马上付款。</p><div class="btn-row">' + got.map(buy).join('') + '</div>' + got.map(tiers).join('') + rest + '<p class="muted">按钮和档位都是推广链接，价格是加元，你的价格不变。</p><div class="btn-row">' + bell('🔈 下次补货时响铃（可选线路，点一下先试听）') + '</div>' +
         (soundOn ? watchHtml() + '<p class="muted">已开启，刚才那一下就是试听，没听到就检查电脑音量和标签页有没有静音。现在已经有货的线路先不响，等它卖完、再上架时会连着响，最多 1 分钟，点一下页面就停。别关这个页面。</p>' : '') + '</div>';
       return;
     }
@@ -318,7 +321,12 @@ function renderStock() {
       : ch ? odds + '不用一直刷，开个提醒就行；明天 <strong>13:10</strong> 前再来守首批' + (weNext ? '（明天是周末，可能晚到 14 点多）' : '') + '。'
       : we && bm < 780 ? '<strong>今天是周末，补货没工作日准时。</strong>' + WE + '。今天 <strong>13:10</strong> 前来看，没上架可以多等到 14:30。'
       : '多数日子的首批在北京时间 <strong>13:10 到 13:21</strong> 上架，' + (bm < 780 ? '今天到点再来看。' : '今天没买到，可以明天这个时间再来' + (weNext ? '（明天是周末，可能晚到 14 点多）' : '') + '。');
-    el.innerHTML = '<div class="note warn"><p><strong>' + at + ' NTT、GTT 都售罄。</strong>' + tip + '（<a href="novixlink-restock.html#chance">还要不要等？看记录</a>）</p>' + cgHtml + rest +
+    if (one) {
+      tip = (liveAt && mins >= 0 && mins <= 30 && bm - mins >= 780 && bm - mins < 960) ? '<strong>' + (mins < 1 ? '刚刚' : mins + ' 分钟前') + '才卖完，先别走</strong>：刚卖完后常会零星再上架。' + mark + '留在这页，它会自己刷新。'
+        : (bm >= 780 && bm < 870) ? '<strong>现在正是常补货的时段</strong>，留在这页，它会自己刷新。' + (bm >= 800 ? mark : '')
+        : '多数日子的首批在北京时间 <strong>13:10 到 13:21</strong> 上架，' + (bm < 780 ? '今天到点再来看。' : '不用一直刷，开个提醒，明天 <strong>13:10</strong> 前再来。');
+    }
+    el.innerHTML = '<div class="note warn"><p><strong>' + at + ' ' + names + allOut1 + '。</strong>' + tip + (one ? '' : '（<a href="novixlink-restock.html#chance">还要不要等？看记录</a>）') + '</p>' + cgHtml + rest +
       '<div class="btn-row"><a class="btn btn-primary" href="https://t.me/novixlink_restock" rel="noopener" target="_blank">🔔 上架时提醒我（Telegram）</a>' +
       bell('🔈 开着本页，有货时响铃（可选线路）') +
       '<a class="btn btn-ghost" href="go.html?f=web_' + src + '_prereg" rel="sponsored noopener" target="_blank">先注册账号（推广链接）→</a></div>' + (soundOn ? watchHtml() : '') + MAIL_TIP +
