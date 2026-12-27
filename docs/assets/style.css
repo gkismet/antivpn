@@ -73,6 +73,11 @@ h3 { font-size: 19px; margin: 22px 0 8px; }
 .grid { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
 .card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 20px; box-shadow: var(--shadow); }
 .card h3 { margin-top: 0; }
+.pick-grid { grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); }
+.pick-grid .card { display: flex; flex-direction: column; }
+.pick-grid .card > p { margin: 0 0 12px; }
+.pick-grid [data-pick] { margin-top: auto; }
+.pick-grid [data-pick] p:last-child { margin-bottom: 0; }
 .step-num { display: inline-grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; background: var(--brand); color: var(--brand-ink); font-weight: 800; margin-bottom: 8px; }
 
 /* tables */

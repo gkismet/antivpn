@@ -217,6 +217,32 @@ function foldHead(line, out) {
   return '<details class="line-fold" id="line-' + id + '"' + (open ? ' open' : '') + '><summary><span class="fold-name">' + esc(line.name) + '</span>' +
     '<span class="stock ' + (out ? 'out">售罄' : 'ok">' + inn.length + ' 档有货') + '</span><span class="fold-info">' + esc(low.price) + '/月起 · ' + (line.china ? '有大陆优化' : '无大陆优化') + '</span></summary>';
 }
+// 2026-12-27：选购页「30 秒决定」每张卡片底部：<div data-pick="ntt:Lite,gtt:Lite">。有货给直达按钮（想要的那档卖完，就给更高的有货档），售罄给提醒。
+// 只有实时数据、或中断期间站长亲眼看到的线路才写有货；其余写查不到。
+var PICK_NAME = { ntt: 'NTT', gtt: 'GTT', cg: 'CG', idc: 'IDC 双程', ddos: 'IDC 高防' };
+function renderPick(data) {
+  document.querySelectorAll('[data-pick]').forEach(function (el) {
+    if (!liveAt && !staleAt && !liveFail) { return; }
+    var want = el.getAttribute('data-pick').split(',').map(function (x) {
+      var a = x.split(':'), l = data.lines.filter(function (y) { return y.id === a[0]; })[0];
+      if (!l) { return null; }
+      var i = l.plans.map(function (p) { return p.name.split(' ')[1]; }).indexOf(a[1]);
+      return { l: l, t: a[1], p: l.plans.filter(function (p, k) { return k >= i && p.stock !== 'out'; })[0], known: staleAt ? !!l.seen : !!liveAt };
+    }).filter(Boolean);
+    var known = want.filter(function (w) { return w.known; }), got = known.filter(function (w) { return w.p; });
+    if (got.length) {
+      el.innerHTML = '<p><strong>🟢 ' + (staleAt ? '站长 ' + got[0].l.seen + ' 看到有货，可能已卖完' : '现在有货') + '</strong></p><div class="btn-row">' + got.map(function (w) {
+        return '<a class="btn btn-primary" href="go.html?f=web_pick_' + esc(w.l.id) + (w.p.pid ? '&amp;pid=' + esc(w.p.pid) : '') + '" rel="sponsored noopener" target="_blank">买 ' + PICK_NAME[w.l.id] + ' ' + esc(w.p.name.split(' ')[1]) + '，' + esc(w.p.price) + '/月 →</a>';
+      }).join('') + '</div>' + got.filter(function (w) { return w.p.name.split(' ')[1] !== w.t; }).map(function (w) {
+        return '<p class="muted">' + PICK_NAME[w.l.id] + ' ' + w.t + ' 已卖完，还有货的最低一档是 ' + esc(w.p.name.split(' ')[1]) + '。</p>';
+      }).join('');
+    } else if (known.length === want.length) {
+      el.innerHTML = '<p><strong>🔴 ' + (staleAt ? '最近一次看到时售罄' : '现在售罄') + '</strong> · <a href="https://t.me/novixlink_restock" rel="noopener" target="_blank">🔔 上架时提醒我</a></p>';
+    } else {
+      el.innerHTML = '<p><strong>现在查不到实时库存</strong> · <a href="go.html?f=web_pick_outage" rel="sponsored noopener" target="_blank">去官网看 →</a></p>';
+    }
+  });
+}
 function renderStock() {
   var data = stockData;
   renderEn();
@@ -301,6 +327,7 @@ function renderStock() {
   // 从这里往下（提示和价格表）：中断期间换成站长看到的结果
   var viewed = staleAt && manualLines().length > 0;
   if (viewed) { data = manualView(data); }
+  renderPick(data);
   var asT = viewed ? '最近一次看到' : asOf();
   // 2026-12-21：库存页：NovixLink 有大陆优化的住宅 IP 线路（NTT、GTT）都售罄、六六云 9929 线路有货时才显示。
   document.querySelectorAll('[data-666-hint]').forEach(function (el) {
