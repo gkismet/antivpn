@@ -359,7 +359,7 @@ function renderStock() {
   document.querySelectorAll('[data-666-hint]').forEach(function (el) {
     el.innerHTML = (p666 && lineOut(byId('ntt')) && lineOut(byId('gtt'))) ?
       '<div class="note"><p><strong>NTT、GTT 都售罄了，等不到补货？</strong>另一家商家六六云的「美西原生 IP 双 ISP · 9929 优化线路」有货：' + esc(p666.name) + '，' + esc(p666.price) + '（' + hhmm(p666At) + ' 查到，数据来自同一个第三方监测）。支付宝付款，48 小时内不满意可退。</p>' +
-      '<p class="muted">官网没写它是住宅 IP；我没买过，也没测过。建议先月付试用。</p>' +
+      '<p class="muted">官网没写它是住宅 IP；我没买过，只在家 ping 过它公布的测试 IP（<a href="666clouds.html#ping">看结果</a>）。建议先月付试用。</p>' +
       '<div class="btn-row"><a class="btn btn-ghost" href="vps-stock.html">6 家现在谁有货 →</a><a class="btn btn-ghost" href="666clouds.html">六六云介绍和区别 →</a>' +
       '<a class="btn btn-ghost" href="go-666.html?f=web_stock_666&amp;p=187" rel="sponsored noopener" target="_blank">去六六云官网（推广链接）→</a></div></div>' : '';
   });
@@ -567,10 +567,26 @@ function pollLive() {
     })
     .catch(function () { if (!liveAt) { liveFail = true; renderStock(); } });
 }
+// 2026-12-27：国内不开代理连 GitHub 常丢包，stock.json 有时读不到。失败后隔 2 秒、4 秒再试；一直没回应就在第 5 秒、第 12 秒各多发一次，哪次先到用哪次。
+// 三次都失败，或者 30 秒还没到，才显示「加载失败」。
+function loadStock() {
+  return new Promise(function (ok, bad) {
+    var sent = 0, failed = 0, timers = [];
+    function end(f, x) { timers.forEach(clearTimeout); f(x); }
+    function go() {
+      if (sent > 2) { return; }
+      sent++;
+      fetch('stock.json' + (sent > 1 ? '?r=' + sent : ''), { cache: 'no-cache' })
+        .then(function (r) { if (!r.ok) { throw new Error(r.status); } return r.json(); })
+        .then(function (d) { end(ok, d); }, function () { if (++failed > 2) { end(bad, new Error('stock.json')); } else { timers.push(setTimeout(go, failed * 2000)); } });
+    }
+    timers = [setTimeout(go, 5000), setTimeout(go, 12000), setTimeout(function () { end(bad, new Error('timeout')); }, 30000)];
+    go();
+  });
+}
 if (holders.length || enNow.length || document.querySelector('[data-stock-now]')) {
   getLive().catch(function () {}); // 先发出去，和 stock.json 同时加载，不用一个等一个
-  fetch('stock.json', { cache: 'no-cache' })
-    .then(function (r) { return r.json(); })
+  loadStock()
     .then(function (data) {
       stockData = data;
       document.querySelectorAll('[data-stock-updated]').forEach(function (el) { el.textContent = data.updated; });
