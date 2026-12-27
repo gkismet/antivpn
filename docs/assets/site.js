@@ -64,10 +64,17 @@ function checkStale(j) {
 }
 // 实时库存：3 秒内的重复请求共用同一次结果（打开页面时表格和顶部提示都要用）。
 var liveReq = null, liveReqAt = 0;
+// 2026-12-27：网页最前面的小脚本已经先把请求发出去了（liveEarly、sjEarly），这里直接用；没有或失败了就照常再请求一次。
+// 国内直连时，等脚本下完才开始查库存，会白等 1 到 2 秒。
+function early(k, url, opt) {
+  var p = window[k], again = function () { return fetch(url, opt); };
+  window[k] = null;
+  return p ? p.then(function (r) { return r.ok ? r : again(); }, again) : again();
+}
 function getLive() {
   if (!liveReq || Date.now() - liveReqAt > 3000) {
     liveReqAt = Date.now();
-    liveReq = fetch(LIVE_API, { cache: 'no-store' }).then(function (r) { if (!r.ok) { throw new Error(r.status); } return r.json(); }).then(checkStale);
+    liveReq = early('liveEarly', LIVE_API, { cache: 'no-store' }).then(function (r) { if (!r.ok) { throw new Error(r.status); } return r.json(); }).then(checkStale);
   }
   return liveReq;
 }
@@ -576,7 +583,7 @@ function loadStock() {
     function go() {
       if (sent > 2) { return; }
       sent++;
-      fetch('stock.json' + (sent > 1 ? '?r=' + sent : ''), { cache: 'no-cache' })
+      (sent > 1 ? fetch('stock.json?r=' + sent, { cache: 'no-cache' }) : early('sjEarly', 'stock.json', { cache: 'no-cache' }))
         .then(function (r) { if (!r.ok) { throw new Error(r.status); } return r.json(); })
         .then(function (d) { end(ok, d); }, function () { if (++failed > 2) { end(bad, new Error('stock.json')); } else { timers.push(setTimeout(go, failed * 2000)); } });
     }
