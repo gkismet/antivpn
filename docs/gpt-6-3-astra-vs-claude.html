@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>GPT-6.3 Astra 和 Claude 比怎么样？跑分、新功能、谁能用、API 价格（2026-12）</title>
-<meta name="description" content="OpenAI 2026-12-11 发布 GPT-6.3 Astra：代码更强、原生音频视频理解、持续模式。OpenAI 自测 Terminal-Bench 4.1 为 67.3%，Claude Opus 5.5 和 Fable 5.2 都是 65.8%；综合指数和 FrontierCode 两项 Fable 5.2 略高。ChatGPT 付费版可用，API 输入 $8、输出 $40 每百万 token。按官方发布帖整理。">
+<title>GPT-6.3 Astra 和 Claude Opus 5.6 比怎么样？第三方跑分、API 价格（2026-12）</title>
+<meta name="description" content="OpenAI 12-11 发布 GPT-6.3 Astra，Anthropic 12-21 发布 Claude Opus 5.6。Terminal-Bench 官网榜 Opus 5.6 70.3%、Astra 68.2%；Vals 用同一套工具测，Astra 71.7%、Opus 5.6 67.2%。没有一边倒的赢家。API 每百万 token：Astra $8/$40，Opus 5.6 $4/$20。">
 <link rel="canonical" href="https://lab.gkismet.com/antivpn/gpt-6-3-astra-vs-claude.html">
-<meta property="og:title" content="GPT-6.3 Astra 和 Claude 比怎么样？">
-<meta property="og:description" content="新功能、OpenAI 自测跑分、谁能用、API 价格。按官方发布帖整理。">
+<meta property="og:title" content="GPT-6.3 Astra 和 Claude Opus 5.6 比怎么样？">
+<meta property="og:description" content="第三方榜单和两家自己的跑分、新功能、谁能用、API 价格。">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://lab.gkismet.com/antivpn/gpt-6-3-astra-vs-claude.html">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
@@ -18,10 +18,10 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="assets/style.css">
 <script type="application/ld+json">
-{"@context": "https://schema.org", "@type": "Article", "headline": "GPT-6.3 Astra 和 Claude 比怎么样？跑分、新功能、谁能用、API 价格", "inLanguage": "zh-CN", "datePublished": "2026-12-12", "dateModified": "2026-12-12", "author": {"@type": "Organization", "name": "AntiVPN"}, "mainEntityOfPage": "https://lab.gkismet.com/antivpn/gpt-6-3-astra-vs-claude.html", "image": "https://lab.gkismet.com/antivpn/assets/og-guide.jpg"}
+{"@context": "https://schema.org", "@type": "Article", "headline": "GPT-6.3 Astra 和 Claude Opus 5.6 比怎么样？第三方跑分、API 价格", "inLanguage": "zh-CN", "datePublished": "2026-12-12", "dateModified": "2026-12-29", "author": {"@type": "Organization", "name": "AntiVPN"}, "mainEntityOfPage": "https://lab.gkismet.com/antivpn/gpt-6-3-astra-vs-claude.html", "image": "https://lab.gkismet.com/antivpn/assets/og-guide.jpg"}
 </script>
 <script type="application/ld+json">
-{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "GPT-6.3 Astra 免费版能用吗？", "acceptedAnswer": {"@type": "Answer", "text": "官方发布帖列出的是 ChatGPT 和 Codex 的 Plus、Pro、Business、Edu、Enterprise 用户，名单里没有免费版（2026-12-12 读）。"}}, {"@type": "Question", "name": "GPT-6.3 Astra 比 Claude 强吗？", "acceptedAnswer": {"@type": "Answer", "text": "按 OpenAI 自己公布的跑分，Terminal-Bench 4.1 等多数项目 Astra 领先，但 AA Intelligence Index 和 FrontierCode-AA 2.0 两项 Claude Fable 5.2 略高，而且差距都在几个百分点以内。这些是厂商自测，独立评测还没出来。"}}, {"@type": "Question", "name": "API 多少钱？", "acceptedAnswer": {"@type": "Answer", "text": "模型名 gpt-6.3-astra，每百万 token 输入 $8.00、缓存输入 $0.40、输出 $40.00，和 GPT-6.2 Astra 相同。"}}, {"@type": "Question", "name": "持续模式（persistent mode）是什么？", "acceptedAnswer": {"@type": "Answer", "text": "让模型在一个复杂任务上自己多花时间，试不同做法、回头检查假设，官方说有时会超过一天。目前在 Codex 和 Responses API 里提供。"}}, {"@type": "Question", "name": "音频和视频理解在哪里能用？", "acceptedAnswer": {"@type": "Answer", "text": "官方写的是通过 Responses API 和 Agents API 提供。"}}]}
+{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "GPT-6.3 Astra 免费版能用吗？", "acceptedAnswer": {"@type": "Answer", "text": "官方发布帖列出的是 ChatGPT 和 Codex 的 Plus、Pro、Business、Edu、Enterprise 用户，名单里没有免费版（2026-12-12 读）。"}}, {"@type": "Question", "name": "GPT-6.3 Astra 比 Claude 强吗？", "acceptedAnswer": {"@type": "Answer", "text": "看是哪个榜。Terminal-Bench 官网：Claude Opus 5.6 70.3%，Astra 68.2%；Artificial Analysis：65 比 61，也是 Opus 5.6 高。Vals 用同一套工具测 Terminal-Bench：Astra 71.7%，Opus 5.6 67.2%，Astra 高。差距多半只有几个百分点，拿自己的任务两边各跑一次更准（2026-12-28 查）。"}}, {"@type": "Question", "name": "API 多少钱？", "acceptedAnswer": {"@type": "Answer", "text": "模型名 gpt-6.3-astra，每百万 token 输入 $8.00、缓存输入 $0.40、输出 $40.00，和 GPT-6.2 Astra 相同。Claude Opus 5.6 是输入 $4、输出 $20，Sonnet 5.6 是 $2 和 $10。"}}, {"@type": "Question", "name": "持续模式（persistent mode）是什么？", "acceptedAnswer": {"@type": "Answer", "text": "让模型在一个复杂任务上自己多花时间，试不同做法、回头检查假设，官方说有时会超过一天。目前在 Codex 和 Responses API 里提供。"}}, {"@type": "Question", "name": "音频和视频理解在哪里能用？", "acceptedAnswer": {"@type": "Answer", "text": "官方写的是通过 Responses API 和 Agents API 提供。"}}]}
 </script>
 </head>
 <body>
@@ -43,9 +43,9 @@
 <main class="wrap">
   <section class="hero">
     <h1>GPT-6.3 Astra 和 Claude 比怎么样？</h1>
-    <p class="lead">一句话：<strong>OpenAI 自测的 8 项跑分里，GPT-6.3 Astra 赢了 6 项，Claude Fable 5.2 赢了 2 项，差距大多在几个百分点。</strong>新东西是更强的写代码能力、能直接听音频看视频、可以长时间独立干活的持续模式。下面按 OpenAI 2026-12-11 的官方发布帖整理（<strong>2026-12-12</strong> 读）。</p>
-    <p class="note">跑分全部来自 OpenAI 自己的发布，还没有独立评测。本站不是 OpenAI 或 Anthropic 的官方网站。</p>
-    <p class="muted">🎬 完整 3 分钟视频横评（不掉线的阿柴 @steadyshibalab）：GPT-6.3 Astra 四大新能力、8 项自测跑分拆解、API 缓存省钱账本与持续模式跨天防断连方案：</p>
+    <p class="lead">一句话：<strong>没有一边倒的赢家，看是哪个榜。</strong>Terminal-Bench 官网和 Artificial Analysis 的榜上，Claude Opus 5.6 比 GPT-6.3 Astra 高；Vals 的两个榜上，Astra 更高。差距多半只有几个百分点。API 单价 Opus 5.6 是 Astra 的一半。要直接听音频、看视频，或者让它自己连着干一天，看 Astra 的新功能。</p>
+    <p class="note">跑分来自第三方榜单和两家的发布页，<strong>2026-12-28</strong> 核对，榜单会变。本站不是 OpenAI 或 Anthropic 的官方网站。</p>
+    <p class="muted">🎬 完整 3 分钟视频横评（不掉线的阿柴 @steadyshibalab，做于 Opus 5.6 发布之前）：GPT-6.3 Astra 四大新能力、8 项自测跑分拆解、API 缓存省钱账本与持续模式跨天防断连方案：</p>
     <div class="video">
       <a class="video-facade" href="https://www.youtube.com/watch?v=taspnjKNeE4" data-yt="taspnjKNeE4" data-title="GPT-6.3 Astra 对比 Claude Opus 5.5 / Fable 5.2：8 项跑分 6:2、原生音视频与持续模式拆解，要不要立刻换家？" rel="noopener" target="_blank"><img src="assets/video-taspnjKNeE4.jpg" alt="视频封面：GPT-6.3 Astra vs Claude Opus 5.5 / Fable 5.2 要不要立刻换家？" width="960" height="540" loading="lazy"><span class="video-play" aria-hidden="true"></span><span class="video-hint">点击播放（视频在 YouTube 上）</span></a>
     </div>
@@ -62,9 +62,60 @@
     </ul>
   </section>
 
+  <section id="opus-5-6">
+    <h2>第三方榜单：谁高谁低</h2>
+    <p>这几个榜不是 OpenAI 或 Anthropic 做的，加粗是这四个模型里最高的。</p>
+    <div class="table-wrap">
+      <table style="min-width:0;font-size:14px">
+        <thead><tr><th>榜单</th><th>GPT-6.3<br>Astra</th><th>Claude<br>Opus 5.6</th><th>Claude<br>Fable 5.2</th><th>Claude<br>Opus 5.5</th></tr></thead>
+        <tbody>
+          <tr><td>Terminal-Bench 4.1 官网<br><small>Astra 用 Codex，Claude 用 Claude Code</small></td><td>68.2%</td><td><strong>70.3%</strong></td><td>65.8%</td><td>65.8%</td></tr>
+          <tr><td>Vals 测的 Terminal-Bench 4.1<br><small>用同一套工具</small></td><td><strong>71.7%</strong></td><td>67.2%</td><td>66.2%</td><td>62.1%</td></tr>
+          <tr><td>Vals Index<br><small>金融、代码、法律、税务</small></td><td><strong>71.7%</strong></td><td>70.0%</td><td>70.4%</td><td>68.6%</td></tr>
+          <tr><td>AA Intelligence Index<br><small>综合</small></td><td>61</td><td><strong>65</strong></td><td>62</td><td>55</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>Terminal-Bench 官网给每个分数都标了误差，这几个模型在正负 2 到 3 个百分点左右，Opus 5.6 和 Astra 只差 2.1，算不上分出高下。</p>
+
+    <h3>Anthropic 自己的表</h3>
+    <p>Anthropic 2026-12-21 发布 Claude Opus 5.6 和 Sonnet 5.6。下面是它发布页里的表，只留两家都有分的 8 项，加粗是该行最高。</p>
+    <div class="table-wrap">
+      <table style="min-width:0;font-size:14px">
+        <thead><tr><th>测试</th><th>Claude<br>Opus 5.6</th><th>GPT-6.3<br>Astra</th><th>Claude<br>Sonnet 5.6</th><th>Gemini 4<br>Neon</th></tr></thead>
+        <tbody>
+          <tr><td>Terminal-Bench 4.1<br><small>写代码</small></td><td><strong>73.0%</strong></td><td>67.3%</td><td>67.9%</td><td>65.2%</td></tr>
+          <tr><td>FrontierCode 2.0 Main<br><small>写代码</small></td><td><strong>57.6%</strong></td><td>44.1%</td><td>52.1%</td><td>46.2%</td></tr>
+          <tr><td>Terminal-Bench-Science 0.1<br><small>科研</small></td><td><strong>79.3%</strong></td><td>78.9%</td><td>74.9%</td><td>70.5%</td></tr>
+          <tr><td>AA Intelligence Index v5.1<br><small>综合</small></td><td><strong>65</strong></td><td>61</td><td>59</td><td>59</td></tr>
+          <tr><td>AutomationBench 1.5<br><small>办公流程</small></td><td>63.0%</td><td>45.0%</td><td>50.0%</td><td><strong>71.0%</strong></td></tr>
+          <tr><td>Harvey LAB 2.0<br><small>法律，Elo 分</small></td><td><strong>2219</strong></td><td>1996</td><td>2109</td><td>1719</td></tr>
+          <tr><td>HealthBench Professional<br><small>医疗</small></td><td><strong>76.7%</strong></td><td>72.0%</td><td>76.1%</td><td>75.1%</td></tr>
+          <tr><td>RoboDojo Sim<br><small>机器人，Anthropic 自己跑的</small></td><td><strong>82.2%</strong></td><td>75.5%</td><td>59.6%</td><td>44.2%</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>别只看新的就升级：Sonnet 5.6 在 Terminal-Bench 4.1 是 67.9%，上一代 Sonnet 5.5 是 68.8%，这一项没有变高。Anthropic 还说，Sonnet 5.6 在 Claude Code 里按默认设置用，花费比上一代多 10% 左右。</p>
+
+    <h3>同一个模型，两家的表写的分不一样</h3>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>测试 · 模型</th><th>OpenAI 的表（12-11）</th><th>Anthropic 的表（12-21）</th></tr></thead>
+        <tbody>
+          <tr><td>Terminal-Bench 4.1 · Claude Opus 5.5</td><td>65.8%</td><td>69.2%</td></tr>
+          <tr><td>Terminal-Bench 4.1 · Claude Fable 5.2</td><td>65.8%</td><td>68.0%</td></tr>
+          <tr><td>Terminal-Bench 4.1 · Gemini 4 Neon</td><td>61.2%</td><td>65.2%</td></tr>
+          <tr><td>Terminal-Bench 4.1 · GPT-6.3 Astra</td><td>67.3%</td><td>67.3%</td></tr>
+          <tr><td>Terminal-Bench-Science · Claude Opus 5.5</td><td>63.3%</td><td>58.7%</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>照 OpenAI 的表，Astra 赢 Opus 5.5；照 Anthropic 的表，同一项是 Opus 5.5 赢。测试官网的榜上，Opus 5.5 和 Fable 5.2 都是 65.8%，和 OpenAI 写的一样。Anthropic 的 69.2% 是怎么测的，我没查到。</p>
+  </section>
+
   <section>
     <h2>跑分：OpenAI 公布的对比表</h2>
-    <p>下面是 OpenAI 发布帖里的原表，加粗是该项最高。OpenAI 还说：在 Terminal-Bench 4.1 上，Astra 每个任务的成本约是 Fable 的十分之一。</p>
+    <p>下面是 OpenAI 12-11 发布帖里的原表，那时 Opus 5.6 还没出，加粗是该项最高。OpenAI 还说：在 Terminal-Bench 4.1 上，Astra 每个任务的成本约是 Fable 的十分之一。</p>
     <div class="table-wrap">
       <table>
         <thead><tr><th>测试</th><th>GPT-6.3 Astra</th><th>Claude Opus 5.5</th><th>Claude Fable 5.2</th><th>Gemini 4 Neon</th></tr></thead>
@@ -94,12 +145,24 @@
         </tbody>
       </table>
     </div>
+    <p>Claude 这边（官方模型页，2026-12-28 读）：</p>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>模型</th><th>输入 / 输出（每百万 token）</th><th>API 模型名</th></tr></thead>
+        <tbody>
+          <tr><td>Claude Opus 5.6</td><td>$4 / $20</td><td><code>claude-opus-5-6</code></td></tr>
+          <tr><td>Claude Sonnet 5.6</td><td>$2 / $10</td><td><code>claude-sonnet-5-6</code></td></tr>
+          <tr><td>Claude Fable 5.2</td><td>$8 / $40</td><td><code>claude-fable-5-2</code></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>单价低不等于总价低，还要看一个任务用掉多少。Vals 测 Terminal-Bench，每题平均 Astra $5.53、Opus 5.6 $2.56、Fable 5.2 $14.56；换成 Artificial Analysis 的测法，Astra 每个任务反而比 Opus 5.6 便宜。claude.ai 免费版的默认模型已经换成 Sonnet 5.6。</p>
   </section>
 
   <section>
     <h2>已经在用 Claude，要不要换</h2>
     <ol>
-      <li>跑分差距不大，而且是 OpenAI 自测，单凭这张表不足以换工具。</li>
+      <li>跑分差距不大，换一个榜排名就变，单凭表格不足以换工具。</li>
       <li>拿你自己项目里一个真实的小任务，两边各跑一次，比结果和花费。</li>
       <li>如果需要模型直接看视频、听音频，或者要把一个任务丢给它长时间自己跑，这两项是 Astra 这次新增的，值得专门试。</li>
     </ol>
@@ -111,9 +174,9 @@
     <h3>GPT-6.3 Astra 免费版能用吗？</h3>
     <p>官方发布帖列出的是 ChatGPT 和 Codex 的 Plus、Pro、Business、Edu、Enterprise 用户，名单里没有免费版（2026-12-12 读）。</p>
     <h3>GPT-6.3 Astra 比 Claude 强吗？</h3>
-    <p>按 OpenAI 自己公布的跑分，Terminal-Bench 4.1 等多数项目 Astra 领先，但 AA Intelligence Index 和 FrontierCode-AA 2.0 两项 Claude Fable 5.2 略高，而且差距都在几个百分点以内。这些是厂商自测，独立评测还没出来。</p>
+    <p>看是哪个榜。Terminal-Bench 官网：Claude Opus 5.6 70.3%，Astra 68.2%；Artificial Analysis：65 比 61，也是 Opus 5.6 高。Vals 用同一套工具测 Terminal-Bench：Astra 71.7%，Opus 5.6 67.2%，Astra 高。差距多半只有几个百分点，拿自己的任务两边各跑一次更准（2026-12-28 查）。</p>
     <h3>API 多少钱？</h3>
-    <p>模型名 gpt-6.3-astra，每百万 token 输入 $8.00、缓存输入 $0.40、输出 $40.00，和 GPT-6.2 Astra 相同。</p>
+    <p>模型名 gpt-6.3-astra，每百万 token 输入 $8.00、缓存输入 $0.40、输出 $40.00，和 GPT-6.2 Astra 相同。Claude Opus 5.6 是输入 $4、输出 $20，Sonnet 5.6 是 $2 和 $10。</p>
     <h3>持续模式（persistent mode）是什么？</h3>
     <p>让模型在一个复杂任务上自己多花时间，试不同做法、回头检查假设，官方说有时会超过一天。目前在 Codex 和 Responses API 里提供。</p>
     <h3>音频和视频理解在哪里能用？</h3>
@@ -124,6 +187,8 @@
     <h2>来源</h2>
     <ul>
       <li>OpenAI（2026-12-11 发布，12-12 读）：<a href="https://community.openai.com/t/introducing-gpt-6-3-astra-with-stronger-coding-native-audio-and-video-understanding-and-persistent-mode/1429732" rel="noopener nofollow" target="_blank">Introducing GPT-6.3 Astra（OpenAI 开发者社区公告）</a></li>
+      <li>Anthropic（2026-12-21 发布，12-28 读）：<a href="https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6" rel="noopener nofollow" target="_blank">Claude Opus 5.6 and Sonnet 5.6</a> · <a href="https://platform.claude.com/docs/en/about-claude/models/overview" rel="noopener nofollow" target="_blank">模型和价格</a></li>
+      <li>第三方榜单（12-28 读）：<a href="https://www.tbench.ai/leaderboard/terminal-bench/4.1" rel="noopener nofollow" target="_blank">Terminal-Bench 4.1 官网</a> · <a href="https://www.vals.ai/benchmarks/terminal-bench-4-1" rel="noopener nofollow" target="_blank">Vals Terminal-Bench 4.1</a> · <a href="https://www.vals.ai/benchmarks/vals_index" rel="noopener nofollow" target="_blank">Vals Index</a> · <a href="https://artificialanalysis.ai/leaderboards/models" rel="noopener nofollow" target="_blank">Artificial Analysis</a></li>
     </ul>
   </section>
 

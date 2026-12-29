@@ -20,7 +20,7 @@
 <script>/* 先查库存，不等脚本下完 */try{window.liveEarly=fetch('https://stockping.meowvps.com/v1/products?merchant=novix',{cache:'no-store'});liveEarly.catch(function(){});window.sjEarly=fetch('stock.json',{cache:'no-cache'});sjEarly.catch(function(){})}catch(e){}</script>
 <link rel="stylesheet" href="assets/style.css">
 <script type="application/ld+json">
-{"@context": "https://schema.org", "@type": "Article", "headline": "NovixLink IDC 双程线路怎么样？配置价格、适合谁、几点补货", "inLanguage": "zh-CN", "datePublished": "2026-12-27", "dateModified": "2026-12-27", "author": {"@type": "Organization", "name": "AntiVPN"}, "mainEntityOfPage": "https://lab.gkismet.com/antivpn/novixlink-idc.html", "image": "https://lab.gkismet.com/antivpn/assets/og-guide.jpg"}
+{"@context": "https://schema.org", "@type": "Article", "headline": "NovixLink IDC 双程线路怎么样？配置价格、适合谁、几点补货", "inLanguage": "zh-CN", "datePublished": "2026-12-27", "dateModified": "2026-12-29", "author": {"@type": "Organization", "name": "AntiVPN"}, "mainEntityOfPage": "https://lab.gkismet.com/antivpn/novixlink-idc.html", "image": "https://lab.gkismet.com/antivpn/assets/og-guide.jpg"}
 </script>
 <script type="application/ld+json">
 {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "NovixLink IDC 双程线路多少钱？", "acceptedAnswer": {"@type": "Answer", "text": "2026-12-27 查到的月付价格：LAX-CUII Lite $6.99 CAD，Basic $11.99，Pro $21.99，Ultra $41.99。Lite 官网另标约 ¥35。以官网结算页为准。"}}, {"@type": "Question", "name": "LAX-CUII 是住宅 IP 吗？", "acceptedAnswer": {"@type": "Answer", "text": "不是。它是美国原生机房 IP。需要住宅 IP 的，看 NTT、GTT（有大陆回程优化，Lite $7.99 CAD）或 CG（没有大陆优化，Lite $5.99 CAD）。"}}, {"@type": "Question", "name": "IDC 双程和 IDC 高防有什么区别？", "acceptedAnswer": {"@type": "Answer", "text": "IDC 双程（LAX-CUII）去程、回程都有大陆优化，Lite 200Mbps，$6.99 CAD；IDC 高防（LAX-IDC）只有回程优化，Lite 100Mbps，带 DDoS 防护，$4.99 CAD，官网写明它是广播 IP，不保证任何流媒体解锁，也不接受以 IP 质量为理由的退款。"}}, {"@type": "Question", "name": "IDC 双程线路几点补货？", "acceptedAnswer": {"@type": "Answer", "text": "按第三方监测，2026-11-28 到 12-27 有完整记录的 28 天里，22 天的首批在北京时间 13:10 到 13:21 上架。首批四档全部卖完的用时中位约 47 分钟（11-28 到 12-25），最快的几分钟就没了。"}}, {"@type": "Question", "name": "用 ChatGPT、Claude 选 IDC 双程行不行？", "acceptedAnswer": {"@type": "Answer", "text": "官网称这条线路可解锁 ChatGPT，我没有买过，没有实测。机房 IP 遇到验证码和拦截的机会一般更多，主要用途是登录 AI 平台的，优先看住宅 IP 线路。"}}]}
@@ -77,7 +77,7 @@
     <ul>
       <li><strong>主要登录 ChatGPT、Claude、Gemini 或店铺后台</strong>：选 <a href="novixlink-ntt.html">NTT</a> 或 <a href="novixlink-gtt.html">GTT</a> 住宅 IP，Lite $7.99 CAD，比这条贵 $1。它们只有回程优化，端口 100Mbps。</li>
       <li><strong>主要看视频、查资料、远程办公，不在意 IP 类型</strong>：选这条 IDC 双程，端口是 NTT 的两倍，去程也有优化。</li>
-      <li><strong>只要便宜，或者建站怕被攻击</strong>：看 IDC 高防（LAX-IDC），Lite $4.99 CAD，带 DDoS 防护，只有回程优化。官网写明它是广播 IP，不保证流媒体解锁，也不接受以 IP 质量为理由的退款。</li>
+      <li><strong>只要便宜，或者建站怕被攻击</strong>：看 IDC 高防（LAX-IDC），Lite $4.99 CAD，带 DDoS 防护，只有回程优化。步骤看<a href="deploy-website-vps.html">AI 写完的网站怎么放上去</a>。官网写明它是广播 IP，不保证流媒体解锁，也不接受以 IP 质量为理由的退款。</li>
       <li><strong>人在海外，或者流量用得多</strong>：看 <a href="novixlink-cg.html">CG 住宅 IP</a>，Lite $5.99 CAD、每月 1000GB，没有大陆优化。</li>
     </ul>
     <p>两种 IP 的区别讲得更细的一篇：<a href="idc-vs-residential.html">机房 IP 还是住宅 IP</a>。</p>

@@ -1,0 +1,247 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>美国 VPS 哪条线路晚上不丢包？17 条线路每小时实测（2026-12）</title>
+<meta name="description" content="NovixLink、六六云、ZoroCloud 的 17 条美国线路，在家里的电信宽带上每小时测一次：深夜、白天、晚上各丢多少包，延迟多少，每月多少钱，现在有没有货。附一段命令，40 秒测你家。">
+<link rel="canonical" href="https://lab.gkismet.com/antivpn/us-vps-line-test.html">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<meta property="og:title" content="美国 VPS 哪条线路晚上不丢包？17 条线路每小时实测（2026-12）">
+<meta property="og:description" content="NovixLink、六六云、ZoroCloud 的 17 条美国线路，在家里的电信宽带上每小时测一次：深夜、白天、晚上各丢多少包，延迟多少，每月多少钱，现在有没有货。附一段命令，40 秒测你家。">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://lab.gkismet.com/antivpn/us-vps-line-test.html">
+<meta property="og:image" content="https://lab.gkismet.com/antivpn/assets/og-guide.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:site_name" content="AntiVPN">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="assets/style.css">
+<style>
+/* 丢包深浅：一种橙色，越深丢得越多；深色模式另配一套 */
+:root { --q1: #fde9dc; --q1t: #7a3210; --q2: #fac9ab; --q2t: #6b2a0c; --q3: #f29a68; --q3t: #3d1503; --q4: #b93c0b; --q4t: #fff; }
+@media (prefers-color-scheme: dark) { :root { --q1: #35221a; --q1t: #fcd9c2; --q2: #653214; --q2t: #ffe6d6; --q3: #a8480d; --q3t: #fff; --q4: #f79a63; --q4t: #2a0e02; } }
+.lt { min-width: 0; }
+.lt th.n, .lt td.n { text-align: center; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.lt td.n { font-weight: 700; vertical-align: middle; }
+.lt td:last-child { min-width: 92px; } .lt .nw { display: none; }
+.lt .g th { font-size: 15px; color: var(--text); }
+.lt .g th span { font-weight: 400; color: var(--muted); }
+td.q0 { color: var(--muted); font-weight: 400; } td.q1 { background: var(--q1); color: var(--q1t); } td.q2 { background: var(--q2); color: var(--q2t); } td.q3 { background: var(--q3); color: var(--q3t); } td.q4 { background: var(--q4); color: var(--q4t); }
+.cmp-stock { font-size: 13px; font-weight: 700; color: var(--ok); } .cmp-stock.out { color: var(--bad); } .cmp-stock.unk { color: var(--muted); }
+.heat { min-width: 0; font-size: 13px; }
+.heat th, .heat td { padding: 6px 0; text-align: center; min-width: 29px; border: 0; border-bottom: 2px solid var(--surface); border-right: 2px solid var(--surface); font-variant-numeric: tabular-nums; }
+.heat th:first-child { position: sticky; left: 0; z-index: 1; text-align: left; padding: 6px 10px; min-width: 118px; background: var(--surface); color: var(--text); font-weight: 600; }
+.key { display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: 13px; color: var(--muted); margin: 10px 0 0; }
+.key i { display: inline-block; width: 14px; height: 14px; border-radius: 3px; margin-right: 5px; vertical-align: -2px; border: 1px solid var(--border); }
+@media (max-width: 600px) { .lt { font-size: 14px; } .lt th, .lt td { padding: 9px 5px; } .lt th:first-child, .lt td:first-child { padding-left: 10px; } .lt td:last-child { min-width: 74px; } .lt .w { display: none; } .lt .nw { display: inline; } .lt th.n { font-size: 12px; } .lt .stock-spec { display: inline-block; line-height: 1.5; margin-top: 2px; } .heat th:first-child { min-width: 92px; padding: 6px 6px 6px 10px; } }
+</style>
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "Article", "headline": "美国 VPS 哪条线路晚上不丢包？17 条线路每小时实测", "inLanguage": "zh-CN", "datePublished": "2026-12-29", "dateModified": "2026-12-29", "author": {"@type": "Organization", "name": "AntiVPN"}, "mainEntityOfPage": "https://lab.gkismet.com/antivpn/us-vps-line-test.html", "image": "https://lab.gkismet.com/antivpn/assets/og-guide.jpg"}
+</script>
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "美国 VPS 哪条线路晚上不丢包？", "acceptedAnswer": {"@type": "Answer", "text": "看你家是哪家宽带。我家是电信，2026 年 12 月 28 日到 12 月 29 日每小时测一次，17 条里有 6 条从早上 9 点到半夜 12 点合计丢包不到 2%，晚上单看也不到 3%：ZoroCloud Titan（COGENT）、六六云 双向 4837、六六云 NTT 新 IP、ZoroCloud CNC 三网优化、六六云 三网 CN2 GIA、六六云 GTT。测的是商家公布的测试 IP。联通、移动的结果可能很不一样，下单前用本页的命令自己测。"}}, {"@type": "Question", "name": "丢包多少算多？", "acceptedAnswer": {"@type": "Answer", "text": "没有统一标准。我的看法是：接近 0 最好，晚上长期超过 5% 就要留意，最后以自己用着顺不顺为准。看网页、写代码对丢包没那么敏感，打游戏、视频通话更怕丢包。"}}, {"@type": "Question", "name": "测试 IP 不丢包，买来的机器就不丢包吗？", "acceptedAnswer": {"@type": "Answer", "text": "不一定。测试 IP 多半是机房的网关，只能看线路。买来的机器还受端口限速和同一台服务器上其他用户的影响，IP 类型也看不出来。买到后趁还能退款，再测一遍。"}}, {"@type": "Question", "name": "为什么早上测不丢包，用起来还是卡？", "acceptedAnswer": {"@type": "Answer", "text": "因为钟点不对。我家会丢包的那几条线路，3–8 点几乎不丢，0–1 点、10–23 点丢得多。晚上 9 点和工作日上午 10 点各测一次，才看得出来。"}}]}
+</script>
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "Dataset", "name": "17 条美国 VPS 线路每小时延迟和丢包（中国电信家庭宽带）", "description": "NovixLink、六六云、ZoroCloud 公布的 17 个美国测试 IP，从一家中国电信家庭宽带每小时各 ping 60 次的收包数和延迟，北京时间。", "url": "https://lab.gkismet.com/antivpn/us-vps-line-test.html#hours", "inLanguage": "zh-CN", "creator": {"@type": "Organization", "name": "AntiVPN", "url": "https://lab.gkismet.com/antivpn/"}, "isAccessibleForFree": true, "temporalCoverage": "2026-12-28/2026-12-29", "dateModified": "2026-12-29", "variableMeasured": ["发出的包", "收到的包", "平均延迟（毫秒）", "延迟中位数（毫秒）"], "license": "https://creativecommons.org/licenses/by/4.0/", "distribution": [{"@type": "DataDownload", "encodingFormat": "text/csv", "contentUrl": "https://lab.gkismet.com/antivpn/assets/us-vps-line-test.csv"}]}
+</script>
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap">
+    <a class="logo" href="./">Anti<span>VPN</span></a>
+    <nav class="nav">
+      <a href="./">首页</a>
+      <a href="novixlink-stock.html">实时库存</a>
+      <a href="plans.html">选 VPS</a>
+      <a href="review.html">测评</a>
+      <a href="guide.html">部署教程</a>
+      <a href="faq.html">常见问题</a>
+      <a href="my-vps.html">我的 VPS</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  
+  <section class="hero">
+    <h1>美国 VPS 哪条线路晚上不丢包？17 条线路每小时测一次</h1>
+    <p class="lead"><strong>先说结论：我家是电信宽带，17 条里有 6 条白天晚上都基本不丢包，最便宜的是 ZoroCloud Titan（COGENT），¥34.8/月。晚上丢得最多的是 NovixLink CG，丢了 15%。</strong>你家是联通或移动，结果可能反过来，先<a href="#self">用一段命令测你家</a>再买。</p>
+    <p class="note warn"><strong>我的立场先说清楚：</strong>我自己只买过、用过 NovixLink 的 NTT 线路，其他都没买过。这里测的是三家商家公布的测试 IP，不是买来的机器。三家的链接都是推广链接，你买我有返佣，价格不变。</p>
+    <div class="btn-row"><a class="btn btn-primary" href="#result">看结果</a><a class="btn btn-ghost" href="#self">先测你家（40 秒）</a><a class="btn btn-ghost" href="#pick">按需求选</a></div>
+  </section>
+
+  <section id="result">
+    <h2>17 条线路：丢包、价格、现在有没有货</h2>
+    <p class="muted">2026 年 12 月 28 日 9 点到 12 月 29 日 8 点，在我家的电信宽带上每小时测一次，共 24 次；17 条同时测，每条每次 60 个包，不走代理。目前只有一天的数据，还在接着测。丢得少的排前面。<span id="cmp-live">库存是 12-29 08:07 的状态。</span></p>
+    <div class="table-wrap">
+      <table class="lt">
+        <thead><tr><th>线路</th><th class="n">深夜<br>0–8 点</th><th class="n">白天<br>9–18 点</th><th class="n">晚上<br>19–23 点</th><th>现在</th></tr></thead>
+        <tbody>
+          <tr class="g"><th colspan="5">白天晚上都基本不丢（6 条）<span>，9 点到 24 点合计丢包不到 2%，晚上单看不到 3%</span></th></tr>
+          <tr><td><strong>ZoroCloud Titan（COGENT）</strong><br><span class="muted stock-spec"><span data-price="¥34.8/月">¥34.8/月</span> · 151ms<br>50Mbps，400GB<span class="w"> · </span><br class="nw">双 ISP，没写住宅<span class="w"> · 回程 9929 / CMIN2</span></span></td><td class="n q0">0</td><td class="n q0"><1%</td><td class="n q0">0</td><td><span class="cmp-stock unk" data-pid="zoro:354" data-seen="12-28 上午">官网 12-28 上午可购买</span><br><a class="stock-go" href="go.html?f=web_lt_zoro_tcog&amp;m=zoro&amp;pid=354" rel="sponsored noopener" target="_blank">去看 →</a></td></tr>
+          <tr><td><strong>六六云 双向 4837</strong><br><span class="muted stock-spec"><span data-price="¥50/月">¥50/月</span> · 194ms<br>1Gbps，1TB<span class="w"> · </span><br class="nw">写明不是住宅 IP<span class="w"> · 联通 4837 双向</span></span></td><td class="n q0"><1%</td><td class="n q0"><1%</td><td class="n q0">0</td><td><span class="cmp-stock" data-pid="clouds666:232-123">12-29 有货</span><br><a class="stock-go" href="go-666.html?f=web_lt_6664837&amp;p=232" rel="sponsored noopener" target="_blank">去看 →</a></td></tr>
+          <tr><td><strong>六六云 NTT 新 IP</strong><br><span class="muted stock-spec"><span data-price="¥50/月">¥50/月</span> · 196ms<br>1Gbps，1TB<span class="w"> · </span><br class="nw">双 ISP，没写住宅<span class="w"> · 没写有优化</span></span></td><td class="n q0">0</td><td class="n q0"><1%</td><td class="n q0">0</td><td><span class="cmp-stock" data-pid="clouds666:191-96">12-29 有货</span><br><a class="stock-go" href="go-666.html?f=web_lt_666ntt&amp;p=191" rel="sponsored noopener" target="_blank">去看 →</a></td></tr>
+          <tr><td><strong>ZoroCloud CNC 三网优化</strong><br><span class="muted stock-spec"><span data-price="¥69/月">¥69/月</span> · 146ms<br>100Mbps，1TB<span class="w"> · </span><br class="nw">没写住宅<span class="w"> · 电信 CN2、联通 9929、移动 CMIN2</span></span></td><td class="n q0"><1%</td><td class="n q0"><1%</td><td class="n q0"><1%</td><td><span class="cmp-stock unk" data-pid="zoro:cnc" data-seen="12-28 上午">官网 12-28 上午可购买</span><br><a class="stock-go" href="go.html?f=web_lt_zoro_cnc&amp;m=zoro" rel="sponsored noopener" target="_blank">去看 →</a></td></tr>
+          <tr><td><strong>六六云 三网 CN2 GIA</strong><br><span class="muted stock-spec"><span data-price="¥55/月">¥55/月</span> · 158ms<br>200Mbps，820GB<span class="w"> · </span><br class="nw">写明不保证 ISP 属性<span class="w"> · 三网 CN2 GIA</span></span></td><td class="n q0"><1%</td><td class="n q0"><1%</td><td class="n q0">0</td><td><span class="cmp-stock out" data-pid="clouds666:193-59">12-29 售罄</span><br><a class="stock-go" href="go-666.html?f=web_lt_666gia&amp;p=193" rel="sponsored noopener" target="_blank">去看 →</a></td></tr>
+          <tr><td><strong>六六云 GTT</strong><br><span class="muted stock-spec"><span data-price="¥55/月">¥55/月</span> · 202ms<br>1Gbps，1TB<span class="w"> · </span><br class="nw">双 ISP，没写住宅<span class="w"> · 没写有优化</span></span></td><td class="n q0"><1%</td><td class="n q0"><1%</td><td class="n q1">2%</td><td><span class="cmp-stock" data-pid="clouds666:195-104">12-29 有货</span><br><a class="stock-go" href="go-666.html?f=web_lt_666gtt&amp;p=195" rel="sponsored noopener" target="_blank">去看 →</a></td></tr>
+          <tr class="g"><th colspan="5">忙的时候会丢（11 条）<span></span></th></tr>
+          <tr><td><strong>ZoroCloud BGP（NTT）</strong><br><span class="muted stock-spec"><span data-price="¥34.8/月">¥34.8/月</span> · 177ms<br>100Mbps，1TB<span class="w"> · </span><br class="nw">双 ISP，没写住宅<span class="w"> · 没有大陆优化</span></span></td><td class="n q0"><1%</td><td class="n q0"><1%</td><td class="n q1">4%</td><td><span class="cmp-stock unk" data-pid="zoro:355" data-seen="12-28 上午">官网 12-28 上午可购买</span><br><a class="stock-go" href="go.html?f=web_lt_zoro_bntt&amp;m=zoro&amp;pid=355" rel="sponsored noopener" target="_blank">去看 →</a></td></tr>
+          <tr><td><strong>六六云 CU4837</strong><br><span class="muted stock-spec"><span data-price="¥50/月">¥50/月</span> · 182ms<br>1Gbps，1TB<span class="w"> · </span><br class="nw">双 ISP，没写住宅<span class="w"> · 名称带 CU4837</span></span></td><td class="n q1">1%</td><td class="n q3">11%</td><td class="n q2">8%</td><td><span class="cmp-stock" data-pid="clouds666:157-108">12-29 有货</span><br><a class="stock-go" href="go-666.html?f=web_lt_666cu&amp;p=157" rel="sponsored noopener" target="_blank">去看 →</a></td></tr>
+          <tr><td><strong>NovixLink CG</strong><br><span class="muted stock-spec"><span data-price="C$5.99 CAD/月">约 ¥30/月</span> · 167ms<br>1Gbps，1TB<span class="w"> · </span><br class="nw">官网写明住宅 IP<span class="w"> · 没有大陆优化</span></span></td><td class="n q1">3%</td><td class="n q2">9%</td><td class="n q3">15%</td><td><span class="cmp-stock" data-pid="novix:20">12-29 有货</span><br><a class="stock-go" href="go.html?f=web_lt_cg&amp;pid=20" rel="sponsored noopener" target="_blank">去看 →</a></td></tr>
+          <tr><td><strong>ZoroCloud BGP（COGENT）</strong><br><span class="muted stock-spec"><span data-price="¥34.8/月">¥34.8/月</span> · 182ms<br>100Mbps，1TB<span class="w"> · </span><br class="nw">双 ISP，没写住宅<span class="w"> · 没有大陆优化</span></span></td><td class="n q1">3%</td><td class="n q3">13%</td><td class="n q2">10%</td><td><span class="cmp-stock unk" data-pid="zoro:355" data-seen="12-28 上午">官网 12-28 上午可购买</span><br><a class="stock-go" href="go.html?f=web_lt_zoro_bcog&amp;m=zoro&amp;pid=355" rel="sponsored noopener" target="_blank">去看 →</a></td></tr>
+          <tr><td><strong>ZoroCloud Titan（GTT）</strong><br><span class="muted stock-spec"><span data-price="¥34.8/月">¥34.8/月</span> · 190ms<br>50Mbps，400GB<span class="w"> · </span><br class="nw">双 ISP，没写住宅<span class="w"> · 回程 9929 / CMIN2</span></span></td><td class="n q2">5%</td><td class="n q3">13%</td><td class="n q3">12%</td><td><span class="cmp-stock unk" data-pid="zoro:354" data-seen="12-28 上午">官网 12-28 上午可购买</span><br><a class="stock-go" href="go.html?f=web_lt_zoro_tgtt&amp;m=zoro&amp;pid=354" rel="sponsored noopener" target="_blank">去看 →</a></td></tr>
+          <tr><td><strong>NovixLink IDC 双程</strong><br><span class="muted stock-spec"><span data-price="C$6.99 CAD/月">约 ¥35/月</span> · 169ms<br>200Mbps，500GB<span class="w"> · </span><br class="nw">机房 IP<span class="w"> · 去程、回程 9929 / CMIN2</span></span></td><td class="n q1">3%</td><td class="n q3">14%</td><td class="n q3">12%</td><td><span class="cmp-stock out" data-pid="novix:59">12-29 售罄</span><br><a class="stock-go" href="go.html?f=web_lt_idc&amp;pid=59" rel="sponsored noopener" target="_blank">去看 →</a></td></tr>
+          <tr><td><strong>NovixLink NTT</strong><br><span class="muted stock-spec"><span data-price="C$7.99 CAD/月">约 ¥40/月</span> · 171ms<br>100Mbps，500GB<span class="w"> · </span><br class="nw">官网写明住宅 IP<span class="w"> · 回程 9929 / CMIN2</span></span></td><td class="n q1">2%</td><td class="n q3">15%</td><td class="n q3">10%</td><td><span class="cmp-stock out" data-pid="novix:34">12-29 售罄</span><br><a class="stock-go" href="go.html?f=web_lt_ntt&amp;pid=34" rel="sponsored noopener" target="_blank">去看 →</a></td></tr>
+          <tr><td><strong>NovixLink GTT</strong><br><span class="muted stock-spec"><span data-price="C$7.99 CAD/月">约 ¥40/月</span> · 180ms<br>100Mbps，500GB<span class="w"> · </span><br class="nw">官网写明住宅 IP<span class="w"> · 回程 9929 / CMIN2</span></span></td><td class="n q1">4%</td><td class="n q3">12%</td><td class="n q3">14%</td><td><span class="cmp-stock out" data-pid="novix:19">12-29 售罄</span><br><a class="stock-go" href="go.html?f=web_lt_gtt&amp;pid=19" rel="sponsored noopener" target="_blank">去看 →</a></td></tr>
+          <tr><td><strong>NovixLink IDC 高防</strong><br><span class="muted stock-spec"><span data-price="C$4.99 CAD/月">约 ¥25/月</span> · 174ms<br>100Mbps，500GB<span class="w"> · </span><br class="nw">机房 IP<span class="w"> · 回程 9929 / CMIN2</span></span></td><td class="n q1">4%</td><td class="n q3">14%</td><td class="n q3">14%</td><td><span class="cmp-stock" data-pid="novix:51">12-29 有货</span><br><a class="stock-go" href="go.html?f=web_lt_ddos&amp;pid=51" rel="sponsored noopener" target="_blank">去看 →</a></td></tr>
+          <tr><td><strong>ZoroCloud Titan（NTT）</strong><br><span class="muted stock-spec"><span data-price="¥34.8/月">¥34.8/月</span> · 187ms<br>50Mbps，400GB<span class="w"> · </span><br class="nw">双 ISP，没写住宅<span class="w"> · 回程 9929 / CMIN2</span></span></td><td class="n q1">4%</td><td class="n q3">14%</td><td class="n q3">14%</td><td><span class="cmp-stock unk" data-pid="zoro:354" data-seen="12-28 上午">官网 12-28 上午可购买</span><br><a class="stock-go" href="go.html?f=web_lt_zoro_tntt&amp;m=zoro&amp;pid=354" rel="sponsored noopener" target="_blank">去看 →</a></td></tr>
+          <tr><td><strong>六六云 9929</strong><br><span class="muted stock-spec"><span data-price="¥55/月">¥55/月</span> · 198ms<br>200Mbps，1TB<span class="w"> · </span><br class="nw">双 ISP，没写住宅<span class="w"> · 9929 优化</span></span></td><td class="n q1">4%</td><td class="n q4">20%</td><td class="n q3">11%</td><td><span class="cmp-stock out" data-pid="clouds666:187-88">12-29 售罄</span><br><a class="stock-go" href="go-666.html?f=web_lt_6669929&amp;p=187" rel="sponsored noopener" target="_blank">去看 →</a></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="muted">格子里是丢包的比例，价格后面的毫秒数是延迟。NovixLink 按 1 加元约 ¥5 粗算，以结算页为准。ZoroCloud 的 Titan 和 BGP，下单时自己选走哪家运营商，括号里就是选的那家；另有一款 BGP（GTT），测试 IP 在我家 ping 不通，没列。</p>
+  </section>
+
+  <section id="pick">
+    <h2>按需求选</h2>
+    <ul>
+      <li><strong>最怕晚上卡：</strong>六六云的 NTT 新 IP，¥50/月，1Gbps、1TB，晚上丢包 0。想更便宜，ZoroCloud 的 Titan，下单时选 COGENT，¥34.8/月，50Mbps、400GB，晚上丢包 0；线路选错了，晚上照样丢。</li>
+      <li><strong>一定要官网写明住宅 IP：</strong>这 17 条里只有 NovixLink 的 NTT、GTT、CG 写明。我家是电信，晚上 NTT 丢包 10%，GTT 丢包 14%，CG 丢包 15%。三条里先看 NTT 和 GTT，CG 没有大陆优化。常断货，先看<a href="novixlink-stock.html">实时库存</a>。</li>
+      <li><strong>三网都想顾到：</strong>六六云的三网 CN2 GIA，¥55/月，晚上丢包 0。这款常卖完，多在半夜 0 点前后补。</li>
+      <li><strong>家里是联通或移动：</strong>别照这张表买，先<a href="#self">测一遍</a>。9929、4837 是联通的线路，在联通宽带上很可能比我家好。</li>
+    </ul>
+    <p>想看更多商家的现货，去<a href="vps-stock.html">6 家大陆优化 VPS 的库存页</a>；NovixLink 什么时候补货，看<a href="novixlink-restock.html">补货时间</a>。</p>
+  </section>
+
+  <section id="self">
+    <h2>先测你家：复制一段命令，40 秒测完 17 条</h2>
+    <p>我家的结果不能直接套到你家。<strong>先关掉代理软件，TUN 模式也要关</strong>，不关的话测出来只有几毫秒，是假的。</p>
+    <h3>Windows</h3>
+    <p>开始菜单搜「PowerShell」打开，整段粘贴，按回车：</p>
+    <pre><code>$t = 'NovixLink NTT=192.220.114.2',
+'NovixLink GTT=216.36.86.2',
+'NovixLink CG=38.67.209.2',
+'NovixLink IDC 双程=38.133.154.2',
+'NovixLink IDC 高防=45.158.23.2',
+'六六云 9929=38.79.115.254',
+'六六云 三网 CN2 GIA=154.36.139.254',
+'六六云 NTT 新 IP=216.167.52.254',
+'六六云 双向 4837=154.64.233.254',
+'六六云 GTT=216.36.99.254',
+'六六云 CU4837=38.79.117.254',
+'ZoroCloud Titan（NTT）=192.204.39.1',
+'ZoroCloud Titan（GTT）=216.36.112.1',
+'ZoroCloud Titan（COGENT）=38.244.32.1',
+'ZoroCloud BGP（NTT）=216.167.80.1',
+'ZoroCloud BGP（COGENT）=38.244.1.1',
+'ZoroCloud CNC 三网优化=72.249.202.166'
+$s = @{}; $t | % { $s[$_] = @() }
+1..30 | % { $q = $t | % { @{ k = $_; p = (New-Object Net.NetworkInformation.Ping).SendPingAsync($_.Split('=')[1], 1000) } }; Start-Sleep -m 1200; $q | % { if ($_.p.Status -eq 'RanToCompletion' -and $_.p.Result.Status -eq 'Success') { $s[$_.k] += $_.p.Result.RoundtripTime } } }
+$r = $t | % { $v = $s[$_]; [pscustomobject]@{ '丢包%' = [math]::Round(100 - $v.Count / 0.3); '延迟ms' = $(if ($v.Count) { [int]($v | Measure-Object -Average).Average } else { '不通' }); '线路' = $_.Split('=')[0] } } | Sort-Object '丢包%', '延迟ms'
+$r | Format-Table -AutoSize; if ($r | ? { $_.'延迟ms' -is [int] -and $_.'延迟ms' -lt 60 }) { '有线路不到 60 毫秒：代理没关干净，结果不准。关掉代理和 TUN 再测。' }</code></pre>
+    <h3>Mac / Linux</h3>
+    <p>打开终端，整段粘贴，按回车：</p>
+    <pre><code>while read -r ip n; do { r=$(ping -c 30 "$ip" 2&gt;/dev/null | tail -2); l=$(echo "$r" | grep -oE '[0-9.]+% packet loss' | cut -d% -f1); a=$(echo "$r" | awk -F/ 'NF&gt;4{printf "%d",$5}'); printf '丢 %3.0f%%  %4s ms  %s\n' "${l:-100}" "${a:--}" "$n"; } &amp; done &lt;&lt;'E' | sort -k2 -n
+192.220.114.2 NovixLink NTT
+216.36.86.2 NovixLink GTT
+38.67.209.2 NovixLink CG
+38.133.154.2 NovixLink IDC 双程
+45.158.23.2 NovixLink IDC 高防
+38.79.115.254 六六云 9929
+154.36.139.254 六六云 三网 CN2 GIA
+216.167.52.254 六六云 NTT 新 IP
+154.64.233.254 六六云 双向 4837
+216.36.99.254 六六云 GTT
+38.79.117.254 六六云 CU4837
+192.204.39.1 ZoroCloud Titan（NTT）
+216.36.112.1 ZoroCloud Titan（GTT）
+38.244.32.1 ZoroCloud Titan（COGENT）
+216.167.80.1 ZoroCloud BGP（NTT）
+38.244.1.1 ZoroCloud BGP（COGENT）
+72.249.202.166 ZoroCloud CNC 三网优化
+E</code></pre>
+    <ul>
+      <li><strong>它只做一件事</strong>：同时 ping 这 17 个地址，各 30 次。不装软件，不改设置，不上传结果。</li>
+      <li><strong>越靠上越好。</strong>先看丢包，再看延迟；30 个包里差一两个不算差距。</li>
+      <li><strong>至少测两次：</strong>一次晚上 9 点左右，一次工作日上午 10 点。我家这两个钟点都丢得多；早上 6–8 点测，几乎每条都是 0。</li>
+    </ul>
+    <p>一个地址丢得多，可能是对方限制了 ping，先别急着下结论。这些地址是商家公布的，可能会换，以商品页为准。</p>
+  </section>
+
+  <section id="hours">
+    <h2>一天 24 小时，每个钟点丢多少</h2>
+    <p>不丢包的那 6 条，什么时候测都差不多，只有六六云 GTT 22 点丢过一次 12%。会丢的那 11 条要看钟点：<strong>3–8 点几乎不丢，0–1 点、10–23 点丢得多</strong>。差得最多的是六六云 9929，3 点丢 0，14 点丢 28%。</p>
+    <div class="table-wrap">
+      <table class="heat">
+        <thead><tr><th>线路 / 几点</th><th scope="col">8</th><th scope="col">9</th><th scope="col">10</th><th scope="col">11</th><th scope="col">12</th><th scope="col">13</th><th scope="col">14</th><th scope="col">15</th><th scope="col">16</th><th scope="col">17</th><th scope="col">18</th><th scope="col">19</th><th scope="col">20</th><th scope="col">21</th><th scope="col">22</th><th scope="col">23</th><th scope="col">0</th><th scope="col">1</th><th scope="col">2</th><th scope="col">3</th><th scope="col">4</th><th scope="col">5</th><th scope="col">6</th><th scope="col">7</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Zoro Titan（COGENT）</th><td class="q0" title="ZoroCloud Titan（COGENT），8 点：丢 0">0</td><td class="q0" title="ZoroCloud Titan（COGENT），9 点：丢 0">0</td><td class="q0" title="ZoroCloud Titan（COGENT），10 点：丢 0">0</td><td class="q0" title="ZoroCloud Titan（COGENT），11 点：丢 0">0</td><td class="q0" title="ZoroCloud Titan（COGENT），12 点：丢 0">0</td><td class="q1" title="ZoroCloud Titan（COGENT），13 点：丢 2%">2</td><td class="q0" title="ZoroCloud Titan（COGENT），14 点：丢 0">0</td><td class="q0" title="ZoroCloud Titan（COGENT），15 点：丢 0">0</td><td class="q0" title="ZoroCloud Titan（COGENT），16 点：丢 0">0</td><td class="q0" title="ZoroCloud Titan（COGENT），17 点：丢 0">0</td><td class="q0" title="ZoroCloud Titan（COGENT），18 点：丢 0">0</td><td class="q0" title="ZoroCloud Titan（COGENT），19 点：丢 0">0</td><td class="q0" title="ZoroCloud Titan（COGENT），20 点：丢 0">0</td><td class="q0" title="ZoroCloud Titan（COGENT），21 点：丢 0">0</td><td class="q0" title="ZoroCloud Titan（COGENT），22 点：丢 0">0</td><td class="q0" title="ZoroCloud Titan（COGENT），23 点：丢 0">0</td><td class="q0" title="ZoroCloud Titan（COGENT），0 点：丢 0">0</td><td class="q0" title="ZoroCloud Titan（COGENT），1 点：丢 0">0</td><td class="q0" title="ZoroCloud Titan（COGENT），2 点：丢 0">0</td><td class="q0" title="ZoroCloud Titan（COGENT），3 点：丢 0">0</td><td class="q0" title="ZoroCloud Titan（COGENT），4 点：丢 0">0</td><td class="q0" title="ZoroCloud Titan（COGENT），5 点：丢 0">0</td><td class="q0" title="ZoroCloud Titan（COGENT），6 点：丢 0">0</td><td class="q0" title="ZoroCloud Titan（COGENT），7 点：丢 0">0</td></tr>
+          <tr><th scope="row">六六云 双向 4837</th><td class="q0" title="六六云 双向 4837，8 点：丢 0">0</td><td class="q0" title="六六云 双向 4837，9 点：丢 0">0</td><td class="q0" title="六六云 双向 4837，10 点：丢 0">0</td><td class="q0" title="六六云 双向 4837，11 点：丢 0">0</td><td class="q0" title="六六云 双向 4837，12 点：丢 0">0</td><td class="q1" title="六六云 双向 4837，13 点：丢 3%">3</td><td class="q0" title="六六云 双向 4837，14 点：丢 0">0</td><td class="q0" title="六六云 双向 4837，15 点：丢 0">0</td><td class="q0" title="六六云 双向 4837，16 点：丢 0">0</td><td class="q0" title="六六云 双向 4837，17 点：丢 0">0</td><td class="q0" title="六六云 双向 4837，18 点：丢 0">0</td><td class="q0" title="六六云 双向 4837，19 点：丢 0">0</td><td class="q0" title="六六云 双向 4837，20 点：丢 0">0</td><td class="q0" title="六六云 双向 4837，21 点：丢 0">0</td><td class="q0" title="六六云 双向 4837，22 点：丢 0">0</td><td class="q0" title="六六云 双向 4837，23 点：丢 0">0</td><td class="q0" title="六六云 双向 4837，0 点：丢 0">0</td><td class="q0" title="六六云 双向 4837，1 点：丢 0">0</td><td class="q0" title="六六云 双向 4837，2 点：丢 0">0</td><td class="q0" title="六六云 双向 4837，3 点：丢 0">0</td><td class="q0" title="六六云 双向 4837，4 点：丢 0">0</td><td class="q1" title="六六云 双向 4837，5 点：丢 2%">2</td><td class="q0" title="六六云 双向 4837，6 点：丢 0">0</td><td class="q0" title="六六云 双向 4837，7 点：丢 0">0</td></tr>
+          <tr><th scope="row">六六云 NTT 新 IP</th><td class="q0" title="六六云 NTT 新 IP，8 点：丢 0">0</td><td class="q0" title="六六云 NTT 新 IP，9 点：丢 0">0</td><td class="q0" title="六六云 NTT 新 IP，10 点：丢 0">0</td><td class="q0" title="六六云 NTT 新 IP，11 点：丢 0">0</td><td class="q0" title="六六云 NTT 新 IP，12 点：丢 0">0</td><td class="q1" title="六六云 NTT 新 IP，13 点：丢 2%">2</td><td class="q0" title="六六云 NTT 新 IP，14 点：丢 0">0</td><td class="q0" title="六六云 NTT 新 IP，15 点：丢 0">0</td><td class="q0" title="六六云 NTT 新 IP，16 点：丢 0">0</td><td class="q0" title="六六云 NTT 新 IP，17 点：丢 0">0</td><td class="q0" title="六六云 NTT 新 IP，18 点：丢 0">0</td><td class="q0" title="六六云 NTT 新 IP，19 点：丢 0">0</td><td class="q0" title="六六云 NTT 新 IP，20 点：丢 0">0</td><td class="q0" title="六六云 NTT 新 IP，21 点：丢 0">0</td><td class="q0" title="六六云 NTT 新 IP，22 点：丢 0">0</td><td class="q0" title="六六云 NTT 新 IP，23 点：丢 0">0</td><td class="q0" title="六六云 NTT 新 IP，0 点：丢 0">0</td><td class="q0" title="六六云 NTT 新 IP，1 点：丢 0">0</td><td class="q0" title="六六云 NTT 新 IP，2 点：丢 0">0</td><td class="q0" title="六六云 NTT 新 IP，3 点：丢 0">0</td><td class="q0" title="六六云 NTT 新 IP，4 点：丢 0">0</td><td class="q0" title="六六云 NTT 新 IP，5 点：丢 0">0</td><td class="q0" title="六六云 NTT 新 IP，6 点：丢 0">0</td><td class="q0" title="六六云 NTT 新 IP，7 点：丢 0">0</td></tr>
+          <tr><th scope="row">Zoro CNC 三网优化</th><td class="q0" title="ZoroCloud CNC 三网优化，8 点：丢 0">0</td><td class="q0" title="ZoroCloud CNC 三网优化，9 点：丢 0">0</td><td class="q0" title="ZoroCloud CNC 三网优化，10 点：丢 0">0</td><td class="q0" title="ZoroCloud CNC 三网优化，11 点：丢 0">0</td><td class="q0" title="ZoroCloud CNC 三网优化，12 点：丢 0">0</td><td class="q1" title="ZoroCloud CNC 三网优化，13 点：丢 2%">2</td><td class="q1" title="ZoroCloud CNC 三网优化，14 点：丢 2%">2</td><td class="q0" title="ZoroCloud CNC 三网优化，15 点：丢 0">0</td><td class="q0" title="ZoroCloud CNC 三网优化，16 点：丢 0">0</td><td class="q0" title="ZoroCloud CNC 三网优化，17 点：丢 0">0</td><td class="q0" title="ZoroCloud CNC 三网优化，18 点：丢 0">0</td><td class="q0" title="ZoroCloud CNC 三网优化，19 点：丢 0">0</td><td class="q0" title="ZoroCloud CNC 三网优化，20 点：丢 0">0</td><td class="q0" title="ZoroCloud CNC 三网优化，21 点：丢 0">0</td><td class="q0" title="ZoroCloud CNC 三网优化，22 点：丢 0">0</td><td class="q1" title="ZoroCloud CNC 三网优化，23 点：丢 3%">3</td><td class="q1" title="ZoroCloud CNC 三网优化，0 点：丢 2%">2</td><td class="q0" title="ZoroCloud CNC 三网优化，1 点：丢 0">0</td><td class="q0" title="ZoroCloud CNC 三网优化，2 点：丢 0">0</td><td class="q0" title="ZoroCloud CNC 三网优化，3 点：丢 0">0</td><td class="q0" title="ZoroCloud CNC 三网优化，4 点：丢 0">0</td><td class="q0" title="ZoroCloud CNC 三网优化，5 点：丢 0">0</td><td class="q0" title="ZoroCloud CNC 三网优化，6 点：丢 0">0</td><td class="q0" title="ZoroCloud CNC 三网优化，7 点：丢 0">0</td></tr>
+          <tr><th scope="row">六六云 三网 CN2 GIA</th><td class="q0" title="六六云 三网 CN2 GIA，8 点：丢 0">0</td><td class="q0" title="六六云 三网 CN2 GIA，9 点：丢 0">0</td><td class="q0" title="六六云 三网 CN2 GIA，10 点：丢 0">0</td><td class="q0" title="六六云 三网 CN2 GIA，11 点：丢 0">0</td><td class="q0" title="六六云 三网 CN2 GIA，12 点：丢 0">0</td><td class="q1" title="六六云 三网 CN2 GIA，13 点：丢 3%">3</td><td class="q0" title="六六云 三网 CN2 GIA，14 点：丢 0">0</td><td class="q1" title="六六云 三网 CN2 GIA，15 点：丢 2%">2</td><td class="q1" title="六六云 三网 CN2 GIA，16 点：丢 3%">3</td><td class="q0" title="六六云 三网 CN2 GIA，17 点：丢 0">0</td><td class="q0" title="六六云 三网 CN2 GIA，18 点：丢 0">0</td><td class="q0" title="六六云 三网 CN2 GIA，19 点：丢 0">0</td><td class="q0" title="六六云 三网 CN2 GIA，20 点：丢 0">0</td><td class="q0" title="六六云 三网 CN2 GIA，21 点：丢 0">0</td><td class="q0" title="六六云 三网 CN2 GIA，22 点：丢 0">0</td><td class="q0" title="六六云 三网 CN2 GIA，23 点：丢 0">0</td><td class="q0" title="六六云 三网 CN2 GIA，0 点：丢 0">0</td><td class="q0" title="六六云 三网 CN2 GIA，1 点：丢 0">0</td><td class="q0" title="六六云 三网 CN2 GIA，2 点：丢 0">0</td><td class="q0" title="六六云 三网 CN2 GIA，3 点：丢 0">0</td><td class="q0" title="六六云 三网 CN2 GIA，4 点：丢 0">0</td><td class="q1" title="六六云 三网 CN2 GIA，5 点：丢 2%">2</td><td class="q0" title="六六云 三网 CN2 GIA，6 点：丢 0">0</td><td class="q0" title="六六云 三网 CN2 GIA，7 点：丢 0">0</td></tr>
+          <tr><th scope="row">六六云 GTT</th><td class="q0" title="六六云 GTT，8 点：丢 0">0</td><td class="q0" title="六六云 GTT，9 点：丢 0">0</td><td class="q0" title="六六云 GTT，10 点：丢 0">0</td><td class="q0" title="六六云 GTT，11 点：丢 0">0</td><td class="q0" title="六六云 GTT，12 点：丢 0">0</td><td class="q1" title="六六云 GTT，13 点：丢 3%">3</td><td class="q0" title="六六云 GTT，14 点：丢 0">0</td><td class="q0" title="六六云 GTT，15 点：丢 0">0</td><td class="q0" title="六六云 GTT，16 点：丢 0">0</td><td class="q0" title="六六云 GTT，17 点：丢 0">0</td><td class="q0" title="六六云 GTT，18 点：丢 0">0</td><td class="q0" title="六六云 GTT，19 点：丢 0">0</td><td class="q0" title="六六云 GTT，20 点：丢 0">0</td><td class="q0" title="六六云 GTT，21 点：丢 0">0</td><td class="q3" title="六六云 GTT，22 点：丢 12%">12</td><td class="q0" title="六六云 GTT，23 点：丢 0">0</td><td class="q0" title="六六云 GTT，0 点：丢 0">0</td><td class="q0" title="六六云 GTT，1 点：丢 0">0</td><td class="q0" title="六六云 GTT，2 点：丢 0">0</td><td class="q1" title="六六云 GTT，3 点：丢 2%">2</td><td class="q1" title="六六云 GTT，4 点：丢 2%">2</td><td class="q1" title="六六云 GTT，5 点：丢 2%">2</td><td class="q0" title="六六云 GTT，6 点：丢 0">0</td><td class="q0" title="六六云 GTT，7 点：丢 0">0</td></tr>
+          <tr><th scope="row">Zoro BGP（NTT）</th><td class="q0" title="ZoroCloud BGP（NTT），8 点：丢 0">0</td><td class="q0" title="ZoroCloud BGP（NTT），9 点：丢 0">0</td><td class="q0" title="ZoroCloud BGP（NTT），10 点：丢 0">0</td><td class="q1" title="ZoroCloud BGP（NTT），11 点：丢 2%">2</td><td class="q0" title="ZoroCloud BGP（NTT），12 点：丢 0">0</td><td class="q1" title="ZoroCloud BGP（NTT），13 点：丢 2%">2</td><td class="q0" title="ZoroCloud BGP（NTT），14 点：丢 0">0</td><td class="q0" title="ZoroCloud BGP（NTT），15 点：丢 0">0</td><td class="q0" title="ZoroCloud BGP（NTT），16 点：丢 0">0</td><td class="q0" title="ZoroCloud BGP（NTT），17 点：丢 0">0</td><td class="q0" title="ZoroCloud BGP（NTT），18 点：丢 0">0</td><td class="q0" title="ZoroCloud BGP（NTT），19 点：丢 0">0</td><td class="q2" title="ZoroCloud BGP（NTT），20 点：丢 8%">8</td><td class="q1" title="ZoroCloud BGP（NTT），21 点：丢 3%">3</td><td class="q1" title="ZoroCloud BGP（NTT），22 点：丢 3%">3</td><td class="q2" title="ZoroCloud BGP（NTT），23 点：丢 5%">5</td><td class="q1" title="ZoroCloud BGP（NTT），0 点：丢 2%">2</td><td class="q0" title="ZoroCloud BGP（NTT），1 点：丢 0">0</td><td class="q0" title="ZoroCloud BGP（NTT），2 点：丢 0">0</td><td class="q0" title="ZoroCloud BGP（NTT），3 点：丢 0">0</td><td class="q0" title="ZoroCloud BGP（NTT），4 点：丢 0">0</td><td class="q0" title="ZoroCloud BGP（NTT），5 点：丢 0">0</td><td class="q0" title="ZoroCloud BGP（NTT），6 点：丢 0">0</td><td class="q0" title="ZoroCloud BGP（NTT），7 点：丢 0">0</td></tr>
+          <tr><th scope="row">六六云 CU4837</th><td class="q0" title="六六云 CU4837，8 点：丢 0">0</td><td class="q0" title="六六云 CU4837，9 点：丢 0">0</td><td class="q1" title="六六云 CU4837，10 点：丢 3%">3</td><td class="q3" title="六六云 CU4837，11 点：丢 17%">17</td><td class="q3" title="六六云 CU4837，12 点：丢 12%">12</td><td class="q2" title="六六云 CU4837，13 点：丢 7%">7</td><td class="q3" title="六六云 CU4837，14 点：丢 15%">15</td><td class="q3" title="六六云 CU4837，15 点：丢 18%">18</td><td class="q3" title="六六云 CU4837，16 点：丢 12%">12</td><td class="q4" title="六六云 CU4837，17 点：丢 20%">20</td><td class="q2" title="六六云 CU4837，18 点：丢 7%">7</td><td class="q2" title="六六云 CU4837，19 点：丢 7%">7</td><td class="q3" title="六六云 CU4837，20 点：丢 12%">12</td><td class="q2" title="六六云 CU4837，21 点：丢 8%">8</td><td class="q2" title="六六云 CU4837，22 点：丢 8%">8</td><td class="q2" title="六六云 CU4837，23 点：丢 5%">5</td><td class="q1" title="六六云 CU4837，0 点：丢 3%">3</td><td class="q2" title="六六云 CU4837，1 点：丢 5%">5</td><td class="q1" title="六六云 CU4837，2 点：丢 2%">2</td><td class="q0" title="六六云 CU4837，3 点：丢 0">0</td><td class="q0" title="六六云 CU4837，4 点：丢 0">0</td><td class="q0" title="六六云 CU4837，5 点：丢 0">0</td><td class="q1" title="六六云 CU4837，6 点：丢 2%">2</td><td class="q0" title="六六云 CU4837，7 点：丢 0">0</td></tr>
+          <tr><th scope="row">NovixLink CG</th><td class="q0" title="NovixLink CG，8 点：丢 0">0</td><td class="q2" title="NovixLink CG，9 点：丢 5%">5</td><td class="q1" title="NovixLink CG，10 点：丢 3%">3</td><td class="q2" title="NovixLink CG，11 点：丢 5%">5</td><td class="q2" title="NovixLink CG，12 点：丢 8%">8</td><td class="q3" title="NovixLink CG，13 点：丢 13%">13</td><td class="q3" title="NovixLink CG，14 点：丢 12%">12</td><td class="q2" title="NovixLink CG，15 点：丢 7%">7</td><td class="q4" title="NovixLink CG，16 点：丢 20%">20</td><td class="q2" title="NovixLink CG，17 点：丢 7%">7</td><td class="q2" title="NovixLink CG，18 点：丢 8%">8</td><td class="q2" title="NovixLink CG，19 点：丢 7%">7</td><td class="q3" title="NovixLink CG，20 点：丢 13%">13</td><td class="q3" title="NovixLink CG，21 点：丢 18%">18</td><td class="q3" title="NovixLink CG，22 点：丢 18%">18</td><td class="q4" title="NovixLink CG，23 点：丢 20%">20</td><td class="q3" title="NovixLink CG，0 点：丢 17%">17</td><td class="q1" title="NovixLink CG，1 点：丢 2%">2</td><td class="q2" title="NovixLink CG，2 点：丢 5%">5</td><td class="q1" title="NovixLink CG，3 点：丢 3%">3</td><td class="q0" title="NovixLink CG，4 点：丢 0">0</td><td class="q0" title="NovixLink CG，5 点：丢 0">0</td><td class="q0" title="NovixLink CG，6 点：丢 0">0</td><td class="q0" title="NovixLink CG，7 点：丢 0">0</td></tr>
+          <tr><th scope="row">Zoro BGP（COGENT）</th><td class="q0" title="ZoroCloud BGP（COGENT），8 点：丢 0">0</td><td class="q2" title="ZoroCloud BGP（COGENT），9 点：丢 8%">8</td><td class="q3" title="ZoroCloud BGP（COGENT），10 点：丢 18%">18</td><td class="q3" title="ZoroCloud BGP（COGENT），11 点：丢 12%">12</td><td class="q2" title="ZoroCloud BGP（COGENT），12 点：丢 7%">7</td><td class="q4" title="ZoroCloud BGP（COGENT），13 点：丢 20%">20</td><td class="q3" title="ZoroCloud BGP（COGENT），14 点：丢 10%">10</td><td class="q3" title="ZoroCloud BGP（COGENT），15 点：丢 18%">18</td><td class="q2" title="ZoroCloud BGP（COGENT），16 点：丢 8%">8</td><td class="q3" title="ZoroCloud BGP（COGENT），17 点：丢 18%">18</td><td class="q3" title="ZoroCloud BGP（COGENT），18 点：丢 13%">13</td><td class="q2" title="ZoroCloud BGP（COGENT），19 点：丢 8%">8</td><td class="q2" title="ZoroCloud BGP（COGENT），20 点：丢 7%">7</td><td class="q3" title="ZoroCloud BGP（COGENT），21 点：丢 10%">10</td><td class="q2" title="ZoroCloud BGP（COGENT），22 点：丢 8%">8</td><td class="q3" title="ZoroCloud BGP（COGENT），23 点：丢 15%">15</td><td class="q3" title="ZoroCloud BGP（COGENT），0 点：丢 15%">15</td><td class="q3" title="ZoroCloud BGP（COGENT），1 点：丢 10%">10</td><td class="q1" title="ZoroCloud BGP（COGENT），2 点：丢 2%">2</td><td class="q0" title="ZoroCloud BGP（COGENT），3 点：丢 0">0</td><td class="q0" title="ZoroCloud BGP（COGENT），4 点：丢 0">0</td><td class="q1" title="ZoroCloud BGP（COGENT），5 点：丢 2%">2</td><td class="q0" title="ZoroCloud BGP（COGENT），6 点：丢 0">0</td><td class="q0" title="ZoroCloud BGP（COGENT），7 点：丢 0">0</td></tr>
+          <tr><th scope="row">Zoro Titan（GTT）</th><td class="q1" title="ZoroCloud Titan（GTT），8 点：丢 3%">3</td><td class="q2" title="ZoroCloud Titan（GTT），9 点：丢 7%">7</td><td class="q3" title="ZoroCloud Titan（GTT），10 点：丢 13%">13</td><td class="q3" title="ZoroCloud Titan（GTT），11 点：丢 12%">12</td><td class="q2" title="ZoroCloud Titan（GTT），12 点：丢 8%">8</td><td class="q3" title="ZoroCloud Titan（GTT），13 点：丢 10%">10</td><td class="q4" title="ZoroCloud Titan（GTT），14 点：丢 22%">22</td><td class="q3" title="ZoroCloud Titan（GTT），15 点：丢 12%">12</td><td class="q3" title="ZoroCloud Titan（GTT），16 点：丢 18%">18</td><td class="q3" title="ZoroCloud Titan（GTT），17 点：丢 15%">15</td><td class="q3" title="ZoroCloud Titan（GTT），18 点：丢 13%">13</td><td class="q2" title="ZoroCloud Titan（GTT），19 点：丢 8%">8</td><td class="q3" title="ZoroCloud Titan（GTT），20 点：丢 12%">12</td><td class="q3" title="ZoroCloud Titan（GTT），21 点：丢 17%">17</td><td class="q3" title="ZoroCloud Titan（GTT），22 点：丢 10%">10</td><td class="q3" title="ZoroCloud Titan（GTT），23 点：丢 13%">13</td><td class="q4" title="ZoroCloud Titan（GTT），0 点：丢 22%">22</td><td class="q3" title="ZoroCloud Titan（GTT），1 点：丢 18%">18</td><td class="q1" title="ZoroCloud Titan（GTT），2 点：丢 3%">3</td><td class="q0" title="ZoroCloud Titan（GTT），3 点：丢 0">0</td><td class="q0" title="ZoroCloud Titan（GTT），4 点：丢 0">0</td><td class="q0" title="ZoroCloud Titan（GTT），5 点：丢 0">0</td><td class="q0" title="ZoroCloud Titan（GTT），6 点：丢 0">0</td><td class="q0" title="ZoroCloud Titan（GTT），7 点：丢 0">0</td></tr>
+          <tr><th scope="row">NovixLink IDC 双程</th><td class="q0" title="NovixLink IDC 双程，8 点：丢 0">0</td><td class="q1" title="NovixLink IDC 双程，9 点：丢 2%">2</td><td class="q3" title="NovixLink IDC 双程，10 点：丢 15%">15</td><td class="q4" title="NovixLink IDC 双程，11 点：丢 22%">22</td><td class="q3" title="NovixLink IDC 双程，12 点：丢 10%">10</td><td class="q3" title="NovixLink IDC 双程，13 点：丢 13%">13</td><td class="q4" title="NovixLink IDC 双程，14 点：丢 20%">20</td><td class="q3" title="NovixLink IDC 双程，15 点：丢 18%">18</td><td class="q4" title="NovixLink IDC 双程，16 点：丢 20%">20</td><td class="q3" title="NovixLink IDC 双程，17 点：丢 13%">13</td><td class="q3" title="NovixLink IDC 双程，18 点：丢 10%">10</td><td class="q1" title="NovixLink IDC 双程，19 点：丢 3%">3</td><td class="q3" title="NovixLink IDC 双程，20 点：丢 12%">12</td><td class="q3" title="NovixLink IDC 双程，21 点：丢 12%">12</td><td class="q4" title="NovixLink IDC 双程，22 点：丢 20%">20</td><td class="q3" title="NovixLink IDC 双程，23 点：丢 12%">12</td><td class="q2" title="NovixLink IDC 双程，0 点：丢 8%">8</td><td class="q3" title="NovixLink IDC 双程，1 点：丢 13%">13</td><td class="q1" title="NovixLink IDC 双程，2 点：丢 3%">3</td><td class="q0" title="NovixLink IDC 双程，3 点：丢 0">0</td><td class="q0" title="NovixLink IDC 双程，4 点：丢 0">0</td><td class="q0" title="NovixLink IDC 双程，5 点：丢 0">0</td><td class="q0" title="NovixLink IDC 双程，6 点：丢 0">0</td><td class="q0" title="NovixLink IDC 双程，7 点：丢 0">0</td></tr>
+          <tr><th scope="row">NovixLink NTT</th><td class="q0" title="NovixLink NTT，8 点：丢 0">0</td><td class="q2" title="NovixLink NTT，9 点：丢 8%">8</td><td class="q3" title="NovixLink NTT，10 点：丢 17%">17</td><td class="q3" title="NovixLink NTT，11 点：丢 10%">10</td><td class="q4" title="NovixLink NTT，12 点：丢 20%">20</td><td class="q3" title="NovixLink NTT，13 点：丢 15%">15</td><td class="q3" title="NovixLink NTT，14 点：丢 13%">13</td><td class="q3" title="NovixLink NTT，15 点：丢 17%">17</td><td class="q3" title="NovixLink NTT，16 点：丢 18%">18</td><td class="q4" title="NovixLink NTT，17 点：丢 20%">20</td><td class="q3" title="NovixLink NTT，18 点：丢 12%">12</td><td class="q2" title="NovixLink NTT，19 点：丢 7%">7</td><td class="q3" title="NovixLink NTT，20 点：丢 12%">12</td><td class="q3" title="NovixLink NTT，21 点：丢 10%">10</td><td class="q3" title="NovixLink NTT，22 点：丢 10%">10</td><td class="q3" title="NovixLink NTT，23 点：丢 13%">13</td><td class="q3" title="NovixLink NTT，0 点：丢 10%">10</td><td class="q2" title="NovixLink NTT，1 点：丢 8%">8</td><td class="q1" title="NovixLink NTT，2 点：丢 2%">2</td><td class="q0" title="NovixLink NTT，3 点：丢 0">0</td><td class="q0" title="NovixLink NTT，4 点：丢 0">0</td><td class="q0" title="NovixLink NTT，5 点：丢 0">0</td><td class="q0" title="NovixLink NTT，6 点：丢 0">0</td><td class="q0" title="NovixLink NTT，7 点：丢 0">0</td></tr>
+          <tr><th scope="row">NovixLink GTT</th><td class="q0" title="NovixLink GTT，8 点：丢 0">0</td><td class="q1" title="NovixLink GTT，9 点：丢 2%">2</td><td class="q2" title="NovixLink GTT，10 点：丢 8%">8</td><td class="q4" title="NovixLink GTT，11 点：丢 20%">20</td><td class="q3" title="NovixLink GTT，12 点：丢 10%">10</td><td class="q3" title="NovixLink GTT，13 点：丢 12%">12</td><td class="q3" title="NovixLink GTT，14 点：丢 12%">12</td><td class="q3" title="NovixLink GTT，15 点：丢 15%">15</td><td class="q3" title="NovixLink GTT，16 点：丢 18%">18</td><td class="q3" title="NovixLink GTT，17 点：丢 13%">13</td><td class="q2" title="NovixLink GTT，18 点：丢 8%">8</td><td class="q3" title="NovixLink GTT，19 点：丢 10%">10</td><td class="q2" title="NovixLink GTT，20 点：丢 8%">8</td><td class="q3" title="NovixLink GTT，21 点：丢 17%">17</td><td class="q3" title="NovixLink GTT，22 点：丢 17%">17</td><td class="q3" title="NovixLink GTT，23 点：丢 18%">18</td><td class="q3" title="NovixLink GTT，0 点：丢 13%">13</td><td class="q3" title="NovixLink GTT，1 点：丢 15%">15</td><td class="q2" title="NovixLink GTT，2 点：丢 5%">5</td><td class="q0" title="NovixLink GTT，3 点：丢 0">0</td><td class="q1" title="NovixLink GTT，4 点：丢 2%">2</td><td class="q0" title="NovixLink GTT，5 点：丢 0">0</td><td class="q0" title="NovixLink GTT，6 点：丢 0">0</td><td class="q0" title="NovixLink GTT，7 点：丢 0">0</td></tr>
+          <tr><th scope="row">NovixLink IDC 高防</th><td class="q0" title="NovixLink IDC 高防，8 点：丢 0">0</td><td class="q1" title="NovixLink IDC 高防，9 点：丢 3%">3</td><td class="q3" title="NovixLink IDC 高防，10 点：丢 10%">10</td><td class="q4" title="NovixLink IDC 高防，11 点：丢 22%">22</td><td class="q3" title="NovixLink IDC 高防，12 点：丢 10%">10</td><td class="q3" title="NovixLink IDC 高防，13 点：丢 15%">15</td><td class="q3" title="NovixLink IDC 高防，14 点：丢 10%">10</td><td class="q3" title="NovixLink IDC 高防，15 点：丢 15%">15</td><td class="q3" title="NovixLink IDC 高防，16 点：丢 17%">17</td><td class="q4" title="NovixLink IDC 高防，17 点：丢 20%">20</td><td class="q3" title="NovixLink IDC 高防，18 点：丢 15%">15</td><td class="q3" title="NovixLink IDC 高防，19 点：丢 15%">15</td><td class="q3" title="NovixLink IDC 高防，20 点：丢 12%">12</td><td class="q3" title="NovixLink IDC 高防，21 点：丢 17%">17</td><td class="q3" title="NovixLink IDC 高防，22 点：丢 13%">13</td><td class="q3" title="NovixLink IDC 高防，23 点：丢 12%">12</td><td class="q4" title="NovixLink IDC 高防，0 点：丢 22%">22</td><td class="q3" title="NovixLink IDC 高防，1 点：丢 15%">15</td><td class="q1" title="NovixLink IDC 高防，2 点：丢 2%">2</td><td class="q0" title="NovixLink IDC 高防，3 点：丢 0">0</td><td class="q0" title="NovixLink IDC 高防，4 点：丢 0">0</td><td class="q0" title="NovixLink IDC 高防，5 点：丢 0">0</td><td class="q0" title="NovixLink IDC 高防，6 点：丢 0">0</td><td class="q0" title="NovixLink IDC 高防，7 点：丢 0">0</td></tr>
+          <tr><th scope="row">Zoro Titan（NTT）</th><td class="q0" title="ZoroCloud Titan（NTT），8 点：丢 0">0</td><td class="q2" title="ZoroCloud Titan（NTT），9 点：丢 5%">5</td><td class="q3" title="ZoroCloud Titan（NTT），10 点：丢 10%">10</td><td class="q3" title="ZoroCloud Titan（NTT），11 点：丢 15%">15</td><td class="q2" title="ZoroCloud Titan（NTT），12 点：丢 8%">8</td><td class="q2" title="ZoroCloud Titan（NTT），13 点：丢 8%">8</td><td class="q3" title="ZoroCloud Titan（NTT），14 点：丢 15%">15</td><td class="q3" title="ZoroCloud Titan（NTT），15 点：丢 18%">18</td><td class="q4" title="ZoroCloud Titan（NTT），16 点：丢 20%">20</td><td class="q4" title="ZoroCloud Titan（NTT），17 点：丢 23%">23</td><td class="q3" title="ZoroCloud Titan（NTT），18 点：丢 12%">12</td><td class="q3" title="ZoroCloud Titan（NTT），19 点：丢 13%">13</td><td class="q3" title="ZoroCloud Titan（NTT），20 点：丢 18%">18</td><td class="q3" title="ZoroCloud Titan（NTT），21 点：丢 13%">13</td><td class="q2" title="ZoroCloud Titan（NTT），22 点：丢 5%">5</td><td class="q3" title="ZoroCloud Titan（NTT），23 点：丢 18%">18</td><td class="q3" title="ZoroCloud Titan（NTT），0 点：丢 18%">18</td><td class="q3" title="ZoroCloud Titan（NTT），1 点：丢 17%">17</td><td class="q1" title="ZoroCloud Titan（NTT），2 点：丢 2%">2</td><td class="q0" title="ZoroCloud Titan（NTT），3 点：丢 0">0</td><td class="q0" title="ZoroCloud Titan（NTT），4 点：丢 0">0</td><td class="q1" title="ZoroCloud Titan（NTT），5 点：丢 2%">2</td><td class="q0" title="ZoroCloud Titan（NTT），6 点：丢 0">0</td><td class="q0" title="ZoroCloud Titan（NTT），7 点：丢 0">0</td></tr>
+          <tr><th scope="row">六六云 9929</th><td class="q0" title="六六云 9929，8 点：丢 0">0</td><td class="q3" title="六六云 9929，9 点：丢 12%">12</td><td class="q4" title="六六云 9929，10 点：丢 23%">23</td><td class="q4" title="六六云 9929，11 点：丢 28%">28</td><td class="q3" title="六六云 9929，12 点：丢 12%">12</td><td class="q3" title="六六云 9929，13 点：丢 17%">17</td><td class="q4" title="六六云 9929，14 点：丢 28%">28</td><td class="q4" title="六六云 9929，15 点：丢 22%">22</td><td class="q4" title="六六云 9929，16 点：丢 25%">25</td><td class="q4" title="六六云 9929，17 点：丢 22%">22</td><td class="q3" title="六六云 9929，18 点：丢 17%">17</td><td class="q3" title="六六云 9929，19 点：丢 12%">12</td><td class="q3" title="六六云 9929，20 点：丢 12%">12</td><td class="q3" title="六六云 9929，21 点：丢 15%">15</td><td class="q2" title="六六云 9929，22 点：丢 7%">7</td><td class="q3" title="六六云 9929，23 点：丢 12%">12</td><td class="q3" title="六六云 9929，0 点：丢 15%">15</td><td class="q3" title="六六云 9929，1 点：丢 15%">15</td><td class="q2" title="六六云 9929，2 点：丢 8%">8</td><td class="q0" title="六六云 9929，3 点：丢 0">0</td><td class="q0" title="六六云 9929，4 点：丢 0">0</td><td class="q1" title="六六云 9929，5 点：丢 2%">2</td><td class="q0" title="六六云 9929，6 点：丢 0">0</td><td class="q0" title="六六云 9929，7 点：丢 0">0</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="key"><span>丢包（%）：</span><span><i></i>0</span><span><i style="background:var(--q1)"></i>1 到 4</span><span><i style="background:var(--q2)"></i>5 到 9</span><span><i style="background:var(--q3)"></i>10 到 19</span><span><i style="background:var(--q4)"></i>20 以上</span></p>
+    <p class="muted">手机上可以左右滑。每格是那个钟点测的一次，60 个包，差两三个不算差距。想自己算，<a href="assets/us-vps-line-test.csv">下载原始数据（CSV）</a>。</p>
+  </section>
+
+  <section id="how">
+    <h2>怎么测的，哪里不准</h2>
+    <ul>
+      <li><strong>只有一家电信宽带。</strong>联通、移动没测过，别的城市也没测过。</li>
+      <li><strong>测的是线路，不是机器。</strong>测试 IP 多半是机房的网关，看不出下载速度，也看不出你会分到什么 IP。</li>
+      <li><strong>每次都同时测一个国内地址。</strong>它丢包超过 3%，就说明是我家网络不稳，那次不算。这 24 次里，它一共丢了 不到 1%。</li>
+      <li><strong>ping 丢包不等于用不了。</strong>我那台 NTT 在电信上常丢一成左右，用 Claude、Codex 和看网页还是顺的；打游戏、视频通话没试过。</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>常见问题</h2>
+    <h3>美国 VPS 哪条线路晚上不丢包？</h3>
+    <p>看你家是哪家宽带。我家是电信，2026 年 12 月 28 日到 12 月 29 日每小时测一次，17 条里有 6 条从早上 9 点到半夜 12 点合计丢包不到 2%，晚上单看也不到 3%：ZoroCloud Titan（COGENT）、六六云 双向 4837、六六云 NTT 新 IP、ZoroCloud CNC 三网优化、六六云 三网 CN2 GIA、六六云 GTT。测的是商家公布的测试 IP。联通、移动的结果可能很不一样，下单前用本页的命令自己测。</p>
+    <h3>丢包多少算多？</h3>
+    <p>没有统一标准。我的看法是：接近 0 最好，晚上长期超过 5% 就要留意，最后以自己用着顺不顺为准。看网页、写代码对丢包没那么敏感，打游戏、视频通话更怕丢包。</p>
+    <h3>测试 IP 不丢包，买来的机器就不丢包吗？</h3>
+    <p>不一定。测试 IP 多半是机房的网关，只能看线路。买来的机器还受端口限速和同一台服务器上其他用户的影响，IP 类型也看不出来。买到后趁还能退款，再测一遍。</p>
+    <h3>为什么早上测不丢包，用起来还是卡？</h3>
+    <p>因为钟点不对。我家会丢包的那几条线路，3–8 点几乎不丢，0–1 点、10–23 点丢得多。晚上 9 点和工作日上午 10 点各测一次，才看得出来。</p>
+  </section>
+
+  <section>
+    <h2>相关页面</h2>
+    <ul>
+      <li><a href="vps-speed-test.html">买到以后怎么测速、看回程线路</a></li>
+      <li><a href="cheap-residential-ip-vps.html">便宜的住宅 IP VPS 有哪些？4 家 7 款对比</a></li>
+      <li><a href="novixlink-stock.html">NovixLink 实时库存</a></li>
+      <li><a href="666clouds.html">六六云的几条美国线路怎么选</a></li>
+      <li><a href="vps-first-24h.html">VPS 到手 24 小时内要检查什么</a></li>
+    </ul>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <p class="disclosure">📢 推广说明：本页的 NovixLink、六六云、ZoroCloud 链接为推广链接，通过它们购买作者会获得一定返佣，你的价格不变。测试结果来自作者家里的一条宽带，价格与库存以官网为准。</p>
+    <p class="disclosure">⚖️ 本项目仅用于学习、开发测试与合法的跨境办公用途，请遵守当地法律法规。</p>
+    <p>© 2026 AntiVPN · <a href="https://github.com/gkismet/antivpn" rel="noopener">GitHub</a></p>
+  </div>
+</footer>
+<script src="assets/multi-stock.js"></script>
+<script src="assets/site.js"></script>
+</body>
+</html>

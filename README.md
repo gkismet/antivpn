@@ -1,87 +1,39 @@
-# 🚀 AntiVPN - 一键自建高速节点 (Hysteria2 Brutal + VLESS-Reality + BBR)
+# AntiVPN：一条命令自建节点 (Hysteria2 Brutal + VLESS-Reality + BBR)
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 [![Platform](https://img.shields.io/badge/Platform-Ubuntu%20%7C%20Debian%20%7C%20CentOS%20%7C%20AlmaLinux-green.svg)]()
 [![Protocol](https://img.shields.io/badge/Protocol-Hysteria2%20%2B%20VLESS--Reality-orange.svg)]()
 [![Optimization](https://img.shields.io/badge/Acceleration-BBR%20%2B%20Brutal%20%2B%20UDP%20Hopping-purple.svg)]()
-[![YouTube Video](https://img.shields.io/badge/YouTube-完整实操视频教程-red?logo=youtube)](https://youtu.be/1YFYq-buko0)
+[![YouTube](https://img.shields.io/badge/YouTube-视频教程-red?logo=youtube)](https://youtu.be/QffpVL8yazw)
 
 **简体中文** | [English](README.en.md)
 
-> 专为 **外贸办公、科研检索、海外 AI 大模型开发（Antigravity、ChatGPT、Claude、Cursor）** 设计的轻量级自建节点工具。  
-> **真正小白化**：免自购域名、免配 SSL 证书、一键生成全平台可用配置！
-> 
-> 📺 **配套手把手视频教程**：[https://youtu.be/1YFYq-buko0](https://youtu.be/1YFYq-buko0)  
-> 🆕 **新版脚本教程（Hysteria2 + VLESS，12 分钟）**：[https://youtu.be/QffpVL8yazw](https://youtu.be/QffpVL8yazw)  
-> 🌐 **图文教程网站**：[https://lab.gkismet.com/antivpn/](https://lab.gkismet.com/antivpn/)  
-> 🔀 **脚本给的三条链接用哪条**：[https://lab.gkismet.com/antivpn/hysteria2-vless.html](https://lab.gkismet.com/antivpn/hysteria2-vless.html)  
-> 🖥️ **v2rayN TUN 模式设置（终端、Cursor 也走节点）**：[https://lab.gkismet.com/antivpn/tun-mode.html](https://lab.gkismet.com/antivpn/tun-mode.html)
+> 一条命令，把一台新 VPS 装成只有你自己用的节点。不用买域名，不用配证书，装完直接给出导入链接和二维码，Windows、macOS、iOS、安卓的常用客户端都能用。
+>
+> 适合外贸办公、科研检索、用 AI 工具做开发的人。
 
 ---
 
-## 🎁 第一步：准备一台 VPS（3 分钟选好）
+## ⚡ 快速开始
 
-自建独享节点最重要的一步是拥有一台干净、稳定的海外 VPS。我自己视频里用的是 **NovixLink 原生双 ISP 住宅 IP**：
+**1. 准备一台海外 VPS**，系统选 **Debian 12 或 Ubuntu 22.04 / 24.04**。还没有的话，看下面的[怎么选 VPS](#vps)。
 
-### 👉 [点击前往 NovixLink 购买（支持支付宝 / 微信）](https://lab.gkismet.com/antivpn/go.html?f=gh_readme)
-
-🛠 **买了不会装？** 通过上面链接买的 NovixLink VPS，可以在 Telegram 私信 [@tala_alicia](https://t.me/tala_alicia)（先发订单截图核对），免费帮你装好。说明见 <https://lab.gkismet.com/antivpn/guide.html#help>  
-
-📊 **实时库存 + 三条线路详细对比**：<https://lab.gkismet.com/antivpn/plans.html>  
-📦 **全部 8 条线路每日库存**：<https://lab.gkismet.com/antivpn/novixlink-stock.html>  
-🔍 **NovixLink 怎么样？我的实测测评（IPQuality 检测结果）**：<https://lab.gkismet.com/antivpn/review.html>  
-🧪 **IP 纯净度怎么检测、结果怎么读**：<https://lab.gkismet.com/antivpn/ip-check.html>  
-⏰ **NovixLink 每天几点补货、怎么抢（每天更新的时间表）**：<https://lab.gkismet.com/antivpn/novixlink-restock.html>  
-📈 **每天补货数据下载（CSV，7 条线路，可引用）**：<https://lab.gkismet.com/antivpn/novixlink-restock.html#data>  
-📡 **NTT 线路怎么样：配置价格、IP 实测、上架和卖完时间**：<https://lab.gkismet.com/antivpn/novixlink-ntt.html>  
-💰 **CG 线路怎么样：最便宜的住宅 IP 线路，配置价格、适合谁、库存记录**：<https://lab.gkismet.com/antivpn/novixlink-cg.html>  
-📶 **GTT 线路怎么样：和 NTT 差在哪、最近 8 天几点上架几点卖完**：<https://lab.gkismet.com/antivpn/novixlink-gtt.html>  
-🔀 **静态住宅代理（ISP 代理）和住宅 IP VPS 有什么区别**：<https://lab.gkismet.com/antivpn/isp-proxy-vs-vps.html>  
-🧩 **ChatGPT 一直让验证你是真人怎么办**：<https://lab.gkismet.com/antivpn/chatgpt-verify-loop.html>  
-🤖 **Claude 用住宅 IP VPS 行不行：一个月的记录和 3 步自测**：<https://lab.gkismet.com/antivpn/claude-residential-ip.html>  
-📖 **双 ISP、住宅 IP、家宽 IP、原生 IP、广播 IP 是什么意思**：<https://lab.gkismet.com/antivpn/ip-terms.html>  
-🛒 **跨境电商卖家（亚马逊 / TikTok Shop / Etsy）怎么选住宅 IP 线路，哪些用法条款不允许**：<https://lab.gkismet.com/antivpn/cross-border-ecommerce.html>  
-🏠 **Cox / Beanfield 家宽 IP 线路和住宅 IP 线路差在哪**：<https://lab.gkismet.com/antivpn/novixlink-cox.html>  
-🏷️ **NovixLink 有优惠码吗、怎么买更便宜**：<https://lab.gkismet.com/antivpn/novixlink-coupon.html>  
-🚧 **Gemini / Antigravity 提示当前国家不支持、Access Denied 怎么排查**：<https://lab.gkismet.com/antivpn/ai-access-denied.html>  
-🎬 **机房 IP 还是住宅 IP 怎么选：三类线路对比（6 分钟视频）**：<https://youtu.be/JHAcL7I3fZg>  
-🔔 **补货提醒 Telegram 频道**（NTT / GTT / IDC / CG 每天首批上架时自动推送，非官方，含推广链接）：<https://t.me/novixlink_restock>
-
-**不知道选哪个？直接照抄：**
-
-| 你的情况 | 推荐套餐 | 配置 | 月付价格 |
-| :--- | :--- | :--- | :--- |
-| 预算最低、不看重大陆晚高峰速度 | **LAX-BGP Lite 轻量版**（CG 线路） | 1 核 / 768MB / 10GB SSD / 1Gbps / 每月 1000GB | **$5.99 CAD**（约 ¥30）· 12 月起也经常售罄 |
-| 流量用得多 | LAX-BGP Basic 基础版（CG 线路） | 1 核 / 1GB / 10GB SSD / 1.25Gbps / 每月 2000GB | $9.99 CAD（约 ¥50）· 同上 |
-| 人在中国大陆、看重晚高峰速度 | LAX-CUPN / CUPG Lite（NTT / GTT 线路） | 1 核 / 768MB / 10GB SSD / 100Mbps / 每月 500GB | $7.99 CAD（约 ¥40）· 平时多为售罄，最近每天下午补货（多数日子在北京时间 13:10 到 13:20） |
-
-> 📦 **这三类套餐平时多为售罄**，下单前先看[每日库存](https://lab.gkismet.com/antivpn/novixlink-stock.html)，那里也列了当天有货的其他线路。
-
-> ⚠️ **CG 线路没有中国大陆线路优化**，大陆直连在晚高峰可能偏慢；NTT / GTT 线路回程走联通 9929 + 移动 CMIN2，但经常售罄：按公开的库存监测数据，2026-11-29 到 12-23 这 25 天，美国线路有 21 天首批在北京时间 13:10 到 13:21 之间上架，快的时候 1 分钟就卖完，卖完后常有零星再上架（[时间表和数据来源](https://lab.gkismet.com/antivpn/novixlink-restock.html#pattern)，这是过去的记录，不是官方时间表）。**想抢到就提前 [注册账号](https://lab.gkismet.com/antivpn/go.html?f=gh_prereg) 并保持登录**（推广链接），官网的「预订补货」也要登录后才能点。价格为 2026-12-03 官网信息，以官网为准。
-
-> 💡 系统选 **Debian 12 或 Ubuntu 22.04/24.04**，开机后用 SSH 登录，复制下方一行命令即可。
-
-> 🌟 **为什么选【原生双 ISP 住宅 IP】而不是普通机房 VPS？**<br>
-> 普通机房 VPS（数据中心 IP）在 OpenAI、Claude、Google 等平台的风控里更容易触发验证码、Access Denied 甚至封号。<br>
-> 住宅 IP 在主流 IP 数据库中通常被识别为家庭宽带，风控友好度明显更高（实测截图见视频）。适合外贸、AI 开发与跨国办公。
-
-> 📢 **推广说明**：上方 NovixLink 链接为推广链接，通过它购买我会获得一定返佣，你的价格不变。这是维护本项目和持续更新视频的主要动力，感谢支持 🙏
-
----
-
-## ⚡ 极速一键安装
-
-通过 SSH 连接到你的 VPS 之后，只需复制并粘贴以下整行命令运行：
+**2. 用 SSH 登录**，复制这一行运行：
 
 ```bash
 bash <(curl -fsSL https://raw.githubusercontent.com/gkismet/antivpn/main/install.sh)
 ```
-*(注：如果使用自建仓库，请将上方链接中的用户名替换为你的 GitHub 用户名)*
 
-### 脚本全自动为你完成：
+**3. 把屏幕上的链接导入客户端。** 三条链接用哪条，看[这篇说明](https://lab.gkismet.com/antivpn/hysteria2-vless.html)。
+
+脚本只有一个文件，要用 root 运行，建议先看一遍 [`install.sh`](install.sh) 再装。
+
+📺 跟着视频做：[新版脚本教程，12 分钟](https://youtu.be/QffpVL8yazw) · 📖 看图文：[部署教程](https://lab.gkismet.com/antivpn/guide.html)
+
+### 脚本做了什么
 1. **Linux 内核与缓冲区深度调优**：自动开启 `BBR + fq`、开启 `tcp_fastopen=3`、关闭空闲慢启动退化（`tcp_slow_start_after_idle=0`），并将 TCP/UDP 读写缓冲上限拉至 **64MB**，专为 QUIC/Hysteria2 高并发抗丢包优化。
 2. **双协议同端口极速引擎（官方最新版 Xray-core 26.x+）**：
-   - **主力通道 — Hysteria2 + Brutal (`100 Mbps`)**：基于 QUIC 多路复用保持热连接，省去每次请求的 TCP/TLS 跨洋握手等待（实测美西节点 TLS 握手从 ~1.0s 降至 **0.17~0.19s**），晚高峰电信国际出口丢包场景下仍可稳定跑出几倍吞吐；内置 EC 证书并自动计算 **`pinSHA256`** 指纹。
+   - **主力通道 — Hysteria2 + Brutal (`100 Mbps`)**：基于 QUIC 多路复用保持热连接，省去每次请求的 TCP/TLS 跨洋握手等待（实测美西节点 TLS 握手从约 1.0 秒降到 **0.17 到 0.19 秒**），线路丢包时，掉速通常比普通 TCP 少；内置 EC 证书并自动计算 **`pinSHA256`** 指纹。
    - **晚高峰防 QoS — `nftables` UDP 端口跳跃 (`20000-50000`)**：自动配置 `nftables`（或 `iptables`）将 `20000-50000` UDP 流量重定向到主端口，降低单一 UDP 端口在高峰期被运营商限速的概率。
    - **备用通道 — VLESS + XTLS-Reality**：真实合法大厂 TLS 伪装，保留作全客户端兼容备用。
    - **纯 IPv4 自动识别**：自动探测公网 IPv6 状态，无 IPv6 时默认启用 `UseIPv4`，消除 Xray 尝试无效 AAAA 解析导致的延迟卡顿。
@@ -133,6 +85,33 @@ vpn
 - 查看当前节点链接、二维码与客户端导入指引
 - 单独检查并应用 BBR + 64MB 内核网络调优
 - 重启 AntiVPN 核心服务 / 一键彻底卸载清理
+
+---
+
+<a id="vps"></a>
+
+## 🖥️ 怎么选 VPS
+
+> 📢 **先说清楚：** 下面的 NovixLink 链接是推广链接，你通过它购买，我有返佣，你的价格不变。我自己买过、在用的只有它的 NTT 线路。
+
+👉 **[去 NovixLink 官网（推广链接）](https://lab.gkismet.com/antivpn/go.html?f=gh_readme)** · [现在哪款有货（实时）](https://lab.gkismet.com/antivpn/novixlink-stock.html) · [我的测评](https://lab.gkismet.com/antivpn/review.html)
+
+| 你的情况 | 线路 | 配置 | 月付 |
+| :--- | :--- | :--- | :--- |
+| 人在中国大陆，直接连 | NTT / GTT 线路 Lite（LAX-CUPN / LAX-CUPG） | 1 核 / 768MB / 10GB，100Mbps，每月 500GB | $7.99 CAD（约 ¥40） |
+| 预算最低，人在海外或已有加速线路 | CG 线路 Lite（LAX-BGP） | 1 核 / 768MB / 10GB，1Gbps，每月 1000GB | $5.99 CAD（约 ¥30） |
+| 流量用得多 | CG 线路 Basic（LAX-BGP） | 1 核 / 1GB / 10GB，1.25Gbps，每月 2000GB | $9.99 CAD（约 ¥50） |
+
+- **这几款官网写明是美国住宅 IP。** 能不能用某个网站，还要看账号、所在地区和平台规则，IP 类型保证不了什么。
+- **NTT、GTT 回程有大陆优化，CG 没有。**
+- **它们常常售罄。** 按公开监测，2026-11-29 到 12-28 有完整记录的 28 天里，25 天第一批在北京时间 13:08 到 13:21 上架，NTT Lite 一半日子 7 分钟左右就卖完，卖完后一小时内多半还会再上。想抢就提前[注册账号（推广链接）](https://lab.gkismet.com/antivpn/go.html?f=gh_prereg)并保持登录。这是过去的记录，不是官方时间表。
+- **不想守着刷：** 订阅 [Telegram 补货提醒](https://t.me/novixlink_restock)（免费，非官方，消息里含推广链接）。
+- **付款前先测线路。** 同一条线路，早上和晚上能差很多。[17 条美国线路每小时实测](https://lab.gkismet.com/antivpn/us-vps-line-test.html)里有一条命令，40 秒左右测完你家到每条线路的延迟和丢包。
+- **买了不会装？** 通过上面的链接购买，可以在 Telegram 私信 [@tala_alicia](https://t.me/tala_alicia)（先发订单截图），[免费帮你装](https://lab.gkismet.com/antivpn/guide.html#help)。
+
+价格是 2026-12-28 核对的，以官网为准。
+
+**常用的几篇：** [几点补货、怎么抢](https://lab.gkismet.com/antivpn/novixlink-restock.html) · [几家便宜住宅 IP 横评](https://lab.gkismet.com/antivpn/cheap-residential-ip-vps.html) · [住宅 IP、双 ISP、原生 IP 是什么意思](https://lab.gkismet.com/antivpn/ip-terms.html) · [检测你的 IP](https://lab.gkismet.com/antivpn/ip-check.html) · [v2rayN 开 TUN 模式](https://lab.gkismet.com/antivpn/tun-mode.html) · [全部文章](https://lab.gkismet.com/antivpn/)
 
 ---
 

@@ -1,0 +1,242 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI 写完的网站怎么放到自己的 VPS 上线？6 步，从连上服务器到域名打开（2026-12）</title>
+<meta name="description" content="用 AI 写完网站，本地能打开，别人打不开？先分清要不要买 VPS：纯网页用免费托管就行，有后端、数据库的才要服务器。再按 6 步做：连上、装 Caddy、上传、用 IP 打开、绑域名自动出 HTTPS、让程序一直跑。附命令和报错对照。">
+<link rel="canonical" href="https://lab.gkismet.com/antivpn/deploy-website-vps.html">
+<meta property="og:title" content="AI 写完的网站，怎么放到自己的 VPS 上线？">
+<meta property="og:description" content="先看要不要买服务器，再按 6 步做。命令可以直接复制，附报错对照。">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://lab.gkismet.com/antivpn/deploy-website-vps.html">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<meta property="og:image" content="https://lab.gkismet.com/antivpn/assets/og-guide.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:site_name" content="AntiVPN">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="assets/style.css">
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "Article", "headline": "AI 写完的网站怎么放到自己的 VPS 上线？6 步，从连上服务器到域名打开", "inLanguage": "zh-CN", "datePublished": "2026-12-29", "dateModified": "2026-12-29", "author": {"@type": "Organization", "name": "AntiVPN"}, "mainEntityOfPage": "https://lab.gkismet.com/antivpn/deploy-website-vps.html", "image": "https://lab.gkismet.com/antivpn/assets/og-guide.jpg"}
+</script>
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "AI 写的网站一定要买 VPS 吗？", "acceptedAnswer": {"@type": "Answer", "text": "不一定。只有 HTML、CSS、JS 的纯网页，用 GitHub Pages 这类免费托管就行。有后端程序、数据库、定时任务，或者要一直运行的，才需要自己的服务器。"}}, {"@type": "Question", "name": "放网站要买住宅 IP 吗？", "acceptedAnswer": {"@type": "Answer", "text": "不用。住宅 IP 贵在 IP 类型，访客打开你的网站时看不出区别。机房 IP 便宜，也更少断货，放网站选它就够。"}}, {"@type": "Question", "name": "768MB 内存够用吗？", "acceptedAnswer": {"@type": "Answer", "text": "静态网页和小型 Node、Python 程序一般够。要跑 MySQL、打包大项目或者开好几个程序，选 2GB 以上。打包这一步放在自己电脑上做，服务器会轻松很多。"}}, {"@type": "Question", "name": "没有域名能用吗？", "acceptedAnswer": {"@type": "Answer", "text": "能，用 http://服务器IP 就能打开，适合自己先看效果。但浏览器会提示不安全，给别人用还是绑一个域名，Caddy 会自动申请 HTTPS 证书。"}}, {"@type": "Question", "name": "为什么打开是 502？", "acceptedAnswer": {"@type": "Answer", "text": "502 说明 Caddy 在，后面的程序没在跑，或者端口对不上。先运行 systemctl status myapp 看程序状态，再用 journalctl -u myapp -n 50 看报错，把报错贴给 AI 改。"}}]}
+</script>
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap">
+    <a class="logo" href="./">Anti<span>VPN</span></a>
+    <nav class="nav">
+      <a href="./">首页</a>
+      <a href="novixlink-stock.html">实时库存</a>
+      <a href="plans.html">选 VPS</a>
+      <a href="review.html">测评</a>
+      <a href="guide.html">部署教程</a>
+      <a href="faq.html">常见问题</a>
+      <a href="my-vps.html">我的 VPS</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="hero">
+    <h1>AI 写完的网站，怎么放到自己的 VPS 上线？</h1>
+    <p class="lead">一句话：<strong>连上服务器 → 装 Caddy → 上传文件 → 用 IP 打开 → 绑域名 → 让程序一直跑</strong>。只有网页的做到第 5 步就完了。</p>
+    <p class="note">下面的命令在全新的 Debian 12、Debian 13 和 Ubuntu 24.04 上从头跑过一遍（内存限制成 768MB，和入门款一样）。证书那一步没有用真域名测，照 Caddy 官方文档写。本页含推广链接。</p>
+  </section>
+
+  <section>
+    <h2 id="need">先看你要不要买服务器</h2>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>你的项目</th><th>放哪里</th></tr></thead>
+        <tbody>
+          <tr><td>只有 HTML、CSS、JS，打开就是网页</td><td><strong>不用买</strong>。GitHub Pages 这类免费托管就行（GitHub 规定不能拿它做网店或收费软件）</td></tr>
+          <tr><td>有后端程序、数据库、登录、定时任务</td><td>要一台一直开着的服务器，也就是 VPS</td></tr>
+          <tr><td>机器人、爬数据之类要一直跑的小程序</td><td>也是 VPS。大规模抓取多数商家不允许，先看条款</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>分不清就把项目文件夹给 AI，问一句：<strong>「这个项目是纯静态的，还是需要后端一直运行？」</strong></p>
+  </section>
+
+  <section>
+    <h2 id="buy">买哪种：机房 IP 就够</h2>
+    <p>放网站<strong>不需要住宅 IP</strong>，访客看不出区别。买便宜的机房 IP，入门款是 1 核 768MB、10GB 硬盘，放一个小网站够用；要装数据库或者跑好几个程序，选 2GB 内存以上的。</p>
+    <div data-pick="ddos:Lite,idc:Lite"><p class="muted">正在查现在有没有货…</p></div>
+    <details><summary>看两条机房线路的全部档位</summary><div data-stock="ddos,idc"></div></details>
+    <p class="muted">NovixLink 的政策（10-17 版，2026-12-28 读）没有禁止放网站，端口默认开放，只有直接发邮件用的 25 和 2525 不开。要发邮件就用邮件服务商的接口。系统选 Debian 12 或 13。</p>
+  </section>
+
+  <section>
+    <h2 id="s1">第 1 步：连上服务器</h2>
+    <p>在自己电脑上打开终端（Windows 用 PowerShell），把 IP 和端口换成商家发给你的：</p>
+    <pre><code>ssh root@服务器IP -p 22</code></pre>
+    <p>第一次会问 yes/no，输入 <code>yes</code>，再粘贴密码。输密码时屏幕上不显示，是正常的。</p>
+  </section>
+
+  <section>
+    <h2 id="s2">第 2 步：装 Caddy</h2>
+    <p>Caddy 负责把网页发给访客，还会自动申请 HTTPS 证书，比 Nginx 少配很多东西。整段复制，在<strong>服务器</strong>里粘贴：</p>
+    <pre><code>apt update &amp;&amp; apt install -y curl gpg debian-keyring debian-archive-keyring apt-transport-https
+curl -1sLf 'https://dl.cloudsmith.io/public/caddy/stable/gpg.key' | gpg --dearmor -o /usr/share/keyrings/caddy-stable-archive-keyring.gpg
+curl -1sLf 'https://dl.cloudsmith.io/public/caddy/stable/debian.deb.txt' &gt; /etc/apt/sources.list.d/caddy-stable.list
+chmod o+r /usr/share/keyrings/caddy-stable-archive-keyring.gpg /etc/apt/sources.list.d/caddy-stable.list
+apt update &amp;&amp; apt install -y caddy
+mkdir -p /var/www</code></pre>
+  </section>
+
+  <section>
+    <h2 id="s3">第 3 步：上传网站文件</h2>
+    <p>先让 AI 把项目打包，一般会得到一个 <code>dist</code> 文件夹（有的叫 <code>build</code> 或 <code>out</code>，改成 <code>dist</code> 再传）。然后在<strong>自己电脑</strong>上，先进到项目文件夹，再运行：</p>
+    <pre><code>scp -P 22 -r dist root@服务器IP:/var/www/</code></pre>
+    <p>注意这里的 <code>-P</code> 是大写。<strong>别把 <code>.env</code>、密钥和 <code>.git</code> 放进 dist</strong>，里面的东西谁都能下载。</p>
+  </section>
+
+  <section>
+    <h2 id="s4">第 4 步：先用 IP 打开看看</h2>
+    <p>回到<strong>服务器</strong>，粘贴：</p>
+    <pre><code>cat &gt; /etc/caddy/Caddyfile &lt;&lt;'EOF'
+:80 {
+    root * /var/www/dist
+    encode gzip
+    try_files {path} /index.html
+    file_server
+}
+EOF
+systemctl reload-or-restart caddy</code></pre>
+    <p>浏览器打开 <code>http://服务器IP</code>，能看见网站就对了。打不开看<a href="#err">下面的对照表</a>。</p>
+  </section>
+
+  <section>
+    <h2 id="s5">第 5 步：绑域名，自动出 HTTPS</h2>
+    <ol>
+      <li>在买域名的地方加一条 <strong>A 记录</strong>，指向服务器 IP。用 Cloudflare 的，先把小云朵点成灰色。</li>
+      <li>在自己电脑上 <code>ping 你的域名</code>，显示的是服务器 IP 再往下做。</li>
+      <li>把下面的 <code>example.com</code> 换成你的域名，在服务器里粘贴：</li>
+    </ol>
+    <pre><code>sed -i 's/^:80 {/example.com {/' /etc/caddy/Caddyfile
+systemctl reload-or-restart caddy</code></pre>
+    <p>等几十秒，打开 <code>https://你的域名</code>。证书由 Caddy 自动申请、自动续期，前提是 80 和 443 端口都能从外面连上。</p>
+    <p><strong>只有网页的，到这里就做完了。</strong>以后改了网站，重新做一次第 3 步就行。</p>
+  </section>
+
+  <section>
+    <h2 id="s6">第 6 步：有后端的，让程序一直跑</h2>
+    <p>以 Node 项目为例，启动文件是 <code>server.js</code>，端口 3000。先在<strong>自己电脑</strong>上把项目传上去，<strong>传之前删掉 <code>node_modules</code></strong>：</p>
+    <pre><code>scp -P 22 -r myapp root@服务器IP:/opt/</code></pre>
+    <p>在<strong>服务器</strong>里装 Node 和依赖：</p>
+    <pre><code>curl -fsSL https://deb.nodesource.com/setup_24.x | bash -
+apt install -y nodejs
+cd /opt/myapp &amp;&amp; npm install --omit=dev
+chown -R www-data:www-data /opt/myapp</code></pre>
+    <p>做成服务。这样关掉终端、重启机器、程序崩了，它都会自己起来：</p>
+    <pre><code>cat &gt; /etc/systemd/system/myapp.service &lt;&lt;'EOF'
+[Unit]
+Description=my app
+After=network.target
+
+[Service]
+User=www-data
+WorkingDirectory=/opt/myapp
+Environment=NODE_ENV=production
+Environment=PORT=3000
+ExecStart=/usr/bin/node server.js
+Restart=always
+RestartSec=3
+
+[Install]
+WantedBy=multi-user.target
+EOF
+systemctl daemon-reload
+systemctl enable --now myapp</code></pre>
+    <p>最后让域名指到程序（<code>example.com</code> 换成你的）：</p>
+    <pre><code>cat &gt; /etc/caddy/Caddyfile &lt;&lt;'EOF'
+example.com {
+    encode gzip
+    reverse_proxy 127.0.0.1:3000
+}
+EOF
+systemctl reload-or-restart caddy</code></pre>
+    <p>程序只监听 <code>127.0.0.1</code>，别人就只能从域名进来，不能绕过去直接连 3000 端口。</p>
+    <p>上面这份配置会替换第 5 步那份，所有访问都交给程序。如果你的项目是<strong>网页一份、后端一份</strong>，把两份配置一起发给 AI，让它合成一份。</p>
+    <h3 id="ask">不是 Node，或者看不懂？把这段发给 AI</h3>
+    <pre><code>我要把这个项目放到一台 Debian 服务器上，内存 768MB，已经装好 Caddy。
+请先看项目，然后告诉我：
+1. 哪些要在我电脑上打包，哪些文件要上传，哪些不能上传
+2. 程序只监听 127.0.0.1，端口用 3000
+3. 给我一个 systemd 服务文件，用 www-data 运行，崩了自动重启
+4. 数据存在哪个文件夹，怎么备份到我电脑上
+命令一段一段给，每段说明在哪台机器上运行。</code></pre>
+  </section>
+
+  <section>
+    <h2 id="err">打不开？按这个查</h2>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>看到什么</th><th>多半是</th><th>怎么办</th></tr></thead>
+        <tbody>
+          <tr><td>一直转圈，连不上</td><td>端口没开，或 Caddy 没起来</td><td>服务器里运行 <code>systemctl status caddy</code>；有「安全组」的商家，去后台放行 80 和 443</td></tr>
+          <tr><td>404，或者一片空白</td><td>文件传错了位置</td><td>运行 <code>ls /var/www/dist</code>，要能直接看到 <code>index.html</code></td></tr>
+          <tr><td>502</td><td>后端程序没在跑，或端口不对</td><td><code>systemctl status myapp</code>，再看 <code>journalctl -u myapp -n 50</code></td></tr>
+          <tr><td>证书报错</td><td>域名还没指过来</td><td>先 <code>ping</code> 域名核对 IP；再看 <code>journalctl -u caddy -n 50</code></td></tr>
+          <tr><td>改了网站，看到的还是旧的</td><td>浏览器存了旧文件</td><td>按 Ctrl+F5 强制刷新</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>看不懂报错，就把整段贴给 AI。<strong>贴之前删掉密码、密钥和服务器 IP。</strong></p>
+  </section>
+
+  <section>
+    <h2 id="after">上线以后别忘了两件事</h2>
+    <ul>
+      <li><strong>备份。</strong>数据只存在一台机器上，忘了续费或者手滑就没了。每周把数据文件夹 <code>scp</code> 回自己电脑一次。</li>
+      <li><strong>更新系统。</strong>每月在服务器里运行一次 <code>apt update &amp;&amp; apt upgrade -y</code>。</li>
+    </ul>
+    <p>怕忘了续费，可以记进<a href="my-vps.html">「我的 VPS」</a>，到期前手机会提醒。</p>
+  </section>
+
+  <section>
+    <h2>常见问题</h2>
+    <h3>AI 写的网站一定要买 VPS 吗？</h3>
+    <p>不一定。只有 HTML、CSS、JS 的纯网页，用 GitHub Pages 这类免费托管就行。有后端程序、数据库、定时任务，或者要一直运行的，才需要自己的服务器。</p>
+    <h3>放网站要买住宅 IP 吗？</h3>
+    <p>不用。住宅 IP 贵在 IP 类型，访客打开你的网站时看不出区别。机房 IP 便宜，也更少断货，放网站选它就够。</p>
+    <h3>768MB 内存够用吗？</h3>
+    <p>静态网页和小型 Node、Python 程序一般够。要跑 MySQL、打包大项目或者开好几个程序，选 2GB 以上。打包这一步放在自己电脑上做，服务器会轻松很多。</p>
+    <h3>没有域名能用吗？</h3>
+    <p>能，用 http://服务器IP 就能打开，适合自己先看效果。但浏览器会提示不安全，给别人用还是绑一个域名，Caddy 会自动申请 HTTPS 证书。</p>
+    <h3>为什么打开是 502？</h3>
+    <p>502 说明 Caddy 在，后面的程序没在跑，或者端口对不上。先运行 systemctl status myapp 看程序状态，再用 journalctl -u myapp -n 50 看报错，把报错贴给 AI 改。</p>
+  </section>
+
+  <section>
+    <h2>来源</h2>
+    <ul>
+      <li>Caddy 官方文档（2026-12-28 读）：<a href="https://caddyserver.com/docs/install" rel="noopener" target="_blank">安装</a>、<a href="https://caddyserver.com/docs/automatic-https" rel="noopener" target="_blank">自动 HTTPS</a></li>
+      <li>GitHub 官方文档（2026-12-28 读）：<a href="https://docs.github.com/en/pages/getting-started-with-github-pages/github-pages-limits" rel="noopener" target="_blank">GitHub Pages 的限制</a></li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>相关页面</h2>
+    <ul>
+      <li><a href="novixlink-idc.html">机房 IP 的两条线路怎么选</a></li>
+      <li><a href="vps-first-24h.html">VPS 买到后，24 小时内先查这 6 样</a></li>
+      <li><a href="idc-vs-residential.html">机房 IP 还是住宅 IP？</a></li>
+      <li><a href="claude-code-guide.html">Claude Code 新手入门</a></li>
+    </ul>
+  </section>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <p class="disclosure">📢 推广说明：本站的 NovixLink、六六云链接为推广链接，通过它们购买作者会获得一定返佣，你的价格不变。本文的价格、库存和补货时间是作者在所注日期看到或查到的状态，以官网为准。</p>
+    <p class="disclosure">⚖️ 本项目仅用于学习、开发测试与合法的跨境办公用途，请遵守当地法律法规。</p>
+    <p>© 2026 AntiVPN · <a href="https://github.com/gkismet/antivpn" rel="noopener">GitHub</a></p>
+  </div>
+</footer>
+<script src="assets/site.js"></script>
+</body>
+</html>

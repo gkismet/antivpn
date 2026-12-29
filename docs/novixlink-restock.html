@@ -20,7 +20,7 @@
 <script>/* 先查库存，不等脚本下完 */try{window.liveEarly=fetch('https://stockping.meowvps.com/v1/products?merchant=novix',{cache:'no-store'});liveEarly.catch(function(){});window.sjEarly=fetch('stock.json',{cache:'no-cache'});sjEarly.catch(function(){})}catch(e){}</script>
 <link rel="stylesheet" href="assets/style.css">
 <script type="application/ld+json">
-{"@context": "https://schema.org", "@type": "Article", "headline": "NovixLink 几点补货？NTT / GTT / IDC 每天补货时间表和怎么抢", "inLanguage": "zh-CN", "datePublished": "2026-12-01", "dateModified": "2026-12-25", "author": {"@type": "Organization", "name": "AntiVPN"}, "mainEntityOfPage": "https://lab.gkismet.com/antivpn/novixlink-restock.html", "image": "https://lab.gkismet.com/antivpn/assets/og-guide.jpg"}
+{"@context": "https://schema.org", "@type": "Article", "headline": "NovixLink 几点补货？NTT / GTT / IDC 每天补货时间表和怎么抢", "inLanguage": "zh-CN", "datePublished": "2026-12-01", "dateModified": "2026-12-29", "author": {"@type": "Organization", "name": "AntiVPN"}, "mainEntityOfPage": "https://lab.gkismet.com/antivpn/novixlink-restock.html", "image": "https://lab.gkismet.com/antivpn/assets/og-guide.jpg"}
 </script>
 <script type="application/ld+json">
 {"@context": "https://schema.org", "@type": "Dataset", "name": "NovixLink 每天补货记录（7 条线路，北京时间）", "alternateName": "NovixLink VPS daily restock log", "description": "NovixLink 7 条 VPS 线路从 2026-11-29 起每天的首次上架时间、最后卖完时间、上架次数和补过货的套餐数，由公开库存监测的上下架记录汇总。监测中断的日子标为不完整。", "url": "https://lab.gkismet.com/antivpn/novixlink-restock.html#data", "inLanguage": ["zh-CN", "en"], "creator": {"@type": "Organization", "name": "AntiVPN", "url": "https://lab.gkismet.com/antivpn/"}, "isBasedOn": "https://stockping.meowvps.com/", "isAccessibleForFree": true, "temporalCoverage": "2026-11-29/2026-12-27", "dateModified": "2026-12-28", "variableMeasured": ["first restock time", "last sold-out time", "restock events", "plans restocked"], "distribution": [{"@type": "DataDownload", "encodingFormat": "text/csv", "contentUrl": "https://lab.gkismet.com/antivpn/data/novixlink-restock.csv"}]}
@@ -45,13 +45,13 @@
 <main class="wrap">
   <section class="hero">
     <h1>NovixLink 几点补货？怎么抢？</h1>
-    <p class="lead">NovixLink（诺联主机）的 NTT、GTT 住宅 IP 线路和 IDC 线路，上午和晚上看多半是「全部售罄」，其实几乎每天下午都补货（个别日子某条线路没补）。更新于 <strong>2026-12-27</strong>。</p>
+    <p class="lead">NovixLink（诺联主机）的 NTT、GTT 住宅 IP 线路和 IDC 线路，上午和晚上看多半是「全部售罄」，其实几乎每天下午都补货（个别日子某条线路没补）。更新于 <strong>2026-12-29</strong>。</p>
     <div data-stock-now="restockpage"><p class="muted">正在查 NTT、GTT 现在有没有货…</p></div>
     <p><strong>没赶上的话，记住这 4 条：</strong></p>
     <ul>
-      <li><strong>几点守：北京时间 13:10 开始刷。</strong>按 2026-11-29 到 12-23 这 25 天的公开监测记录，21 天首批在 13:10 到 13:21 之间上架。另外 4 天是 12-05 的 14:26、12-06 的 13:41、12-14 的 12:05，以及监测中断、没有完整记录的 12-20。</li>
-      <li><strong>看到售罄先别走，等几分钟再刷。</strong>最便宜的 Lite 档，NTT 有卖完记录的 20 天里，19 天在首次卖完后一小时内又上架过；GTT 是 23 天里的 22 天。一半在 3 分钟左右就回来了，但也只挂 3 分钟左右（11-28 到 12-21 的监测记录）。过了 14:30 机会就少了，见<a href="#chance">几点打开还来得及</a>。</li>
-      <li><strong>提前注册、登录，想好买哪档。</strong>GTT 的 Lite 首批一半日子 6 分钟左右就没了，NTT 的 Lite 是 12 分钟左右，到时候再注册多半来不及。<strong>Lite 没了就看 Basic：</strong>两档都上架的 19 天里，有 18 天 NTT 的 Basic（$12.99）首批比 Lite 晚卖完，一半日子能挂 26 分钟左右；GTT 的 Basic 是 10 分钟左右（11-29 到 12-23 的监测记录）。🎬 <a href="https://youtu.be/xjfI0-SFdBs" rel="noopener" target="_blank">36 秒短片版</a>。</li>
+      <li><strong>几点守：北京时间 13:05 先把网页开着，13:08 开始刷。</strong>按 2026-11-29 到 12-28 的公开监测记录，有完整记录的 28 天里，25 天首批在 13:08 到 13:21 之间上架：12-28 最早，13:08 就来了，其余都在 13:11 以后。另外 3 天是 12-05 的 14:26、12-06 的 13:41、12-14 的 12:05（12-20、12-24 监测中断，不算）。</li>
+      <li><strong>看到售罄先别走，等几分钟再刷。</strong>最便宜的 Lite 档，NTT 有卖完记录的 24 天里，23 天在首次卖完后一小时内又上架过；GTT 是 28 天里的 25 天。一半在 3 分钟左右就回来了，但也只挂 3 到 5 分钟（11-29 到 12-28 的监测记录）。过了 14:30 机会就少了，下午 4 点以后更少：11-29 到 12-27 有完整记录的 27 天里，只有 5 天又上架过。12-28 是例外，16:35 到 17:25 补了 10 批。不想一直守，就开 <a href="https://t.me/novixlink_restock" rel="noopener" target="_blank">Telegram 补货提醒</a>（免费，非官方，消息里含推广链接）。每个钟点的机会见<a href="#chance">几点打开还来得及</a>。</li>
+      <li><strong>提前注册、登录，想好买哪档。</strong>GTT 的 Lite 首批一半日子 5 分钟左右就没了，NTT 的 Lite 是 7 分钟左右；最近更快，12-25 到 12-28 这四天，NTT 的 Lite 有三天不到 2 分钟就卖完。到时候再注册多半来不及。<strong>Lite 没了就看 Basic：</strong>两档都上架的 23 天里，有 21 天 NTT 的 Basic（$12.99）首批比 Lite 晚卖完，一半日子能挂 21 分钟左右；GTT 的 Basic 是 15 分钟左右（11-29 到 12-28 的监测记录）。🎬 <a href="https://youtu.be/DJmKCGlwARY" rel="noopener" target="_blank">30 天补货记录，不到 2 分钟看完</a>。</li>
       <li><strong>不想守着刷，就开提醒。</strong>我做的 <a href="https://t.me/novixlink_restock" rel="noopener" target="_blank">Telegram 补货频道</a>免费，一般在监测到上架后一分钟内推送（个人维护，非官方，消息里含推广链接）。在电脑前等的话，也可以打开<a href="novixlink-stock.html">库存页</a>点「有货时响铃」，再选要等的线路（NTT、GTT、CG、IDC、德国），一上架就会连着响，最多 1 分钟（页面别关，电脑别静音、别休眠）。没有 Telegram 的，可以<a href="#email">开官网的邮件提醒</a>。</li>
     </ul>
     <p class="muted">这是过去的记录，不是官方时间表。下面有每天的时间表、数据来源和准备清单。</p>
@@ -175,7 +175,7 @@
   <section>
     <h2 id="how">怎么抢</h2>
     <ul>
-      <li>13:05 前登录好官网，打开想买的商品页；13:10 起刷新。13:20 还没上架别走：12-05、12-06 两天首批是 14:26 和 13:41 才上的，守到 14:30 或者开着 Telegram 提醒。</li>
+      <li>13:05 前登录好官网，打开想买的商品页；13:08 起刷新。13:20 还没上架别走：12-05、12-06 两天首批是 14:26 和 13:41 才上的，守到 14:30 或者开着 Telegram 提醒。</li>
       <li>高峰时官网可能会卡，配置页可能提示「暂时无法处理，请重试」。这是 2026-12-23 官方群里几位用户的反映，官方没有说明原因。遇到了就重试，同时看一眼商品页是不是已经售罄。</li>
       <li>想买 GTT 要最快：多数日子首批上架的套餐在 20 分钟内卖完，Lite 最快的一次只挂了 33 秒（12-05）；12-06 是例外，首批撑了约半小时。NTT 从上架到当天最后一次卖完是半小时到不到两小时，IDC 一个半到不到三个小时。</li>
       <li id="second-chance"><strong>刚卖完也别马上走，过几分钟再刷一次。</strong>我把 2026-11-28 到 12-16 的监测记录全部数了一遍（NTT、GTT、CG、IDC 双程四条线路）：

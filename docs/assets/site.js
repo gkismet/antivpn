@@ -351,15 +351,15 @@ function renderStock() {
     // 2026-12-26：刚卖完后一小时内又上架，按卖完时刻分 16 点前 39/60、16 点后 2/6（去掉 12-20、12-24；重算用 tools/after_soldout.py）
     var tip = (liveAt && mins >= 0 && mins <= 30) ? '<strong>' + (mins < 1 ? '刚刚' : mins + ' 分钟前') + '才卖完' + (bm - mins < 960
         ? '，先别走</strong>：11-29 到 12-26 的记录里，16 点前两条都卖完的有 60 次，其中 39 次一小时内又上架，每次往往只挂几分钟。' + (bm >= 780 ? mark : '') + '留在这页，它会自己刷新。'
-        : '</strong>。这么晚还会不会再上说不准：11-29 到 12-26，16 点以后两条都卖完的只有 6 次，其中 2 次一小时内又上架。不用一直刷，开个提醒就行；明天 <strong>13:10</strong> 前再来守首批' + (weNext ? '（明天是周末，可能晚到 14 点多）' : '') + '。')
+        : '</strong>。这么晚还会不会再上说不准：11-29 到 12-26，16 点以后两条都卖完的只有 6 次，其中 2 次一小时内又上架。不用一直刷，开个提醒就行；明天 <strong>13:05</strong> 前再来守首批' + (weNext ? '（明天是周末，可能晚到 14 点多）' : '') + '。')
       : (bm >= 780 && bm < 870) ? '<strong>现在正是常补货的时段</strong>，留在这页，它会自己刷新。' + (we ? '今天是周末，上架没工作日准时：' + WE + '。' : '') + (bm >= 800 ? mark : '') + odds
-      : ch ? odds + '不用一直刷，开个提醒就行；明天 <strong>13:10</strong> 前再来守首批' + (weNext ? '（明天是周末，可能晚到 14 点多）' : '') + '。'
-      : we && bm < 780 ? '<strong>今天是周末，补货没工作日准时。</strong>' + WE + '。今天 <strong>13:10</strong> 前来看，没上架可以多等到 14:30。'
+      : ch ? odds + '不用一直刷，开个提醒就行；明天 <strong>13:05</strong> 前再来守首批' + (weNext ? '（明天是周末，可能晚到 14 点多）' : '') + '。'
+      : we && bm < 780 ? '<strong>今天是周末，补货没工作日准时。</strong>' + WE + '。今天 <strong>13:05</strong> 前来看，没上架可以多等到 14:30。'
       : '多数日子的首批在北京时间 <strong>13:10 到 13:21</strong> 上架，' + (bm < 780 ? '今天到点再来看。' : '今天没买到，可以明天这个时间再来' + (weNext ? '（明天是周末，可能晚到 14 点多）' : '') + '。');
     if (one) {
       tip = (liveAt && mins >= 0 && mins <= 30 && bm - mins >= 780 && bm - mins < 960) ? '<strong>' + (mins < 1 ? '刚刚' : mins + ' 分钟前') + '才卖完，先别走</strong>：刚卖完后常会零星再上架。' + mark + '留在这页，它会自己刷新。'
         : (bm >= 780 && bm < 870) ? '<strong>现在正是常补货的时段</strong>，留在这页，它会自己刷新。' + (bm >= 800 ? mark : '')
-        : '多数日子的首批在北京时间 <strong>13:10 到 13:21</strong> 上架，' + (bm < 780 ? '今天到点再来看。' : '不用一直刷，开个提醒，明天 <strong>13:10</strong> 前再来。');
+        : '多数日子的首批在北京时间 <strong>13:10 到 13:21</strong> 上架，' + (bm < 780 ? '今天到点再来看。' : '不用一直刷，开个提醒，明天 <strong>13:05</strong> 前再来。');
     }
     el.innerHTML = '<div class="note warn"><p><strong>' + at + ' ' + names + allOut1 + '。</strong>' + tip + (one ? '' : '（<a href="novixlink-restock.html#chance">还要不要等？看记录</a>）') + '</p>' + cgHtml + rest +
       '<div class="btn-row"><a class="btn btn-primary" href="https://t.me/novixlink_restock" rel="noopener" target="_blank">🔔 上架时提醒我（Telegram）</a>' +
@@ -746,7 +746,7 @@ document.querySelectorAll('a.video-facade[data-yt]').forEach(function (a) {
 // 2026-12-14：NTT / GTT（有大陆优化、平时常几分钟卖完）有货时，在页面顶部显示一条提示；售罄或查不到就什么都不显示。
 // Claude Code / AI 工具类页面和六六云页面不显示（这些页面不放 NovixLink 推广入口）。
 (function () {
-  if (/claude-code|codex|antigravity|grok|gpt-6|gemini-error|666|cheap-residential|vps-stock|my-vps|first-24h|404|go\.html|-en\.html/.test(location.pathname)) { return; }
+  if (/claude-code|codex|antigravity|grok|gpt-6|gemini-error|666|cheap-residential|vps-stock|my-vps|first-24h|deploy-website|404|go\.html|-en\.html/.test(location.pathname)) { return; }
   // NTT、GTT 有货的档位和价格，写成「NTT：Lite $7.99、Pro $22.99」，每档直达下单页。
   function barParts(products) {
     return [['NTT', 'nttispipvps'], ['GTT', 'us-lacup-isp']].map(function (l) {

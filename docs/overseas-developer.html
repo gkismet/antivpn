@@ -20,7 +20,7 @@
 <script>/* 先查库存，不等脚本下完 */try{window.liveEarly=fetch('https://stockping.meowvps.com/v1/products?merchant=novix',{cache:'no-store'});liveEarly.catch(function(){});window.sjEarly=fetch('stock.json',{cache:'no-cache'});sjEarly.catch(function(){})}catch(e){}</script>
 <link rel="stylesheet" href="assets/style.css">
 <script type="application/ld+json">
-{"@context": "https://schema.org", "@type": "Article", "headline": "出海 App / 游戏开发者用住宅 IP VPS：能帮上什么、条款不允许什么", "inLanguage": "zh-CN", "datePublished": "2026-12-13", "dateModified": "2026-12-27", "author": {"@type": "Organization", "name": "AntiVPN"}, "mainEntityOfPage": "https://lab.gkismet.com/antivpn/overseas-developer.html", "image": "https://lab.gkismet.com/antivpn/assets/og-guide.jpg"}
+{"@context": "https://schema.org", "@type": "Article", "headline": "出海 App / 游戏开发者用住宅 IP VPS：能帮上什么、条款不允许什么", "inLanguage": "zh-CN", "datePublished": "2026-12-13", "dateModified": "2026-12-29", "author": {"@type": "Organization", "name": "AntiVPN"}, "mainEntityOfPage": "https://lab.gkismet.com/antivpn/overseas-developer.html", "image": "https://lab.gkismet.com/antivpn/assets/og-guide.jpg"}
 </script>
 <script type="application/ld+json">
 {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "能用住宅 IP 注册 Google Play 开发者账号吗？", "acceptedAnswer": {"@type": "Answer", "text": "注册和身份验证请按自己真实的身份、地址和所在地填写。住宅 IP 不应该用来伪装所在地去注册或通过验证：NovixLink 可接受使用政策 4.2 禁止用它规避平台的访问限制或身份验证，平台查到资料和实际情况不符，后果由开发者自己承担。固定 IP 的作用是让日常登录后台的网络环境稳定。"}}, {"@type": "Question", "name": "用住宅 IP 测试 AdMob 广告可以吗？", "acceptedAnswer": {"@type": "Answer", "text": "可以用来看广告在美国网络下能否正常加载，但请用测试广告单元或把自己的设备加为测试设备，不要点击自己 App 里的真实广告。AdMob 政策禁止开发者点击自己的广告，换了 IP 也一样算无效点击。"}}, {"@type": "Question", "name": "一台 VPS 能给团队几个人用？", "acceptedAnswer": {"@type": "Answer", "text": "NovixLink 可接受使用政策 4.1 允许企业内部组网和设有身份认证的私人代理，使用者限于本人、员工或明确授权的人。小团队几个人共用一台、各自用自己的开发者账号是可以的；不能做成对外开放的出口，也不能拿来批量注册或多开账号。"}}, {"@type": "Question", "name": "人在中国大陆，选哪条线路？", "acceptedAnswer": {"@type": "Answer", "text": "每天从国内连过去，优先选有回程优化的 NTT 或 GTT 住宅线路（Lite 月付 7.99 加元，2026-12-27 价格），缺点是经常售罄。CG 住宅线路 5.99 加元起但没有大陆优化；IDC 线路（4.99 到 6.99 加元）是机房 IP，适合自用加速，不适合当固定的后台登录 IP。"}}, {"@type": "Question", "name": "住宅 IP 能保证开发者账号不被封吗？", "acceptedAnswer": {"@type": "Answer", "text": "不能。NovixLink 服务条款写明不保证其他平台结果或账号通过率，我也没有用它注册或验证过开发者账号。开发者账号是否正常，主要看身份资料、付款信息、应用内容和政策合规。"}}]}
@@ -130,6 +130,7 @@
   <section>
     <h2>相关页面</h2>
     <ul>
+      <li><a href="deploy-website-vps.html">AI 写完的网站，怎么放到自己的 VPS 上线？</a></li>
       <li><a href="plans.html">住宅 IP VPS 怎么选？NTT、GTT、CG 三条线路的区别</a></li>
       <li><a href="ai-access-denied.html">用了住宅 IP，AI 工具还是 Access Denied 怎么办</a></li>
       <li><a href="idc-vs-residential.html">机房 IP 还是住宅 IP？</a></li>
