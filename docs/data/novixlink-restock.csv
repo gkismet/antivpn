@@ -202,3 +202,10 @@ date,line,code,complete,first_restock,first_restock_after_9am,last_soldout,resto
 2026-12-27,CG,LAX-BGP,yes,13:12,13:12,19:48,15,4,0
 2026-12-27,Frankfurt,FRA-IDC,yes,13:15,13:15,22:56,9,4,1
 2026-12-27,Cox,LAS-COX,yes,,,,0,0,0
+2026-12-28,NTT,LAX-CUPN,yes,13:08,13:08,20:18,40,4,0
+2026-12-28,GTT,LAX-CUPG,yes,13:08,13:08,19:40,22,4,0
+2026-12-28,IDC,LAX-CUII,yes,13:08,13:08,21:07,21,4,0
+2026-12-28,IDC-DDoS,LAX-IDC,yes,13:08,13:08,21:55,9,4,3
+2026-12-28,CG,LAX-BGP,yes,13:08,13:08,13:10,7,4,4
+2026-12-28,Frankfurt,FRA-IDC,yes,13:15,13:15,16:28,8,4,4
+2026-12-28,Cox,LAS-COX,yes,,,,0,0,0
