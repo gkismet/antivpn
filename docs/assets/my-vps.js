@@ -98,7 +98,7 @@
         var old = it.due; it.due = addMonths(it.due, it.cycle, it.day); save(); render(); say(title(it) + '：到期日从 ' + old + ' 改到 ' + it.due + '。日历提醒要重新加一次。'); ev('myvps_renewed');
       }));
       if (reminders(it).length) { row.appendChild(btn('加到手机日历', function () { download('vps-' + it.due + '.ics', 'text/calendar;charset=utf-8', ics(it)); say('已生成日历文件，打开它就能加入日历。没反应的话，换系统自带浏览器再试（微信、Telegram 里打开的网页常常不能下载）。'); ev('myvps_calendar'); })); }
-      row.appendChild(btn('修改', function () { editing = it.id; fill(it); form.scrollIntoView({ behavior: 'smooth', block: 'center' }); }));
+      row.appendChild(btn('修改', function () { editing = it.id; hint.hidden = true; guess = false; fill(it); form.scrollIntoView({ behavior: 'smooth', block: 'center' }); }));
       row.appendChild(btn('删除', function () { items = items.filter(function (x) { return x !== it; }); if (editing === it.id) { reset(); } save(); render(); say('已删除 ' + title(it) + '。');
         var u = btn('撤销', function () { items.push(it); save(); render(); say('已恢复。'); }); msg.appendChild(document.createTextNode(' ')); msg.appendChild(u); }));
       c.appendChild(row); box.appendChild(c);
@@ -112,6 +112,28 @@
   function reset() { editing = null; form.reset(); document.getElementById('mv-submit').textContent = '保存到这台设备'; document.getElementById('mv-cancel').hidden = true; toggleOther(); }
   function toggleOther() { document.getElementById('mv-other').hidden = form.host.value !== '其他'; }
   form.host.addEventListener('change', toggleOther);
+
+  // 3 天内在本站点过购买按钮的（site.js 记在本机），先按那一款把表填好，核对一下就能存。没买就不用管。
+  var BUYKEY = 'antivpn_last_buy', guess = false, hint = el('p', 'note'), TIER = ['Lite', 'Basic', 'Pro', 'Ultra'];
+  var BUY = [['NTT', [34, 35, 36, 37], [7.99, 12.99, 22.99, 42.99]], ['GTT', [19, 25, 26, 27], [7.99, 12.99, 22.99, 42.99]], ['CG', [20, 6, 7, 21], [5.99, 9.99, 18.99, 33.99]],
+    ['IDC 双程', [59, 60, 61, 62], [6.99, 11.99, 21.99, 41.99]], ['IDC 高防', [51, 52, 53, 54], [4.99, 7.99, 13.99, 26.99]], ['德国 IDC', [55, 56, 57, 58], [4.99, 7.99, 13.99, 26.99]],
+    ['Cox', [41, 42, 43, 44], [24.99, 29.99, 45.99, 85.99]], ['Beanfield', [76, 77, 78, 79], [24.99, 29.99, 45.99, 85.99]]];
+  var SIX = { 191: 'NTT 新 IP', 232: '双向 4837', 157: 'CU4837', 195: 'GTT', 187: '9929', 193: '三网 CN2 GIA' };
+  hint.id = 'mv-guess'; hint.hidden = true; form.parentNode.insertBefore(hint, form);
+  function forget() { guess = false; hint.hidden = true; try { localStorage.removeItem(BUYKEY); } catch (e) {} }
+  function prefill() {
+    var b = null; try { b = JSON.parse(localStorage.getItem(BUYKEY)); } catch (e) {}
+    var host = b && { novix: 'NovixLink', '666': '六六云', zoro: 'ZoroCloud', lisa: '丽萨主机' }[b.m], age = b ? Date.now() - b.t : -1;
+    if (!host || !(age >= 0 && age < 259200000)) { return; }
+    var name = '', price = '', at = new Date(b.t);
+    if (b.m === 'novix') { BUY.forEach(function (x) { var i = x[1].indexOf(+b.p); if (i >= 0) { name = x[0] + ' ' + TIER[i]; price = '$' + x[2][i] + ' CAD'; } }); }
+    if (b.m === '666') { name = SIX[b.p] || ''; }
+    // NovixLink 按美国东部时间算日子，用那边的日期，宁可早一天
+    var day = b.m === 'novix' ? fmt(new Date(b.t - 18000000)) : at.getFullYear() + '-' + two(at.getMonth() + 1) + '-' + two(at.getDate());
+    form.host.value = host; form.plan.value = name; form.price.value = price; form.cycle.value = 1; form.due.value = addMonths(day, 1); toggleOther(); guess = true;
+    hint.textContent = '按你' + (at.toDateString() === new Date().toDateString() ? '今天' : '前两天') + '点过的 ' + host + (name ? ' ' + name : '') + '，先当月付填好了。到期日以商家后台写的为准，不对就改；没买就不用管。 ';
+    hint.appendChild(btn('清空', function () { forget(); reset(); })); hint.hidden = false;
+  }
   document.getElementById('mv-cancel').addEventListener('click', reset);
   form.addEventListener('submit', function (e) {
     e.preventDefault();
@@ -119,7 +141,7 @@
     var it = clean({ id: editing || newId(), host: form.host.value === '其他' ? form.other.value : form.host.value, name: form.plan.value, due: form.due.value, cycle: form.cycle.value, price: form.price.value, note: form.note.value, day: old && old.due === form.due.value ? old.day : 0 });
     if (!it) { say('到期日没填对。'); return; }
     items = items.filter(function (x) { return x.id !== it.id; }).concat(it);
-    ev(old ? 'myvps_edit' : 'myvps_add', { count: items.length });
+    ev(old ? 'myvps_edit' : 'myvps_add', { count: items.length, from: guess ? 'buy_click' : 'manual' }); if (!old) { forget(); }
     say('已保存：' + title(it) + '。'); save(); reset(); render(); if (!memOnly) { box.scrollIntoView({ behavior: 'smooth', block: 'center' }); }
   });
   document.getElementById('mv-export').addEventListener('click', function () { download('my-vps-' + fmt(today()) + '.json', 'application/json', JSON.stringify({ app: 'antivpn-my-vps', items: items }, null, 2)); say('已导出。换设备时，在那边点「导入」选这个文件。'); ev('myvps_export'); });
@@ -155,6 +177,6 @@
   document.addEventListener('click', function (e) { var a = e.target.closest && e.target.closest('[data-mv-fix]'); if (a) { ev('myvps_fix', { topic: a.getAttribute('data-mv-fix') }); } });
   ipRender();
   window.addEventListener('storage', function (e) { if (e.key === KEY) { load(); render(); } });
-  load(); render(); toggleOther();
+  load(); render(); toggleOther(); prefill();
   if (items.length) { ev('myvps_return', { count: items.length }); }
 })();
