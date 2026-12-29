@@ -21,6 +21,9 @@
 {"@context": "https://schema.org", "@type": "Article", "headline": "AI 写完的网站怎么放到自己的 VPS 上线？6 步，从连上服务器到域名打开", "inLanguage": "zh-CN", "datePublished": "2026-12-29", "dateModified": "2026-12-29", "author": {"@type": "Organization", "name": "AntiVPN"}, "mainEntityOfPage": "https://lab.gkismet.com/antivpn/deploy-website-vps.html", "image": "https://lab.gkismet.com/antivpn/assets/og-guide.jpg"}
 </script>
 <script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "VideoObject", "name": "AI 写完的网站，怎么放到自己的 VPS 上线？6 步，命令直接复制", "description": "从连上服务器、装 Caddy、上传文件，到绑域名、让程序一直跑，6 步。", "thumbnailUrl": ["https://i.ytimg.com/vi/QwEccPkhdao/hqdefault.jpg"], "uploadDate": "2026-12-29T08:12:00+08:00", "duration": "PT1M42S", "embedUrl": "https://www.youtube.com/embed/QwEccPkhdao", "contentUrl": "https://www.youtube.com/watch?v=QwEccPkhdao", "inLanguage": "zh-CN"}
+</script>
+<script type="application/ld+json">
 {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "AI 写的网站一定要买 VPS 吗？", "acceptedAnswer": {"@type": "Answer", "text": "不一定。只有 HTML、CSS、JS 的纯网页，用 GitHub Pages 这类免费托管就行。有后端程序、数据库、定时任务，或者要一直运行的，才需要自己的服务器。"}}, {"@type": "Question", "name": "放网站要买住宅 IP 吗？", "acceptedAnswer": {"@type": "Answer", "text": "不用。住宅 IP 贵在 IP 类型，访客打开你的网站时看不出区别。机房 IP 便宜，也更少断货，放网站选它就够。"}}, {"@type": "Question", "name": "768MB 内存够用吗？", "acceptedAnswer": {"@type": "Answer", "text": "静态网页和小型 Node、Python 程序一般够。要跑 MySQL、打包大项目或者开好几个程序，选 2GB 以上。打包这一步放在自己电脑上做，服务器会轻松很多。"}}, {"@type": "Question", "name": "没有域名能用吗？", "acceptedAnswer": {"@type": "Answer", "text": "能，用 http://服务器IP 就能打开，适合自己先看效果。但浏览器会提示不安全，给别人用还是绑一个域名，Caddy 会自动申请 HTTPS 证书。"}}, {"@type": "Question", "name": "为什么打开是 502？", "acceptedAnswer": {"@type": "Answer", "text": "502 说明 Caddy 在，后面的程序没在跑，或者端口对不上。先运行 systemctl status myapp 看程序状态，再用 journalctl -u myapp -n 50 看报错，把报错贴给 AI 改。"}}]}
 </script>
 </head>
@@ -45,6 +48,10 @@
     <h1>AI 写完的网站，怎么放到自己的 VPS 上线？</h1>
     <p class="lead">一句话：<strong>连上服务器 → 装 Caddy → 上传文件 → 用 IP 打开 → 绑域名 → 让程序一直跑</strong>。只有网页的做到第 5 步就完了。</p>
     <p class="note">下面的命令在全新的 Debian 12、Debian 13 和 Ubuntu 24.04 上从头跑过一遍（内存限制成 768MB，和入门款一样）。证书那一步没有用真域名测，照 Caddy 官方文档写。本页含推广链接。</p>
+    <p class="muted">🎬 1 分 42 秒看完全过程，命令在下面复制：</p>
+    <div class="video">
+      <a class="video-facade" href="https://www.youtube.com/watch?v=QwEccPkhdao" data-yt="QwEccPkhdao" data-title="AI 写完的网站，怎么放到自己的 VPS 上线？6 步，命令直接复制" rel="noopener" target="_blank"><img src="assets/video-QwEccPkhdao.jpg" alt="视频封面：AI 写的网站，朋友打不开？" width="960" height="540" loading="lazy"><span class="video-play" aria-hidden="true"></span><span class="video-hint">点击播放（视频在 YouTube 上）</span></a>
+    </div>
   </section>
 
   <section>
