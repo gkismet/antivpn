@@ -37,7 +37,7 @@ td.q0 { color: var(--muted); font-weight: 400; } td.q1 { background: var(--q1); 
 @media (max-width: 600px) { .lt { font-size: 14px; } .lt th, .lt td { padding: 9px 5px; } .lt th:first-child, .lt td:first-child { padding-left: 10px; } .lt td:last-child { min-width: 74px; } .lt .w { display: none; } .lt .nw { display: inline; } .lt th.n { font-size: 12px; } .lt .stock-spec { display: inline-block; line-height: 1.5; margin-top: 2px; } .heat th:first-child { min-width: 92px; padding: 6px 6px 6px 10px; } }
 </style>
 <script type="application/ld+json">
-{"@context": "https://schema.org", "@type": "Article", "headline": "美国 VPS 哪条线路晚上不丢包？17 条线路每小时实测", "inLanguage": "zh-CN", "datePublished": "2026-12-29", "dateModified": "2026-12-30", "author": {"@type": "Organization", "name": "AntiVPN"}, "mainEntityOfPage": "https://lab.gkismet.com/antivpn/us-vps-line-test.html", "image": "https://lab.gkismet.com/antivpn/assets/og-guide.jpg"}
+{"@context": "https://schema.org", "@type": "Article", "headline": "美国 VPS 哪条线路晚上不丢包？17 条线路每小时实测", "inLanguage": "zh-CN", "datePublished": "2026-12-29", "dateModified": "2026-12-31", "author": {"@type": "Organization", "name": "AntiVPN"}, "mainEntityOfPage": "https://lab.gkismet.com/antivpn/us-vps-line-test.html", "image": "https://lab.gkismet.com/antivpn/assets/og-guide.jpg"}
 </script>
 <script type="application/ld+json">
 {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "美国 VPS 哪条线路晚上不丢包？", "acceptedAnswer": {"@type": "Answer", "text": "看你家是哪家宽带。我家是电信，2026 年 12 月 28 日到 12 月 30 日每小时测一次，17 条里有 5 条从早上 9 点到半夜 12 点合计丢包不到 2%，晚上单看也不到 3%：ZoroCloud Titan（COGENT）、六六云 双向 4837、六六云 NTT 新 IP、六六云 三网 CN2 GIA、ZoroCloud CNC 三网优化。测的是商家公布的测试 IP。联通、移动的结果可能很不一样，下单前用本页的命令自己测。"}}, {"@type": "Question", "name": "丢包多少算多？", "acceptedAnswer": {"@type": "Answer", "text": "没有统一标准。我的看法是：接近 0 最好，晚上长期超过 5% 就要留意，最后以自己用着顺不顺为准。看网页、写代码对丢包没那么敏感，打游戏、视频通话更怕丢包。"}}, {"@type": "Question", "name": "测试 IP 不丢包，买来的机器就不丢包吗？", "acceptedAnswer": {"@type": "Answer", "text": "不一定。测试 IP 多半是机房的网关，只能看线路。买来的机器还受端口限速和同一台服务器上其他用户的影响，IP 类型也看不出来。买到后趁还能退款，再测一遍。"}}, {"@type": "Question", "name": "为什么早上测不丢包，用起来还是卡？", "acceptedAnswer": {"@type": "Answer", "text": "因为钟点不对。我家会丢包的那几条线路，3–8 点几乎不丢，0–1 点、10–23 点丢得多。晚上 9 点和工作日上午 10 点各测一次，才看得出来。"}}]}
@@ -71,7 +71,7 @@ td.q0 { color: var(--muted); font-weight: 400; } td.q1 { background: var(--q1); 
     <h1>美国 VPS 哪条线路晚上不丢包？17 条线路每小时测一次</h1>
     <p class="lead"><strong>先说结论：我家是电信宽带，17 条里有 5 条白天晚上都基本不丢包，最便宜的是 ZoroCloud Titan（COGENT），¥34.8/月。晚上丢得最多的是六六云 9929，丢了 18%。</strong>你家是联通或移动，结果可能反过来，先<a href="#self">用一段命令测你家</a>再买。</p>
     <p class="note warn"><strong>我的立场先说清楚：</strong>我自己只买过、用过 NovixLink 的 NTT 线路，其他都没买过。这里测的是三家商家公布的测试 IP，不是买来的机器。三家的链接都是推广链接，你买我有返佣，价格不变。</p>
-    <div class="btn-row"><a class="btn btn-primary" href="#result">看结果</a><a class="btn btn-ghost" href="#self">先测你家（40 秒）</a><a class="btn btn-ghost" href="#pick">按需求选</a></div>
+    <div class="btn-row"><a class="btn btn-primary" href="#result">看结果</a><a class="btn btn-ghost" href="#self">先测你家（40 秒）</a><a class="btn btn-ghost" href="https://t.me/novixlink_restock" rel="noopener" target="_blank">🔔 补货提醒（TG）</a><a class="btn btn-ghost" href="#pick">按需求选</a></div>
   </section>
 
   <section id="result">
@@ -123,7 +123,8 @@ td.q0 { color: var(--muted); font-weight: 400; } td.q1 { background: var(--q1); 
       <li><strong>三网都想顾到：</strong>六六云的三网 CN2 GIA，¥55/月，晚上丢包不到 1%。这款常卖完，多在半夜 0 点前后补。</li>
       <li><strong>家里是联通或移动：</strong>别照这张表买，先<a href="#self">测一遍</a>。9929、4837 是联通的线路，在联通宽带上很可能比我家好。</li>
     </ul>
-    <p>想看更多商家的现货，去<a href="vps-stock.html">6 家大陆优化 VPS 的库存页</a>；NovixLink 什么时候补货，看<a href="novixlink-restock.html">补货时间</a>。</p>
+    <p>想看更多商家的现货，去<a href="vps-stock.html">6 家大陆优化 VPS 的库存页</a>；NovixLink 热门线路常断货，可看<a href="novixlink-restock.html">补货时间</a>或订阅免费的 <a href="https://t.me/novixlink_restock" rel="noopener" target="_blank">Telegram 补货频道 @novixlink_restock</a>（非官方，含推广链接）。</p>
+    <p class="note">🛠️ <strong>买到之后：</strong>付款 24 小时内先按 <a href="vps-first-24h.html">24 小时验货清单</a> 实测线路和 IP，再在 <a href="my-vps.html">我的 VPS</a>（免注册）记下到期日防漏续；经本站链接买 NovixLink 自己装不上，可<a href="guide.html#help">免费 1 对 1 帮你装</a>。</p>
   </section>
 
   <section id="self">

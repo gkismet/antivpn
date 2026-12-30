@@ -94,7 +94,7 @@ vpn
 
 > 📢 **先说清楚：** 下面的 NovixLink 链接是推广链接，你通过它购买，我有返佣，你的价格不变。我自己买过、在用的只有它的 NTT 线路。
 
-👉 **[去 NovixLink 官网（推广链接）](https://lab.gkismet.com/antivpn/go.html?f=gh_readme)** · [现在哪款有货（实时）](https://lab.gkismet.com/antivpn/novixlink-stock.html) · [我的测评](https://lab.gkismet.com/antivpn/review.html)
+👉 **[去 NovixLink 官网（推广链接）](https://lab.gkismet.com/antivpn/go.html?f=gh_readme)** · [现在哪款有货（实时）](https://lab.gkismet.com/antivpn/novixlink-stock.html) · [🔔 免费 Telegram 补货提醒](https://t.me/novixlink_restock) · [我的测评](https://lab.gkismet.com/antivpn/review.html)
 
 | 你的情况 | 线路 | 配置 | 月付 |
 | :--- | :--- | :--- | :--- |
@@ -105,9 +105,10 @@ vpn
 - **这几款官网写明是美国住宅 IP。** 能不能用某个网站，还要看账号、所在地区和平台规则，IP 类型保证不了什么。
 - **NTT、GTT 回程有大陆优化，CG 没有。**
 - **它们常常售罄。** 按公开监测，2026-11-29 到 12-28 有完整记录的 28 天里，25 天第一批在北京时间 13:08 到 13:21 上架，NTT Lite 一半日子 7 分钟左右就卖完，卖完后一小时内多半还会再上。想抢就提前[注册账号（推广链接）](https://lab.gkismet.com/antivpn/go.html?f=gh_prereg)并保持登录。这是过去的记录，不是官方时间表。
-- **不想守着刷：** 订阅 [Telegram 补货提醒](https://t.me/novixlink_restock)（免费，非官方，消息里含推广链接）。
+- **热门线常断货，不想守着刷：** 订阅免费的 **[Telegram 补货提醒 @novixlink_restock](https://t.me/novixlink_restock)**（非官方，首批上架和稳住库存实时推送，消息里含推广链接）。
 - **付款前先测线路。** 同一条线路，早上和晚上能差很多。[17 条美国线路每小时实测](https://lab.gkismet.com/antivpn/us-vps-line-test.html)里有一条命令，40 秒左右测完你家到每条线路的延迟和丢包。
-- **买了不会装？** 通过上面的链接购买，可以在 Telegram 私信 [@tala_alicia](https://t.me/tala_alicia)（先发订单截图），[免费帮你装](https://lab.gkismet.com/antivpn/guide.html#help)。
+- **买到后先验货、记到期日：** 付款 24 小时内趁退款期按 [24 小时验货清单](https://lab.gkismet.com/antivpn/vps-first-24h.html) 核对线路和 IP，再在 [我的 VPS](https://lab.gkismet.com/antivpn/my-vps.html)（免注册，只存本机）记下到期日防漏续停机。
+- **买了不会装？** 通过上面的链接购买，可以在 Telegram 私信 [@tala_alicia](https://t.me/tala_alicia)（先发订单截图），[免费 1 对 1 帮你装](https://lab.gkismet.com/antivpn/guide.html#help)。
 
 价格是 2026-12-28 核对的，以官网为准。
 

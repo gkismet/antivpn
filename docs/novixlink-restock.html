@@ -20,7 +20,7 @@
 <script>/* 先查库存，不等脚本下完 */try{window.liveEarly=fetch('https://stockping.meowvps.com/v1/products?merchant=novix',{cache:'no-store'});liveEarly.catch(function(){});window.sjEarly=fetch('stock.json',{cache:'no-cache'});sjEarly.catch(function(){})}catch(e){}</script>
 <link rel="stylesheet" href="assets/style.css">
 <script type="application/ld+json">
-{"@context": "https://schema.org", "@type": "Article", "headline": "NovixLink 几点补货？NTT / GTT / IDC 每天补货时间表和怎么抢", "inLanguage": "zh-CN", "datePublished": "2026-12-01", "dateModified": "2026-12-30", "author": {"@type": "Organization", "name": "AntiVPN"}, "mainEntityOfPage": "https://lab.gkismet.com/antivpn/novixlink-restock.html", "image": "https://lab.gkismet.com/antivpn/assets/og-guide.jpg"}
+{"@context": "https://schema.org", "@type": "Article", "headline": "NovixLink 几点补货？NTT / GTT / IDC 每天补货时间表和怎么抢", "inLanguage": "zh-CN", "datePublished": "2026-12-01", "dateModified": "2026-12-31", "author": {"@type": "Organization", "name": "AntiVPN"}, "mainEntityOfPage": "https://lab.gkismet.com/antivpn/novixlink-restock.html", "image": "https://lab.gkismet.com/antivpn/assets/og-guide.jpg"}
 </script>
 <script type="application/ld+json">
 {"@context": "https://schema.org", "@type": "Dataset", "name": "NovixLink 每天补货记录（7 条线路，北京时间）", "alternateName": "NovixLink VPS daily restock log", "description": "NovixLink 7 条 VPS 线路从 2026-11-29 起每天的首次上架时间、最后卖完时间、上架次数和补过货的套餐数，由公开库存监测的上下架记录汇总。监测中断的日子标为不完整。", "url": "https://lab.gkismet.com/antivpn/novixlink-restock.html#data", "inLanguage": ["zh-CN", "en"], "creator": {"@type": "Organization", "name": "AntiVPN", "url": "https://lab.gkismet.com/antivpn/"}, "isBasedOn": "https://stockping.meowvps.com/", "isAccessibleForFree": true, "temporalCoverage": "2026-11-29/2026-12-28", "dateModified": "2026-12-29", "variableMeasured": ["first restock time", "last sold-out time", "restock events", "plans restocked"], "distribution": [{"@type": "DataDownload", "encodingFormat": "text/csv", "contentUrl": "https://lab.gkismet.com/antivpn/data/novixlink-restock.csv"}]}
@@ -278,6 +278,7 @@
       <a class="btn btn-primary" href="go.html?f=web_novixlink_restock" rel="sponsored noopener" target="_blank">去 NovixLink 官网预订补货 →</a>
       <a class="btn btn-ghost" href="guide.html">买到之后怎么部署</a>
     </div>
+    <p class="muted">🛠️ 抢到付款后 24 小时内先按 <a href="vps-first-24h.html">24 小时验货清单</a> 查线路和 IP，并在 <a href="my-vps.html">我的 VPS</a>（免注册）记下到期日防漏续；经本站链接购买自己装不上，可<a href="guide.html#help">免费 1 对 1 帮你装</a>。</p>
   </section>
 </main>
 

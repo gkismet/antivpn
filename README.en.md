@@ -77,7 +77,7 @@ Any VPS with a public IPv4 address and one of the supported systems will work.
 
 The author runs this on a NovixLink VPS with a residential ISP IP. Services such as OpenAI, Anthropic and Google tend to challenge or block datacenter IP ranges more often than IPs that are classified as residential, so the IP type matters for this use case.
 
-**[NovixLink (affiliate link)](https://lab.gkismet.com/antivpn/go.html?f=gh_readme_en)**
+**[NovixLink (affiliate link)](https://lab.gkismet.com/antivpn/go.html?f=gh_readme_en)** · **[Live stock & prices](https://lab.gkismet.com/antivpn/novixlink-prices-en.html)** · **[🔔 Free Telegram restock alerts (`@novixlink_restock`)](https://t.me/novixlink_restock)**
 
 | Line | IP type | China route optimization | Monthly price from | Stock on 2026-12-25, 10:11 UTC+8 |
 | :--- | :--- | :--- | :--- | :--- |
@@ -92,7 +92,9 @@ Things to know before buying:
 - **There are no coupon codes.** Support confirmed this on 2026-12-01.
 - Prices and stock are what the official site showed on the date above. Check the site for the current state.
 
-**Can't get it installed?** If you bought a NovixLink VPS through the affiliate link above, message [@tala_alicia](https://t.me/tala_alicia) on Telegram with your order screenshot and I'll install the script for you, free. This is personal help from the author, not NovixLink support.
+**After buying (checklist, renewal reminder & free install help):**
+- Check your IP and route within the 24-hour refund window using the [24-hour inspection checklist (Chinese)](https://lab.gkismet.com/antivpn/vps-first-24h.html), and save your renewal date locally (no sign-up) in [My VPS](https://lab.gkismet.com/antivpn/my-vps.html).
+- **Can't get it installed?** If you bought a NovixLink VPS through the affiliate link above, message [@tala_alicia](https://t.me/tala_alicia) on Telegram with your order screenshot and I'll install the script for you, free (1-on-1 personal help from the author, not NovixLink support; [details](https://lab.gkismet.com/antivpn/guide.html#help)).
 
 More detail: [NovixLink review with test results](https://lab.gkismet.com/antivpn/review-en.html). Daily stock for all lines (Chinese): <https://lab.gkismet.com/antivpn/novixlink-stock.html>. Restock alerts (unofficial Telegram channel, Chinese): <https://t.me/novixlink_restock>.
 
