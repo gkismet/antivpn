@@ -18,7 +18,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="assets/style.css">
 <script type="application/ld+json">
-{"@context": "https://schema.org", "@type": "Article", "headline": "VPS 怎么测速、看回程线路", "inLanguage": "zh-CN", "datePublished": "2026-12-16", "dateModified": "2026-12-29", "author": {"@type": "Organization", "name": "AntiVPN"}, "mainEntityOfPage": "https://lab.gkismet.com/antivpn/vps-speed-test.html", "image": "https://lab.gkismet.com/antivpn/assets/og-guide.jpg"}
+{"@context": "https://schema.org", "@type": "Article", "headline": "VPS 怎么测速、看回程线路", "inLanguage": "zh-CN", "datePublished": "2026-12-16", "dateModified": "2026-12-30", "author": {"@type": "Organization", "name": "AntiVPN"}, "mainEntityOfPage": "https://lab.gkismet.com/antivpn/vps-speed-test.html", "image": "https://lab.gkismet.com/antivpn/assets/og-guide.jpg"}
 </script>
 <script type="application/ld+json">
 {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "VPS 测速用什么命令？", "acceptedAnswer": {"@type": "Answer", "text": "可以用本页的脚本：curl -fsSL https://lab.gkismet.com/antivpn/assets/vps-test.sh | bash。它测带宽、到国内三网的延迟和丢包、回程经过的骨干网，不安装软件，也不上传结果。大约跑 2 分钟，用 80MB 左右流量。"}}, {"@type": "Question", "name": "怎么看 VPS 是不是 9929 或 CN2 线路？", "acceptedAnswer": {"@type": "Answer", "text": "看回程经过的 IP 段：218.105、210.51 开头是联通 9929，59.43 开头是电信 CN2，202.97 是电信 163，219.158 是联通 4837。要从服务器往国内测，从自己电脑测到的是去程。"}}, {"@type": "Question", "name": "丢包多少算正常？", "acceptedAnswer": {"@type": "Answer", "text": "没有统一标准。我的看法是：白天和晚上都接近 0 最好，晚上长期超过 5% 就要留意，最后以自己用着顺不顺为准。只有一个测试地址丢包时先别下结论，可能是对方限制了 ping，换个地址再测。"}}, {"@type": "Question", "name": "晚上 VPS 变慢怎么办？", "acceptedAnswer": {"@type": "Answer", "text": "先在白天和晚上 9 点左右各测一次，对比延迟和丢包。只有晚上变差，多半是线路高峰拥堵；还在退款期内可以按商家规则申请退款，过了就考虑换成有回程优化的线路。"}}]}
@@ -75,7 +75,7 @@
     <p class="muted">2026-12-27（周日）17:22 和 21:00 各测一次，每次五条同时测，各 60 个包，绕过代理直连。晚上那次紧接着测了家里路由器和两个国内地址，丢包都是 0%，可见不是我家的网络在丢。只代表我家这一天。测试 IP 是当天在官网各商品页看到的，可能会换，以商品页为准。</p>
     <p><strong>到了晚上，延迟几乎没变，丢包全都变多了。</strong>只看傍晚，IDC 双程最好；到了晚上，它从 3% 涨到 15%，NTT 丢得少一些。没有大陆优化的 CG 两次都最多。所以第 3 步别省，晚上一定要再测。60 个包里差两三个不算差距，<strong>你家的宽带和城市不同，结果可能完全不一样，要自己测</strong>。</p>
     <p>测试 IP 只能看线路快慢，看不出你会分到什么 IP，也测不出下载速度。买到手后再用下面的命令测一遍。</p>
-    <p><strong>不想一条一条测？</strong><a href="us-vps-line-test.html#self">这条命令</a> 40 秒左右测完 17 条美国线路。我家每小时测一次的结果也在那一页：6 条白天晚上都基本不丢包，11 条忙的时候会丢。</p>
+    <p><strong>不想一条一条测？</strong><a href="us-vps-line-test.html#self">这条命令</a> 40 秒左右测完 17 条美国线路。我家每小时测一次的结果也在那一页：5 条白天晚上都基本不丢包，12 条忙的时候会丢。</p>
     <p class="muted">🎬 56 秒短片版：<a href="https://youtu.be/0zVUgk0x_9I" rel="noopener" target="_blank">买 VPS 前先别付款：同一条线路，傍晚丢包 3%，晚上 15%</a></p>
   </section>
 

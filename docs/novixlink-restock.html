@@ -20,7 +20,7 @@
 <script>/* 先查库存，不等脚本下完 */try{window.liveEarly=fetch('https://stockping.meowvps.com/v1/products?merchant=novix',{cache:'no-store'});liveEarly.catch(function(){});window.sjEarly=fetch('stock.json',{cache:'no-cache'});sjEarly.catch(function(){})}catch(e){}</script>
 <link rel="stylesheet" href="assets/style.css">
 <script type="application/ld+json">
-{"@context": "https://schema.org", "@type": "Article", "headline": "NovixLink 几点补货？NTT / GTT / IDC 每天补货时间表和怎么抢", "inLanguage": "zh-CN", "datePublished": "2026-12-01", "dateModified": "2026-12-29", "author": {"@type": "Organization", "name": "AntiVPN"}, "mainEntityOfPage": "https://lab.gkismet.com/antivpn/novixlink-restock.html", "image": "https://lab.gkismet.com/antivpn/assets/og-guide.jpg"}
+{"@context": "https://schema.org", "@type": "Article", "headline": "NovixLink 几点补货？NTT / GTT / IDC 每天补货时间表和怎么抢", "inLanguage": "zh-CN", "datePublished": "2026-12-01", "dateModified": "2026-12-30", "author": {"@type": "Organization", "name": "AntiVPN"}, "mainEntityOfPage": "https://lab.gkismet.com/antivpn/novixlink-restock.html", "image": "https://lab.gkismet.com/antivpn/assets/og-guide.jpg"}
 </script>
 <script type="application/ld+json">
 {"@context": "https://schema.org", "@type": "Dataset", "name": "NovixLink 每天补货记录（7 条线路，北京时间）", "alternateName": "NovixLink VPS daily restock log", "description": "NovixLink 7 条 VPS 线路从 2026-11-29 起每天的首次上架时间、最后卖完时间、上架次数和补过货的套餐数，由公开库存监测的上下架记录汇总。监测中断的日子标为不完整。", "url": "https://lab.gkismet.com/antivpn/novixlink-restock.html#data", "inLanguage": ["zh-CN", "en"], "creator": {"@type": "Organization", "name": "AntiVPN", "url": "https://lab.gkismet.com/antivpn/"}, "isBasedOn": "https://stockping.meowvps.com/", "isAccessibleForFree": true, "temporalCoverage": "2026-11-29/2026-12-28", "dateModified": "2026-12-29", "variableMeasured": ["first restock time", "last sold-out time", "restock events", "plans restocked"], "distribution": [{"@type": "DataDownload", "encodingFormat": "text/csv", "contentUrl": "https://lab.gkismet.com/antivpn/data/novixlink-restock.csv"}]}
@@ -223,6 +223,7 @@
   <section>
     <h2 id="wait">等不到补货怎么办</h2>
     <p>先看数据：2026-11-28 到 12-25（去掉监测中断的 12-20、12-24），当天首批从上架到四档全部卖完的<strong>中位时间</strong>是 GTT 约 19 分钟、CG 约 23 分钟、NTT 约 28 分钟、IDC 双程约 47 分钟、IDC 高防约 110 分钟。每天差别很大（NTT 最短不到 1 分钟、最长约 2 小时）。最近两周变快的是 CG 和 IDC 高防：12-12 到 12-25，CG 约 20 分钟（之前约 45 分钟），IDC 高防约 62 分钟（之前约 160 分钟）。以前「CG 基本都有货」的情况已经没有了，12-11 下午美国线路全部售罄。</p>
+    <p><strong>哪条线路最常有货？</strong>12-01 到 12-28（去掉监测中断的 12-20、12-24），各线路 Lite 档有货的时间占比：加拿大 Beanfield 一直有，德国法兰克福 36%，CG 26.5%，NTT 18.2%（大半来自 12-12 那一批，挂了约 95 小时），IDC 高防 9.5%，IDC 双程 4.9%，GTT 2.3%（平均每天约半小时），美国 Cox 加起来只有 1 分钟左右。</p>
     <div class="grid">
       <div class="card">
         <h3>1. 订阅补货提醒</h3>
