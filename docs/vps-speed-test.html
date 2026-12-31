@@ -18,7 +18,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="assets/style.css">
 <script type="application/ld+json">
-{"@context": "https://schema.org", "@type": "Article", "headline": "VPS 怎么测速、看回程线路", "inLanguage": "zh-CN", "datePublished": "2026-12-16", "dateModified": "2026-12-30", "author": {"@type": "Organization", "name": "AntiVPN"}, "mainEntityOfPage": "https://lab.gkismet.com/antivpn/vps-speed-test.html", "image": "https://lab.gkismet.com/antivpn/assets/og-guide.jpg"}
+{"@context": "https://schema.org", "@type": "Article", "headline": "VPS 怎么测速、看回程线路", "inLanguage": "zh-CN", "datePublished": "2026-12-16", "dateModified": "2026-12-31", "author": {"@type": "Organization", "name": "AntiVPN"}, "mainEntityOfPage": "https://lab.gkismet.com/antivpn/vps-speed-test.html", "image": "https://lab.gkismet.com/antivpn/assets/og-guide.jpg"}
 </script>
 <script type="application/ld+json">
 {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "VPS 测速用什么命令？", "acceptedAnswer": {"@type": "Answer", "text": "可以用本页的脚本：curl -fsSL https://lab.gkismet.com/antivpn/assets/vps-test.sh | bash。它测带宽、到国内三网的延迟和丢包、回程经过的骨干网，不安装软件，也不上传结果。大约跑 2 分钟，用 80MB 左右流量。"}}, {"@type": "Question", "name": "怎么看 VPS 是不是 9929 或 CN2 线路？", "acceptedAnswer": {"@type": "Answer", "text": "看回程经过的 IP 段：218.105、210.51 开头是联通 9929，59.43 开头是电信 CN2，202.97 是电信 163，219.158 是联通 4837。要从服务器往国内测，从自己电脑测到的是去程。"}}, {"@type": "Question", "name": "丢包多少算正常？", "acceptedAnswer": {"@type": "Answer", "text": "没有统一标准。我的看法是：白天和晚上都接近 0 最好，晚上长期超过 5% 就要留意，最后以自己用着顺不顺为准。只有一个测试地址丢包时先别下结论，可能是对方限制了 ping，换个地址再测。"}}, {"@type": "Question", "name": "晚上 VPS 变慢怎么办？", "acceptedAnswer": {"@type": "Answer", "text": "先在白天和晚上 9 点左右各测一次，对比延迟和丢包。只有晚上变差，多半是线路高峰拥堵；还在退款期内可以按商家规则申请退款，过了就考虑换成有回程优化的线路。"}}]}
@@ -185,7 +185,8 @@
   <section>
     <h2>想要联通、移动回程有优化的住宅 IP</h2>
     <p>上面测的这条是 NovixLink 的 NTT 线路，Lite 档 $7.99 CAD/月，约 ¥40，官网写明住宅 IP。它经常卖完，先看<a href="novixlink-stock.html">实时库存</a>；想多比几家，看<a href="cheap-residential-ip-vps.html">4 家 7 款对比</a>。</p>
-    <div class="btn-row"><a class="btn btn-primary" href="go.html?f=web_speedtest&amp;pid=34" rel="sponsored noopener" target="_blank">看 NTT Lite（推广链接）→</a><a class="btn btn-ghost" href="novixlink-ntt.html">NTT 线路详情和缺点</a></div>
+    <div class="btn-row"><a class="btn btn-primary" href="go.html?f=web_speedtest&amp;pid=34" rel="sponsored noopener" target="_blank">看 NTT Lite（推广链接）→</a><a class="btn btn-ghost" href="https://t.me/novixlink_restock" rel="noopener" target="_blank">🔔 免费补货提醒（TG）</a><a class="btn btn-ghost" href="novixlink-ntt.html">NTT 线路详情和缺点</a></div>
+    <p class="note">🔔 <strong>售罄备选与买后三步：</strong>等不到 NovixLink 补货、急着当天要用时，可看现货备选 <a href="novixlink-vs-666clouds.html">NovixLink vs 六六云对比</a> 或 <a href="vps-stock.html">6 家大陆优化 VPS 实时库存</a>（六六云官网写「原生 IP 双 ISP」，未写住宅 IP）。买到手 24 小时内先按 <a href="vps-first-24h.html">24 小时验货清单</a> 查完线路和 IP，在 <a href="my-vps.html">我的 VPS</a>（免注册）记下到期日防漏续；经本站链接买 NovixLink 不会装，可<a href="guide.html#help">找我免费 1 对 1 代装</a>。</p>
   </section>
 
   <section>

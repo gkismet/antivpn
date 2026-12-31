@@ -20,7 +20,7 @@
 <script>/* 先查库存，不等脚本下完 */try{window.liveEarly=fetch('https://stockping.meowvps.com/v1/products?merchant=novix',{cache:'no-store'});liveEarly.catch(function(){});window.sjEarly=fetch('stock.json',{cache:'no-cache'});sjEarly.catch(function(){})}catch(e){}</script>
 <link rel="stylesheet" href="assets/style.css">
 <script type="application/ld+json">
-{"@context": "https://schema.org", "@type": "Article", "headline": "NovixLink IDC 双程线路怎么样？配置价格、适合谁、几点补货", "inLanguage": "zh-CN", "datePublished": "2026-12-27", "dateModified": "2026-12-30", "author": {"@type": "Organization", "name": "AntiVPN"}, "mainEntityOfPage": "https://lab.gkismet.com/antivpn/novixlink-idc.html", "image": "https://lab.gkismet.com/antivpn/assets/og-guide.jpg"}
+{"@context": "https://schema.org", "@type": "Article", "headline": "NovixLink IDC 双程线路怎么样？配置价格、适合谁、几点补货", "inLanguage": "zh-CN", "datePublished": "2026-12-27", "dateModified": "2026-12-31", "author": {"@type": "Organization", "name": "AntiVPN"}, "mainEntityOfPage": "https://lab.gkismet.com/antivpn/novixlink-idc.html", "image": "https://lab.gkismet.com/antivpn/assets/og-guide.jpg"}
 </script>
 <script type="application/ld+json">
 {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "NovixLink IDC 双程线路多少钱？", "acceptedAnswer": {"@type": "Answer", "text": "2026-12-27 查到的月付价格：LAX-CUII Lite $6.99 CAD，Basic $11.99，Pro $21.99，Ultra $41.99。Lite 官网另标约 ¥35。以官网结算页为准。"}}, {"@type": "Question", "name": "LAX-CUII 是住宅 IP 吗？", "acceptedAnswer": {"@type": "Answer", "text": "不是。它是美国原生机房 IP。需要住宅 IP 的，看 NTT、GTT（有大陆回程优化，Lite $7.99 CAD）或 CG（没有大陆优化，Lite $5.99 CAD）。"}}, {"@type": "Question", "name": "IDC 双程和 IDC 高防有什么区别？", "acceptedAnswer": {"@type": "Answer", "text": "IDC 双程（LAX-CUII）去程、回程都有大陆优化，Lite 200Mbps，$6.99 CAD；IDC 高防（LAX-IDC）只有回程优化，Lite 100Mbps，带 DDoS 防护，$4.99 CAD，官网写明它是广播 IP，不保证任何流媒体解锁，也不接受以 IP 质量为理由的退款。"}}, {"@type": "Question", "name": "IDC 双程线路几点补货？", "acceptedAnswer": {"@type": "Answer", "text": "按第三方监测，2026-11-28 到 12-27 有完整记录的 28 天里，22 天的首批在北京时间 13:10 到 13:21 上架。首批四档全部卖完的用时中位约 47 分钟（11-28 到 12-25），最快的几分钟就没了。"}}, {"@type": "Question", "name": "用 ChatGPT、Claude 选 IDC 双程行不行？", "acceptedAnswer": {"@type": "Answer", "text": "官网称这条线路可解锁 ChatGPT，我没有买过，没有实测。机房 IP 遇到验证码和拦截的机会一般更多，主要用途是登录 AI 平台的，优先看住宅 IP 线路。"}}]}
@@ -108,6 +108,7 @@
     <div data-stock-keep data-stock="idc,ddos,ntt">
       <p class="muted">正在加载库存…</p>
     </div>
+    <p class="note">🔔 <strong>售罄备选与买后三步：</strong>不想每天下午守点刷，可订阅免费 <a href="https://t.me/novixlink_restock" rel="noopener" target="_blank">Telegram 补货提醒 @novixlink_restock</a>（非官方，含推广链接）；急着当天要用、且只需要大陆优化速度的，可看现货备选 <a href="vps-stock.html">6 家大陆优化 VPS 实时库存</a> 或 <a href="666clouds.html">六六云美西线路</a>（六六云双向 4837 官网写明非住宅 IP，CN2 GIA 写明不保证 ISP 属性）。买到后 24 小时内按 <a href="vps-first-24h.html">24 小时验货清单</a> 查完再决定留或退，在 <a href="my-vps.html">我的 VPS</a>（免注册）记下到期日；经本站链接买 NovixLink 不会装，可<a href="guide.html#help">找我免费 1 对 1 代装</a>。</p>
   </section>
 
   <section>
@@ -152,6 +153,7 @@
       <li><a href="novixlink-restock.html">NovixLink 几点补货？怎么抢</a></li>
       <li><a href="novixlink-order.html">NovixLink 怎么买？下单 4 步</a></li>
       <li><a href="guide.html">买完之后：一行命令部署教程</a></li>
+      <li><a href="us-vps-line-test.html">17 条美国 VPS 线路每小时实测（含 40 秒自测命令）</a></li>
     </ul>
   </section>
 </main>

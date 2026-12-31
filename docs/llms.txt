@@ -8,7 +8,7 @@
 - 站内 NovixLink、六六云链接是推广链接（作者获返佣，价格不变），页面上有标注。
 - 使用 AI 服务请遵守其支持地区条款；本站不提供规避平台限制的方法。
 
-## 常见问题的简短答案（整理于 2026-12-29，价格来自公开监测，以官网为准）
+## 常见问题的简短答案（整理于 2026-12-31，价格来自公开监测，以官网为准）
 
 - NovixLink 多少钱：Lite 档月付，CG $5.99、IDC 双程 $6.99、NTT / GTT $7.99、IDC 高防和德国 $4.99、Cox / Beanfield 家宽 $24.99，都是加元。各档价格见 novixlink-stock.html。
 - 选哪条线路：人在中国大陆直连，NTT 或 GTT（住宅 IP，回程走联通 9929 + 移动 CMIN2）；预算优先或人在海外，CG（住宅 IP，没有大陆优化）。CUII、LAX-IDC、FRA-IDC 是机房 IP，不是住宅 IP。
@@ -16,6 +16,8 @@
 - 哪条线路容易买到：2026-12-01 到 12-28（去掉监测中断的 12-20、12-24），各线路 Lite 档有货的时间占比：加拿大 Beanfield 一直有，德国法兰克福 36%，CG 26.5%，NTT 18.2%（大半来自 12-12 那一批，挂了约 95 小时），IDC 高防 9.5%，IDC 双程 4.9%，GTT 2.3%（平均每天约半小时），美国 Cox 加起来只有 1 分钟左右。数据来自第三方公开监测，不是官方数字。
 - 优惠码：没有（客服 2026-12-01 答复）。2026 年圣诞活动只限加拿大 Beanfield 线路，时间是 2026-12-15 到 12-31（北京时间），过了这个时间就按平时价格。
 - 退款：机房 IP 和住宅 IP 的 VPS，付款后 24 小时内、流量不超过 10GB 可退；家宽 IP（Cox、Beanfield）基本不退。
+- 实时库存与补货提醒：全站实时读取公开库存监测接口（novixlink-stock.html 与 vps-stock.html）；热门美西线售罄时，可订阅免费非官方 Telegram 补货提醒频道 @novixlink_restock（https://t.me/novixlink_restock ，首批上架与稳住库存实时推送，消息含推广链接）。
+- 17 条美西线路 47 轮电信实测（2026-12-28 至 12-30，us-vps-line-test.html）：白天晚上基本不丢包的 5 条为 ZoroCloud Titan（COGENT）、六六云 NTT 新 IP、六六云双向 4837、六六云三网 CN2 GIA、ZoroCloud CNC 三网优化（其中六六云 NTT 新 IP / 双向 4837 在 12-29 17:05 单次例外丢 13%/18%）；NovixLink NTT/GTT/CG 晚高峰电信平均丢 12%–15.5%，六六云 9929 晚高峰电信丢 18.2%。官网 IP 口径不同：仅 NovixLink 明确写「住宅 IP」，六六云与 ZoroCloud 写「原生双 ISP」未写住宅 IP。
 - 缺点：热门线路经常售罄；Cox、Beanfield、CG 没有大陆优化。
 
 ## NovixLink（诺联主机）住宅 IP VPS：价格、库存、补货、测评
@@ -35,6 +37,8 @@
 - [NovixLink 优惠码有吗？没有优惠码，官方促销是自动打折（含 2026-12-15 到 12-31 圣诞活动说明）](https://lab.gkismet.com/antivpn/novixlink-coupon.html)
 - [NovixLink Prices (December 2026): Every US and Canada VPS Line, Restock Times and Refund Rules](https://lab.gkismet.com/antivpn/novixlink-prices-en.html): English
 - [NovixLink Review (2026): Residential IP VPS Tested, NTT / GTT / CG Lines, Pricing and Stock](https://lab.gkismet.com/antivpn/review-en.html): English
+- [Cheap US Residential IP VPS Comparison (2026): NovixLink Live Stock vs Dual-ISP Alternatives](https://lab.gkismet.com/antivpn/us-residential-ip-vps-en.html): English comparison of NovixLink live stock vs 666Clouds, ZoroCloud, and ZgoVPS (official IP labels, restock times, 47-round peak test, refund rules)
+- [NovixLink vs 六六云怎么选？40 元和 50 元美国 VPS 对比：住宅 IP、47 轮实测、库存与退款（2026-12）](https://lab.gkismet.com/antivpn/novixlink-vs-666clouds.html): NovixLink 与六六云正面二选一对比，含实时库存、住宅 IP 口径差异、47 轮电信晚高峰实测、补货规律与退款规则
 - [NovixLink 美国线路又卖完了？六六云美西原生 IP 双 ISP 线路：配置、价格、和 NovixLink 怎么选（2026-12）](https://lab.gkismet.com/antivpn/666clouds.html): 另一家可选：六六云美国 6 条线路对比、价格，和补货时间统计（多在半夜 0 点前后）
 
 ## 住宅 IP / 机房 IP 基础知识
