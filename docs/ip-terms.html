@@ -26,7 +26,7 @@
 @media (max-width: 600px) { .ms-table th, .ms-table td { padding: 10px 8px; } .ms-table .price { white-space: normal; min-width: 74px; } }
 </style>
 <script type="application/ld+json">
-{"@context": "https://schema.org", "@type": "Article", "headline": "双 ISP 是什么意思？住宅 IP、家宽 IP、原生 IP、广播 IP、机房 IP 的区别", "inLanguage": "zh-CN", "datePublished": "2026-12-06", "dateModified": "2026-12-24", "author": {"@type": "Organization", "name": "AntiVPN"}, "mainEntityOfPage": "https://lab.gkismet.com/antivpn/ip-terms.html", "image": "https://lab.gkismet.com/antivpn/assets/og-guide.jpg"}
+{"@context": "https://schema.org", "@type": "Article", "headline": "双 ISP 是什么意思？住宅 IP、家宽 IP、原生 IP、广播 IP、机房 IP 的区别", "inLanguage": "zh-CN", "datePublished": "2026-12-06", "dateModified": "2026-12-31", "author": {"@type": "Organization", "name": "AntiVPN"}, "mainEntityOfPage": "https://lab.gkismet.com/antivpn/ip-terms.html", "image": "https://lab.gkismet.com/antivpn/assets/og-guide.jpg"}
 </script>
 <script type="application/ld+json">
 {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "双 ISP 是什么意思？", "acceptedAnswer": {"@type": "Answer", "text": "不是指两条线路。按 NovixLink 客服 2026-12-01 向我的说明，双 ISP 指的是在 IP 查询结果里，ASN 名称和运营公司这两项的类型标签都是 ISP。不同商家用这个词的含义可能不完全一样，买之前看对方的书面标准。"}}, {"@type": "Question", "name": "双 ISP 就是住宅 IP 吗？", "acceptedAnswer": {"@type": "Answer", "text": "不一定。双 ISP 说的是查询结果里的两个标签，不说明机器放在哪里，也不说明是不是家庭宽带。有商家在商品页直接写明，它的双 ISP IP 托管在机房，不是住宅 IP。不过有的数据库就是按标签认住宅的，比如 IPinfo 只要有一个标签是 ISP 就算住宅。所以买之前看商家有没有书面写住宅，买到后多查几个网站。"}}, {"@type": "Question", "name": "住宅 IP 和家宽 IP 有什么区别？", "acceptedAnswer": {"@type": "Answer", "text": "按 NovixLink 官网知识库的说法：ISP 类型 ASN 下的 IP 是住宅 IP；如果这家 ISP 本身就是面向家庭零售宽带的运营商，就是家宽 IP。家宽 IP 是住宅 IP 里更窄的一类，价格也更高。"}}, {"@type": "Question", "name": "原生 IP 和广播 IP 有什么区别？", "acceptedAnswer": {"@type": "Answer", "text": "看的是 IP 的注册地和实际使用地是不是同一个国家。一致的叫原生 IP，不一致的通常叫广播 IP。它和住宅还是机房是两回事：机房 IP 可以是原生的，也可以是广播的。"}}, {"@type": "Question", "name": "原生 IP 和住宅 IP 是一回事吗？", "acceptedAnswer": {"@type": "Answer", "text": "不是。原生看的是注册地和使用地是否一致，住宅看的是 IP 属于哪类运营商。一个 IP 可以是原生的机房 IP，也可以是原生的住宅 IP。"}}, {"@type": "Question", "name": "怎么查自己的 IP 属于哪一类？", "acceptedAnswer": {"@type": "Answer", "text": "用 IP 查询网站或检测脚本看三项：ASN 和运营公司的类型（ISP 还是 Hosting）、使用类型（住宅、家宽还是机房）、注册地和使用地是否一致。不同数据库的判定会不一样，我自己的一台住宅 IP VPS 在 5 个数据库里有 4 个判为家宽、1 个判为机房。"}}]}
@@ -180,21 +180,21 @@
 
   <section id="stock">
     <h2>写着「双 ISP」的美国 VPS，现在哪款有货</h2>
-    <p class="muted" id="cmp-live">库存正在查询，查不到时显示的是 2026-12-24 晚上的结果。</p>
+    <p class="muted" id="cmp-live">库存正在查询，查不到时显示的是 2026-12-31 上午的结果。</p>
     <div class="table-wrap">
       <table class="ms-table">
         <thead><tr><th>套餐</th><th>价格</th><th>官网怎么写 / 库存</th></tr></thead>
         <tbody>
-          <tr><td><strong>六六云 · 美西 9929 优化</strong><br><span class="muted stock-spec">1 核 / 1GB / 15GB，200Mbps，1TB/月</span></td><td class="price"><span data-price="¥55/月">¥55/月</span></td><td>写「原生 IP 双 ISP」，没写住宅；回国走 9929<br><span class="cmp-stock" data-pid="clouds666:187-88">12-24 晚上 有货</span><br><a class="stock-go" href="go-666.html?f=web_terms_666_9929&amp;p=187" rel="sponsored noopener" target="_blank">看这款（推广链接）→</a></td></tr>
-          <tr><td><strong>六六云 · 美西 NTT（新 IP）</strong><br><span class="muted stock-spec">1 核 / 1GB / 15GB，1Gbps，1TB/月</span></td><td class="price"><span data-price="¥50/月">¥50/月</span></td><td>写「原生 IP 双 ISP」，没写住宅；没写有回国优化<br><span class="cmp-stock" data-pid="clouds666:191-96">12-24 晚上 有货</span><br><a class="stock-go" href="go-666.html?f=web_terms_666_ntt&amp;p=191" rel="sponsored noopener" target="_blank">看这款（推广链接）→</a></td></tr>
-          <tr><td><strong>NovixLink · NTT Lite</strong><br><span class="muted stock-spec">1 核 / 768MB / 10GB，100Mbps，500GB/月</span></td><td class="price"><span data-price="C$7.99 CAD/月">C$7.99 CAD/月</span></td><td><strong>写明住宅 IP</strong>、双 ISP；回程 9929 / CMIN2<br><span class="cmp-stock out" data-pid="novix:34">12-24 晚上 售罄</span><br><a class="stock-go" href="go.html?f=web_terms_ntt&amp;pid=34" rel="sponsored noopener" target="_blank">看这款（推广链接）→</a></td></tr>
-          <tr><td><strong>NovixLink · GTT Lite</strong><br><span class="muted stock-spec">1 核 / 768MB / 10GB，100Mbps，500GB/月</span></td><td class="price"><span data-price="C$7.99 CAD/月">C$7.99 CAD/月</span></td><td><strong>写明住宅 IP</strong>、双 ISP；回程 9929 / CMIN2<br><span class="cmp-stock out" data-pid="novix:19">12-24 晚上 售罄</span><br><a class="stock-go" href="go.html?f=web_terms_gtt&amp;pid=19" rel="sponsored noopener" target="_blank">看这款（推广链接）→</a></td></tr>
+          <tr><td><strong>六六云 · 美西 9929 优化</strong><br><span class="muted stock-spec">1 核 / 1GB / 15GB，200Mbps，1TB/月</span></td><td class="price"><span data-price="¥55/月">¥55/月</span></td><td>写「原生 IP 双 ISP」，没写住宅；回国走 9929<br><span class="cmp-stock out" data-pid="clouds666:187-88">12-31 上午 售罄</span><br><a class="stock-go" href="go-666.html?f=web_terms_666_9929&amp;p=187" rel="sponsored noopener" target="_blank">看这款（推广链接）→</a></td></tr>
+          <tr><td><strong>六六云 · 美西 NTT（新 IP）</strong><br><span class="muted stock-spec">1 核 / 1GB / 15GB，1Gbps，1TB/月</span></td><td class="price"><span data-price="¥50/月">¥50/月</span></td><td>写「原生 IP 双 ISP」，没写住宅；没写有回国优化<br><span class="cmp-stock" data-pid="clouds666:191-96">12-31 上午 有货</span><br><a class="stock-go" href="go-666.html?f=web_terms_666_ntt&amp;p=191" rel="sponsored noopener" target="_blank">看这款（推广链接）→</a></td></tr>
+          <tr><td><strong>NovixLink · NTT Lite</strong><br><span class="muted stock-spec">1 核 / 768MB / 10GB，100Mbps，500GB/月</span></td><td class="price"><span data-price="C$7.99 CAD/月">C$7.99 CAD/月</span></td><td><strong>写明住宅 IP</strong>、双 ISP；回程 9929 / CMIN2<br><span class="cmp-stock out" data-pid="novix:34">12-31 上午 售罄</span><br><a class="stock-go" href="go.html?f=web_terms_ntt&amp;pid=34" rel="sponsored noopener" target="_blank">看这款（推广链接）→</a></td></tr>
+          <tr><td><strong>NovixLink · GTT Lite</strong><br><span class="muted stock-spec">1 核 / 768MB / 10GB，100Mbps，500GB/月</span></td><td class="price"><span data-price="C$7.99 CAD/月">C$7.99 CAD/月</span></td><td><strong>写明住宅 IP</strong>、双 ISP；回程 9929 / CMIN2<br><span class="cmp-stock out" data-pid="novix:19">12-31 上午 售罄</span><br><a class="stock-go" href="go.html?f=web_terms_gtt&amp;pid=19" rel="sponsored noopener" target="_blank">看这款（推广链接）→</a></td></tr>
         </tbody>
       </table>
     </div>
     <ul>
-      <li><strong>要官网写明住宅 IP：</strong>选 NovixLink，C$7.99 约合 ¥40。经常售罄，多数日子北京时间 13:10 到 13:21 补第一批，见<a href="novixlink-restock.html">补货时间表</a>。</li>
-      <li><strong>不想等、又要从大陆直连：</strong>六六云 9929 入门档从 11-28 到 12-24 的监测里没有售罄记录。它只写双 ISP，没写住宅，在意这一点就先看<a href="666clouds.html">六六云线路对比</a>。</li>
+      <li><strong>要官网写明住宅 IP：</strong>选 NovixLink，C$7.99 约合 ¥40。经常售罄，多数日子北京时间 13:08 到 13:21 补第一批，见<a href="novixlink-restock.html">补货时间表</a>。</li>
+      <li><strong>不想等、又要从大陆直连：</strong>六六云 NTT（新 IP）入门档按公开监测持续有货，9929 入门档从 12-28 起也开始出现售罄，具体看上表实时状态。它只写双 ISP，没写住宅，在意这一点就先看<a href="666clouds.html">六六云线路对比</a>。</li>
     </ul>
     <p class="muted">我只买过 NovixLink 的 NTT，六六云没买过，只在家 ping 过测试 IP。表里都是推广链接，价格不变，我会获得返佣。没有推广关系的商家也有双 ISP 套餐，更多选择见 <a href="vps-stock.html">6 家实时库存</a>。</p>
   </section>
