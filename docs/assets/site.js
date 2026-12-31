@@ -302,7 +302,7 @@ function renderStock() {
     var cg = byId('cg'), cgHtml = '';
     if (!one && !got.length && !staleAt && liveAt && cg && !lineOut(cg)) {
       cgHtml = '<p><strong>不想等的话，CG 住宅 IP 现在有货。</strong>比 NTT 便宜，流量多一倍，但<strong>没有大陆优化</strong>：人在海外、或已有加速线路的适合；在国内直连、在意晚高峰速度的，还是等 NTT、GTT。<a href="novixlink-cg.html">CG 和 NTT 差在哪 →</a></p>' +
-        '<div class="btn-row">' + buy(cg) + '</div><p class="muted">按钮是推广链接，价格是加元，你的价格不变。</p>';
+        '<div class="btn-row">' + buy(cg) + '</div><p class="muted">按钮直达该套餐购物车（推广链接，价格不变）；走这里下单算支持本站免费监控维护，买后不会装可<a href="guide.html#help">免费 1 对 1 帮装</a>。</p>';
       others = others.filter(function (l) { return l !== cg; });
     }
     var rest = others.length ? '<p>' + (got.length || cgHtml ? '另外有货：' : '现在就能买的：') + others.map(function (l) {
@@ -332,7 +332,7 @@ function renderStock() {
         }).join('、') + '。' : '') + '</p>';
     };
     if (got.length) {
-      el.innerHTML = '<div class="note instock"><p><strong>🟢 ' + at + '有货：' + (one ? one[1] : got.map(short).join('、')) + '</strong>，' + (one ? one[2] : '住宅 IP，有大陆优化') + '。快的时候几分钟就卖完，下单后马上付款。</p><div class="btn-row">' + got.map(buy).join('') + '</div>' + got.map(tiers).join('') + rest + '<p class="muted">按钮和档位都是推广链接，价格是加元，你的价格不变。</p><div class="btn-row">' + bell('🔈 下次补货时响铃（可选线路，点一下先试听）') + '</div>' +
+      el.innerHTML = '<div class="note instock"><p><strong>🟢 ' + at + '有货：' + (one ? one[1] : got.map(short).join('、')) + '</strong>，' + (one ? one[2] : '住宅 IP，有大陆优化') + '。快的时候几分钟就卖完，下单后马上付款。</p><div class="btn-row">' + got.map(buy).join('') + '</div>' + got.map(tiers).join('') + rest + '<p class="muted">按钮和档位直达对应套餐购物车，比自己去官网找更快（推广链接，价格不变）；走这里下单算支持本站免费监控维护，买后不会装可<a href="guide.html#help">免费 1 对 1 帮装</a>。</p><div class="btn-row">' + bell('🔈 下次补货时响铃（可选线路，点一下先试听）') + '</div>' +
         (soundOn ? phoneTip() + watchHtml() + '<p class="muted">已开启，刚才那一下就是试听，' + (phone ? '没听到就把音量调大，iPhone 再关掉静音。' : '没听到就检查电脑音量和标签页有没有静音。') + '现在已经有货的线路先不响，等它卖完、再上架时会连着响，最多 1 分钟，点一下页面就停。' + (phone ? '要走开的话，改用 Telegram 或邮件提醒。' : '别关这个页面，电脑别休眠。') + '</p>' : '') + '</div>';
       return;
     }
@@ -364,7 +364,7 @@ function renderStock() {
     el.innerHTML = '<div class="note warn"><p><strong>' + at + ' ' + names + allOut1 + '。</strong>' + tip + (one ? '' : '（<a href="novixlink-restock.html#chance">还要不要等？看记录</a>）') + '</p>' + cgHtml + rest +
       '<div class="btn-row"><a class="btn btn-primary" href="https://t.me/novixlink_restock" rel="noopener" target="_blank">🔔 上架时提醒我（Telegram）</a>' +
       bell('🔈 开着本页，有货时响铃（可选线路）') +
-      '<a class="btn btn-ghost" href="go.html?f=web_' + src + '_prereg" rel="sponsored noopener" target="_blank">先注册账号（推广链接）→</a></div>' + (soundOn ? phoneTip() + watchHtml() : '') + MAIL_TIP +
+      '<a class="btn btn-ghost" href="go.html?f=web_' + src + '_prereg" rel="sponsored noopener" target="_blank">先注册账号（推广链接）→</a></div>' + '<p class="muted">建议先点上面「先注册账号」登录好，上架时点本页直达按钮进购物车更快；价格不变，算支持本站免费监控维护，买后还送<a href="guide.html#help">免费 1 对 1 帮装</a>。</p>' + (soundOn ? phoneTip() + watchHtml() : '') + MAIL_TIP +
       (soundOn ? '<p class="muted">已开启，刚才那一下就是试听，' + (phone ? '没听到就把音量调大，iPhone 再关掉静音。' : '听不清就把音量调大。') + '选中的线路一上架会连着响，最多 1 分钟，点一下页面就停。' + (phone ? '要走开的话，改用 Telegram 或邮件提醒。' : '标签页标题也会变成「🟢 有货了」。别关这个页面，电脑别休眠；页面在后台时最多 2 分钟查一次。') + '</p>' : '') + '</div>';
   });
   // 从这里往下（提示和价格表）：中断期间换成站长看到的结果
@@ -760,7 +760,7 @@ document.querySelectorAll('a.video-facade[data-yt]').forEach(function (a) {
   function drawBar(bar, parts) {
     var hm = hhmm(new Date());
     bar.className = parts.length ? 'note instock' : 'note warn';
-    bar.innerHTML = parts.length ? '🟢 <strong>' + hm + ' 有货</strong>（住宅 IP，有大陆优化，月付加元）。' + parts.join('；') + '。快的时候几分钟就卖完。<span class="muted">点档位去下单页，推广链接。</span>'
+    bar.innerHTML = parts.length ? '🟢 <strong>' + hm + ' 有货</strong>（住宅 IP，有大陆优化，月付加元）。' + parts.join('；') + '。快的时候几分钟就卖完。<span class="muted">点档位直达购物车（推广链接，价格不变，支持本站免费监控维护，买后可<a href="guide.html#help">免费 1 对 1 帮装</a>）。</span>'
       : '<strong>NTT、GTT 已经卖完</strong>（' + hm + ' 查到），可能会零星再上架：<a href="novixlink-stock.html">看实时库存 →</a>';
   }
   var main = document.querySelector('main');
