@@ -37,7 +37,7 @@ td.q0 { color: var(--muted); font-weight: 400; } td.q1 { background: var(--q1); 
 @media (max-width: 600px) { .lt { font-size: 14px; } .lt th, .lt td { padding: 9px 5px; } .lt th:first-child, .lt td:first-child { padding-left: 10px; } .lt td:last-child { min-width: 74px; } .lt .w { display: none; } .lt .nw { display: inline; } .lt th.n { font-size: 12px; } .lt .stock-spec { display: inline-block; line-height: 1.5; margin-top: 2px; } .heat th:first-child { min-width: 92px; padding: 6px 6px 6px 10px; } }
 </style>
 <script type="application/ld+json">
-{"@context": "https://schema.org", "@type": "Article", "headline": "美国 VPS 哪条线路晚上不丢包？17 条线路每小时实测", "inLanguage": "zh-CN", "datePublished": "2026-12-29", "dateModified": "2026-12-31", "author": {"@type": "Organization", "name": "AntiVPN"}, "mainEntityOfPage": "https://lab.gkismet.com/antivpn/us-vps-line-test.html", "image": "https://lab.gkismet.com/antivpn/assets/og-guide.jpg"}
+{"@context": "https://schema.org", "@type": "Article", "headline": "美国 VPS 哪条线路晚上不丢包？17 条线路每小时实测", "inLanguage": "zh-CN", "datePublished": "2026-12-29", "dateModified": "2027-01-01", "author": {"@type": "Organization", "name": "AntiVPN"}, "mainEntityOfPage": "https://lab.gkismet.com/antivpn/us-vps-line-test.html", "image": "https://lab.gkismet.com/antivpn/assets/og-guide.jpg"}
 </script>
 <script type="application/ld+json">
 {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "美国 VPS 哪条线路晚上不丢包？", "acceptedAnswer": {"@type": "Answer", "text": "看你家是哪家宽带。我家是电信，2026 年 12 月 28 日到 12 月 30 日每小时测一次，17 条里有 5 条从早上 9 点到半夜 12 点合计丢包不到 2%，晚上单看也不到 3%：ZoroCloud Titan（COGENT）、六六云 双向 4837、六六云 NTT 新 IP、六六云 三网 CN2 GIA、ZoroCloud CNC 三网优化。测的是商家公布的测试 IP。联通、移动的结果可能很不一样，下单前用本页的命令自己测。"}}, {"@type": "Question", "name": "丢包多少算多？", "acceptedAnswer": {"@type": "Answer", "text": "没有统一标准。我的看法是：接近 0 最好，晚上长期超过 5% 就要留意，最后以自己用着顺不顺为准。看网页、写代码对丢包没那么敏感，打游戏、视频通话更怕丢包。"}}, {"@type": "Question", "name": "测试 IP 不丢包，买来的机器就不丢包吗？", "acceptedAnswer": {"@type": "Answer", "text": "不一定。测试 IP 多半是机房的网关，只能看线路。买来的机器还受端口限速和同一台服务器上其他用户的影响，IP 类型也看不出来。买到后趁还能退款，再测一遍。"}}, {"@type": "Question", "name": "为什么早上测不丢包，用起来还是卡？", "acceptedAnswer": {"@type": "Answer", "text": "因为钟点不对。我家会丢包的那几条线路，3–8 点几乎不丢，0–1 点、10–23 点丢得多。晚上 9 点和工作日上午 10 点各测一次，才看得出来。"}}]}
@@ -47,6 +47,9 @@ td.q0 { color: var(--muted); font-weight: 400; } td.q1 { background: var(--q1); 
 </script>
 <script type="application/ld+json">
 {"@context": "https://schema.org", "@type": "VideoObject", "name": "美国 VPS 推荐：晚高峰哪家不丢包？¥25~¥69 三家 17 条线路实测横评（电信，2026 年 12 月）", "description": "12 月 28 日到 12 月 30 日，我家电信宽带每小时测 17 条美国 VPS 测试 IP，共 47 次、47,940 个包，看深夜、白天、晚上各丢多少包，附自测命令。", "thumbnailUrl": ["https://i.ytimg.com/vi/NrVHz4ICTYo/hqdefault.jpg"], "uploadDate": "2026-12-30T08:35:00+08:00", "duration": "PT2M24S", "embedUrl": "https://www.youtube.com/embed/NrVHz4ICTYo", "contentUrl": "https://www.youtube.com/watch?v=NrVHz4ICTYo", "inLanguage": "zh-CN"}
+</script>
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "VideoObject", "name": "电信、联通、移动买美国 VPS 怎么选？¥25~¥69 三家实测：为什么 9929 在电信上丢包 22%（2027 年 1 月）", "description": "17 条美国 VPS 线路 47 次实测（47,940 包）+ 自用 NovixLink NTT 北上广三网 10 次真机实测：解析 9929 电信跨网丢包原因、电信 5 条低丢包线路、联通与移动实测差异及 40 秒自测命令。", "thumbnailUrl": ["https://lab.gkismet.com/antivpn/assets/video-bLICADJNqdo.jpg", "https://i.ytimg.com/vi/bLICADJNqdo/hqdefault.jpg"], "uploadDate": "2027-01-01T08:33:00+08:00", "duration": "PT3M22S", "embedUrl": "https://www.youtube-nocookie.com/embed/bLICADJNqdo", "contentUrl": "https://www.youtube.com/watch?v=bLICADJNqdo", "inLanguage": "zh-CN"}
 </script>
 </head>
 <body>
@@ -107,7 +110,13 @@ td.q0 { color: var(--muted); font-weight: 400; } td.q1 { background: var(--q1); 
   </section>
 
   <section id="video">
-    <h2>视频版（2 分 24 秒，带章节）</h2>
+    <h2>视频版：三网选线横评 + 24 小时丢包热力图</h2>
+    <h3>2027 年 1 月新版（3 分 22 秒，11 章）：电信 / 联通 / 移动怎么选</h3>
+    <p class="muted">🎬 重点拆解为什么 9929 在电信上白天丢包 22%、电信 5 条低丢包线、联通/移动真机 10 次实测差异，以及 40 秒自测命令用法：</p>
+    <div class="video">
+      <a class="video-facade" href="https://www.youtube.com/watch?v=bLICADJNqdo" data-yt="bLICADJNqdo" data-title="电信、联通、移动买美国 VPS 怎么选？¥25~¥69 三家实测：为什么 9929 在电信上丢包 22%（2027 年 1 月）" rel="noopener" target="_blank"><img src="assets/video-bLICADJNqdo.jpg" alt="视频封面：电信、联通、移动买美国 VPS 怎么选？六六云 9929 电信白天丢 22%、晚上 18%、15 点峰值 28%" width="960" height="540" loading="lazy"><span class="video-play" aria-hidden="true"></span><span class="video-hint">点击播放（YouTube 3 分 22 秒，11 章时间轴）</span></a>
+    </div>
+    <h3>24 小时热力图速览版（2 分 24 秒，带章节）</h3>
     <p class="muted">🎬 用 47,940 个包画出 24 小时丢包热力图，看清哪 5 条从早到晚基本不丢、怎么按自己宽带选：</p>
     <div class="video">
       <a class="video-facade" href="https://www.youtube.com/watch?v=NrVHz4ICTYo" data-yt="NrVHz4ICTYo" data-title="美国 VPS 推荐：晚高峰哪家不丢包？¥25~¥69 三家 17 条线路实测横评（电信，2026 年 12 月）" rel="noopener" target="_blank"><img src="assets/video-NrVHz4ICTYo.jpg" alt="视频封面：晚上 9 点，同时测 17 条美国 VPS，最稳 0，最差 22%" width="960" height="540" loading="lazy"><span class="video-play" aria-hidden="true"></span><span class="video-hint">点击播放（视频在 YouTube 上）</span></a>
