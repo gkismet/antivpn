@@ -18,7 +18,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="assets/style.css">
 <script type="application/ld+json">
-{"@context": "https://schema.org", "@type": "Article", "headline": "Claude Code 的 CLAUDE.md 怎么写？放哪、写什么、多长合适", "inLanguage": "zh-CN", "datePublished": "2026-12-22", "dateModified": "2026-12-22", "author": {"@type": "Organization", "name": "AntiVPN"}, "mainEntityOfPage": "https://lab.gkismet.com/antivpn/claude-code-claude-md.html", "image": "https://lab.gkismet.com/antivpn/assets/og-guide.jpg"}
+{"@context": "https://schema.org", "@type": "Article", "headline": "Claude Code 的 CLAUDE.md 怎么写？放哪、写什么、多长合适", "inLanguage": "zh-CN", "datePublished": "2026-12-22", "dateModified": "2027-01-02", "author": {"@type": "Organization", "name": "AntiVPN"}, "mainEntityOfPage": "https://lab.gkismet.com/antivpn/claude-code-claude-md.html", "image": "https://lab.gkismet.com/antivpn/assets/og-guide.jpg"}
 </script>
 <script type="application/ld+json">
 {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "CLAUDE.md 放在哪里？", "acceptedAnswer": {"@type": "Answer", "text": "最常用的是项目根目录的 ./CLAUDE.md（也可以放 ./.claude/CLAUDE.md），跟着代码库一起提交，团队共用。只想自己用的放 ~/.claude/CLAUDE.md，对所有项目生效。只对自己、只对这个项目的放 ./CLAUDE.local.md，并加进 .gitignore。"}}, {"@type": "Question", "name": "CLAUDE.md 写多长合适？", "acceptedAnswer": {"@type": "Answer", "text": "官方建议每个文件控制在 200 行以内。超过 200 行会多占上下文，Claude 也更容易不照做。内容多就拆到 .claude/rules/ 里，或者只在处理某类文件时才加载。"}}, {"@type": "Question", "name": "写进 CLAUDE.md 的规则，Claude 一定会照做吗？", "acceptedAnswer": {"@type": "Answer", "text": "不一定。官方说 CLAUDE.md 和自动记忆是给 Claude 看的上下文，不是强制配置，不保证严格遵守。必须执行的事要用 hooks，必须禁止的操作用权限设置里的 deny。"}}, {"@type": "Question", "name": "/init 会覆盖我已经写好的 CLAUDE.md 吗？", "acceptedAnswer": {"@type": "Answer", "text": "不会。已经有 CLAUDE.md 时，/init 只给出修改建议，不直接覆盖。"}}, {"@type": "Question", "name": "怎么看这次启动到底读了哪些 CLAUDE.md？", "acceptedAnswer": {"@type": "Answer", "text": "输入 /context all，看 Memory files 那一栏。/memory 会列出用户级和项目级所有记忆文件的位置，选一个就能在编辑器里打开。"}}]}
@@ -45,6 +45,10 @@
     <h1>Claude Code 的 CLAUDE.md 怎么写？</h1>
     <p class="lead"><strong>CLAUDE.md 是写给 Claude 看的项目说明</strong>，每次开始对话都会读进来。写清怎么构建、怎么测试、有哪些约定，就不用每次重新交代。下面按官方文档整理，<strong>2026-12-22</strong> 读，以官方为准。</p>
     <p class="note">本站不是 Anthropic 的官方网站。</p>
+    <p class="muted">🎬 完整 3 分钟视频拆解（不掉线的阿柴 @steadyshibalab）：CLAUDE.md vs Skills vs Hooks vs MCP vs 子代理五件套分工、省上下文与 3 大暗坑（含退出码 2 与 AGENTS.md 跨工具复用）：</p>
+    <div class="video">
+      <a class="video-facade" href="https://www.youtube.com/watch?v=V-u_SlpWMXU" data-yt="V-u_SlpWMXU" data-title="Claude Code 五件套到底怎么选？CLAUDE.md vs Skills vs Hooks vs MCP vs 子代理：省上下文 + 必防 3 大暗坑！" rel="noopener" target="_blank"><img src="assets/video-V-u_SlpWMXU.jpg" alt="视频封面：Claude Code 五件套到底怎么选？CLAUDE.md vs Skills vs Hooks vs MCP vs 子代理" width="960" height="540" loading="lazy"><span class="video-play" aria-hidden="true"></span><span class="video-hint">点击播放（视频在 YouTube 上）</span></a>
+    </div>
   </section>
 
   <section id="quick">
