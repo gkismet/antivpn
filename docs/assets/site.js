@@ -272,7 +272,7 @@ function renderPick(data) {
         return '<p class="muted">' + PICK_NAME[w.l.id] + ' ' + w.t + ' 已卖完，还有货的最低一档是 ' + esc(w.p.name.split(' ')[1]) + '。</p>';
       }).join('');
     } else if (known.length === want.length) {
-      el.innerHTML = '<p><strong>🔴 ' + (staleAt ? '最近一次看到时售罄' : '现在售罄') + '</strong> · <a href="https://t.me/novixlink_restock" rel="noopener" target="_blank">🔔 上架时提醒我</a></p>';
+      el.innerHTML = '<p><strong>🔴 ' + (staleAt ? '最近一次看到时售罄' : '现在售罄') + '</strong> · <a href="https://t.me/novixlink_restock" rel="noopener" target="_blank" data-tg-pos="pick_out">🔔 上架时提醒我</a></p>';
     } else {
       el.innerHTML = '<p><strong>现在查不到实时库存</strong> · <a href="go.html?f=web_pick_outage" rel="sponsored noopener" target="_blank">去官网看 →</a></p>';
     }
@@ -317,7 +317,8 @@ function renderStock() {
       el.innerHTML = '<div class="note ' + (hot ? 'instock' : 'warn') + '">' + man + (manualFresh() ? '<p class="muted">自动监测暂停，这里改为人工查看官网，不是实时的。' + (pm >= 780 && pm < 870 ? '现在是常补货的时段，急着抢就直接去官网刷新。' : '') + '</p>' : hot ? '<p class="muted">自动监测暂停，上面是站长上次看官网的结果，已经过了一阵子，现在还有没有货以官网为准。</p>' : '<p><strong>⚠️ 库存监测从 ' + staleText() + ' 起中断，自动查不到现在有没有货。</strong>中断前 ' + names + (got.length ? '有货' + (one ? '' : '（' + got.map(short).join('、') + '）') + '，现在不一定还有' : allOut1 + '，之后有没有补货不知道') + '。' +
         (pm >= 780 && pm < 870 ? '<strong>现在正是常补货的时段，别等这页，直接去官网刷新。</strong>' : '急着买就直接去官网看。') + '</p>') +
         '<div class="btn-row"><a class="btn ' + (hot ? 'btn-ghost' : 'btn-primary') + '" href="go.html?f=web_' + src + '_outage" rel="sponsored noopener" target="_blank">去官网看有没有货（推广链接）→</a>' +
-        '<a class="btn btn-ghost" href="https://t.me/novixlink_restock" rel="noopener" target="_blank">🔔 Telegram 补货提醒</a>' + (soundOn ? bell('') : '') + '</div>' + (soundOn ? phoneTip() + watchHtml() : '') + MAIL_TIP +
+        '<a class="btn btn-ghost" href="https://t.me/novixlink_restock" rel="noopener" target="_blank" data-tg-pos="stock_now_outage">🔔 Telegram 补货提醒</a>' +
+        '<button type="button" class="btn btn-ghost" data-tg-qr-open="stock_now_outage_qr" style="cursor:pointer;font:inherit;font-weight:700">📱 桌面扫码</button>' + (soundOn ? bell('') : '') + '</div>' + (soundOn ? phoneTip() + watchHtml() : '') + MAIL_TIP +
         '<p class="muted">' + (soundOn ? '中断期间，只有站长在官网看到你选的线路有货时才会响（德国线路站长不看）。' : '') + '中断期间 Telegram 频道靠站长手动看官网来推，可能晚推或漏推，别只等它。监测恢复后，这里会自动变回实时库存。</p></div>';
       return;
     }
@@ -362,7 +363,8 @@ function renderStock() {
         : '多数日子的首批在北京时间 <strong>13:10 到 13:21</strong> 上架，' + (bm < 780 ? '今天到点再来看。' : '不用一直刷，开个提醒，明天 <strong>13:05</strong> 前再来。');
     }
     el.innerHTML = '<div class="note warn"><p><strong>' + at + ' ' + names + allOut1 + '。</strong>' + tip + (one ? '' : '（<a href="novixlink-restock.html#chance">还要不要等？看记录</a>）') + '</p>' + cgHtml + rest +
-      '<div class="btn-row"><a class="btn btn-primary" href="https://t.me/novixlink_restock" rel="noopener" target="_blank">🔔 上架时提醒我（Telegram）</a>' +
+      '<div class="btn-row"><a class="btn btn-primary" href="https://t.me/novixlink_restock" rel="noopener" target="_blank" data-tg-pos="stock_now_btn">🔔 免费订阅 @novixlink_restock（30 秒内推）</a>' +
+      '<button type="button" class="btn btn-ghost" data-tg-qr-open="stock_now_qr" style="cursor:pointer;font:inherit;font-weight:700">📱 桌面扫码订阅</button>' +
       bell('🔈 开着本页，有货时响铃（可选线路）') +
       '<a class="btn btn-ghost" href="go.html?f=web_' + src + '_prereg" rel="sponsored noopener" target="_blank">先注册账号（推广链接）→</a></div>' + '<p class="muted">建议先点上面「先注册账号」登录好，上架时点本页直达按钮进购物车更快；价格不变，算支持本站免费监控维护，买后还送<a href="guide.html#help">免费 1 对 1 帮装</a>。</p>' + (soundOn ? phoneTip() + watchHtml() : '') + MAIL_TIP +
       (soundOn ? '<p class="muted">已开启，刚才那一下就是试听，' + (phone ? '没听到就把音量调大，iPhone 再关掉静音。' : '听不清就把音量调大。') + '选中的线路一上架会连着响，最多 1 分钟，点一下页面就停。' + (phone ? '要走开的话，改用 Telegram 或邮件提醒。' : '标签页标题也会变成「🟢 有货了」。别关这个页面，电脑别休眠；页面在后台时最多 2 分钟查一次。') + '</p>' : '') + '</div>';
@@ -416,7 +418,8 @@ function renderStock() {
       var others = data.lines.filter(function (l) { return shown.indexOf(l) < 0 && l.plans.some(function (p) { return p.stock !== 'out'; }); });
       html += '<div class="note warn"><p><strong>' + (liveAt ? '现在' : asT) + '这里的套餐全部售罄。</strong>美国线路最近多在北京时间 13:10 到 13:21 上架，快的几分钟就卖完，慢的能撑一两个小时（<a href="novixlink-restock.html#pattern">每天的时间表</a>）。<strong>刚卖完的话，过几分钟再刷一次</strong>，常会零星再上架（<a href="novixlink-restock.html#second-chance">记录</a>）。</p>' + alt +
         '<p>' + (alt ? '愿意等这条线路的：' : '') + '首批常常几分钟就卖完，补货时才注册来不及。<strong>先注册好 NovixLink 账号、保持登录</strong>，上架时直接下单。</p>' +
-        '<div class="btn-row"><a class="btn btn-primary" href="https://t.me/novixlink_restock" rel="noopener" target="_blank">🔔 订阅补货提醒（Telegram）</a>' +
+        '<div class="btn-row"><a class="btn btn-primary" href="https://t.me/novixlink_restock" rel="noopener" target="_blank" data-tg-pos="stock_allout_btn">🔔 订阅补货提醒（Telegram）</a>' +
+        '<button type="button" class="btn btn-ghost" data-tg-qr-open="stock_allout_qr" style="cursor:pointer;font:inherit;font-weight:700">📱 桌面扫码</button>' +
         '<a class="btn btn-ghost" href="go.html?f=web_prereg" rel="sponsored noopener" target="_blank">先注册账号（推广链接）→</a>' +
         (c666 && !alt ? '<a class="btn btn-ghost" href="666clouds.html">同类有货：六六云 →</a>' : '') +
         (others.indexOf(bfLine) >= 0 ? '<a class="btn btn-ghost" href="novixlink-beanfield.html">加拿大 Beanfield 有货' + (XMAS ? '，季付 5 折' : '') + ' →</a>' : '') + '</div>' +
@@ -449,10 +452,11 @@ function renderStock() {
     });
     // 有售罄套餐时只在最后提示一次，不再每条线路重复。
     if (!allOut && shown.some(function (l) { return l.plans.some(function (p) { return p.stock === 'out'; }); })) {
-      html += '<p class="muted">🔔 售罄的套餐上架时（首批和卖完后再次上架），会自动推送到 Telegram 频道 <a href="https://t.me/novixlink_restock" rel="noopener" target="_blank">@novixlink_restock</a>，频道每天还会发一条当日库存。想抢到，先 <a href="go.html?f=web_prereg_line" rel="sponsored noopener" target="_blank">注册账号</a>（推广链接）并保持登录，「预订补货」也要登录后才能点。</p>';
+      html += '<p class="muted">🔔 美西热门线常 1 分钟闪补秒空，人工刷新很难抢到：订阅 Telegram 频道 <a href="https://t.me/novixlink_restock" rel="noopener" target="_blank" data-tg-pos="stock_table_tip">@novixlink_restock</a>（30 秒内推送，售罄自动原地更新不刷屏，每天另发当日库存）。想抢到，先 <a href="go.html?f=web_prereg_line" rel="sponsored noopener" target="_blank">注册账号</a>（推广链接）并保持登录，「预订补货」也要登录后才能点。</p>';
     }
     holder.innerHTML = html;
   });
+  if (window.__syncTgDock) { window.__syncTgDock(data, !!liveAt, !!staleAt); }
 }
 function applyLive(products) {
   var n = 0;
@@ -706,8 +710,6 @@ if (GA_ID && location.hostname === 'lab.gkismet.com') {
     if (a) { window.gtag('event', 'aff_click', { link_text: (a.textContent || '').trim().slice(0, 60), page_path: location.pathname }); }
     var go = e.target && e.target.closest ? e.target.closest('a[href*="go.html"], a[href*="go-666.html"]') : null;
     if (go && !e.defaultPrevented) { direct(go); }
-    var tg = e.target && e.target.closest ? e.target.closest('a[href*="t.me/novixlink_restock"]') : null;
-    if (tg) { window.gtag('event', 'tg_click', { page_path: location.pathname }); }
   });
 }
 
@@ -831,4 +833,134 @@ document.querySelectorAll('a.video-facade[data-yt]').forEach(function (a) {
     b.addEventListener('click', function () { d.remove(); });
     d.appendChild(s); d.appendChild(b); document.body.appendChild(d);
   });
+})();
+
+// 2027-01-02：TG 补货频道统一 GA4 埋点（tg_join / tg_qr_open）+ 桌面扫码弹窗 + 严格白名单轻量悬浮条。
+// 严格安全红线：绝不在纯 AI 新闻 / Claude Code 教程页挂载悬浮补货条（采用显式白名单，仅限 VPS / 住宅 IP / 线路实测 / 对比页）。
+(function () {
+  var page = (location.pathname.split('/').pop() || 'index.html').toLowerCase();
+  function inferTgPos(el) {
+    var explicit = el.getAttribute('data-tg-pos');
+    if (explicit) { return explicit; }
+    if (el.closest('#vps-picker')) { return 'picker_inline'; }
+    if (el.closest('[data-stock-now]')) { return 'stock_now'; }
+    if (el.closest('[data-stock]')) { return 'stock_table'; }
+    if (el.closest('.tg-modal')) { return 'modal_join'; }
+    if (el.closest('.tg-dock')) { return 'dock_join'; }
+    if (el.closest('.hero')) { return 'hero_link'; }
+    return 'body_link';
+  }
+  function trackTg(evt, pos) {
+    if (!window.gtag) { return; }
+    var payload = { pos: pos || 'unknown', page: page, page_path: location.pathname };
+    if (evt === 'tg_join') {
+      payload.transport_type = 'beacon';
+      window.gtag('event', 'tg_join', payload);
+      window.gtag('event', 'tg_click', { pos: payload.pos, page: page, page_path: location.pathname });
+    } else {
+      window.gtag('event', evt, payload);
+    }
+  }
+
+  // 全局扫码弹窗（按需懒创建，桌面端/移动端均可一键查看本地静态二维码）
+  var modal = null;
+  function closeModal() {
+    if (modal) { modal.hidden = true; }
+  }
+  function openModal(pos) {
+    if (!modal) {
+      modal = document.createElement('div');
+      modal.className = 'tg-modal';
+      modal.setAttribute('role', 'dialog');
+      modal.setAttribute('aria-modal', 'true');
+      modal.setAttribute('aria-label', EN ? 'Subscribe to @novixlink_restock on Telegram' : '扫码订阅 @novixlink_restock 补货频道');
+      modal.innerHTML =
+        '<div class="tg-modal-card">' +
+          '<button type="button" class="tg-modal-close" aria-label="' + (EN ? 'Close' : '关闭') + '">×</button>' +
+          '<h3 class="tg-modal-title">' + (EN ? 'Scan to Join @novixlink_restock' : '手机扫码订阅 @novixlink_restock') + '</h3>' +
+          '<p class="tg-modal-sub">' + (EN
+            ? 'US NTT / GTT / CG lines often sell out in 1 minute. Get free Telegram restock alerts within 30s; messages auto-edit when sold out.'
+            : '美西 NTT / GTT / CG 常 1 分钟闪补秒空，人工刷不到。免费订阅 30 秒内推送，售罄自动原地更新不刷屏。') + '</p>' +
+          '<div class="tg-modal-qr"><img src="assets/tg-restock-qr.svg" alt="' + (EN ? 'Telegram @novixlink_restock QR Code' : 'Telegram @novixlink_restock 补货频道二维码') + '" width="196" height="196"></div>' +
+          '<div class="btn-row"><a class="btn btn-primary" href="https://t.me/novixlink_restock" rel="noopener" target="_blank" data-tg-pos="modal_join">' + (EN ? 'Open Telegram Directly →' : '直接打开 Telegram 频道 →') + '</a></div>' +
+          '<p class="tg-modal-note">' + (EN ? 'Unofficial free channel · includes affiliate links · price unchanged.' : '免费非官方频道 · 消息含推广链接，价格不变，以官网为准。') + '</p>' +
+        '</div>';
+      modal.addEventListener('click', function (e) {
+        if (e.target === modal || (e.target.closest && e.target.closest('.tg-modal-close'))) { closeModal(); }
+      });
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape' && modal && !modal.hidden) { closeModal(); }
+      });
+      document.body.appendChild(modal);
+    }
+    modal.hidden = false;
+    trackTg('tg_qr_open', pos || 'qr_btn');
+  }
+
+  document.addEventListener('click', function (e) {
+    var t = e.target && e.target.closest ? e.target : null;
+    if (!t) { return; }
+    var qrBtn = t.closest('[data-tg-qr-open]');
+    if (qrBtn) {
+      e.preventDefault();
+      openModal(qrBtn.getAttribute('data-tg-qr-open') || 'qr_btn');
+      return;
+    }
+    var tgLink = t.closest('a[href*="t.me/novixlink_restock"]');
+    if (tgLink) {
+      trackTg('tg_join', inferTgPos(tgLink));
+    }
+  });
+
+  // 严格显式白名单：仅在 VPS / 住宅 IP / 线路实测 / 选机对比 / 库存补货页挂载底栏悬浮提醒条
+  var TG_DOCK_OK = /^(index|novixlink-stock|novixlink-restock|plans|cheap-residential-ip-vps|us-vps-line-test|novixlink-vs-666clouds|vps-speed-test|review|vps-restock-times|vps-stock|666clouds|novixlink-ntt|novixlink-gtt|novixlink-cg|novixlink-idc|novixlink-cox|novixlink-beanfield|novixlink-order|novixlink-refund|novixlink-coupon|idc-vs-residential|isp-proxy-vs-vps|cross-border-ecommerce|overseas-developer|novixlink-prices-en|review-en|us-residential-ip-vps-en|novixlink-vs-666clouds-en)\.html$/.test(page);
+  if (!TG_DOCK_OK) { return; }
+
+  var DISMISS_KEY = 'antivpn_tg_dock_dismiss', DISMISS_MS = 86400000;
+  try {
+    var dismissedAt = Number(localStorage.getItem(DISMISS_KEY) || 0);
+    if (dismissedAt && Date.now() - dismissedAt < DISMISS_MS) { return; }
+  } catch (e) {}
+
+  var dock = document.createElement('aside');
+  dock.className = 'tg-dock';
+  dock.setAttribute('aria-label', EN ? 'Telegram restock alert channel' : 'Telegram 实时补货提醒');
+  dock.innerHTML =
+    '<div class="tg-dock-text">' +
+      '<strong data-tg-dock-title>' + (EN ? '🔔 US restocks often sell out in 1 min' : '🔔 美西常 1 分钟闪补秒空，人工刷不到') + '</strong>' +
+      '<span data-tg-dock-sub>' + (EN ? 'Free @novixlink_restock · 30s alerts, auto-edited on soldout' : '免费订阅 @novixlink_restock · 30 秒内推送，售罄原地更新不刷屏') + '</span>' +
+    '</div>' +
+    '<div class="tg-dock-acts">' +
+      '<a class="tg-dock-btn tg-dock-go" href="https://t.me/novixlink_restock" rel="noopener" target="_blank" data-tg-pos="dock_join">' + (EN ? 'Join TG' : '订阅 TG') + '</a>' +
+      '<button type="button" class="tg-dock-btn tg-dock-qr" data-tg-qr-open="dock_qr">' + (EN ? '📱 QR' : '📱 扫码') + '</button>' +
+      '<button type="button" class="tg-dock-close" data-tg-dock-close aria-label="' + (EN ? 'Dismiss for 24 hours' : '24 小时内不再显示') + '">×</button>' +
+    '</div>';
+  dock.querySelector('[data-tg-dock-close]').addEventListener('click', function () {
+    try { localStorage.setItem(DISMISS_KEY, String(Date.now())); } catch (e) {}
+    dock.remove();
+    document.body.classList.remove('has-tg-dock');
+  });
+  document.body.appendChild(dock);
+  document.body.classList.add('has-tg-dock');
+
+  // 实时库存联动：若有实时库存数据（renderStock 已拉取），有货时自动切换紧迫文案，售罄时保持初始闪补文案（避免无谓文字跳动）
+  window.__syncTgDock = function (data, isLive, isStale) {
+    if (!dock.parentNode || !isLive || isStale || !data || !data.lines) { return; }
+    var usIds = ['ntt', 'gtt', 'cg'];
+    var inUs = data.lines.filter(function (l) {
+      return usIds.indexOf(l.id) > -1 && l.plans.some(function (p) { return p.stock !== 'out'; });
+    });
+    var titleEl = dock.querySelector('[data-tg-dock-title]');
+    if (!titleEl) { return; }
+    if (inUs.length) {
+      var names = inUs.map(function (l) { return l.id.toUpperCase(); }).join('/');
+      titleEl.textContent = EN
+        ? ('🟢 ' + names + ' in stock now · Catch next 1-min flash restock')
+        : ('🟢 ' + names + ' 刚有货！怕下次 1 分钟闪补错过？');
+    } else {
+      titleEl.textContent = EN
+        ? '🔔 US restocks often sell out in 1 min'
+        : '🔔 美西常 1 分钟闪补秒空，人工刷不到';
+    }
+  };
 })();

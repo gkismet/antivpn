@@ -5,12 +5,15 @@
 [![Protocol](https://img.shields.io/badge/Protocol-Hysteria2%20%2B%20VLESS--Reality-orange.svg)]()
 [![Optimization](https://img.shields.io/badge/Acceleration-BBR%20%2B%20Brutal%20%2B%20UDP%20Hopping-purple.svg)]()
 [![YouTube](https://img.shields.io/badge/YouTube-视频教程-red?logo=youtube)](https://youtu.be/QffpVL8yazw)
+[![Telegram 补货雷达](https://img.shields.io/badge/Telegram-%40novixlink__restock%20实时补货雷达-26A5E4?logo=telegram&logoColor=white)](https://t.me/novixlink_restock)
 
 **简体中文** | [English](README.en.md)
 
 > 一条命令，把一台新 VPS 装成只有你自己用的节点。不用买域名，不用配证书，装完直接给出导入链接和二维码，Windows、macOS、iOS、安卓的常用客户端都能用。
 >
 > 适合外贸办公、科研检索、用 AI 工具做开发的人。
+>
+> 🔔 **美西住宅 IP 实时补货雷达**：NovixLink NTT / GTT / CG 常 **1 分钟闪补秒空**，人工刷网页很难抢到 → 免费订阅 [**`@novixlink_restock`**](https://t.me/novixlink_restock)（上架 30 秒内推送，售罄自动原地更新不刷屏；个人非官方频道，消息含推广链接）。
 
 ---
 

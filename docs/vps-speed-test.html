@@ -18,7 +18,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="assets/style.css">
 <script type="application/ld+json">
-{"@context": "https://schema.org", "@type": "Article", "headline": "VPS 怎么测速、看回程线路", "inLanguage": "zh-CN", "datePublished": "2026-12-16", "dateModified": "2027-01-01", "author": {"@type": "Organization", "name": "AntiVPN"}, "mainEntityOfPage": "https://lab.gkismet.com/antivpn/vps-speed-test.html", "image": "https://lab.gkismet.com/antivpn/assets/og-guide.jpg"}
+{"@context": "https://schema.org", "@type": "Article", "headline": "VPS 怎么测速、看回程线路", "inLanguage": "zh-CN", "datePublished": "2026-12-16", "dateModified": "2027-01-02", "author": {"@type": "Organization", "name": "AntiVPN"}, "mainEntityOfPage": "https://lab.gkismet.com/antivpn/vps-speed-test.html", "image": "https://lab.gkismet.com/antivpn/assets/og-guide.jpg"}
 </script>
 <script type="application/ld+json">
 {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "VPS 测速用什么命令？", "acceptedAnswer": {"@type": "Answer", "text": "可以用本页的脚本：curl -fsSL https://lab.gkismet.com/antivpn/assets/vps-test.sh | bash。它测带宽、到国内三网的延迟和丢包、回程经过的骨干网，不安装软件，也不上传结果。大约跑 2 分钟，用 80MB 左右流量。"}}, {"@type": "Question", "name": "怎么看 VPS 是不是 9929 或 CN2 线路？", "acceptedAnswer": {"@type": "Answer", "text": "看回程经过的 IP 段：218.105、210.51 开头是联通 9929，59.43 开头是电信 CN2，202.97 是电信 163，219.158 是联通 4837。要从服务器往国内测，从自己电脑测到的是去程。"}}, {"@type": "Question", "name": "丢包多少算正常？", "acceptedAnswer": {"@type": "Answer", "text": "没有统一标准。我的看法是：白天和晚上都接近 0 最好，晚上长期超过 5% 就要留意，最后以自己用着顺不顺为准。只有一个测试地址丢包时先别下结论，可能是对方限制了 ping，换个地址再测。"}}, {"@type": "Question", "name": "晚上 VPS 变慢怎么办？", "acceptedAnswer": {"@type": "Answer", "text": "先在白天和晚上 9 点左右各测一次，对比延迟和丢包。只有晚上变差，多半是线路高峰拥堵；还在退款期内可以按商家规则申请退款，过了就考虑换成有回程优化的线路。"}}]}
@@ -48,7 +48,7 @@
     <h1>VPS 到手怎么测速、看回程线路？</h1>
     <p class="lead"><strong>别只看下载速度。国内用起来快不快，主要看延迟、丢包和回程线路，而且晚上 9 点左右要再测一次。</strong>下面这条命令一次测完这几项，大约 2 分钟。</p>
     <p class="note"><strong>说明：</strong>脚本是我写的，可以先打开看完再运行。我在推 NovixLink，页面里的 NovixLink 链接是推广链接，价格不变；脚本本身哪家的 VPS 都能用。</p>
-    <div class="btn-row"><a class="btn btn-primary" href="#run">看命令</a><a class="btn btn-ghost" href="#before">还没买，先测线路</a><a class="btn btn-ghost" href="#video">▶ 看 3 分钟三网选线视频</a><a class="btn btn-ghost" href="#result">看真实结果</a></div>
+    <div class="btn-row"><a class="btn btn-primary" href="#run">看命令</a><a class="btn btn-ghost" href="#before">还没买，先测线路</a><a class="btn btn-ghost" href="#video">▶ 看 3 分钟三网选线视频</a><a class="btn btn-ghost" href="https://t.me/novixlink_restock" rel="noopener" target="_blank" data-tg-pos="speed_test_hero">🔔 免费补货提醒（TG）</a><a class="btn btn-ghost" href="#result">看真实结果</a></div>
     <p class="muted">🎬 46 秒短片版：<a href="https://youtu.be/fTIyHk459D8" rel="noopener" target="_blank">国内连美国 VPS 晚上卡不卡？我的机器 3 天测了 10 次</a></p>
   </section>
 

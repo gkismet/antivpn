@@ -3,10 +3,13 @@
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 [![Platform](https://img.shields.io/badge/Platform-Ubuntu%20%7C%20Debian%20%7C%20CentOS%20%7C%20AlmaLinux-green.svg)]()
 [![Protocol](https://img.shields.io/badge/Protocol-Hysteria2%20%2B%20VLESS--Reality-orange.svg)]()
+[![Telegram Restock Radar](https://img.shields.io/badge/Telegram-%40novixlink__restock%20Live%20Alerts-26A5E4?logo=telegram&logoColor=white)](https://t.me/novixlink_restock)
 
 [简体中文](README.md) | **English**
 
 A small shell script that turns a fresh VPS into a private, single-user proxy node in about a minute. It is meant for remote work, research, and development with tools such as ChatGPT, Claude, Cursor and Antigravity, where you want all your traffic to leave from one stable IP that only you use.
+
+> 🔔 **US Residential IP Restock Radar:** NovixLink NTT / GTT / CG lines often sell out within 1 minute of restocking → follow [**`@novixlink_restock`**](https://t.me/novixlink_restock) for free Telegram alerts within 30s (auto-edited when sold out; unofficial Chinese channel, contains affiliate links).
 
 - No domain name and no TLS certificate to set up.
 - Prints import links and a QR code in the terminal when it finishes.

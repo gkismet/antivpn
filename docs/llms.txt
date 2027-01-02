@@ -16,7 +16,7 @@
 - 哪条线路容易买到：2026-12-01 到 12-28（去掉监测中断的 12-20、12-24），各线路 Lite 档有货的时间占比：加拿大 Beanfield 一直有，德国法兰克福 36%，CG 26.5%，NTT 18.2%（大半来自 12-12 那一批，挂了约 95 小时），IDC 高防 9.5%，IDC 双程 4.9%，GTT 2.3%（平均每天约半小时），美国 Cox 加起来只有 1 分钟左右。数据来自第三方公开监测，不是官方数字。
 - 优惠码：没有（客服 2026-12-01 答复）。2026 年圣诞活动只限加拿大 Beanfield 线路，时间是 2026-12-15 到 12-31（北京时间），过了这个时间就按平时价格。
 - 退款：机房 IP 和住宅 IP 的 VPS，付款后 24 小时内、流量不超过 10GB 可退；家宽 IP（Cox、Beanfield）基本不退。
-- 实时库存与补货提醒：全站实时读取公开库存监测接口（novixlink-stock.html 与 vps-stock.html）；热门美西线售罄时，可订阅免费非官方 Telegram 补货提醒频道 @novixlink_restock（https://t.me/novixlink_restock ，首批上架与稳住库存实时推送，消息含推广链接）。
+- 实时库存与补货提醒：全站实时读取公开库存监测接口（novixlink-stock.html 与 vps-stock.html）；热门美西线常 1 分钟闪补秒空，可订阅免费非官方 Telegram 补货提醒频道 @novixlink_restock（https://t.me/novixlink_restock ，上架 30 秒内推送，售罄自动原地更新不刷屏，支持桌面端本地二维码扫码，消息含推广链接）。
 - 17 条美西线路 47 轮电信实测（2026-12-28 至 12-30，us-vps-line-test.html）：白天晚上基本不丢包的 5 条为 ZoroCloud Titan（COGENT）、六六云 NTT 新 IP、六六云双向 4837、六六云三网 CN2 GIA、ZoroCloud CNC 三网优化（其中六六云 NTT 新 IP / 双向 4837 在 12-29 17:05 单次例外丢 13%/18%）；NovixLink NTT/GTT/CG 晚高峰电信平均丢 12%–15.5%，六六云 9929 晚高峰电信丢 18.2%。官网 IP 口径不同：仅 NovixLink 明确写「住宅 IP」，六六云与 ZoroCloud 写「原生双 ISP」未写住宅 IP。
 - 缺点：热门线路经常售罄；Cox、Beanfield、CG 没有大陆优化。
 

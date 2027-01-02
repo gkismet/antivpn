@@ -15,7 +15,7 @@ function keyOf(u) {
   if (/^go(-666)?\.html$/.test(p)) { return ''; }
   if (/^([\w-]+\.html)?$/.test(p)) { return ROOT + (p || 'index.html'); }
   if (p === 'stock.json') { return ROOT + p; }
-  return /^assets\/[\w-]+\.(css|js)$/.test(p) ? ROOT + p + (v ? '?v=' + v[1] : '') : '';
+  return (/^assets\/[\w-]+\.(css|js)$/.test(p) || p === 'assets/tg-restock-qr.svg') ? ROOT + p + (v ? '?v=' + v[1] : '') : '';
 }
 function save(k, res) {
   if (!res || res.type !== 'basic' || res.redirected || (res.status !== 200 && res.status !== 404)) { return Promise.resolve(); }

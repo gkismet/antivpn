@@ -747,15 +747,34 @@
           fallbackHtml = '<div class="vp-fallback">' +
             '<div class="vp-fb-title">🔔 Popular NovixLink lines sell out fast · 2 Fallback Options</div>' +
             '<div class="vp-fb-grid">' +
-              '<div class="vp-fb-item"><strong>1. Wait for a Residential IP restock (free):</strong> Follow the unofficial Telegram alert channel <a href="https://t.me/novixlink_restock" rel="noopener" target="_blank">@novixlink_restock</a> (Chinese; alerts within ~1 min of 05:08–05:21 UTC batches), and <a href="go.html?f=picker_' + esc(src) + '_prereg" rel="sponsored noopener" target="_blank">pre-register your account</a> ahead of time.</div>' +
+              '<div class="vp-fb-item"><strong>1. Wait for a Residential IP restock (free):</strong> Follow the unofficial Telegram alert channel <a href="https://t.me/novixlink_restock" rel="noopener" target="_blank" data-tg-pos="picker_fallback_en">@novixlink_restock</a> (Chinese; alerts within 30s of 05:08–05:21 UTC flash restocks and auto-edits when sold out), and <a href="go.html?f=picker_' + esc(src) + '_prereg" rel="sponsored noopener" target="_blank">pre-register your account</a> ahead of time.</div>' +
               '<div class="vp-fb-item"><strong>2. Need an in-stock US server today (NOT residential IP):</strong> <a href="' + esc(fb.plan.go(src + '_fb')) + '" rel="sponsored noopener" target="_blank">' + esc(fb.plan.name) + ' (' + esc(fb.plan.price) + ') →</a><br><span class="muted">Full disclosure: ' + esc(fb.plan.ipClaim) + ' ' + esc(fb.status.text) + '</span></div>' +
             '</div></div>';
         } else {
           fallbackHtml = '<div class="vp-fallback">' +
-            '<div class="vp-fb-title">🔔 NovixLink 热门线常售罄 · 断货双兜底</div>' +
+            '<div class="vp-fb-title">🔔 NovixLink 热门线常 1 分钟闪补秒空 · 断货双兜底</div>' +
             '<div class="vp-fb-grid">' +
-              '<div class="vp-fb-item"><strong>① 愿意等住宅 IP 补货（免费）：</strong>订阅 Telegram 实时补货频道 <a href="https://t.me/novixlink_restock" rel="noopener" target="_blank">@novixlink_restock</a>（多数日子 13:08–13:21 首批上架后 1 分钟内推），先 <a href="go.html?f=picker_' + esc(src) + '_prereg" rel="sponsored noopener" target="_blank">注册登录账号</a> 抢更快。</div>' +
+              '<div class="vp-fb-item"><strong>① 愿意等住宅 IP 补货（免费）：</strong>订阅 Telegram 实时补货频道 <a href="https://t.me/novixlink_restock" rel="noopener" target="_blank" data-tg-pos="picker_fallback">@novixlink_restock</a>（多数日子 13:08–13:21 闪补后 30 秒内推送，售罄自动原地更新不刷屏），先 <a href="go.html?f=picker_' + esc(src) + '_prereg" rel="sponsored noopener" target="_blank">注册登录账号</a> 抢更快。</div>' +
               '<div class="vp-fb-item"><strong>② 当天急用现货备选（非住宅 IP）：</strong><a href="' + esc(fb.plan.go(src + '_fb')) + '" rel="sponsored noopener" target="_blank">' + esc(fb.plan.name) + '（' + esc(fb.plan.price) + '）→</a><br><span class="muted">实话先说：' + esc(fb.plan.ipClaim) + ' ' + esc(fb.status.text) + '</span></div>' +
+            '</div></div>';
+        }
+      }
+
+      var tgStripHtml = '';
+      if (plan.merchant === 'novix' || st.isOut) {
+        if (isEn) {
+          tgStripHtml = '<div class="vp-tg-strip">' +
+            '<div class="vp-tg-copy"><strong>🔔 Catch NovixLink flash restocks</strong> <span class="muted">(often sell out in 1 min · free 30s alerts, auto-edited on soldout)</span></div>' +
+            '<div class="vp-tg-actions">' +
+              '<a class="btn btn-ghost vp-tg-btn" href="https://t.me/novixlink_restock" rel="noopener" target="_blank" data-tg-pos="picker_' + esc(src) + '_en">Free @novixlink_restock →</a>' +
+              '<button type="button" class="btn btn-ghost vp-tg-qr" data-tg-qr-open="picker_' + esc(src) + '_qr_en">📱 Scan QR</button>' +
+            '</div></div>';
+        } else {
+          tgStripHtml = '<div class="vp-tg-strip">' +
+            '<div class="vp-tg-copy"><strong>🔔 蹲 NovixLink 闪补（美西常 1 分钟秒空）</strong> <span class="muted">免费 30 秒内推送，售罄原地更新不刷屏</span></div>' +
+            '<div class="vp-tg-actions">' +
+              '<a class="btn btn-ghost vp-tg-btn" href="https://t.me/novixlink_restock" rel="noopener" target="_blank" data-tg-pos="picker_' + esc(src) + '">免费订阅 @novixlink_restock →</a>' +
+              '<button type="button" class="btn btn-ghost vp-tg-qr" data-tg-qr-open="picker_' + esc(src) + '_qr">📱 桌面扫码</button>' +
             '</div></div>';
         }
       }
@@ -780,6 +799,7 @@
               '<a class="btn btn-ghost" href="' + esc(plan.detail) + '">Read full details</a>' +
               '<a class="btn btn-ghost" href="us-vps-line-test.html#self">40s self-test (ZH)</a>' +
             '</div>' +
+            tgStripHtml +
             fallbackHtml +
           '</div>';
       } else {
@@ -802,6 +822,7 @@
               '<a class="btn btn-ghost" href="' + esc(plan.detail) + '">看该线路详情</a>' +
               '<a class="btn btn-ghost" href="us-vps-line-test.html#self">先跑 40 秒自测</a>' +
             '</div>' +
+            tgStripHtml +
             fallbackHtml +
           '</div>';
       }

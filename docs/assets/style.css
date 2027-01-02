@@ -231,3 +231,101 @@ main > section.first { padding-top: 28px; }
   .vp-box { padding: 14px; }
   .vp-opt { font-size: 13px; padding: 8px 11px; }
 }
+
+/* TG 补货频道转化模块：首屏卡片 + 底部悬浮条 + 桌面扫码弹窗 */
+.tg-hero-card {
+  display: flex; align-items: center; justify-content: space-between; gap: 18px;
+  margin: 16px 0; padding: 16px 18px; border-radius: var(--radius);
+  background: var(--surface); border: 1px solid var(--border); border-left: 4px solid var(--accent);
+  box-shadow: var(--shadow);
+}
+.tg-hero-body { flex: 1; min-width: 0; }
+.tg-hero-title { margin: 0 0 6px; font-size: 17px; font-weight: 800; line-height: 1.35; }
+.tg-hero-desc { margin: 0 0 12px; font-size: 14px; color: var(--muted); line-height: 1.6; }
+.tg-hero-card .btn-row { gap: 8px; }
+.tg-hero-card .btn { padding: 10px 16px; font-size: 14px; cursor: pointer; font-family: inherit; }
+.tg-hero-qr {
+  flex: none; width: 132px; text-align: center;
+  padding: 8px; border-radius: 10px; background: #ffffff; border: 1px solid var(--border);
+}
+.tg-hero-qr img { display: block; width: 114px; height: 114px; margin: 0 auto; }
+.tg-hero-qr span { display: block; margin-top: 4px; font-size: 12px; font-weight: 700; color: #0f172a; line-height: 1.3; }
+@media (max-width: 680px) {
+  .tg-hero-card { flex-direction: column; align-items: stretch; padding: 14px; gap: 12px; }
+  .tg-hero-qr { display: none; }
+}
+
+.vp-tg-strip {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
+  margin-top: 12px; padding: 10px 12px; border-radius: 10px;
+  background: var(--surface); border: 1px solid var(--border); font-size: 14px;
+}
+.vp-tg-copy { flex: 1 1 220px; min-width: 0; line-height: 1.5; }
+.vp-tg-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.vp-tg-btn, .vp-tg-qr { padding: 8px 12px; font-size: 13px; min-height: 36px; line-height: 1.3; cursor: pointer; font-family: inherit; }
+
+body.has-tg-dock { padding-bottom: 88px; }
+.tg-dock {
+  position: fixed; right: 16px; bottom: 16px; z-index: 40;
+  width: min(460px, calc(100vw - 24px));
+  display: flex; align-items: center; gap: 10px;
+  padding: 10px 12px; border-radius: 14px;
+  background: var(--surface); color: var(--text);
+  border: 1px solid var(--border); border-left: 4px solid var(--accent);
+  box-shadow: 0 10px 30px rgba(15, 23, 42, .22);
+}
+.tg-dock-text { flex: 1; min-width: 0; font-size: 13px; line-height: 1.45; }
+.tg-dock-text strong { display: block; font-size: 13.5px; color: var(--text); }
+.tg-dock-text span { color: var(--muted); }
+.tg-dock-acts { display: flex; align-items: center; gap: 6px; flex: none; }
+.tg-dock-btn {
+  display: inline-flex; align-items: center; justify-content: center;
+  min-height: 36px; padding: 6px 11px; border-radius: 8px;
+  font: inherit; font-size: 13px; font-weight: 700; text-decoration: none; white-space: nowrap;
+  cursor: pointer; border: 1px solid transparent;
+}
+.tg-dock-go { background: var(--brand); color: var(--brand-ink); }
+.tg-dock-go:hover { filter: brightness(1.08); }
+.tg-dock-qr { background: var(--bg); color: var(--text); border-color: var(--border); }
+.tg-dock-qr:hover { border-color: var(--brand); }
+.tg-dock-close {
+  display: inline-flex; align-items: center; justify-content: center;
+  min-width: 34px; min-height: 36px; padding: 0; border-radius: 8px;
+  background: none; border: 0; color: var(--muted); font-size: 20px; line-height: 1; cursor: pointer;
+}
+.tg-dock-close:hover { background: var(--bg); color: var(--text); }
+@media (max-width: 600px) {
+  body.has-tg-dock { padding-bottom: 102px; }
+  .tg-dock { left: 10px; right: 10px; bottom: 10px; width: auto; padding: 10px; gap: 8px; }
+  .tg-dock-text span { display: none; }
+  .tg-dock-qr { display: none; }
+}
+
+.tg-modal {
+  position: fixed; inset: 0; z-index: 80;
+  display: flex; align-items: center; justify-content: center; padding: 16px;
+  background: rgba(2, 6, 23, .66);
+}
+.tg-modal[hidden] { display: none; }
+.tg-modal-card {
+  position: relative; width: min(380px, 100%);
+  padding: 22px 20px 20px; border-radius: 16px;
+  background: var(--surface); color: var(--text);
+  border: 1px solid var(--border); box-shadow: 0 20px 50px rgba(0, 0, 0, .4);
+  text-align: center;
+}
+.tg-modal-close {
+  position: absolute; top: 10px; right: 10px;
+  min-width: 36px; min-height: 36px; border-radius: 8px;
+  background: none; border: 0; color: var(--muted); font-size: 22px; line-height: 1; cursor: pointer;
+}
+.tg-modal-close:hover { background: var(--bg); color: var(--text); }
+.tg-modal-title { margin: 0 28px 6px; font-size: 18px; font-weight: 800; }
+.tg-modal-sub { margin: 0 0 14px; font-size: 13.5px; color: var(--muted); line-height: 1.55; }
+.tg-modal-qr {
+  display: inline-block; padding: 10px; border-radius: 12px;
+  background: #ffffff; border: 1px solid var(--border); margin-bottom: 14px;
+}
+.tg-modal-qr img { display: block; width: 196px; height: 196px; }
+.tg-modal-card .btn-row { justify-content: center; }
+.tg-modal-note { margin: 10px 0 0; font-size: 12px; color: var(--muted); }
